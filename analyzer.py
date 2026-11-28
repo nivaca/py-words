@@ -23,6 +23,7 @@ from dataclasses import dataclass, replace
 import fuzzy
 import tricks
 from usage import Usage
+from tagger import Tagger, sentence_ends
 from lexicon import Lexicon, StemRef, ENDING_LETTERS
 from model import (Pos, Case, Number, Gender, Comparison, NumeralSort,
                     Tense, Voice, Mood, Freq, Decl, Form, Inflection,
@@ -145,6 +146,8 @@ class Analyzer:
         self._cache: dict[tuple, tuple[Parse, ...]] = {}
         #  (las lecturas más usuales primero; véase usage.py)
         self.usage = Usage(lexicon.uses, lexicon.tag_counts, lexicon.entries)
+        #  (y, en una frase, las que cuadran con sus vecinas; tagger.py)
+        self.tagger = Tagger(self.usage, lexicon.sequences)
 
     def reset(self):
         """Forget cached results (after the settings have changed)."""
@@ -611,11 +614,15 @@ class Analyzer:
         """Analyses each word of a line of Latin.  Text after '--' is a
         comment."""
         words = split_line(line)
+        ends = sentence_ends(plain_letters(line.split('--', 1)[0]))
         results = []
+        result_ends = []
         skip = False
         for i, raw in enumerate(words):
             if skip:
                 skip = False
+                if result_ends and i < len(ends):
+                    result_ends[-1] = ends[i]
                 continue
             followed_by_period = raw.endswith('.')
             word = qv_to_qu(raw.rstrip('.'))
@@ -624,6 +631,10 @@ class Analyzer:
                 word, next_word, is_capitalized(word), is_all_caps(word),
                 followed_by_period, meanings_only)
             results.append(result)
+            result_ends.append(ends[i] if i < len(ends) else False)
+        if self.settings.read_in_context and self.tagger and \
+                len(results) > 1:
+            results = self.tagger.apply(results, result_ends)
         return results
 
 

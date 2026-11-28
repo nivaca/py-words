@@ -607,16 +607,23 @@ def read_frequencies(path: str, errors=None) -> list[tuple[tuple[
         str, str | int, int], int]]:
     """How often the entries and the kinds of forms occur in the texts of
     the LASLA (data/frequencies.xml): a list of ((kind, key, count),
-    line), KIND being 'tag' (KEY a tag of Collatinus, as n11) or 'uses'
-    (KEY an entry id)."""
+    line), KIND being 'tag' (KEY a tag of Collatinus, as n11), 'uses'
+    (KEY an entry id) or 'seq' (KEY a tuple of two or three tags, snt
+    for the end or start of a sentence)."""
     seen = {}
 
-    def item(r: _Reader, n: int) -> tuple[str, str | int, int]:
-        _expect(r, 'tag', 'uses')
+    def item(r: _Reader, n: int) -> tuple[str, str | int | tuple, int]:
+        _expect(r, 'tag', 'uses', 'seq')
         if r.el.tag == 'tag':
             key = r.raw('name')
             if not _TAG.fullmatch(key):
                 r.bad('name', key, tr('is not a tag'))
+        elif r.el.tag == 'seq':
+            value = r.raw('tags')
+            key = tuple(value.split('|'))
+            if len(key) not in (2, 3) or not all(
+                    t == 'snt' or _TAG.fullmatch(t) for t in key):
+                r.bad('tags', value, tr('is not a tag'))
         else:
             value = r.raw('entry')
             if not value.isdigit() or not 0 < int(value) < MAX_UID:
@@ -626,7 +633,12 @@ def read_frequencies(path: str, errors=None) -> list[tuple[tuple[
         r.done()
         r.children({})
         if (r.el.tag, key) in seen:
-            what = f'name="{key}"' if r.el.tag == 'tag' else f'entry="{key}"'
+            if r.el.tag == 'seq':
+                what = 'tags="{}"'.format('|'.join(key))
+            elif r.el.tag == 'tag':
+                what = f'name="{key}"'
+            else:
+                what = f'entry="{key}"'
             r.fail(tr('{what} is already on line {line}', what=what,
                       line=seen[r.el.tag, key]))
         seen[r.el.tag, key] = r.el.line

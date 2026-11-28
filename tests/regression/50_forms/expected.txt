@@ -19,9 +19,9 @@ amici
     amīc-ī         GEN.SG.N
     amīc-ī         NOM.PL.M
     amīc-ī         VOC.PL.M
-  amicio, amicire, amicui, amictus  verb, 4th conjugation, transitive  [XXXBO]
-    to throw round, to wrap about, veil one's self; to cover, clothe, wrap up; (Lewis and Short)
   amicio, amicire, amixi, amictus  verb, 4th conjugation, transitive  [XXXBO]
+    to throw round, to wrap about, veil one's self; to cover, clothe, wrap up; (Lewis and Short)
+  amicio, amicire, amicui, amictus  verb, 4th conjugation, transitive  [XXXBO]
     to throw round, to wrap about, veil one's self; to cover, clothe, wrap up; (Lewis and Short)
     amic-ī         2SG.PRS.ACT.IMP
 
@@ -80,13 +80,14 @@ amicis
     amīc-is        LOC.PL
     amīc-īs        DAT.PL
     amīc-īs        ABL.PL
+  amicio, amicire, amixi, amictus  verb, 4th conjugation, transitive  [XXXBO]
+    to throw round, to wrap about, veil one's self; to cover, clothe, wrap up; (Lewis and Short)
+    amic-īs        2SG.PRS.ACT.IND
   amicus, amica -um, amicior -or -us, amicissimus -a -um  adjective, 1st/2nd declension  [XXXAO]
     friendly, kind, amicable, favorable, inclined to, liking, a greater friend, the greatest friend; kindly, pleasing; it pleases me, it accords with my feelings, in a friendly manner, kindly, amicably; (Lewis and Short)
     amīc-īs        DAT.PL
     amīc-īs        ABL.PL
   amicio, amicire, amicui, amictus  verb, 4th conjugation, transitive  [XXXBO]
-    to throw round, to wrap about, veil one's self; to cover, clothe, wrap up; (Lewis and Short)
-  amicio, amicire, amixi, amictus  verb, 4th conjugation, transitive  [XXXBO]
     to throw round, to wrap about, veil one's self; to cover, clothe, wrap up; (Lewis and Short)
     amic-īs        2SG.PRS.ACT.IND
 
@@ -117,9 +118,6 @@ corpus
     corpus         ACC.SG
 
 mare
-  mare  adjective  [XXXFO]
-    male; masculine, of the male sex; manly, virile, brave, noble; G:masculine;
-    mare           NOM.SG.N
   mare, maris  noun, 3rd declension, neuter  [XXXAX]
     the sea; Sea-water, salt-water; The color of the sea, sea-green; the sea, expanse of air; A large vessel; (Lewis and Short)
   mare, maris  noun, 3rd declension, neuter  [FXXEM]  medieval  uncommon
@@ -129,6 +127,9 @@ mare
     mar-e          LOC.SG
     mar-e          DAT.SG  (early)
     mare           ACC.SG
+  mare  adjective  [XXXFO]
+    male; masculine, of the male sex; manly, virile, brave, noble; G:masculine;
+    mare           NOM.SG.N
   mas, maris  noun, 3rd declension, masculine  [XXXCO]
     male, masculine, of the male sex; masculine, manly, brave; a male; (Lewis and Short)
     mar-e          LOC.SG
@@ -243,19 +244,8 @@ ipse
     ips-e          NOM.SG.M
 
 qui
-  qui  adverb  [XXXAO]
-    in what manner? how? whereby? by what means? why?; how, would that, if but; wherewith, whereby, how; at what price, for how much; that, in order that; in some way, somehow, surely, and yet, but somehow; (Lewis and Short)
-    quī            POS
-  queo, quire, quivi(ii), quitus  verb, irregular  [XXXBX]
-    to be able, can; (Lewis and Short)
-    qui            2SG.PRS.ACT.IMP
   pronoun, relative  [XXXAO]
     who; that; which, what; of which kind/degree; person/thing/time/point that;
-    qu-i           NOM.PL.M
-    qu-i           NOM.SG.M
-  pronoun, interrogative  [XXXAO]
-    who/what/which?, what/which one/man/person/thing? what kind/type of?;
-    qu-i           NOM.PL.M
   pronoun, indefinite  [XXXAO]
     who/whatever, everyone who, all that, anything that;
   pronoun, adjectival  [XXXAO]
@@ -264,6 +254,15 @@ qui
     who?, which?, what?; what kind of?;
     qu-i           NOM.PL.M
     qu-i           NOM.SG.M
+  qui  adverb  [XXXAO]
+    in what manner? how? whereby? by what means? why?; how, would that, if but; wherewith, whereby, how; at what price, for how much; that, in order that; in some way, somehow, surely, and yet, but somehow; (Lewis and Short)
+    quī            POS
+  queo, quire, quivi(ii), quitus  verb, irregular  [XXXBX]
+    to be able, can; (Lewis and Short)
+    qui            2SG.PRS.ACT.IMP
+  pronoun, interrogative  [XXXAO]
+    who/what/which?, what/which one/man/person/thing? what kind/type of?;
+    qu-i           NOM.PL.M
 
 ego
   pronoun, personal  [XXXAX]
@@ -355,9 +354,6 @@ altissimus
 nequam
   ne-  prefix
     not (introducing negative clause, w/qui); verily, truely  (affirmative particle);
-  nequam, undeclined  adjective, undeclined  [XXXBO]
-    worthless, good for nothing, wretched, vile; faulty, defective; worthless, vile, bad, licentious, dissolute; an injury, mischief, harm; worthlessly, wretchedly, badly, miserably; (Lewis and Short)
-    nequam
   pronoun, relative  [XXXAO]
     who; that; which, what; of which kind/degree; person/thing/time/point that;
   pronoun, interrogative  [XXXAO]
@@ -369,6 +365,9 @@ nequam
   pronoun, adjectival  [XXXAO]
     who?, which?, what?; what kind of?;
     qu-am          ACC.SG.F
+  nequam, undeclined  adjective, undeclined  [XXXBO]
+    worthless, good for nothing, wretched, vile; faulty, defective; worthless, vile, bad, licentious, dissolute; an injury, mischief, harm; worthlessly, wretchedly, badly, miserably; (Lewis and Short)
+    nequam
 
 bene
   bene, melius, optime  adverb  [XXXAO]
@@ -693,15 +692,15 @@ possum
     poss-um        1SG.PRS.ACT.IND
 
 eo
+  eo  adverb  [XXXBO]
+    there, to/toward that place; in that direction; to that object/point/stage;
+  eo  adverb  [XXXCO]
+    there, in that place, in that condition; therefore, on that account, for that reason; so much, by so much, so much the worse, the less; to that place, thither; thereto, in addition to that, besides; to that end, with that purpose, to this result; to that degree, extent, so far, to such a point; up to the time, until, so long; (Lewis and Short)
+    eō             POS
   is, ea, id  pronoun, personal  [XXXAX]
     he/she/it/they (by GENDER/NUMBER); DEMONST: that, he/she/it, they/them;
     e-ō            ABL.SG.M
     e-ō            ABL.SG.N
-  eo  adverb  [XXXCO]
-    there, in that place, in that condition; therefore, on that account, for that reason; so much, by so much, so much the worse, the less; to that place, thither; thereto, in addition to that, besides; to that end, with that purpose, to this result; to that degree, extent, so far, to such a point; up to the time, until, so long; (Lewis and Short)
-  eo  adverb  [XXXBO]
-    there, to/toward that place; in that direction; to that object/point/stage;
-    eō             POS
   eo, ire, ivi(ii), itus  verb, irregular  [XXXAX]
     to walk, ride, sail, fly, move; to proceed against, to march against; to pass away; to proceed, move, advance; to go over, accede to any opinion; to vote against a bill; to be sold at; to proceed, turn out, happen; to set about, to prepare, to wish, to be about; (Lewis and Short)
     e-o            1SG.PRS.ACT.IND
@@ -756,10 +755,10 @@ collibuit
     collibu-it     3SG.PRF.ACT.IND
 
 accidit
-  accido, accidere, accidi, accisus  verb, 3rd conjugation, transitive  [XXXCO]
-    to begin to cut, to cut into, so to cut a thing that it falls, to fell, to cut; eaten up, to use up; to impair, weaken, cut off, down; impaired, ruined, troubled, unfortunate state of things; (Lewis and Short)
   accido, accidere, accidi, -  verb, 3rd conjugation  [XXXAO]
     to fall upon, down upon, to reach by falling; to fall at one's knees; to strike the senses, to reach a thing by means of the senses, reaches the ear; to fall out, come to pass, happen, occur, to happen to, to befall, it happened, came to pass, that, it happened that; to die; if any thing should happen to one; To turn out; to belong to; (Lewis and Short)
+  accido, accidere, accidi, accisus  verb, 3rd conjugation, transitive  [XXXCO]
+    to begin to cut, to cut into, so to cut a thing that it falls, to fell, to cut; eaten up, to use up; to impair, weaken, cut off, down; impaired, ruined, troubled, unfortunate state of things; (Lewis and Short)
   accido, accidere, accidi, -  verb, 3rd conjugation  [FXXEM]  medieval  uncommon
     accrue, fall to the share of;
   accidit, accidere, accidit, accisus est  verb, 3rd conjugation, impersonal  [XXXCO]
@@ -772,20 +771,20 @@ pluit
     to rain; (Lewis and Short)
     plu-it         3SG.PRS.ACT.IND
     plu-it         3SG.PRF.ACT.IND
-  pluo, pluere, pluvi, -  verb, 3rd conjugation  [XXXDX]  lesser
-    to rain; (Lewis and Short)
   pluit, pluere, pluvit, pluvitus est  verb, 3rd conjugation, impersonal  [XXXDX]  lesser
     it rains;
+  pluo, pluere, pluvi, -  verb, 3rd conjugation  [XXXDX]  lesser
+    to rain; (Lewis and Short)
     plu-it         3SG.PRS.ACT.IND
 
 licet
-  licet  conjunction  [XXXCO]
-    although, granted that; (with subjunctive);
   liceo, licere, licui, -  verb, 2nd conjugation, intransitive  [XXXDX]  lesser
     to be for sale; to have a price put upon, to be valued, esteemed at; to offer for sale, to fix the price, to value; (Lewis and Short)
   licet, licere, licuit, licitus est  verb, 2nd conjugation, impersonal  [XXXAX]
     it is lawful, it is allowed, permitted; one may, can, one is at liberty; that may be, may be done, I have no objection; even if, although, notwithstanding; free, unrestrained, uncurbed, bold, forward, presumptuous, licentious; freely, according to one's own pleasure, fancy, without restraint, boldly, impudently, licentiously; permitted, allowed, allowable, lawful; things that are lawful; rightfully, lawfully; (Lewis and Short)
     lic-et         3SG.PRS.ACT.IND
+  licet  conjunction  [XXXCO]
+    although, granted that; (with subjunctive);
   (less likely forms are not shown)
 
 aborior
@@ -817,13 +816,13 @@ eleison
     eleison
 
 unus
+  unus -a -um, primus -a -um, singuli -ae -a, semel  numeral, 1  [XXXAX]
+    1 - (CARD answers 'how many');
+    ūn-us          NOM.SG.M.CARD
   unus, una, unum (gen -ius)  adjective, 1st/2nd declension  [XXXEO]  uncommon
     one, a single; all together, unanimously, to a man, without exception; to one place, together; one and the same; with one voice, all together, unanimously; one, alone, only, sole, single; no one, not a single one, none whatever; one, some, some one; Private, unofficial; a private person, a private citizen; in one and the same place, at the same time, in company, together; (Lewis and Short)
     ūn-us          NOM.SG.M
     ūn-us          VOC.SG.M
-  unus -a -um, primus -a -um, singuli -ae -a, semel  numeral, 1  [XXXAX]
-    1 - (CARD answers 'how many');
-    ūn-us          NOM.SG.M.CARD
 
 duo
   duo -ae o, secundus -a -um, bini -ae -a, bis  numeral, 2  [XXXAX]

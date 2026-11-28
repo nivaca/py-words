@@ -1007,7 +1007,7 @@ show: show_dictionary_forms, show_only_meanings, use_glosses,
 show_long_vowels, show_codes, explain_codes (the age and frequency in
 words), trim_output and trim_medieval.  How words are looked up:
 fuzzy_search, use_affixes, use_tricks, medieval_spellings, read_compounds,
-ignore_unknown_names and near_entries.  The developer modes are
+read_in_context, ignore_unknown_names and near_entries.  The developer modes are
 show_entry_source, pearse_codes and pause_in_screen_output.  In 3.2 three
 more were removed: show_examples (the English example glosses),
 unknowns_only and word_list_check.
@@ -1222,7 +1222,7 @@ in diēī and reī.
 
 ### The most usual readings first
 
-`data/frequencies.xml` says how often 22,829 entries occur in the Latin
+`data/frequencies.xml` says how often 22,785 entries occur in the Latin
 texts lemmatised by the LASLA (Laboratoire d'Analyse Statistique des
 Langues Anciennes, Université de Liège), which cover most of classical
 Latin, and how often each kind of form occurs there: the 88 tags of
@@ -1238,7 +1238,7 @@ I matched its lemmas with our entries as for the long vowels, by the
 citation form and the part of speech, and by the genitive and the gender
 (or the infinitive) where two entries share a citation form: dico,
 dicere and dico, dicare; populus, the people, and populus, the poplar.
-19,722 lemmas found their entries.  `usage.py` then orders the entries
+19,734 lemmas found their entries.  `usage.py` then orders the entries
 of a word as Collatinus does.  An entry is worth its count times the
 share that the tags of its forms have among those of its part of speech,
 a third of it for adjectives, pronouns and participles (their tags have
@@ -1248,6 +1248,30 @@ entries of its frequency code.  The irregular forms come first, as
 before, and the qu- pronouns keep their order by kind.  These are counts
 of classical texts: a medieval word is often missing from them, and then
 only its frequency code speaks for it.
+
+### Reading in context
+
+A single word is ordered as above, out of context.  In a line of several
+words, py-words also looks at the words around each one, as the tagger of
+Collatinus does (the parameter read_in_context, on unless you untick it):
+in *Cum exercitu venit* cum comes first as the preposition, in *Cum
+venisset, dixit* as the conjunction; qui after Troiae is the relative
+pronoun, not the adverb; and in comes first with the accusative in *in
+partes tres*, with the ablative in *in urbe manet*.  `tagger.py` gives
+each reading of each word its tag, and the sequences of three tags that
+the LASLA counted (also in `data/frequencies.xml`, 111,399 of them) say
+which tag follows best the two before it.  The sentence (up to a . ; : ?
+or !) is read from the start to its end, and the most probable sequence of
+tags wins (a Viterbi search, with the counts of three, two and one tag
+mixed, so that a sequence never seen is still possible).  This differs
+from Collatinus in one point: Collatinus weighs the tags of each word
+only among themselves, so that a word with a single reading cannot speak
+against the choice made for the word before it; here the probabilities
+are those of an ordinary hidden Markov model, and the end of the sentence
+counts too.  Nothing is hidden: the readings that fit the sentence only
+come first, and a mark (an enclitic, a trick) stays before what it found.
+It is a guess from statistics of classical texts, often right, sometimes
+not.
 
 ### The Spanish meanings
 
@@ -1507,6 +1531,7 @@ How it works
 | `analyzer.py` | analysis of a word: stems + endings, qu- pronouns, affixes, enclitics, compound tenses |
 | `tricks.py`   | other spellings, syncope, Roman numerals, two words as one    |
 | `usage.py`    | the most usual readings first, from the counts of the LASLA   |
+| `tagger.py`   | reading in context: the reading of each word that fits its sentence |
 | `fuzzy.py`    | near spellings, for the fuzzy search                          |
 | `results.py`  | the results: ordering, trimming and grouping                   |
 | `languages.py`| the languages of the meanings: the meanings and texts of each |

@@ -693,11 +693,32 @@
               use="required"/>
           </xs:complexType>
         </xs:element>
+        <xs:element name="seq" minOccurs="0" maxOccurs="unbounded">
+          <xs:annotation><xs:documentation>How often a sequence of two or
+            three tags, separated by |, occurs in the texts of the LASLA
+            (snt: the end or start of a sentence), for the tagger.
+          </xs:documentation></xs:annotation>
+          <xs:complexType>
+            <xs:attribute name="tags" use="required">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:pattern value="([a-z][a-z1-8 ][1-2 ]|snt)(\|([a-z][a-z1-8 ][1-2 ]|snt)){1,2}"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="count" type="xs:nonNegativeInteger"
+              use="required"/>
+          </xs:complexType>
+        </xs:element>
       </xs:sequence>
     </xs:complexType>
     <xs:unique name="oneTagOnce">
       <xs:selector xpath="tag"/>
       <xs:field xpath="@name"/>
+    </xs:unique>
+    <xs:unique name="oneSeqOnce">
+      <xs:selector xpath="seq"/>
+      <xs:field xpath="@tags"/>
     </xs:unique>
     <xs:unique name="usesEntry">
       <xs:selector xpath="uses"/>

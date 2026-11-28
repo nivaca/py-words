@@ -163,6 +163,9 @@ class Lexicon:
     #  ocurrencias}
     uses: dict[int, int] = field(default_factory=dict)
     tag_counts: dict[str, int] = field(default_factory=dict)
+    #  y las sucesiones de dos o tres etiquetas, para el etiquetador
+    #  (tagger.py): {(etiqueta, ...): ocurrencias}
+    sequences: dict[tuple[str, ...], int] = field(default_factory=dict)
     datadir: str = ''
     #  los idiomas leídos, y sus índices para la búsqueda hacia el latín
     _languages: dict[str, Language] = field(default_factory=dict)
@@ -216,6 +219,8 @@ class Lexicon:
                     path(FREQUENCIES)):
                 if kind == 'tag':
                     lex.tag_counts[key] = count
+                elif kind == 'seq':
+                    lex.sequences[key] = count
                 else:
                     lex.uses[key] = count
         return lex

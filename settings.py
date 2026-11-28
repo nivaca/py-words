@@ -48,7 +48,8 @@ SHOWN = (
     'trim_medieval')
 LOOKUP = (
     'fuzzy_search', 'use_affixes', 'use_tricks', 'medieval_spellings',
-    'read_compounds', 'ignore_unknown_names', 'near_entries')
+    'read_compounds', 'read_in_context', 'ignore_unknown_names',
+    'near_entries')
 MODES = SHOWN + LOOKUP
 
 DEV_MODES = (
@@ -159,6 +160,7 @@ class Settings:
     use_tricks: bool = True
     medieval_spellings: bool = True
     read_compounds: bool = True
+    read_in_context: bool = True
     ignore_unknown_names: bool = True
     near_entries: bool = False
     language: str = 'en'

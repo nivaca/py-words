@@ -62,6 +62,11 @@ HELP = {
     'read_compounds':
         N_('Read a participle followed by a form of esse as a compound '
            'tense (laudatus est: perfect passive).'),
+    'read_in_context':
+        N_('In a line of several words, put first the reading of each word '
+           'that fits the words around it in its sentence (cum before an '
+           'ablative: the preposition), as the tagger of Collatinus '
+           'chooses it from the texts of the LASLA.'),
     'ignore_unknown_names':
         N_('Do not try spelling tricks on an unknown word that is '
            'capitalized: it is probably a name.'),

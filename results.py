@@ -220,7 +220,10 @@ def _order(p: Parse, score: dict[int, float] | None = None) -> tuple:
     #  (los pronombres en qu- conservan su orden por clase)
     usual = -score.get(p.id, 0.0) if score and not _is_qu_pronoun(f) \
         else 0.0
-    return (-p.origin, usual, p.id, form_key, p.meaning,
+    #  (entre dos igual de usuales, la de mejor código de frecuencia)
+    freq = int(p.entry.codes.freq or Freq.D) \
+        if score and p.entry is not None else 0
+    return (-p.origin, usual, freq, p.id, form_key, p.meaning,
             len(p.infl.ending), f.order())
 
 

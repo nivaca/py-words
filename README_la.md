@@ -1013,7 +1013,7 @@ ostendant: show_dictionary_forms, show_only_meanings, use_glosses,
 show_long_vowels, show_codes, explain_codes (etas et frequentia verbis),
 trim_output et trim_medieval.  Quomodo voces querantur: fuzzy_search,
 use_affixes, use_tricks, medieval_spellings, read_compounds,
-ignore_unknown_names et near_entries.  Modi elaboratoris sunt
+read_in_context, ignore_unknown_names et near_entries.  Modi elaboratoris sunt
 show_entry_source, pearse_codes et pause_in_screen_output.  In versione
 3.2 tria alia remota sunt: show_examples (exempla glossarum Anglica),
 unknowns_only et word_list_check.
@@ -1226,7 +1226,7 @@ earum a voce pendet: ablativus -e vel -ī adiectivorum tertie declinationis,
 
 ### De lectionibus usitatioribus primo loco
 
-`data/frequencies.xml` dicit quotiens 22 829 articuli occurrant in
+`data/frequencies.xml` dicit quotiens 22 785 articuli occurrant in
 textibus Latinis a LASLA (Laboratoire d'Analyse Statistique des Langues
 Anciennes, Université de Liège) lemmatizatis, qui fere totam Latinitatem
 classicam complectuntur, et quotiens ibi quodque genus forme occurrat:
@@ -1242,7 +1242,7 @@ Lemmata eius cum articulis nostris coniunxi ut pro vocalibus longis, per
 formam canonicam et partem orationis, et per genetivum et genus (vel
 infinitivum) ubi duo articuli eandem formam canonicam habent: dico,
 dicere et dico, dicare; populus, gens, et populus, arbor.
-19 722 lemmata articulos suos invenerunt.  Deinde `usage.py` articulos
+19 734 lemmata articulos suos invenerunt.  Deinde `usage.py` articulos
 vocis ordinat ut Collatinus facit.  Articulus valet numerum suum per
 partem quam note formarum eius inter eas partis orationis sue habent,
 tertiam eius partem pro adiectivis, pronominibus et participiis (note
@@ -1252,6 +1252,29 @@ articulorum numeratorum note frequentie sue.  Forme irregulares primo
 loco veniunt, ut antea, et pronomina in qu- ordinem suum per genus
 servant.  Sunt numeri textuum classicorum: verbo mediei evi sepe desunt,
 et tunc sola nota frequentie pro eo loquitur.
+
+### De lectione in contextu
+
+Verbum solum ordinatur ut supra, extra contextum.  In linea plurium
+verborum, py-words etiam verba circa quodque inspicit, ut notator
+Collatini facit (parametrum read_in_context, quod valet nisi tollatur):
+in *Cum exercitu venit* cum primo loco venit ut prepositio, in *Cum
+venisset, dixit* ut coniunctio; qui post Troiae est pronomen relativum,
+non adverbium; et in primo loco venit cum accusativo in *in partes tres*,
+cum ablativo in *in urbe manet*.  `tagger.py` cuique lectioni cuiusque
+verbi notam suam dat, et series trium notarum quas LASLA numeravit (etiam
+in `data/frequencies.xml`, 111 399) dicunt que nota optime duas priores
+sequatur.  Sententia (usque ad . ; : ? vel !) a principio ad finem
+legitur, et series notarum probabilissima vincit (inquisitio Viterbi,
+numeris trium, duarum et unius note mixtis, ut series numquam visa
+possibilis maneat).  Uno puncto a Collatino differt: Collatinus notas
+cuiusque verbi inter se tantum ponderat, ita ut verbum unius lectionis
+contra electionem verbi prioris loqui non possit; hic probabilitates sunt
+exemplaris Markoviani occulti communis, et finis sententie etiam valet.
+Nihil occultatur: lectiones que cum sententia congruunt tantum primo loco
+veniunt, et nota (encliticum, artificium) ante id quod invenit manet.
+Coniectura est ex statisticis textuum classicorum, sepe recta, interdum
+non.
 
 ### De significationibus Hispanicis
 
@@ -1513,6 +1536,7 @@ Quomodo operetur
 | `analyzer.py` | analysis verbi: radices + terminationes, pronomina qu-, affixa, enclitica, tempora composita |
 | `tricks.py`   | alie orthographie, syncope, numeri Romani, duo verba ut unum  |
 | `usage.py`    | lectiones usitatiores primo loco, ex numeris LASLA           |
+| `tagger.py`   | lectio in contextu: lectio cuiusque verbi que cum sententia congruit |
 | `fuzzy.py`    | orthographie vicine, ad inquisitionem approximatam            |
 | `results.py`  | inventa: ordinatio, resectio et congregatio                    |
 | `languages.py`| lingue significationum: significationes et textus cuiusque    |

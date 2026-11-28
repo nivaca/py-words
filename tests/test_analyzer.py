@@ -19,6 +19,7 @@ from settings import Settings
 import model
 import tricks
 import usage
+import tagger
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'data')
@@ -159,6 +160,38 @@ class AnalyzerTests(unittest.TestCase):
                                 ('rosarum', 'ros', Pos.N)):
             e = self.first_entry(word)
             self.assertEqual((e.stems[0], e.part.pos), (stem, pos), word)
+
+    def first_in_line(self, line):
+        """(stem, pos, cases) of the first reading of each word of LINE."""
+        out = []
+        for r in self.az.analyze_line(line):
+            rd = next(x for x in r.readings if not tagger.is_mark(x))
+            p = rd.forms[0]
+            stem = p.entry.stems[0] if p.entry else p.stem
+            out.append((stem, rd.pos, {q.form.case for q in rd.forms}))
+        return out
+
+    def test_reading_in_context(self):
+        # cum: preposición ante ablativo, conjunción ante subjuntivo
+        self.assertEqual(self.first_in_line('Cum exercitu venit.')[0][1],
+                         Pos.PREP)
+        self.assertEqual(self.first_in_line('Cum venisset, dixit.')[0][1],
+                         Pos.ADV)
+        # qui relativo; in con el caso de lo que sigue
+        self.assertEqual(self.first_in_line('Troiae qui primus')[1][1],
+                         Pos.PRON)
+        self.assertIn(Case.ACC, self.first_in_line('in partes tres')[0][2])
+        self.assertIn(Case.ABL, self.first_in_line('in urbe manet')[0][2])
+
+    def test_reading_in_context_needs_the_setting(self):
+        self.az.settings.read_in_context = False
+        self.az.reset()
+        self.assertEqual(self.first_in_line('Cum exercitu venit.')[0][1],
+                         Pos.ADV)
+
+    def test_sentence_ends(self):
+        self.assertEqual(tagger.sentence_ends('Venit. M. Tullius dixit; et'),
+                         [True, False, False, True, False])
 
     def test_usage_tags(self):
         self.assertEqual(usage.tag(Form(Pos.N, case=Case.ACC,

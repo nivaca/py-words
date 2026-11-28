@@ -1039,7 +1039,7 @@ resultados: show_dictionary_forms, show_only_meanings, use_glosses,
 show_long_vowels, show_codes, explain_codes (la época y la frecuencia en
 palabras), trim_output y trim_medieval.  Cómo se buscan las palabras:
 fuzzy_search, use_affixes, use_tricks, medieval_spellings,
-read_compounds, ignore_unknown_names y near_entries.  Los modos de
+read_compounds, read_in_context, ignore_unknown_names y near_entries.  Los modos de
 desarrollo son show_entry_source, pearse_codes y
 pause_in_screen_output.  En la 3.2 se fueron tres más: show_examples
 (los ejemplos de glosas en inglés), unknowns_only y word_list_check.
@@ -1254,7 +1254,7 @@ declinación, -imur en legimur y audīmur, -ei en diēī y reī.
 
 ### Las lecturas más usuales primero
 
-`data/frequencies.xml` dice cuánto aparecen 22 829 entradas en los
+`data/frequencies.xml` dice cuánto aparecen 22 785 entradas en los
 textos latinos lematizados por el LASLA (Laboratoire d'Analyse
 Statistique des Langues Anciennes, Université de Liège), que abarcan casi
 todo el latín clásico, y cuánto aparece allí cada clase de forma: las 88
@@ -1269,7 +1269,7 @@ Los recuentos los hizo para Collatinus Philippe Verkerk (`lemmes.la`,
 Emparejé sus lemas con nuestras entradas como para las vocales largas,
 por la forma canónica y la categoría, y por el genitivo y el género (o
 el infinitivo) donde dos entradas comparten la forma canónica: dico,
-dicere y dico, dicare; populus, el pueblo, y populus, el álamo.  19 722
+dicere y dico, dicare; populus, el pueblo, y populus, el álamo.  19 734
 lemas hallaron sus entradas.  Luego `usage.py` ordena las entradas de una
 palabra como lo hace Collatinus.  Una entrada vale su recuento por la
 parte que las etiquetas de sus formas tienen entre las de su categoría,
@@ -1281,6 +1281,31 @@ irregulares van primero, como antes, y los pronombres en qu- conservan
 su orden por clase.  Son recuentos de textos clásicos: a una palabra
 medieval suelen faltarle, y entonces solo habla por ella su código de
 frecuencia.
+
+### Leer en contexto
+
+Una palabra sola se ordena como arriba, fuera de contexto.  En una línea
+de varias palabras, py-words mira además las palabras que rodean a cada
+una, como lo hace el etiquetador de Collatinus (el parámetro
+read_in_context, activado salvo que se desmarque): en *Cum exercitu
+venit* cum va primero como preposición, y en *Cum venisset, dixit* como
+conjunción; qui tras Troiae es el pronombre relativo, no el adverbio; e
+in va primero con acusativo en *in partes tres* y con ablativo en *in
+urbe manet*.  `tagger.py` da a cada lectura de cada palabra su etiqueta,
+y las sucesiones de tres etiquetas que contó el LASLA (también en
+`data/frequencies.xml`, 111 399) dicen qué etiqueta sigue mejor a las dos
+anteriores.  La frase (hasta un . ; : ? o !) se lee de principio a fin, y
+gana la sucesión de etiquetas más probable (una búsqueda de Viterbi, con
+las cuentas de tres, dos y una etiqueta mezcladas, para que una sucesión
+nunca vista siga siendo posible).  En un punto difiere de Collatinus:
+Collatinus pondera las etiquetas de cada palabra solo entre sí, de modo
+que una palabra con una sola lectura no puede hablar contra lo elegido
+para la anterior; aquí las probabilidades son las de un modelo oculto de
+Márkov corriente, y el final de la frase cuenta también.  No se oculta
+nada: las lecturas que cuadran con la frase solo van primero, y una marca
+(un enclítico, un truco) sigue delante de lo que encontró.  Es una
+conjetura hecha con estadísticas de textos clásicos, a menudo acertada,
+a veces no.
 
 ### Los significados en español
 
@@ -1553,6 +1578,7 @@ Cómo funciona
 | `analyzer.py` | análisis de una palabra: raíces + desinencias, pronombres qu-, afijos, enclíticos, tiempos compuestos |
 | `tricks.py`   | otras grafías, síncopa, numerales romanos, dos palabras como una |
 | `usage.py`    | las lecturas más usuales primero, según los recuentos del LASLA |
+| `tagger.py`   | leer en contexto: la lectura de cada palabra que cuadra con su frase |
 | `fuzzy.py`    | las grafías cercanas, para la búsqueda aproximada             |
 | `results.py`  | los resultados: orden, recorte y agrupación                   |
 | `languages.py`| los idiomas de los significados: los significados y textos de cada uno |

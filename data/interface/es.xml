@@ -146,6 +146,14 @@
     <tr>No probar trucos ortográficos con una palabra desconocida que empieza por mayúscula: probablemente es un nombre.</tr>
   </text>
   <text>
+    <en>Read in context</en>
+    <tr>Leer en contexto</tr>
+  </text>
+  <text>
+    <en>In a line of several words, put first the reading of each word that fits the words around it in its sentence (cum before an ablative: the preposition), as the tagger of Collatinus chooses it from the texts of the LASLA.</en>
+    <tr>En una línea de varias palabras, poner primero la lectura de cada palabra que cuadra con las palabras que la rodean en su frase (cum ante un ablativo: la preposición), como la elige el etiquetador de Collatinus a partir de los textos del LASLA.</tr>
+  </text>
+  <text>
     <en>Read a participle followed by a form of esse as a compound tense (laudatus est: perfect passive).</en>
     <tr>Leer un participio seguido de una forma de esse como un tiempo compuesto (laudatus est: perfecto pasivo).</tr>
   </text>

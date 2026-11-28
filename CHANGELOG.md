@@ -9,6 +9,18 @@ Fedora is also on Copr, in `nivaca/py-words`. The repository starts at
 2.13 (2026-10-22); the versions before it are summed up at the end,
 without dates, from the list "Version" of the README.
 
+## 3.35 — 2026-11-28
+
+- **Reading in context.** In a line of several words, the reading of each
+  word that fits its sentence comes first, as the tagger of Collatinus
+  chooses it: *cum* is the preposition in *Cum exercitu venit* and the
+  conjunction in *Cum venisset, dixit*; *in* takes the case of the word
+  after it. The new module `tagger.py` uses the sequences of three tags
+  counted by the LASLA (now also in `data/frequencies.xml`) in an ordinary
+  hidden Markov model; the new parameter `read_in_context` turns it off.
+  The qu- pronouns (*qui*, *quis*, *quidam* ...) now have their counts too,
+  and entries that are equally usual are ordered by their frequency code.
+
 ## 3.34 — 2026-11-28
 
 - The dative and ablative plural in -iis written with one i, as poets and
