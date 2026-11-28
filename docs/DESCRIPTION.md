@@ -9,7 +9,7 @@ wrote, in the Ada version maintained at
 both the code and the data have been redesigned, and it now includes a new
 English dictionary (Lewis and Short) and two new Spanish ones
 (Echave-Sustaeta and De Miguel).  Here I explain how it was made, in
-fourteen stages.
+fifteen stages.
 
 The dictionary has six sources: WORDS, by William Whitaker, the starting
 point of the program and of the entries; R. E. Latham's *Revised Medieval
@@ -22,7 +22,8 @@ de Miguel and the Marqués de Morante's *Nuevo diccionario latino-español
 etimológico*, for 25,149 words and proper names and for most of the
 Spanish meanings; and Collatinus, by Yves Ouvrard and Philippe Verkerk,
 for the long vowels and for the counts of the Latin texts of the LASLA
-(Université de Liège) that order the readings (Collatinus, in its turn, built its lexicon from the
+(Université de Liège) that order the readings and choose them in context
+(Collatinus, in its turn, built its lexicon from the
 dictionaries of Gaffiot, Jeanneau, Du Cange and Lewis and Short, among
 others, and the README names all the sources and people it thanks).
 py-words is free software, under the GNU General Public License, version 3
@@ -573,10 +574,54 @@ were added from Lewis and Short and De Miguel.  None of the code of
 Collatinus was copied; I only read it, and wrote these things again in
 Python.
 
+15. A tagger, a vocabulary and the stress
+-----------------------------------------
+
+The same reading of Collatinus had pointed to three more tools, and in
+3.35 I wrote them.  The first was its tagger, which chooses the reading
+of each word from the words around it.  Its counts of sequences of three
+tags, made from the texts of the LASLA, went into `frequencies.xml` with
+the rest, and `tagger.py` follows a sentence from its start to its end,
+keeping for each pair of final tags the best sequence so far.  I first
+copied the way Collatinus weighs the tags, and it failed on the first
+sentence I tried: in *Cum exercitu venit* it kept the conjunction, because
+Collatinus shares out the weight of each word only among its own tags, so
+that *exercitu*, with a single reading, could not speak against the
+choice made for *cum*.  An ordinary hidden Markov model, with the counts
+of three, two and one tag mixed and the end of the sentence counted,
+chose the preposition, and the conjunction in *Cum venisset, dixit*.  Two
+more things were needed.  The qu- pronouns, whose entries have the stem
+qu and no principal parts, had no counts, so *qui* came out as the adverb;
+they now take those of qui, quis and the compounds whose suffix their
+meaning names.  And the tags of Collatinus give no case to a preposition,
+so *in* takes the case of the word after it.  The readings that fit the
+sentence only move to the top; nothing is hidden, and the parameter
+`read_in_context` turns it off.
+
+The second tool lists the vocabulary of a text: its lemmas, the most
+frequent first, with their meanings and their forms.  Collatinus shares
+an ambiguous form among its lemmas by their counts in the text; with the
+tagger at hand, each word simply counts for its first reading, and is
+counted as doubtful if it had others.  It is in every program: a menu
+item and F5 in the window, a button on the web page, which is also what
+the app for Android shows, `-V` on the command line, and a line that
+starts with `~V` in any box of the search.
+
+The third marks the stressed vowel, with the rule of the penult, as
+Collatinus does (`show_stress`, off as usual).  The difficulty was that
+py-words does not know the length of every vowel: `quantities.xml` lists
+only the stems that have a long vowel, so a stem missing from it may be
+all short or may never have been matched.  I count it as short when its
+entry was matched with a lemma of Collatinus for the counts, and
+otherwise mark nothing; the same for the few endings whose length depends
+on the word.  A small bug of Python taught me something here: an empty
+string is "in" any string, so a final i after a vowel (diei) was first
+read as a consonant.
+
 Testing
 -------
 
-The program has unit tests and regression tests (`tests/`), 443 in total,
+The program has unit tests and regression tests (`tests/`), 451 in total,
 that run with Python 3.13 (the oldest it supports) and with the latest
 Python; `tools/test.py` runs them all at once, each class of tests in a
 process of its own, in about a minute and a half.  The regression tests
@@ -592,5 +637,7 @@ system, by installing them, running a search and removing them; the one
 for Linux is also built, installed and removed by the tests, with a
 stand-in for its Python.  The signing of a release is tested with a key
 made in the test, and the order of the results with words whose most
-usual reading is known (suis, amor, Aeneas, rosarum).  The program now
-has 45 files, around 17,700 lines.
+usual reading is known (suis, amor, Aeneas, rosarum), in context (cum
+before an ablative or a subjunctive), and the vocabulary and the stress
+with their own examples.  The program now has 48 files, around 18,400
+lines.

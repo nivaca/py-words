@@ -2395,9 +2395,13 @@ The dictionary of py-words comes from these works:
   quaesumus (source code H), the ideas of some tricks (the prodelision
   of est, also after an enclitic as in modoquest; -iis written -is; two
   words declined together), the counts of the texts of the LASLA and the
-  way of ordering the readings with them (see "The long vowels" and "The
-  most usual readings first"), and the list of frequent lemmas with which
-  Aeneas, Caelius and sanguen were found missing.  Until 3.1 py-words also had meanings in French, German,
+  way of ordering the readings with them, the tagger that chooses them in
+  context, the vocabulary of a text and the stress by the rule of the
+  penult (see "The long vowels", "The stress", "The most usual readings
+  first", "Reading in context" and "The vocabulary of a text"; the code
+  of Collatinus was only read, and all this written again in Python), and
+  the list of frequent lemmas with which Aeneas, Caelius and sanguen were
+  found missing.  Until 3.1 py-words also had meanings in French, German,
   Catalan and Galician from Collatinus; I took them out afterwards, to
   keep only English and Spanish.
 

@@ -2411,10 +2411,13 @@ Dictionarium py-words venit ex his operibus:
   radicum et terminationum, sex abbreviationes et forma quaesumus (nota
   fontis H), idee quorundam artificiorum (prodelisio verbi est, etiam
   post encliticum ut in modoquest; -iis scriptum -is; duo verba simul
-  declinata), numeri textuum LASLA et modus lectiones per eos ordinandi
-  (vide "De vocalibus longis" et "De lectionibus usitatioribus primo
-  loco"), et index lemmatum frequentium quo Aeneas, Caelius et sanguen
-  deesse visa sunt.
+  declinata), numeri textuum LASLA et modus lectiones per eos ordinandi,
+  notator qui eas in contextu eligit, vocabularium textus et accentus per
+  regulam penultime (vide "De vocalibus longis", "De accentu", "De
+  lectionibus usitatioribus primo loco", "De lectione in contextu" et "De
+  vocabulario textus"; codex Collatini tantum lectus est, et hec omnia
+  denuo Pythonice scripta), et index lemmatum frequentium quo Aeneas,
+  Caelius et sanguen deesse visa sunt.
   Usque ad 3.1 py-words habebat etiam significationes Gallice, Theodisce,
   Catalanice et Gallaecice ex Collatino; postea eas removi, ut tantum
   Anglicam et Hispanicam retinerem.

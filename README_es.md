@@ -2482,10 +2482,14 @@ El diccionario de py-words viene de estas obras:
   y la forma quaesumus (código de fuente H), la idea de algunos trucos
   (la prodelisión de est, también tras un enclítico como en modoquest;
   -iis escrito -is; dos palabras declinadas juntas), los recuentos de los
-  textos del LASLA y la manera de ordenar con ellos las lecturas (véanse
-  "Las vocales largas" y "Las lecturas más usuales primero"), y la lista
-  de lemas frecuentes con la que se vio que faltaban Aeneas, Caelius y
-  sanguen.  Hasta la 3.1 py-words tenía también
+  textos del LASLA y la manera de ordenar con ellos las lecturas, el
+  etiquetador que las elige en contexto, el vocabulario de un texto y el
+  acento por la regla de la penúltima (véanse "Las vocales largas", "El
+  acento", "Las lecturas más usuales primero", "Leer en contexto" y "El
+  vocabulario de un texto"; el código de Collatinus solo se leyó, y todo
+  esto se escribió de nuevo en Python), y la lista de lemas frecuentes
+  con la que se vio que faltaban Aeneas, Caelius y sanguen.  Hasta la
+  3.1 py-words tenía también
   significados en francés, alemán, catalán y gallego tomados de
   Collatinus; después los quité, para quedarme solo con el inglés y el
   español.
