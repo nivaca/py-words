@@ -17,6 +17,7 @@ from collections.abc import Callable
 import colours
 import config
 import reverse
+import vocabulary
 from analyzer import Analyzer, is_capitalized
 from interface import tr
 from languages import REFERENCE, Language
@@ -116,7 +117,13 @@ class Session:
                   '{language}', language=name)
 
     def lookup(self, line: str) -> str:
-        """The text for a line of input, in the current direction."""
+        """The text for a line of input, in the current direction (or,
+        for ~V and a text, its vocabulary)."""
+        if vocabulary.is_command(line):
+            text = self.vocabulary(vocabulary.without_command(line))
+            if self.colour and not self.settings.pearse_codes:
+                text = colours.results(text)
+            return text
         if self.reverse:
             text = self.lookup_reverse(line)
         elif self.other_source is not None:
@@ -142,6 +149,16 @@ class Session:
                 out.append(self.renderer().word(self.analyzer.analyze_word(
                     spelling, meanings_only=self.meanings_only)[0]))
         return '\n'.join(t for t in out if t)
+
+    def vocabulary(self, text: str) -> str:
+        """The vocabulary of TEXT, a Latin text of one or more lines: its
+        lemmas, the most frequent first (see vocabulary.py)."""
+        results = []
+        for line in text.splitlines() or ['']:
+            results += self.analyzer.analyze_line(line, True)
+        if not results:
+            return tr('(no Latin words)')
+        return vocabulary.text(results, self.renderer())
 
     def _near_spellings(self, word: str) -> list[str]:
         """The near spellings of the unknown WORD, if the fuzzy search is

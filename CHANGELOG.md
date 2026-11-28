@@ -20,6 +20,14 @@ without dates, from the list "Version" of the README.
   hidden Markov model; the new parameter `read_in_context` turns it off.
   The qu- pronouns (*qui*, *quis*, *quidam* ...) now have their counts too,
   and entries that are equally usual are ordered by their frequency code.
+- **The vocabulary of a text**, as Collatinus gives it: its lemmas, the
+  most frequent first, with their meanings and the forms in which they
+  appear, the doubtful words counted and the unknown ones at the end. In
+  the window, "Vocabulary of the words" (F5) and "Vocabulary of a file…"
+  in the Dictionary menu; on the web page (and in the app for Android),
+  the button "Vocabulary"; on the command line, `-V` (`--vocabulary`); in
+  any box of the search, a line that starts with `~V`. New module
+  `vocabulary.py`.
 
 ## 3.34 — 2026-11-28
 

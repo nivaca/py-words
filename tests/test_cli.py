@@ -183,6 +183,16 @@ class CommandLineTests(InTempDir):
         self.assertIn('amicus, amici  noun, 2nd declension', out)
         self.assertIn('amīc-us', out)
 
+    def test_vocabulary(self):
+        out = run('--vocabulary', 'Gallia', 'est', 'omnis', 'divisa', 'in',
+                  'partes', 'tres', 'xyzzy').stdout.decode()
+        self.assertIn('Vocabulary: 8 words, 7 lemmas', out)
+        self.assertIn('  Gallia, Galliae  noun, 1st declension', out)
+        self.assertIn('(unknown: xyzzy)', out)
+        out = run('-V', '-f', '-', stdin='rosa rosae\nrosam\n').stdout
+        self.assertIn('rosa, rosae  noun, 1st declension, feminine  ×3',
+                      out.decode())
+
     def test_meanings_only(self):
         out = run('-m', 'amicus').stdout.decode()
         self.assertIn('A friend, patron', out)

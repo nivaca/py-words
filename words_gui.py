@@ -230,6 +230,14 @@ class App:
         dictionary.add_command(label=tr('Settings…'),
                                command=self.settings_dialog)
         dictionary.add_separator()
+        #  (el vocabulario de lo que hay en la caja de búsqueda, o de un
+        #  archivo; véase vocabulary.py)
+        dictionary.add_command(label=tr('Vocabulary of the words'),
+                               accelerator='F5',
+                               command=lambda: self.vocabulary())
+        dictionary.add_command(label=tr('Vocabulary of a file…'),
+                               command=self.vocabulary_file)
+        dictionary.add_separator()
         dictionary.add_command(label=tr('Quit'), accelerator=f'{key}+Q',
                                command=root.destroy)
         bar.add_cascade(label=tr('Dictionary'), menu=dictionary)
@@ -269,6 +277,7 @@ class App:
         self.menu_bar = bar
         mod = 'Command' if sys.platform == 'darwin' else 'Control'
         root.bind('<F1>', lambda e: self.help())
+        root.bind('<F5>', lambda e: self.vocabulary())
         root.bind(f'<{mod}-f>', lambda e: self.find())
         root.bind(f'<{mod}-q>', lambda e: root.destroy())
 
@@ -688,6 +697,41 @@ class App:
         self.set_busy(False)
         self.entry.select_range(0, 'end')
         self.entry.focus_set()
+
+    def vocabulary(self, text: str | None = None):
+        """Shows the vocabulary of TEXT (by default, what is in the search
+        box): its lemmas, the most frequent first."""
+        if text is None:
+            text = self.entry.get().strip()
+        if not text.strip() or self.session is None or \
+                str(self.button['state']) == 'disabled':
+            return
+        self.set_busy(True)
+        self.status.config(text=tr('Making the vocabulary…'))
+
+        def work():
+            with self.lock:
+                try:
+                    result = self.session.vocabulary(text)
+                except Exception as e:      # show it, keep going
+                    result = tr('(error: {error})', error=e)
+            self.done.put((self.show, (result, False)))
+        threading.Thread(target=work, daemon=True).start()
+
+    def vocabulary_file(self):
+        """Asks for a file of Latin text and shows its vocabulary."""
+        name = filedialog.askopenfilename(
+            parent=self.root, title=tr('Vocabulary of a file…'),
+            filetypes=[(tr('Text files'), '*.txt'), (tr('All files'), '*')])
+        if not name:
+            return
+        try:
+            with open(name, encoding='utf-8', errors='replace') as f:
+                text = f.read()
+        except OSError as e:
+            messagebox.showerror(NAME, str(e))
+            return
+        self.vocabulary(text)
 
     def edit_dictionary(self):
         """Opens the dictionary editor; after a save, the dictionary is

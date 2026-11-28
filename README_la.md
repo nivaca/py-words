@@ -569,6 +569,30 @@ Grates (auctores, fontes et translatio Hispanica) ostenduntur solum quando
 eas petis: "De programmate" in fenestra et in pede pagine interretialis, F1 in
 `words_tui.py`, `~A` in linea mandatorum interactiva, et `--version`.
 
+### De vocabulario textus
+
+Pro analysi cuiusque verbi, py-words vocabularium textus enumerare potest,
+ut Collatinus facit: lemmata eius, a frequentissimo in eo ad minime
+frequens, quodque cum significatione sua (post nonaginta fere litteras
+abscisa) et formis in quibus occurrit.  Quodque verbum pro prima lectione
+sua numeratur, usitatissima in sententia sua (vide "De lectione in
+contextu"); verbum quod etiam alius articulus esse posset insuper ut
+dubium numeratur, et verba ignota in fine enumerantur.
+
+    $ python3 words.py --interface la -V Gallia est omnis divisa in partes tres
+    Vocabularium: 7 verba, 7 lemmata
+      divido, dividere, divisi, divisus  verb, 3rd conjugation  ×1
+        to force asunder, separate, divide; to divide into two parts; …
+          divisa
+      ...
+
+In fenestra est "Vocabulary of the words" in menu Dictionary (F5), pro eo
+quod in area inquisitionis est, ubi totus paragraphus inseri potest, et
+"Vocabulary of a file…"; in pagina interretiali et in applicatione pro
+Android, bulla "Vocabulary"; in linea mandatorum, `-V` (vel
+`--vocabulary`) cum verbis vel cum fasciculo (`-f`); et, in qualibet area
+inquisitionis, linea que a `~V` incipit.
+
 ### De auxilio
 
 Quodlibet programma habet libellum auxilii qui explicat quomodo queratur
@@ -783,6 +807,7 @@ sicut sunt, sine coloribus, quia dispositio eorum alia est.
     words.py amicus est               look up words (a line of Latin)
     words.py -f in.txt [-o out.txt]   each line of a file ('-': standard input)
     words.py -e friend [--pos N]      English to Latin
+    words.py -V ... | -V -f in.txt    the vocabulary of the words, or of a file
     words.py -m ...                   dictionary forms and meanings only
                                       (the same as `meanings.py ...`)
     words.py --no-glosses ...         analyses in words, not abbreviations
@@ -806,6 +831,7 @@ istorum:
     ~E / ~L    English to Latin / Latin to English
     ~G         Logeion or this dictionary (see "Logeion")
     ~D [DICT]  Logeion's dictionary (alone: a list to choose from)
+    ~V TEXT    the vocabulary of TEXT: its lemmas, the most frequent first
     @FILE      look up each line of FILE
     #          change the parameters
     !          change the developer modes
@@ -1537,6 +1563,7 @@ Quomodo operetur
 | `tricks.py`   | alie orthographie, syncope, numeri Romani, duo verba ut unum  |
 | `usage.py`    | lectiones usitatiores primo loco, ex numeris LASLA           |
 | `tagger.py`   | lectio in contextu: lectio cuiusque verbi que cum sententia congruit |
+| `vocabulary.py` | vocabularium textus: lemmata eius, frequentissima primo loco |
 | `fuzzy.py`    | orthographie vicine, ad inquisitionem approximatam            |
 | `results.py`  | inventa: ordinatio, resectio et congregatio                    |
 | `languages.py`| lingue significationum: significationes et textus cuiusque    |

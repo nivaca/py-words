@@ -74,6 +74,17 @@ class WindowTests(unittest.TestCase):
                   for i in range(bar.index('end') + 1)]
         self.assertEqual(labels, ['Dictionary', 'Edit', 'View', 'Help'])
 
+    def test_vocabulary(self):
+        """Dictionary > Vocabulary of the words (F5): the lemmas of what is
+        in the search box, an entry line for each."""
+        self.app.entry.insert(0, 'arma virumque cano')
+        self.app.vocabulary()
+        self.wait(lambda: 'Vocabulary:' in self.app.text.get('1.0', '2.0')
+                  and str(self.app.button['state']) == 'normal')
+        t = self.app.text
+        self.assertIn('word', t.tag_names('1.0'))
+        self.assertIn('vir, viri', t.get('1.0', 'end'))
+
     def test_styled_results(self):
         self.look_up('arma')
         t = self.app.text

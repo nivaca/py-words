@@ -582,6 +582,30 @@ aparecen cuando se piden: "Acerca de" en la ventana y al pie de la página web,
 F1 en `words_tui.py`, `~A` en la línea de órdenes interactiva y
 `--version`.
 
+### El vocabulario de un texto
+
+En lugar del análisis de cada palabra, py-words puede listar el
+vocabulario de un texto, como lo hace Collatinus: sus lemas, del más
+frecuente en él al menos, cada uno con su significado (cortado hacia los
+noventa caracteres) y las formas en que aparece.  Cada palabra cuenta para
+su primera lectura, la más usual en su frase (véase "Leer en contexto");
+una palabra que pudiera ser también otra entrada se cuenta además como
+dudosa, y las palabras desconocidas se listan al final.
+
+    $ python3 words.py --language es -V Gallia est omnis divisa in partes tres
+    Vocabulario: 7 palabras, 7 lemas
+      divido, dividere, divisi, divisus  verbo, 3.ª conjugación  ×1
+        Separar, dividir (muy frec. y muy clás.), membra; rasgar, nubĭla; …
+          divisa
+      ...
+
+En la ventana es "Vocabulario de las palabras" en el menú Diccionario
+(F5), para lo que hay en el cuadro de búsqueda, donde se puede pegar un
+párrafo entero, y "Vocabulario de un archivo…"; en la página web y en la
+app para Android, el botón "Vocabulario"; en la línea de órdenes, `-V` (o
+`--vocabulary`) con palabras o con un archivo (`-f`); y, en cualquier
+cuadro de búsqueda, una línea que empiece por `~V`.
+
 ### Ayuda
 
 Todos los programas traen una ayuda que explica cómo buscar y cómo leer
@@ -805,6 +829,7 @@ es otra.
     words.py amicus est               buscar palabras (una línea de latín)
     words.py -f in.txt [-o out.txt]   cada línea de un archivo ('-': entrada estándar)
     words.py -e friend [--pos N]      inglés al latín
+    words.py -V ... | -V -f in.txt    el vocabulario de las palabras, o de un archivo
     words.py -m ...                   solo formas de diccionario y significados
                                       (lo mismo que `meanings.py ...`)
     words.py --no-glosses ...         análisis en palabras, no en abreviaturas
@@ -828,6 +853,7 @@ estos:
     ~E / ~L    inglés al latín / latín al inglés
     ~G         Logeion o este diccionario (véase "Logeion")
     ~D [DICC]  el diccionario de Logeion (solo: una lista para elegir)
+    ~V TEXTO   el vocabulario de TEXTO: sus lemas, los más frecuentes primero
     @ARCHIVO   buscar cada línea de ARCHIVO
     #          cambiar los parámetros
     !          cambiar los modos de desarrollo
@@ -1579,6 +1605,7 @@ Cómo funciona
 | `tricks.py`   | otras grafías, síncopa, numerales romanos, dos palabras como una |
 | `usage.py`    | las lecturas más usuales primero, según los recuentos del LASLA |
 | `tagger.py`   | leer en contexto: la lectura de cada palabra que cuadra con su frase |
+| `vocabulary.py` | el vocabulario de un texto: sus lemas, los más frecuentes primero |
 | `fuzzy.py`    | las grafías cercanas, para la búsqueda aproximada             |
 | `results.py`  | los resultados: orden, recorte y agrupación                   |
 | `languages.py`| los idiomas de los significados: los significados y textos de cada uno |

@@ -21,6 +21,14 @@ final, sin fechas, a partir de la lista "Versiones" del README.
   nuevo parámetro `read_in_context` lo desactiva. Los pronombres en qu-
   (*qui*, *quis*, *quidam*...) tienen ahora también sus recuentos, y las
   entradas igual de usuales se ordenan por su código de frecuencia.
+- **El vocabulario de un texto**, como lo da Collatinus: sus lemas, los
+  más frecuentes primero, con sus significados y las formas en que
+  aparecen, las palabras dudosas contadas y las desconocidas al final. En
+  la ventana, "Vocabulario de las palabras" (F5) y "Vocabulario de un
+  archivo…" en el menú Diccionario; en la página web (y en la app para
+  Android), el botón "Vocabulario"; en la línea de órdenes, `-V`
+  (`--vocabulary`); en cualquier cuadro de búsqueda, una línea que empiece
+  por `~V`. Nuevo módulo `vocabulary.py`.
 
 ## 3.34 — 2026-11-28
 

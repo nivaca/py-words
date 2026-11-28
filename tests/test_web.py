@@ -51,6 +51,13 @@ class WebTests(unittest.TestCase):
                       page)
         self.assertIn('William Whitaker', page)
 
+    def test_vocabulary(self):
+        """The button Vocabulary (v=1) shows the lemmas of the words."""
+        page = self.call(query='q=arma+virumque+cano&v=1')[2]
+        self.assertIn('name="v" value="1"', page)
+        self.assertIn('Vocabulary: 3 words, 3 lemmas', page)
+        self.assertIn('<span class="k-entry">', page)
+
     def test_footer(self):
         """At the foot of the page, the university's logo (drawn in the
         colour of the text, for both themes) and its legal notice."""

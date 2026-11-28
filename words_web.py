@@ -404,8 +404,8 @@ class WebApp:
             return
         params = parse_qs(environ.get('QUERY_STRING', ''))
         query = query_of(params)
-        if not query or from_language(params):
-            return
+        if not query or from_language(params) or params.get('v'):
+            return                      # (el vocabulario no pide Logeion)
         with self.lock:
             if self.public:
                 self._visit(environ)
@@ -555,7 +555,14 @@ class WebApp:
                 self._fresh()
                 self.session.reverse = reverse
                 results = None
-                if source == logeion.LOGEION:
+                if params.get('v') and not reverse:
+                    #  (el vocabulario de las palabras, también con
+                    #  Logeion elegido: vocabulary.py)
+                    try:
+                        text = self.session.vocabulary(query)
+                    except Exception as e:      # show it, keep going
+                        text = tr('(error: {error})', error=e)
+                elif source == logeion.LOGEION:
                     try:
                         results = self.logeion_results(
                             self._asked(environ, query), dictionary)
@@ -1065,7 +1072,10 @@ class WebApp:
 #  de su script (como cadenas de JavaScript)
 PAGE_TEXTS = {
     't_tagline': N_('A Latin Dictionary'), 't_search': N_('Search'),
-    't_look_up': N_('Look up'), 't_meanings_in': N_('Meanings in'),
+    't_look_up': N_('Look up'),
+    't_vocabulary': N_('Vocabulary'),
+    't_vocabulary_title': N_('The vocabulary of these words: their lemmas, '
+                             'the most frequent first'), 't_meanings_in': N_('Meanings in'),
     't_change': N_('Change'), 't_earlier': N_('Earlier searches'),
     't_clear': N_('Clear history'), 't_settings': N_('Settings'),
     't_apply': N_('Apply'), 't_usual': N_('Default settings'),
@@ -1260,6 +1270,7 @@ footer p { margin: 0; }
 <input type="search" name="q" value="$query" placeholder="$placeholder"
   aria-label="$t_search" autofocus autocomplete="off">
 <button class="primary">$t_look_up</button>
+<button name="v" value="1" title="$t_vocabulary_title">$t_vocabulary</button>
 <div class="lang">
 <label><input type="radio" name="lang" value="la"$la_checked>
 $to_language</label>

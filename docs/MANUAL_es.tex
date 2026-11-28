@@ -512,7 +512,9 @@ interfaz (EN, ES o LA) abre la lista de los idiomas.
 \begin{description}
 \item[Diccionario] \menu{Editar diccionario\ldots} abre el editor
   (sección~\ref{sec:editing}); \menu{Ajustes\ldots} muestra todos los
-  ajustes (sección~\ref{sec:settings}); \menu{Salir}.
+  ajustes (sección~\ref{sec:settings}); \menu{Vocabulario de las
+  palabras} (\key{F5}) y \menu{Vocabulario de un archivo\ldots}
+  (sección~\ref{sec:vocabulary}); \menu{Salir}.
 \item[Editar] \menu{Cortar}, \menu{Copiar} y \menu{Pegar}, en el cuadro de
   búsqueda o en los resultados.
 \item[Ver] \menu{Buscar en los resultados\ldots}, el tamaño del texto, las
@@ -618,6 +620,35 @@ significados: \textit{corazn} encuentra \textit{corazón}, y
 la terminal, o \texttt{--no-fuzzy} en la línea de órdenes, para una sola
 ejecución.
 
+\subsection{El vocabulario de un texto}
+\label{sec:vocabulary}
+
+\index{vocabulario}\index{texto, vocabulario de un}%
+En lugar del análisis de cada palabra, py-words puede listar el
+vocabulario de un texto: sus lemas, del más frecuente en él al menos, cada
+uno con su significado y las formas en que aparece. Cada palabra cuenta
+para su primera lectura, la más usual en su frase
+(sección~\ref{sec:context}); si pudiera ser también otra entrada, se
+cuenta además como dudosa, y las palabras desconocidas van al final:
+
+\begin{verbatim}
+Vocabulario: 8 palabras, 7 lemas
+  divido, dividere, divisi, divisus  verbo, 3.ª conjugación  ×1
+    Separar, dividir (muy frec. y muy clás.), ...
+      divisa
+  ...
+  (desconocidas: xyzzy)
+\end{verbatim}
+
+\noindent
+En la ventana es \menu{Diccionario\then Vocabulario de las palabras}
+(\key{F5}), para lo que hay en el cuadro de búsqueda (allí se puede pegar
+un párrafo entero), o \menu{Vocabulario de un archivo\ldots}; en la
+página web y en la app para Android, el botón \menu{Vocabulario}; en la
+línea de órdenes, \texttt{-V} con palabras o con un archivo
+(\texttt{-f}); y, en cualquier cuadro de búsqueda, una línea que empiece
+por \texttt{\tl V}.
+
 \section{Leer los resultados}
 \label{sec:results}
 
@@ -643,7 +674,10 @@ amicorum
   en los textos clásicos lematizados por el LASLA (Lieja), tal como los
   contó Collatinus, pone \textit{suus} antes que \textit{sus} para
   \textit{suis}, y el sustantivo antes que el verbo para
-  \textit{amor}.\index{LASLA}
+  \textit{amor}.\index{LASLA} En una línea de varias palabras, va
+  primero la lectura que cuadra con la frase (\textit{cum} ante un
+  ablativo: la preposición), salvo que el ajuste
+  \texttt{read\_in\_context} esté desactivado.\label{sec:context}
 \item La primera línea de una entrada tiene su forma de diccionario (las
   partes principales: \textit{amicus, amici}), su categoría y su gramática
   en palabras (sustantivo, 2.ª declinación, masculino), y los códigos
@@ -982,6 +1016,7 @@ Opción & Qué hace\\
 \texttt{-e} & del idioma de los significados al latín\\
 \texttt{--pos CAT} & con \texttt{-e}, solo esta categoría gramatical\\
 \texttt{-m} & solo las formas de diccionario y los significados\\
+\texttt{-V} & el vocabulario de las palabras, o del archivo (sección~\ref{sec:vocabulary})\\
 \texttt{--no-glosses} & los análisis en palabras, no en abreviaturas\\
 \texttt{--no-fuzzy}, \texttt{--fuzzy} & sin o con la búsqueda aproximada\\
 \texttt{--logeion}, \texttt{--local} & Logeion, o este diccionario\\
@@ -1017,6 +1052,7 @@ Línea & Qué hace\\
 \texttt{\tl E}, \texttt{\tl L} & del español (o el inglés) al latín; del latín\\
 \texttt{\tl G} & Logeion o este diccionario\\
 \texttt{\tl D [DIC]} & el diccionario de Logeion (solo: una lista para elegir)\\
+\texttt{\tl V TEXTO} & el vocabulario de TEXTO (sección~\ref{sec:vocabulary})\\
 \texttt{@ARCHIVO} & busca cada línea de ARCHIVO\\
 \texttt{\#} & cambia los parámetros (sección~\ref{sec:settings})\\
 \texttt{!} & cambia los modos de desarrollador\\
@@ -1086,7 +1122,8 @@ Tecla & Acción\\
 en \url{http://127.0.0.1:8000/}, o en otro puerto si ese está ocupado
 (figura~\ref{fig:web_es}). La página tiene el cuadro de búsqueda, la
 dirección, \menu{Significados en}, \menu{Búsqueda aproximada},
-\menu{Buscar en} y los resultados como en la ventana, con los mismos
+\menu{Buscar en}, el botón \menu{Vocabulario}
+(sección~\ref{sec:vocabulary}) y los resultados como en la ventana, con los mismos
 enlaces y explicaciones; debajo, las búsquedas anteriores, todos los
 ajustes, la ayuda y los créditos. La luna oscurece la página, y el sol la
 vuelve a aclarar; hasta que se usa por primera vez, la página sigue al
@@ -1243,6 +1280,7 @@ Tecla & Acción\\
 \key{Ctrl+0} & el tamaño habitual\\
 \key{Ctrl+X}, \key{Ctrl+C}, \key{Ctrl+V} & cortar, copiar, pegar\\
 \key{F1} & ayuda\\
+\key{F5} & el vocabulario de las palabras del cuadro\\
 \key{Ctrl+Q} & salir\\
 \key{Esc} (en un diálogo) & cerrarlo\\
 \bottomrule

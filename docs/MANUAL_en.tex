@@ -506,7 +506,9 @@ languages.
 \begin{description}
 \item[Dictionary] \menu{Edit dictionary\ldots} opens the editor
   (section~\ref{sec:editing}); \menu{Settings\ldots} shows all the
-  settings (section~\ref{sec:settings}); \menu{Quit}.
+  settings (section~\ref{sec:settings}); \menu{Vocabulary of the words}
+  (\key{F5}) and \menu{Vocabulary of a file\ldots}
+  (section~\ref{sec:vocabulary}); \menu{Quit}.
 \item[Edit] \menu{Cut}, \menu{Copy} and \menu{Paste}, in the box of the
   search or in the results.
 \item[View] \menu{Find in results\ldots}, the size of the text, the
@@ -609,6 +611,34 @@ The search to Latin does the same with the words of the meanings:
 the window and on the web page, \key{F3} in the terminal, or
 \texttt{--no-fuzzy} on the command line, for one run.
 
+\subsection{The vocabulary of a text}
+\label{sec:vocabulary}
+
+\index{vocabulary}\index{text, vocabulary of a}%
+Instead of the analysis of each word, py-words can list the vocabulary of
+a text: its lemmas, from the most frequent in it to the least, each with
+its meaning and the forms in which it appears. Each word counts for its
+first reading, the most usual in its sentence (section~\ref{sec:context});
+if it could also be another entry, it is counted as doubtful too, and
+the unknown words come at the end:
+
+\begin{verbatim}
+Vocabulary: 8 words, 7 lemmas
+  divido, dividere, divisi, divisus  verb, 3rd conjugation  ×1
+    to force asunder, separate, divide; ...
+      divisa
+  ...
+  (unknown: xyzzy)
+\end{verbatim}
+
+\noindent
+In the window it is \menu{Dictionary\then Vocabulary of the words}
+(\key{F5}), for what is in the box of the search (a whole paragraph can be
+pasted there), or \menu{Vocabulary of a file\ldots}; on the web page and
+in the app for Android, the button \menu{Vocabulary}; on the command line,
+\texttt{-V} with words or with a file (\texttt{-f}); and, in any box of
+the search, a line that starts with \texttt{\tl V}.
+
 \section{Reading the results}
 \label{sec:results}
 
@@ -633,7 +663,10 @@ amicorum
   indented, the most usual first: how often each one occurs in the
   classical texts lemmatised by the LASLA (Liège), as Collatinus counted
   them, puts \textit{suus} before \textit{sus} for \textit{suis}, and the
-  noun before the verb for \textit{amor}.\index{LASLA}
+  noun before the verb for \textit{amor}.\index{LASLA} In a line of
+  several words, the reading that fits the sentence comes first
+  (\textit{cum} before an ablative: the preposition), unless the setting
+  \texttt{read\_in\_context} is off.\label{sec:context}
 \item The first line of an entry has its dictionary form (the principal
   parts: \textit{amicus, amici}), its part of speech and grammar in words
   (noun, 2nd declension, masculine), and the codes in brackets
@@ -963,6 +996,7 @@ Option & What it does\\
 \texttt{-e} & from the language of the meanings to Latin\\
 \texttt{--pos POS} & with \texttt{-e}, only this part of speech\\
 \texttt{-m} & only the dictionary forms and the meanings\\
+\texttt{-V} & the vocabulary of the words, or of the file (section~\ref{sec:vocabulary})\\
 \texttt{--no-glosses} & the analyses in words, not abbreviations\\
 \texttt{--no-fuzzy}, \texttt{--fuzzy} & without or with the fuzzy search\\
 \texttt{--logeion}, \texttt{--local} & Logeion, or this dictionary\\
@@ -998,6 +1032,7 @@ Line & What it does\\
 \texttt{\tl E}, \texttt{\tl L} & English to Latin; Latin to English\\
 \texttt{\tl G} & Logeion or this dictionary\\
 \texttt{\tl D [DICT]} & Logeion's dictionary (alone: a list to choose from)\\
+\texttt{\tl V TEXT} & the vocabulary of TEXT (section~\ref{sec:vocabulary})\\
 \texttt{@FILE} & looks up each line of FILE\\
 \texttt{\#} & changes the parameters (section~\ref{sec:settings})\\
 \texttt{!} & changes the developer modes\\
@@ -1065,7 +1100,8 @@ Key & Action\\
 \texttt{words\_web.py} starts a small web server and opens the browser at
 \url{http://127.0.0.1:8000/}, or at another port if this one is busy
 (figure~\ref{fig:web_en}). The page has the box of the search, the
-direction, \menu{Meanings in}, \menu{Fuzzy search}, \menu{Search in}, and
+direction, \menu{Meanings in}, \menu{Fuzzy search}, \menu{Search in}, the
+button \menu{Vocabulary} (section~\ref{sec:vocabulary}), and
 the results as in the window, with the same links and explanations; below
 them, the earlier searches, all the settings, the help and the credits.
 The moon makes the page dark, and the sun light again; until it is first
@@ -1215,6 +1251,7 @@ Key & Action\\
 \key{Ctrl+0} & the usual size\\
 \key{Ctrl+X}, \key{Ctrl+C}, \key{Ctrl+V} & cut, copy, paste\\
 \key{F1} & help\\
+\key{F5} & the vocabulary of the words in the box\\
 \key{Ctrl+Q} & quit\\
 \key{Esc} (in a dialogue) & close it\\
 \bottomrule

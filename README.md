@@ -568,6 +568,30 @@ shown only when you ask for them: "About" in the window and at the foot
 of the web page, F1 in `words_tui.py`, `~A` in the interactive command
 line, and `--version`.
 
+### The vocabulary of a text
+
+Instead of the analysis of each word, py-words can list the vocabulary of
+a text, as Collatinus does: its lemmas, from the most frequent in it to
+the least, each with its meaning (cut after about ninety characters) and
+the forms in which it appears.  Each word counts for its first reading,
+the most usual in its sentence (see "Reading in context"); a word that
+could also be another entry is counted as doubtful as well, and the
+unknown words are listed at the end.
+
+    $ python3 words.py --language en -V Gallia est omnis divisa in partes tres
+    Vocabulary: 7 words, 7 lemmas
+      divido, dividere, divisi, divisus  verb, 3rd conjugation  ×1
+        to force asunder, separate, divide; to divide into two parts; …
+          divisa
+      ...
+
+In the window it is "Vocabulary of the words" in the Dictionary menu (F5),
+for what is in the box of the search, where a whole paragraph can be
+pasted, and "Vocabulary of a file…"; on the web page and in the app for
+Android, the button "Vocabulary"; on the command line, `-V` (or
+`--vocabulary`) with words or with a file (`-f`); and, in any box of the
+search, a line that starts with `~V`.
+
 ### Help
 
 Each program has a help guide that explains how to search and how to read
@@ -783,6 +807,7 @@ shown as they are, without colours, because their layout is different.
     words.py amicus est               look up words (a line of Latin)
     words.py -f in.txt [-o out.txt]   each line of a file ('-': standard input)
     words.py -e friend [--pos N]      English to Latin
+    words.py -V ... | -V -f in.txt    the vocabulary of the words, or of a file
     words.py -m ...                   dictionary forms and meanings only
                                       (the same as `meanings.py ...`)
     words.py --no-glosses ...         analyses in words, not abbreviations
@@ -806,6 +831,7 @@ these:
     ~E / ~L    English to Latin / Latin to English
     ~G         Logeion or this dictionary (see "Logeion")
     ~D [DICT]  Logeion's dictionary (alone: a list to choose from)
+    ~V TEXT    the vocabulary of TEXT: its lemmas, the most frequent first
     @FILE      look up each line of FILE
     #          change the parameters
     !          change the developer modes
@@ -1532,6 +1558,7 @@ How it works
 | `tricks.py`   | other spellings, syncope, Roman numerals, two words as one    |
 | `usage.py`    | the most usual readings first, from the counts of the LASLA   |
 | `tagger.py`   | reading in context: the reading of each word that fits its sentence |
+| `vocabulary.py` | the vocabulary of a text: its lemmas, the most frequent first |
 | `fuzzy.py`    | near spellings, for the fuzzy search                          |
 | `results.py`  | the results: ordering, trimming and grouping                   |
 | `languages.py`| the languages of the meanings: the meanings and texts of each |

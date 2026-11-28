@@ -2934,4 +2934,64 @@ Artium et Humanitatum Universitatis de los Andes, Bogotá, Columbia.</tr>
     <en>there is no entry with the id {id}: this count is not used</en>
     <tr>nullus est articulus cum id {id}: hic numerus non adhibetur</tr>
   </text>
+  <text>
+    <en>(no Latin words)</en>
+    <tr>(nullum verbum Latinum)</tr>
+  </text>
+  <text>
+    <en>({n} doubtful)</en>
+    <tr>({n} dubia)</tr>
+  </text>
+  <text>
+    <en>All files</en>
+    <tr>Omnes fasciculi</tr>
+  </text>
+  <text>
+    <en>Making the vocabulary…</en>
+    <tr>Vocabularium fit…</tr>
+  </text>
+  <text>
+    <en>TEXT</en>
+    <tr>TEXTUS</tr>
+  </text>
+  <text>
+    <en>Text files</en>
+    <tr>Fasciculi textus</tr>
+  </text>
+  <text>
+    <en>The vocabulary of these words: their lemmas, the most frequent first</en>
+    <tr>Vocabularium horum verborum: lemmata eorum, frequentissima primo loco</tr>
+  </text>
+  <text>
+    <en>Vocabulary</en>
+    <tr>Vocabularium</tr>
+  </text>
+  <text>
+    <en>Vocabulary of a file…</en>
+    <tr>Vocabularium fasciculi…</tr>
+  </text>
+  <text>
+    <en>Vocabulary of the words</en>
+    <tr>Vocabularium verborum</tr>
+  </text>
+  <text>
+    <en>Vocabulary: {words} words, {lemmas} lemmas</en>
+    <tr>Vocabularium: {words} verba, {lemmas} lemmata</tr>
+  </text>
+  <text>
+    <en>list the vocabulary of the words (or of the file) instead of analysing them: their lemmas, the most frequent first</en>
+    <tr>vocabularium verborum (vel fasciculi) enumerare pro eorum analysi: lemmata eorum, frequentissima primo loco</tr>
+  </text>
+  <text>
+    <en>the vocabulary of TEXT: its lemmas, the most frequent first</en>
+    <tr>vocabularium TEXTUS: lemmata eius, frequentissima primo loco</tr>
+  </text>
+  <text>
+    <en>unknown: {words}</en>
+    <tr>ignota: {words}</tr>
+  </text>
+  <text>
+    <en>The entries of a word come from the most usual to the least, by how often they occur in the Latin texts of the LASLA; in a line, the reading that fits the sentence comes first (cum before an ablative: the preposition).  A line that starts with ~V gives instead the vocabulary of its words: their lemmas, the most frequent first, with their meanings and forms.</en>
+    <tr>Articuli vocis ab usitatissimo ad minime usitatum procedunt, secundum quotiens in textibus Latinis LASLA occurrunt; in linea, lectio que cum sententia congruit primo loco venit (cum ante ablativum: prepositio).  Linea que a ~V incipit dat vero vocabularium verborum suorum: lemmata eorum, frequentissima primo loco, cum significationibus et formis.</tr>
+  </text>
 </interface>

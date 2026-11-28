@@ -65,6 +65,12 @@ SEARCHING = (
        'that still finds nothing is followed by the results of its near '
        'spellings: amicuss finds amicus.  Unknown words with a capital are '
        'taken as names, and left alone.'),
+    N_('The entries of a word come from the most usual to the least, by '
+       'how often they occur in the Latin texts of the LASLA; in a line, '
+       'the reading that fits the sentence comes first (cum before an '
+       'ablative: the preposition).  A line that starts with ~V gives '
+       'instead the vocabulary of its words: their lemmas, the most '
+       'frequent first, with their meanings and forms.'),
 )
 
 #  Cómo se usa cada programa (la terminal y la línea de órdenes dan sus

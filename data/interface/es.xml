@@ -2936,4 +2936,64 @@ Humanidades de la Universidad de los Andes, Bogotá, Colombia.</tr>
     <en>there is no entry with the id {id}: this count is not used</en>
     <tr>no hay ninguna entrada con el id {id}: este recuento no se usa</tr>
   </text>
+  <text>
+    <en>(no Latin words)</en>
+    <tr>(ninguna palabra latina)</tr>
+  </text>
+  <text>
+    <en>({n} doubtful)</en>
+    <tr>({n} dudosas)</tr>
+  </text>
+  <text>
+    <en>All files</en>
+    <tr>Todos los archivos</tr>
+  </text>
+  <text>
+    <en>Making the vocabulary…</en>
+    <tr>Haciendo el vocabulario…</tr>
+  </text>
+  <text>
+    <en>TEXT</en>
+    <tr>TEXTO</tr>
+  </text>
+  <text>
+    <en>Text files</en>
+    <tr>Archivos de texto</tr>
+  </text>
+  <text>
+    <en>The vocabulary of these words: their lemmas, the most frequent first</en>
+    <tr>El vocabulario de estas palabras: sus lemas, los más frecuentes primero</tr>
+  </text>
+  <text>
+    <en>Vocabulary</en>
+    <tr>Vocabulario</tr>
+  </text>
+  <text>
+    <en>Vocabulary of a file…</en>
+    <tr>Vocabulario de un archivo…</tr>
+  </text>
+  <text>
+    <en>Vocabulary of the words</en>
+    <tr>Vocabulario de las palabras</tr>
+  </text>
+  <text>
+    <en>Vocabulary: {words} words, {lemmas} lemmas</en>
+    <tr>Vocabulario: {words} palabras, {lemmas} lemas</tr>
+  </text>
+  <text>
+    <en>list the vocabulary of the words (or of the file) instead of analysing them: their lemmas, the most frequent first</en>
+    <tr>listar el vocabulario de las palabras (o del archivo) en lugar de analizarlas: sus lemas, los más frecuentes primero</tr>
+  </text>
+  <text>
+    <en>the vocabulary of TEXT: its lemmas, the most frequent first</en>
+    <tr>el vocabulario de TEXTO: sus lemas, los más frecuentes primero</tr>
+  </text>
+  <text>
+    <en>unknown: {words}</en>
+    <tr>desconocidas: {words}</tr>
+  </text>
+  <text>
+    <en>The entries of a word come from the most usual to the least, by how often they occur in the Latin texts of the LASLA; in a line, the reading that fits the sentence comes first (cum before an ablative: the preposition).  A line that starts with ~V gives instead the vocabulary of its words: their lemmas, the most frequent first, with their meanings and forms.</en>
+    <tr>Las entradas de una palabra van de la más usual a la menos, según lo que aparecen en los textos latinos del LASLA; en una línea, va primero la lectura que cuadra con la frase (cum ante un ablativo: la preposición).  Una línea que empieza por ~V da en cambio el vocabulario de sus palabras: sus lemas, los más frecuentes primero, con sus significados y formas.</tr>
+  </text>
 </interface>

@@ -508,7 +508,9 @@ indicem linguarum aperit.
 \begin{description}
 \item[Dictionarium] \menu{Emenda dictionarium\ldots} aperit editorem
   (capitulum~\ref{sec:editing}); \menu{Optiones\ldots} ostendit omnes
-  optiones (capitulum~\ref{sec:settings}); \menu{Exi} programma claudit.
+  optiones (capitulum~\ref{sec:settings}); \menu{Vocabularium verborum}
+  (\key{F5}) et \menu{Vocabularium fasciculi\ldots}
+  (capitulum~\ref{sec:vocabulary}); \menu{Exi} programma claudit.
 \item[Emendatio] \menu{Excide}, \menu{Transcribe} et \menu{Insere}, in area
   inquisitionis vel in inventis.
 \item[Aspectus] \menu{Quere in inventis\ldots}, magnitudo textus, typi
@@ -613,6 +615,34 @@ Inquisitio in Latinum idem facit cum verbis significationum:
 pagina interretiali, \key{F3} in terminali, vel \texttt{--no-fuzzy} in
 linea mandatorum, pro una vice.
 
+\subsection{De vocabulario textus}
+\label{sec:vocabulary}
+
+\index{vocabularium}\index{textus, vocabularium}%
+Pro analysi cuiusque verbi, py-words vocabularium textus enumerare potest:
+lemmata eius, a frequentissimo in eo ad minime frequens, quodque cum
+significatione sua et formis in quibus occurrit. Quodque verbum pro prima
+lectione sua numeratur, usitatissima in sententia sua
+(capitulum~\ref{sec:context}); si etiam alius articulus esse posset,
+insuper ut dubium numeratur, et verba ignota in fine veniunt:
+
+\begin{verbatim}
+Vocabularium: 8 verba, 7 lemmata
+  divido, dividere, divisi, divisus  verb, 3rd conjugation  ×1
+    to force asunder, separate, divide; ...
+      divisa
+  ...
+  (ignota: xyzzy)
+\end{verbatim}
+
+\noindent
+In fenestra est \menu{Dictionarium\then Vocabularium verborum}
+(\key{F5}), pro eo quod in area inquisitionis est (ibi totus paragraphus
+inseri potest), vel \menu{Vocabularium fasciculi\ldots}; in pagina
+interretiali et in applicatione pro Android, bulla \menu{Vocabularium}; in
+linea mandatorum, \texttt{-V} cum verbis vel cum fasciculo (\texttt{-f});
+et, in qualibet area inquisitionis, linea que a \texttt{\tl V} incipit.
+
 \section{Quomodo inventa legantur}
 \label{sec:results}
 
@@ -638,6 +668,9 @@ amicorum
   quisque in textibus classicis a LASLA (Leodii) lemmatizatis occurrat,
   ut Collatinus numeravit, ponit \textit{suus} ante \textit{sus} pro
   \textit{suis}, et nomen ante verbum pro \textit{amor}.\index{LASLA}
+  In linea plurium verborum, lectio que cum sententia congruit primo loco
+  venit (\textit{cum} ante ablativum: prepositio), nisi optio
+  \texttt{read\_in\_context} sublata sit.\label{sec:context}
 \item Prima linea articuli habet formam dictionarii (partes principales:
   \textit{amicus, amici}), partem orationis et grammaticam verbis
   expressam (\textit{noun, 2nd declension, masculine}, id est nomen
@@ -970,6 +1003,7 @@ Optio & Quid faciat\\
 \texttt{-e} & a lingua significationum in Latinum\\
 \texttt{--pos POS} & cum \texttt{-e}, solam hanc partem orationis\\
 \texttt{-m} & solas formas dictionarii et significationes\\
+\texttt{-V} & vocabularium verborum, vel fasciculi (capitulum~\ref{sec:vocabulary})\\
 \texttt{--no-glosses} & analyses verbis, non abbreviationibus\\
 \texttt{--no-fuzzy}, \texttt{--fuzzy} & sine vel cum inquisitione approximata\\
 \texttt{--logeion}, \texttt{--local} & Logeion, vel hoc dictionarium\\
@@ -1005,6 +1039,7 @@ Linea & Quid faciat\\
 \texttt{\tl E}, \texttt{\tl L} & ab Anglico in Latinum; a Latino in Anglicum\\
 \texttt{\tl G} & Logeion vel hoc dictionarium\\
 \texttt{\tl D [DICT]} & dictionarium Logeion (solum: index ex quo eligatur)\\
+\texttt{\tl V TEXTUS} & vocabularium TEXTUS (capitulum~\ref{sec:vocabulary})\\
 \texttt{@FILE} & querit quamlibet lineam fasciculi FILE\\
 \texttt{\#} & mutat parametra (capitulum~\ref{sec:settings})\\
 \texttt{!} & mutat modos elaboratoris\\
@@ -1073,7 +1108,8 @@ Clavis & Actio\\
 \texttt{words\_web.py} incipit parvum servitrum et aperit navigatrum ad
 \url{http://127.0.0.1:8000/}, vel ad aliam portam si hec occupata est
 (descriptio~\ref{fig:web_la}). Pagina habet aream inquisitionis,
-directionem, \menu{Significationes}, \menu{Inquisitio approximata}, \menu{Quere in}, et
+directionem, \menu{Significationes}, \menu{Inquisitio approximata}, \menu{Quere in},
+bullam \menu{Vocabularium} (capitulum~\ref{sec:vocabulary}), et
 inventa sicut in fenestra, cum eisdem nexibus et explanationibus; infra,
 inquisitiones priores, omnes optiones, auxilium et nomina auctorum. Luna
 paginam obscurat, et sol iterum illuminat; donec primo adhibeantur,
@@ -1224,6 +1260,7 @@ Clavis & Actio\\
 \key{Ctrl+0} & magnitudo consueta\\
 \key{Ctrl+X}, \key{Ctrl+C}, \key{Ctrl+V} & excidere, transcribere, inserere\\
 \key{F1} & auxilium\\
+\key{F5} & vocabularium verborum aree\\
 \key{Ctrl+Q} & claudere programma\\
 \key{Esc} (in dialogo) & ipsum claudere\\
 \bottomrule

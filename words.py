@@ -27,6 +27,8 @@ estas:
     ~G          Logeion o este diccionario (como --logeion)
     ~D [DICT]   el diccionario de Logeion (como --dictionary; solo, una
                 lista)
+    ~V TEXTO    el vocabulario de TEXTO (como --vocabulary): sus lemas, los
+                más frecuentes primero
     ~H          la ayuda: cómo buscar y leer los resultados
     ~A          acerca de: la versión y los créditos
     @FILE       busca las líneas de FILE
@@ -422,6 +424,8 @@ def command(session: Session, line: str, ask: Ask, say) -> None:
     elif word == '~D':
         say(choose_dictionary(session, line.strip()[2:].strip(), ask,
                               keep=True))
+    elif word == '~V':
+        session.process(line)
     elif first == '~':
         say(session.set_language(line.lstrip()[1:2]))
         if word in ('~E', '~L'):        # (se guarda para el próximo inicio)
@@ -485,6 +489,9 @@ def interactive_help(s: Settings, language: str = 'English') -> str:
         '  ~D ' + f'{tr("DICT"):<7} ' + tr("Logeion's dictionary (ls, "
                                            "gaffiot … or all; ~D alone "
                                            "lists them)"),
+        '  ~V ' + f'{tr("TEXT"):<7} ' + tr('the vocabulary of TEXT: its '
+                                           'lemmas, the most frequent '
+                                           'first'),
         f'  {s.start_file_character}{tr("FILE"):<9} ' +
         tr('look up each line of FILE'),
         f'  {s.change_parameters_character}          ' +
@@ -578,6 +585,10 @@ def _main(argv: list[str] | None, meanings_only: bool):
                                 'otherwise) to Latin'))
     parser.add_argument('--pos', help=tr('with -e: only this part of '
                                          'speech (N, V, ADJ, PREP ...)'))
+    parser.add_argument('-V', '--vocabulary', action='store_true',
+                        help=tr('list the vocabulary of the words (or of '
+                                'the file) instead of analysing them: '
+                                'their lemmas, the most frequent first'))
     parser.add_argument('-m', '--meanings-only', action='store_true',
                         default=meanings_only,
                         help=tr('show only dictionary forms and meanings'))
@@ -670,7 +681,8 @@ def _main(argv: list[str] | None, meanings_only: bool):
             sys.exit('words: ' + tr('there is no dictionary {name} in '
                                     'Logeion (--dictionaries lists them)',
                                     name=args.dictionary))
-    interactive = not args.words and not args.file and sys.stdin.isatty()
+    interactive = not args.words and not args.file and \
+        not args.vocabulary and sys.stdin.isatty()
     lexicon = load(datadir)
 
     out = sys.stdout
@@ -707,6 +719,15 @@ def _main(argv: list[str] | None, meanings_only: bool):
             for m in messages:
                 print(m)
             repl(session, remember=line_history())
+        elif args.vocabulary:
+            if args.words:
+                text = ' '.join(args.words)
+            else:
+                source = sys.stdin if args.file in (None, '-') else \
+                    open(args.file, encoding='utf-8', errors='replace')
+                with source:
+                    text = source.read()
+            out.write(session.vocabulary(text) + '\n')
         elif args.words:
             words = list(args.words)
             if args.english and args.pos:
