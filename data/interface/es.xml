@@ -2996,4 +2996,12 @@ Humanidades de la Universidad de los Andes, Bogotá, Colombia.</tr>
     <en>The entries of a word come from the most usual to the least, by how often they occur in the Latin texts of the LASLA; in a line, the reading that fits the sentence comes first (cum before an ablative: the preposition).  A line that starts with ~V gives instead the vocabulary of its words: their lemmas, the most frequent first, with their meanings and forms.</en>
     <tr>Las entradas de una palabra van de la más usual a la menos, según lo que aparecen en los textos latinos del LASLA; en una línea, va primero la lectura que cuadra con la frase (cum ante un ablativo: la preposición).  Una línea que empieza por ~V da en cambio el vocabulario de sus palabras: sus lemas, los más frecuentes primero, con sus significados y formas.</tr>
   </text>
+  <text>
+    <en>Show stress</en>
+    <tr>Mostrar el acento</tr>
+  </text>
+  <text>
+    <en>Mark the stressed vowel of the forms with an acute accent (dómin-us, amī́c-us, am-ā́bat), by the rule of the penult, where its length is known.</en>
+    <tr>Marcar con un acento agudo la vocal acentuada de las formas (dómin-us, amī́c-us, am-ā́bat), por la regla de la penúltima, donde se conoce su cantidad.</tr>
+  </text>
 </interface>

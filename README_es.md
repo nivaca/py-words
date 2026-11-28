@@ -1062,7 +1062,7 @@ original; `?` en sus diálogos explica cada uno.  En la ventana, "Ajustes…"
 los muestra todos, con lo que hace cada uno; un cambio ahí se aplica al
 instante.  Los parámetros son de dos clases.  Qué muestran los
 resultados: show_dictionary_forms, show_only_meanings, use_glosses,
-show_long_vowels, show_codes, explain_codes (la época y la frecuencia en
+show_long_vowels, show_stress, show_codes, explain_codes (la época y la frecuencia en
 palabras), trim_output y trim_medieval.  Cómo se buscan las palabras:
 fuzzy_search, use_affixes, use_tricks, medieval_spellings,
 read_compounds, read_in_context, ignore_unknown_names y near_entries.  Los modos de
@@ -1277,6 +1277,23 @@ que coinciden al menos nueve de cada diez de sus formas.  Así se
 marcaron 731 desinencias.  Algunas quedan sin marcar porque su cantidad
 depende de la palabra: el ablativo -e o -ī de los adjetivos de la 3.ª
 declinación, -imur en legimur y audīmur, -ei en diēī y reī.
+
+### El acento
+
+Con el parámetro show_stress (desactivado salvo que se marque), las formas
+muestran también su vocal acentuada, con un acento agudo: dómin-us,
+amī́c-us, am-ā́bat, amīc-ṓrum.  `stress.py` aplica la regla de la
+penúltima, como lo hace Collatinus: una palabra de dos sílabas lleva el
+acento en la primera; una más larga, en la penúltima si es pesada (una
+vocal larga, un diptongo, o una vocal ante dos consonantes, pero no ante
+una muda seguida de l o r: ténebrae) y si no en la anterior.  La cantidad
+de las vocales sale de las marcas de `quantities.xml` y de
+`inflections.xml`; las raíces sin marca allí cuentan como breves cuando
+su entrada se emparejó con un lema de Collatinus (véase "Las lecturas más
+usuales primero"), pues Collatinus conoce la cantidad de cada vocal.
+Donde aún no se conoce la de la penúltima (una entrada no emparejada, o
+una de las desinencias cuya cantidad depende de la palabra, como -imur y
+el -ei de diēī), no se marca nada: el programa no adivina.
 
 ### Las lecturas más usuales primero
 
@@ -1606,6 +1623,7 @@ Cómo funciona
 | `usage.py`    | las lecturas más usuales primero, según los recuentos del LASLA |
 | `tagger.py`   | leer en contexto: la lectura de cada palabra que cuadra con su frase |
 | `vocabulary.py` | el vocabulario de un texto: sus lemas, los más frecuentes primero |
+| `stress.py`   | la vocal acentuada de una forma, por la regla de la penúltima |
 | `fuzzy.py`    | las grafías cercanas, para la búsqueda aproximada             |
 | `results.py`  | los resultados: orden, recorte y agrupación                   |
 | `languages.py`| los idiomas de los significados: los significados y textos de cada uno |

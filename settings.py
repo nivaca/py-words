@@ -44,7 +44,8 @@ DEV_MODE_FILE = 'WORD.MDV'
 #  resultados y cómo se buscan las palabras
 SHOWN = (
     'show_dictionary_forms', 'show_only_meanings', 'use_glosses',
-    'show_long_vowels', 'show_codes', 'explain_codes', 'trim_output',
+    'show_long_vowels', 'show_stress', 'show_codes', 'explain_codes',
+    'trim_output',
     'trim_medieval')
 LOOKUP = (
     'fuzzy_search', 'use_affixes', 'use_tricks', 'medieval_spellings',
@@ -150,6 +151,7 @@ class Settings:
     show_only_meanings: bool = False
     use_glosses: bool = True
     show_long_vowels: bool = True
+    show_stress: bool = False
     show_codes: bool = True
     explain_codes: bool = False
     trim_output: bool = True

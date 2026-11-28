@@ -20,6 +20,7 @@ import model
 import tricks
 import usage
 import tagger
+import stress
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'data')
@@ -192,6 +193,32 @@ class AnalyzerTests(unittest.TestCase):
     def test_sentence_ends(self):
         self.assertEqual(tagger.sentence_ends('Venit. M. Tullius dixit; et'),
                          [True, False, False, True, False])
+
+    def test_stress(self):
+        sv, mark = stress.stressed_vowel, stress.mark
+        # dos sílabas: la primera; penúltima larga o pesada; si no, la
+        # antepenúltima; muda más líquida no hace pesada
+        self.assertEqual(mark('ros', 'a', sv('ros', 'a', True)),
+                         ('ro\u0301s', 'a'))
+        self.assertEqual(sv('amīc', 'us', True), 2)
+        self.assertEqual(sv('domin', 'us', True), 1)
+        self.assertEqual(sv('am', 'ābat', True), 2)
+        self.assertEqual(sv('fec', 'isti', True), 3)          # fecísti
+        self.assertEqual(sv('tenebr', 'ae', True), 1)        # ténebrae
+        # una penúltima de cantidad desconocida: nada
+        self.assertIsNone(sv('domin', 'us', False))
+        self.assertIsNone(sv('leg', 'imur', True, True))
+        self.assertIsNone(sv('di', 'ei', True, True))
+        self.assertIsNone(sv('sum', '', True))
+
+    def test_show_stress(self):
+        from session import Session
+        settings = Settings()
+        settings.show_stress = True
+        text = Session(lexicon(), settings).lookup('amabat')
+        self.assertIn('am-\u0101\u0301bat', text)
+        self.assertNotIn('\u0301', Session(lexicon(), Settings()).lookup(
+            'amabat'))
 
     def test_usage_tags(self):
         self.assertEqual(usage.tag(Form(Pos.N, case=Case.ACC,

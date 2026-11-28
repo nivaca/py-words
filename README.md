@@ -1030,7 +1030,7 @@ program; in their dialogues, `?` explains each one.  In the window,
 "Settings…" shows all of them, with what each one does; a change there is
 applied immediately.  The parameters are of two kinds.  What the results
 show: show_dictionary_forms, show_only_meanings, use_glosses,
-show_long_vowels, show_codes, explain_codes (the age and frequency in
+show_long_vowels, show_stress, show_codes, explain_codes (the age and frequency in
 words), trim_output and trim_medieval.  How words are looked up:
 fuzzy_search, use_affixes, use_tricks, medieval_spellings, read_compounds,
 read_in_context, ignore_unknown_names and near_entries.  The developer modes are
@@ -1245,6 +1245,23 @@ of its forms agree.  731 endings were marked this way.  Some endings stay
 unmarked because their length depends on the word: the ablative -e or -ī
 of the adjectives of the 3rd declension, -imur in legimur and audīmur, -ei
 in diēī and reī.
+
+### The stress
+
+With the parameter show_stress (off unless you tick it), the forms also
+show their stressed vowel, with an acute accent: dómin-us, amī́c-us,
+am-ā́bat, amīc-ṓrum.  `stress.py` applies the rule of the penult, as
+Collatinus does: a word of two syllables is stressed on the first; a longer
+one on the penult if it is heavy (a long vowel, a diphthong, or a vowel
+before two consonants, but not before a stop followed by l or r: ténebrae)
+and otherwise on the one before.  The length of the vowels comes from the
+marks of `quantities.xml` and `inflections.xml`; the stems that have no
+mark there count as short when their entry was matched with a lemma of
+Collatinus (see "The most usual readings first"), since Collatinus knows
+the length of every vowel.  Where the length of the penult is still not
+known (an entry that was not matched, or one of the endings whose length
+depends on the word, such as -imur and the -ei of diēī), nothing is
+marked: the program does not guess.
 
 ### The most usual readings first
 
@@ -1559,6 +1576,7 @@ How it works
 | `usage.py`    | the most usual readings first, from the counts of the LASLA   |
 | `tagger.py`   | reading in context: the reading of each word that fits its sentence |
 | `vocabulary.py` | the vocabulary of a text: its lemmas, the most frequent first |
+| `stress.py`   | the stressed vowel of a form, by the rule of the penult       |
 | `fuzzy.py`    | near spellings, for the fuzzy search                          |
 | `results.py`  | the results: ordering, trimming and grouping                   |
 | `languages.py`| the languages of the meanings: the meanings and texts of each |

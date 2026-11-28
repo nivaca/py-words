@@ -96,7 +96,7 @@ class Session:
         """A renderer of the results (CLS: Renderer or a subclass)."""
         return cls(self.settings, self.meanings_only,
                    self.lexicon.glosses, self.language,
-                   self.lexicon.long_stems)
+                   self.lexicon.long_stems, self.lexicon.uses)
 
     # -----------------------------------------------------------------
 

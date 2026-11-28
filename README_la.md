@@ -1036,7 +1036,7 @@ veniunt; in dialogis eorum, `?` unumquodque explicat.  In fenestra,
 "Optiones…" omnia ostendit, cum eo quod unumquodque facit; mutatio ibi
 facta statim valet.  Parametra sunt duorum generum.  Quid inventa
 ostendant: show_dictionary_forms, show_only_meanings, use_glosses,
-show_long_vowels, show_codes, explain_codes (etas et frequentia verbis),
+show_long_vowels, show_stress, show_codes, explain_codes (etas et frequentia verbis),
 trim_output et trim_medieval.  Quomodo voces querantur: fuzzy_search,
 use_affixes, use_tricks, medieval_spellings, read_compounds,
 read_in_context, ignore_unknown_names et near_entries.  Modi elaboratoris sunt
@@ -1249,6 +1249,22 @@ formis eius consentiunt.  Septingente triginta una terminationes hoc modo
 notate sunt.  Quedam terminationes sine notis manent quia longitudo
 earum a voce pendet: ablativus -e vel -ī adiectivorum tertie declinationis,
 -imur in legimur et audīmur, -ei in diēī et reī.
+
+### De accentu
+
+Cum parametro show_stress (quod non valet nisi notetur), forme etiam
+vocalem suam accentuatam ostendunt, accentu acuto: dómin-us, amī́c-us,
+am-ā́bat, amīc-ṓrum.  `stress.py` regulam penultime adhibet, ut Collatinus
+facit: verbum duarum syllabarum accentum in prima habet; longius, in
+penultima si gravis est (vocalis longa, diphthongus, vel vocalis ante duas
+consonantes, sed non ante mutam quam l vel r sequitur: ténebrae), alioquin
+in priore.  Quantitas vocalium ex notis `quantities.xml` et
+`inflections.xml` venit; radices sine nota ibi breves habentur cum
+articulus earum cum lemmate Collatini coniunctus est (vide "De
+lectionibus usitatioribus primo loco"), quia Collatinus quantitatem
+cuiusque vocalis novit.  Ubi quantitas penultime adhuc ignota est
+(articulus non coniunctus, vel una terminationum quarum quantitas a voce
+pendet, ut -imur et -ei in diēī), nihil notatur: programma non coniectat.
 
 ### De lectionibus usitatioribus primo loco
 
@@ -1564,6 +1580,7 @@ Quomodo operetur
 | `usage.py`    | lectiones usitatiores primo loco, ex numeris LASLA           |
 | `tagger.py`   | lectio in contextu: lectio cuiusque verbi que cum sententia congruit |
 | `vocabulary.py` | vocabularium textus: lemmata eius, frequentissima primo loco |
+| `stress.py`   | vocalis accentuata forme, per regulam penultime              |
 | `fuzzy.py`    | orthographie vicine, ad inquisitionem approximatam            |
 | `results.py`  | inventa: ordinatio, resectio et congregatio                    |
 | `languages.py`| lingue significationum: significationes et textus cuiusque    |

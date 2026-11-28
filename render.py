@@ -18,6 +18,8 @@ traduce (Language.text).
 
 from __future__ import annotations
 
+import stress
+import unicodedata
 from forms import (principal_parts, describe_part, describe_form,
                    gloss_form,
                     deponent, stem_and_ending, POS_NAME)
@@ -53,13 +55,17 @@ class Renderer:
     def __init__(self, settings: Settings, meanings_only: bool = False,
                  glosses: dict[tuple[str, str], str] | None = None,
                  language: Language | None = None,
-                 long_stems: dict[int, tuple[str, ...]] | None = None):
+                 long_stems: dict[int, tuple[str, ...]] | None = None,
+                 counted: dict[int, int] | None = None):
         """GLOSSES: the abbreviations for the analyses (from gloss.xml);
         without them the analyses are in words.  LANGUAGE: that of the
         meanings (None: those of the data files, in English).  LONG_STEMS:
-        the stems with their long vowels marked (Lexicon.long_stems)."""
+        the stems with their long vowels marked (Lexicon.long_stems).
+        COUNTED: the entries matched with a lemma of Collatinus
+        (Lexicon.uses), whose stems without marks have no long vowel."""
         self.s = settings
         self.long_stems = long_stems or {}
+        self.counted = counted or {}
         self.meanings_only = meanings_only or settings.show_only_meanings
         self.glosses = glosses or {}
         self.language = language
@@ -255,8 +261,9 @@ class Renderer:
                 pos = POS_NAME.get(p.form.pos)
                 description = ', '.join(
                     x for x in (pos and self.t(pos), description) if x)
-            text = columns(stem_and_ending(self.marked(p.stem, entry),
-                                           self.long_ending(p)), description)
+            stem, ending = self.stressed(p, entry, self.marked(p.stem, entry),
+                                         self.long_ending(p))
+            text = columns(stem_and_ending(stem, ending), description)
         extra = []
         if self.s.explain_codes or p.infl.age != Age.X:
             extra.append(FORM_AGE.get(p.infl.age))
@@ -283,6 +290,38 @@ class Renderer:
             if m != '-' and fold(s) == fold(stem):
                 return marked_like(stem, m)
         return stem
+
+    def long_stem(self, stem: str, entry: Entry | None) -> tuple[str,
+                                                                  bool]:
+        """STEM with its long vowels marked (whatever show_long_vowels
+        says), and whether they are known: its entry has marks for it,
+        or was matched with a lemma of Collatinus and has none."""
+        if entry is None or entry.dictionary != 'general':
+            return stem, False
+        marked = self.long_stems.get(entry.uid)
+        if not marked:
+            return stem, entry.uid in self.counted
+        for m, s in zip(marked, entry.stems):
+            if fold(s) == fold(stem):
+                return (stem, False) if m == '-' else \
+                    (marked_like(stem, m), True)
+        return stem, False
+
+    def stressed(self, p: Parse, entry: Entry | None, stem: str,
+                 ending: str) -> tuple[str, str]:
+        """STEM and ENDING (as shown) with the stressed vowel marked, if
+        show_stress is on and it is known (see stress.py)."""
+        if not self.s.show_stress:
+            return stem, ending
+        long_stem, known = self.long_stem(p.stem, entry)
+        long_ending = marked_like(p.infl.ending, p.infl.long) \
+            if p.infl.long else p.infl.ending
+        at = stress.stressed_vowel(
+            long_stem, long_ending, known,
+            fold(p.infl.ending) in stress.UNSURE_ENDINGS)
+        if at is None:
+            return stem, ending
+        return stress.mark(stem, ending, at)
 
     def long_ending(self, p: Parse) -> str:
         """P's ending with its long vowels marked, if show_long_vowels is
@@ -324,6 +363,9 @@ class Renderer:
 def columns(left: str, right: str, width: int = 14) -> str:
     if not right:
         return left
-    if len(left) < width:
-        return left.ljust(width) + ' ' + right
+    #  (el ancho que se ve: sin los acentos que se combinan, como el de
+    #  show_stress)
+    shown = sum(1 for c in left if not unicodedata.combining(c))
+    if shown < width:
+        return left + ' ' * (width - shown) + ' ' + right
     return left + '  ' + right

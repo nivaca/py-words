@@ -2994,4 +2994,12 @@ Artium et Humanitatum Universitatis de los Andes, Bogotá, Columbia.</tr>
     <en>The entries of a word come from the most usual to the least, by how often they occur in the Latin texts of the LASLA; in a line, the reading that fits the sentence comes first (cum before an ablative: the preposition).  A line that starts with ~V gives instead the vocabulary of its words: their lemmas, the most frequent first, with their meanings and forms.</en>
     <tr>Articuli vocis ab usitatissimo ad minime usitatum procedunt, secundum quotiens in textibus Latinis LASLA occurrunt; in linea, lectio que cum sententia congruit primo loco venit (cum ante ablativum: prepositio).  Linea que a ~V incipit dat vero vocabularium verborum suorum: lemmata eorum, frequentissima primo loco, cum significationibus et formis.</tr>
   </text>
+  <text>
+    <en>Show stress</en>
+    <tr>Ostende accentum</tr>
+  </text>
+  <text>
+    <en>Mark the stressed vowel of the forms with an acute accent (dómin-us, amī́c-us, am-ā́bat), by the rule of the penult, where its length is known.</en>
+    <tr>Nota accentu acuto vocalem accentuatam formarum (dómin-us, amī́c-us, am-ā́bat), per regulam penultime, ubi quantitas eius nota est.</tr>
+  </text>
 </interface>

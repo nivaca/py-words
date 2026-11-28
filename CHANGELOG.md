@@ -28,6 +28,11 @@ without dates, from the list "Version" of the README.
   the button "Vocabulary"; on the command line, `-V` (`--vocabulary`); in
   any box of the search, a line that starts with `~V`. New module
   `vocabulary.py`.
+- **The stress**: with the new parameter `show_stress` (off as usual), the
+  forms show their stressed vowel with an acute accent (*dómin-us*,
+  *am-ā́bat*), by the rule of the penult, as in Collatinus, where the
+  length of the penult is known; otherwise nothing is marked. New module
+  `stress.py`.
 
 ## 3.34 — 2026-11-28
 

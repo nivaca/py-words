@@ -29,6 +29,11 @@ final, sin fechas, a partir de la lista "Versiones" del README.
   Android), el botón "Vocabulario"; en la línea de órdenes, `-V`
   (`--vocabulary`); en cualquier cuadro de búsqueda, una línea que empiece
   por `~V`. Nuevo módulo `vocabulary.py`.
+- **El acento**: con el nuevo parámetro `show_stress` (desactivado por
+  omisión), las formas muestran su vocal acentuada con un acento agudo
+  (*dómin-us*, *am-ā́bat*), por la regla de la penúltima, como en
+  Collatinus, donde se conoce la cantidad de la penúltima; si no, no se
+  marca nada. Nuevo módulo `stress.py`.
 
 ## 3.34 — 2026-11-28
 

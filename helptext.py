@@ -21,6 +21,10 @@ HELP = {
         N_('Mark the long vowels of the stems and endings in the forms '
            '(amīc-ōrum), where they are known.  Vowels long before two '
            'consonants are not marked, but for those before ns and nf.'),
+    'show_stress':
+        N_('Mark the stressed vowel of the forms with an acute accent '
+           '(dómin-us, amī́c-us, am-ā́bat), by the rule of the penult, where '
+           'its length is known.'),
     'show_codes':
         N_('Show the codes of each entry: age, area, geography, frequency '
            'and source, as in [XXXBO].'),
