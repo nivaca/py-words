@@ -132,7 +132,7 @@ Necesita Python 3.13 o posterior, e internet la primera vez, para bajar
 el Python que va dentro del instalador.  En Windows necesita además
 [Inno Setup](https://jrsoftware.org/isinfo.php); en macOS, `pkgbuild` y
 `productbuild`, que vienen con el sistema.  Hace el instalador para la
-arquitectura de ese computador y lo deja en `dist/`; el final de "Qué
+arquitectura de ese computador y lo deja en `build/installers/`; el final de "Qué
 hay en cada sitio" da las demás opciones.  Un instalador hecho así no lo firma
 nadie.  Si prefiere no hacerlo, ejecute el programa desde su carpeta con
 Python, como se explicó arriba.
@@ -462,8 +462,9 @@ Los instaladores (véase "Instaladores") se hacen con
           [--stage-only]
 
 Para este sistema, a menos que `--system` y `--arch` digan otra cosa,
-eso escribe `dist/py-words-v.3.35-linux-x86_64.run` o su equivalente de
-Windows o de macOS (`-o` da otra carpeta; en `dist/` se borran los
+eso escribe `build/installers/py-words-v.3.35-linux-x86_64.run` o su
+equivalente de Windows o de macOS (`-o` da otra carpeta; en
+`build/installers/` se borran los
 instaladores de versiones anteriores para el mismo sistema).  Cada uno
 lleva los archivos del zip (menos `words_install.py`), un Python propio y
 `packaging/installer/launcher.py`, que es la orden `py-words`.  El Python

@@ -127,7 +127,7 @@ Requirit Python 3.13 vel posterius, et interrete prima vice, ut Python
 trahat quod in institutorem intrat.  In Windows requirit etiam
 [Inno Setup](https://jrsoftware.org/isinfo.php); in macOS, `pkgbuild` et
 `productbuild`, que cum systemate veniunt.  Facit institutorem pro
-architectura huius computatri et ponit eum in `dist/`; finis capituli
+architectura huius computatri et ponit eum in `build/installers/`; finis capituli
 "Quid ubi sit" ceteras optiones ostendit.  Institutor sic factus a nemine signatur.
 Si eum facere non vis, curre programma ex capsula sua cum Python, ut
 supra dictum est.
@@ -450,8 +450,9 @@ Institutores (vide "De institutoribus") fiunt per
           [--stage-only]
 
 Pro hoc systemate, nisi `--system` et `--arch` aliud dicant, scribit
-`dist/py-words-v.3.35-linux-x86_64.run` vel parem eius pro Windows vel
-macOS (`-o` dat aliam capsulam; in `dist/` delentur institutores
+`build/installers/py-words-v.3.35-linux-x86_64.run` vel parem eius pro
+Windows vel macOS (`-o` dat aliam capsulam; in `build/installers/`
+delentur institutores
 versionum priorum pro eodem systemate).  Quilibet continet fasciculos zip
 (sed non `words_install.py`), proprium Python et
 `packaging/installer/launcher.py`, quod est mandatum `py-words`.  Python

@@ -129,7 +129,8 @@ It needs Python 3.13 or later, and the internet the first time, to
 download the Python that goes into the installer.  On Windows it needs
 also [Inno Setup](https://jrsoftware.org/isinfo.php); on macOS,
 `pkgbuild` and `productbuild`, which come with the system.  It makes the
-installer for this computer's architecture and writes it in `dist/`;
+installer for this computer's architecture and writes it in
+`build/installers/`;
 the end of "What is where" gives the other options.  An installer
 made in this way is not signed by anybody.  If you prefer not to make
 one, run the program from its folder with Python, as described above.
@@ -449,8 +450,9 @@ The installers (see "Installers") are made with
           [--stage-only]
 
 It writes, for this system unless `--system` and `--arch` say otherwise,
-`dist/py-words-v.3.35-linux-x86_64.run` or its Windows or macOS
-counterpart (`-o` gives another folder; in `dist/`, the installers of
+`build/installers/py-words-v.3.35-linux-x86_64.run` or its Windows or
+macOS counterpart (`-o` gives another folder; in `build/installers/`,
+the installers of
 older versions for the same system are removed).  Each one has the files
 of the zip (but not `words_install.py`), a Python of its own and
 `packaging/installer/launcher.py`, which is the `py-words` command.  The

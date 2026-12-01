@@ -32,7 +32,7 @@ jobs:
         run: python3 tools/bundle-installer.py --system linux --arch x86_64
       - name: Install it, try it and remove it
         run: |
-          run=$(ls dist/*-linux-x86_64.run)
+          run=$(ls build/installers/*-linux-x86_64.run)
           sh "$run" --check
           sh "$run" --yes
           root="$HOME/.local/share/py-words"
@@ -49,7 +49,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: installer-linux
-          path: dist/*.run
+          path: build/installers/*.run
 
   windows:
     runs-on: windows-latest
@@ -71,7 +71,7 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $setup = (Get-ChildItem dist\*-windows-x64-setup.exe).FullName
+          $setup = (Get-ChildItem build\installers\*-windows-x64-setup.exe).FullName
           Start-Process -Wait -FilePath $setup -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/CURRENTUSER', '/TASKS=terminal,path', '/LOG=install.log'
           $app = "$env:LOCALAPPDATA\Programs\py-words"
           & "$app\python\python.exe" packaging\installer\check.py $app
@@ -96,7 +96,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: installer-windows
-          path: dist/*.exe
+          path: build/installers/*.exe
 
   macos:
     strategy:
@@ -118,7 +118,7 @@ jobs:
       - name: Install it, try it and remove it
         run: |
           set -e
-          sudo installer -pkg dist/*-macos-${{ matrix.arch }}.pkg -target /
+          sudo installer -pkg build/installers/*-macos-${{ matrix.arch }}.pkg -target /
           res=/Applications/py-words.app/Contents/Resources
           "$res/python/bin/python3" packaging/installer/check.py "$res"
           /usr/local/bin/py-words cli --language en amicus | grep -i friend
@@ -130,4 +130,4 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: installer-macos-${{ matrix.arch }}
-          path: dist/*.pkg
+          path: build/installers/*.pkg

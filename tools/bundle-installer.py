@@ -13,16 +13,16 @@ python-build-standalone (https://github.com/astral-sh/python-build-standalone),
 recortado, y packaging/installer/launcher.py, que da la orden py-words con
 las mismas órdenes que el AppImage (gui, cli, tui, web ...):
 
-* Linux: dist/py-words-v.VERSION-linux-ARQ.run, un script de sh seguido
+* Linux: build/installers/py-words-v.VERSION-linux-ARQ.run, un script de sh seguido
   de un tar.gz (packaging/installer/install.sh).  Instala para el usuario
   o, como root, para todos; la orden, las entradas del menú, los íconos y
   un desinstalador.  Se hace en cualquier sistema.
-* Windows: dist/py-words-v.VERSION-windows-x64-setup.exe, hecho con Inno
-  Setup (packaging/installer/py-words.iss): para el usuario o para todos,
+* Windows: build/installers/py-words-v.VERSION-windows-x64-setup.exe,
+  hecho con Inno Setup (packaging/installer/py-words.iss): para el usuario o para todos,
   menú Inicio, escritorio, PATH, desinstalador en "Aplicaciones".  Necesita
   ISCC, es decir, Windows (o --stage-only).
-* macOS: dist/py-words-v.VERSION-macos-ARQ.pkg (arm64 o x86_64), hecho
-  con pkgbuild y productbuild: py-words.app en /Applications, las tres
+* macOS: build/installers/py-words-v.VERSION-macos-ARQ.pkg (arm64 o
+  x86_64), hecho con pkgbuild y productbuild: py-words.app en /Applications, las tres
   aplicaciones de Terminal y la orden en /usr/local/bin, cada parte
   opcional (packaging/installer/macos/).  Necesita macOS (o --stage-only).
 
@@ -32,8 +32,9 @@ se guardan en ~/.cache/py-words-build.  --python da otro tarball de
 python-build-standalone (sin comprobarlo), y --no-extras deja fuera los
 paquetes extra.  --stage-only arma la carpeta del instalador en la
 carpeta de salida sin hacer el instalador (sirve para revisarla, y para
-las pruebas).  En dist/ se borran los instaladores de versiones
-anteriores del mismo sistema y arquitectura.
+las pruebas).  En build/installers/ se borran los instaladores de
+versiones anteriores del mismo sistema y arquitectura.  No van a dist/,
+que guarda solo el RPM, el zip y el código fuente de cada versión.
 """
 
 import os
@@ -66,7 +67,9 @@ from xml.sax.saxutils import escape, quoteattr
 
 from version import COMMIT_FILE, VERSION
 
-DIST = os.path.join(ROOT, 'dist')
+#  Donde quedan los instaladores (no en dist/, que guarda solo el RPM, el
+#  zip y el código fuente)
+OUTPUT = os.path.join(ROOT, 'build', 'installers')
 INSTALLER = os.path.join(ROOT, 'packaging', 'installer')
 APP_ID = 'py-words'
 BUNDLE_ID = 'io.github.nivaca.py-words'
@@ -710,8 +713,8 @@ def main(argv=None):
                              'x64 (Windows), arm64 or x86_64 (macOS); '
                              "default: this computer's")
     parser.add_argument('-o', '--output', metavar='FOLDER',
-                        help="the folder to write it in (default: dist, in "
-                             "the program's folder)")
+                        help='the folder to write it in (default: '
+                             "build/installers, in the program's folder)")
     parser.add_argument('--python', metavar='TARBALL',
                         help='an install_only tarball of '
                              'python-build-standalone to use (default: '
@@ -727,8 +730,8 @@ def main(argv=None):
     arch = args.arch or default_arch(args.system)
     output = args.output
     if output is None:
-        output = DIST
-        os.makedirs(DIST, exist_ok=True)
+        output = OUTPUT
+        os.makedirs(OUTPUT, exist_ok=True)
     elif not os.path.isdir(output):
         sys.exit(f'bundle-installer.py: there is no folder {output}')
     try:
@@ -740,9 +743,10 @@ def main(argv=None):
     if args.stage_only:
         print(f'Laid out {path}.')
         return
-    #  En dist/, solo el más reciente de cada sistema y arquitectura
+    #  En build/installers/, solo el más reciente de cada sistema y
+    #  arquitectura
     if args.output is None:
-        for old in older(DIST, args.system, arch):
+        for old in older(OUTPUT, args.system, arch):
             os.remove(old)
             print(f'Removed {old}.')
     print(f'Wrote {path} ({os.path.getsize(path) / 1e6:.1f} MB).')
