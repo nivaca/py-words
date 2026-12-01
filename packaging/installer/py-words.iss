@@ -49,8 +49,7 @@ AppCopyright=Copyright (C) 2026 Nicolas Vaughan
 AppComments=A Latin dictionary. GPL-3.0-or-later.
 VersionInfoVersion={#FileVersion}
 VersionInfoDescription=py-words setup
-; El nombre y la versión del producto, que SignPath comprueba antes de firmar
-; (packaging/signpath/artifact-configuration.xml)
+; El nombre y la versión del producto, que Windows muestra en las propiedades del archivo
 VersionInfoProductName=py-words
 VersionInfoProductVersion={#FileVersion}
 VersionInfoProductTextVersion={#AppVersion}

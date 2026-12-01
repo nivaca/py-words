@@ -17,7 +17,6 @@ que se publica, antes de publicar nada.
                              [--only github|codeberg] [--remote REMOTE]
                              [--tea-login LOGIN] [--no-android]
                              [--dry-run] [--yes]
-    python3 tools/release.py --installers [--dry-run] [--yes]
 
 En orden, y cada paso solo si hace falta:
 
@@ -70,26 +69,18 @@ Los repositorios se deducen de las direcciones de subida del remoto; tea
 usa el login llamado codeberg, salvo que --tea-login nombre otro.
 
 Cuando se sube la etiqueta, GitHub corre .github/workflows/appimage.yml,
-que vuelve a hacer el AppImage.  Los instaladores de Windows y de macOS
-ya no se hacen solos con cada versión, solo cuando se piden:
---installers (sin nada más) arranca .github/workflows/installers.yml
-sobre la etiqueta si la versión aún no los tiene; ese workflow los hace
-(solo se pueden hacer en esos sistemas), los prueba y los adjunta a la
-versión de GitHub, junto con otra copia del de Linux.  Ninguno reemplaza
-el AppImage ni el instalador de Linux que ya estén en la versión: se
-quedan los firmados aquí.  Cuando ese workflow termina, --installers los
-baja de la versión de GitHub, los firma (ARCHIVO.asc, y sus sumas en
-SHA256SUMS-installers, con su firma) y adjunta las firmas a las dos
-versiones, y los instaladores a la de Codeberg, que de otro modo quedaría
-sin ellos.  Después borra build/installers/: las dos forjas los tienen,
-firmados.
+que vuelve a hacer el AppImage, pero no reemplaza el que ya esté en la
+versión: se queda el firmado aquí.  Los instaladores de Windows y de
+macOS no se publican: quien necesite uno lo hace en ese sistema con
+tools/bundle-installer.py (.github/workflows/installers.yml, que se corre
+solo a mano, los hace para comprobar que se siguen haciendo bien).
 
 Cuando la versión está hecha, aquí solo quedan, en dist/, el RPM (que
 packaging/build-rpm.sh copia allí y deja también en build/rpm/), el zip y
 el código fuente de la etiqueta (py-words-VERSIÓN-source.tar.gz, el del
 depósito para Zenodo), cada uno en lugar de los de versiones anteriores:
 al final se borran build/release/ y build/zenodo/, porque las forjas y
-Zenodo ya tienen lo demás (el AppImage, los instaladores, el .deb,
+Zenodo ya tienen lo demás (el AppImage, el instalador de Linux, el .deb,
 SHA256SUMS y todas las firmas).
 
 El depósito para Zenodo se reúne en build/zenodo/ después de la etiqueta
@@ -127,27 +118,8 @@ SOURCE = os.path.join('build', 'zenodo', f'py-words-{VERSION}-source.tar.gz')
 KEPT = ((ZIP, 'py-words-v.*.zip'), (SOURCE, 'py-words-*-source.tar.gz'))
 APPIMAGE = os.path.join(OUT, f'py-words-v.{VERSION}-x86_64.AppImage')
 #  El instalador de Linux (tools/bundle-installer.py); los de Windows y
-#  macOS los hace GitHub (installers.yml)
+#  macOS no se publican
 INSTALLER = os.path.join(OUT, f'py-words-v.{VERSION}-linux-x86_64.run')
-#  Los que hace GitHub, y adónde los baja --installers para Codeberg
-CI_INSTALLERS = [os.path.join('build', 'installers', name) for name in (
-    f'py-words-v.{VERSION}-windows-x64-setup.exe',
-    f'py-words-v.{VERSION}-macos-arm64.pkg',
-    f'py-words-v.{VERSION}-macos-x86_64.pkg')]
-#  Sus sumas, aparte de SHA256SUMS (hecho antes, sin ellos)
-CI_SUMS = os.path.join('build', 'installers', 'SHA256SUMS-installers')
-# Wait for the run of installers.yml started by hand on the tag ($1) of
-# the repository $2; then how each job ended (the download is what counts)
-WAIT_INSTALLERS = r"""
-sleep 20
-id=$(gh run list --repo "$2" --workflow installers.yml --branch "$1" \
-     --event workflow_dispatch --limit 1 --json databaseId \
-     --jq '.[0].databaseId')
-[ -n "$id" ] || { echo "no run of installers.yml for $1"; exit 1; }
-gh run watch "$id" --repo "$2" --interval 60 > /dev/null
-gh run view "$id" --repo "$2" --json jobs \
-   --jq '.jobs[] | "  \(.name): \(.conclusion)"'
-"""
 #  El .deb que hace packaging/build-deb.py (su REVISION es la 1) y su firma
 DEB = os.path.join(OUT, f'py-words_{VERSION}-1_all.deb')
 # La herramienta del repositorio APT de estos programas: el proyecto apt,
@@ -463,56 +435,6 @@ class Release:
 
     # All --------------------------------------------------------------
 
-    def installers(self):
-        """--installers: those of Windows and macOS, from the release on
-        GitHub (made by installers.yml) to the one on Codeberg, each
-        signed here, with the signatures attached to both."""
-        self.forges = ['github', 'codeberg']
-        self.files = CI_INSTALLERS
-        for tool in ('gh', 'tea', 'gpg'):
-            if not shutil.which(tool):
-                sys.exit(f'release.py: {tool} is not installed')
-        self.check_key()
-        repos = self.repos()
-        names = [os.path.basename(f) for f in CI_INSTALLERS]
-        on_github = self.read('gh', 'release', 'view', TAG, '--repo',
-                              repos['github'], '--json', 'assets', '--jq',
-                              '.assets[].name', check=False).split('\n')
-        missing = [n for n in names if n not in on_github]
-        if missing:
-            # installers.yml ya no arranca con la etiqueta: se arranca aquí,
-            # sobre ella, y se espera; si algo faltara, la descarga falla
-            self.plan(f'Start installers.yml on GitHub for {TAG} '
-                      f'(the release lacks {", ".join(missing)})',
-                      'gh', 'workflow', 'run', 'installers.yml',
-                      '--ref', TAG, '--repo', repos['github'])
-            self.plan('Wait for it to finish (half an hour or so)',
-                      'bash', '-c', WAIT_INSTALLERS, 'wait', TAG,
-                      repos['github'])
-        patterns = [a for n in names for a in ('--pattern', n)]
-        self.plan('Download the installers from GitHub', 'gh', 'release',
-                  'download', TAG, *patterns, '--dir',
-                  os.path.join('build', 'installers'), '--clobber',
-                  '--repo', repos['github'])
-        #  Se firman aquí, como los demás archivos de la versión, con sus
-        #  propias sumas; las firmas van a las dos forjas
-        self.plan('Sign the installers, and check each signature with the '
-                  'published key', sys.executable,
-                  os.path.join('tools', 'sign_release.py'), '--key',
-                  signing_key(), '--public', PUBLIC_KEY, '--sums', CI_SUMS,
-                  *CI_INSTALLERS)
-        signatures = ([f + '.asc' for f in CI_INSTALLERS]
-                      + [CI_SUMS, CI_SUMS + '.asc'])
-        self.plan('GitHub: attach their signatures to the release', 'gh',
-                  'release', 'upload', TAG, *signatures, '--clobber',
-                  '--repo', repos['github'])
-        self.files = CI_INSTALLERS + signatures
-        self.codeberg(repos['codeberg'])
-        #  Ya están en las dos forjas, firmados: aquí no se guarda copia
-        self.plan('Delete the installers from build/ (the forges have '
-                  'them)', 'rm', '-rf', os.path.join('build', 'installers'))
-        self.run_plan()
-
     def apt(self):
         """The Debian package added to the APT repository of these programs
         (github.com/nivaca/apt), by its own tool, which keeps only the newest
@@ -545,9 +467,6 @@ class Release:
 
     def __call__(self):
         args = self.args
-        if args.installers:
-            self.installers()
-            return
         self.forges = [args.only] if args.only else ['github', 'codeberg']
         self.files = [ZIP] + ([] if args.no_appimage else [APPIMAGE])
         if not args.no_installer:
@@ -650,10 +569,6 @@ def main(argv=None):
     parser.add_argument('--no-apt', action='store_true',
                         help='do not add the Debian package to the APT '
                              'repository (github.com/nivaca/apt)')
-    parser.add_argument('--installers', action='store_true',
-                        help='only copy the installers for Windows and macOS '
-                             f'from the release {TAG} on GitHub (made by '
-                             'installers.yml) to the one on Codeberg')
     parser.add_argument('--only', choices=('github', 'codeberg'),
                         help='publish on one forge only')
     parser.add_argument('--remote', default='origin',

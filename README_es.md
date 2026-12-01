@@ -524,9 +524,7 @@ las muestra.  Si el tag está en otro commit se detiene, a menos que
 Copr (`copr-cli build py-words`; `--no-copr` lo omite).  `--rpm`, que
 antes añadía el RPM, se sigue aceptando y no cambia nada.  Los
 instaladores de Windows y de macOS no forman parte de una release: el que
-necesite uno lo hace en ese sistema (véase "Instaladores").
-`--installers`, que los hacía hacer en GitHub sobre un tag y los firmaba,
-sigue en el script, pero una release ya no lo usa.  Todo, salvo
+necesite uno lo hace en ese sistema (véase "Instaladores").  Todo, salvo
 el RPM, se hace en `build/release/` (y el depósito para Zenodo en
 `build/zenodo/`), y las dos carpetas se borran cuando todo está
 publicado: aquí solo quedan, en `dist/`, el RPM (también en `build/rpm/`),
@@ -2545,12 +2543,12 @@ se hicieron con ayuda de Claude, el modelo de lenguaje de Anthropic
 Política de firma de código (Code signing policy)
 -------------------------------------------------
 
-Free code signing provided by [SignPath.io](https://about.signpath.io),
-certificate by [SignPath Foundation](https://signpath.org).  El instalador
-para Windows se firmaba con Authenticode, y solo cuando GitHub lo hacía a
-partir de este repositorio; cada firma se aprobaba a mano.  Desde
-diciembre de 2026 las releases no traen instalador para Windows, y el que
-cualquiera haga a partir del código no va firmado.  Qué se firma,
+Hasta diciembre de 2026, el instalador para Windows de algunas releases
+se firmaba con Authenticode, cuando GitHub lo hacía a partir de este
+repositorio.  Desde entonces las releases no traen instalador para
+Windows, y el que cualquiera haga a partir del código no va firmado; los
+archivos de una release llevan solo las firmas OpenPGP de "Cómo comprobar una
+descarga".  Qué se firma,
 los papeles del equipo y la política de privacidad (el programa va a
 internet solo cuando se elige Logeion como fuente de las entradas) están en
 [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md).

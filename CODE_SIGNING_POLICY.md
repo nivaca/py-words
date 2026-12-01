@@ -1,22 +1,16 @@
 Code signing policy
 ===================
 
-Free code signing provided by [SignPath.io](https://about.signpath.io),
-certificate by [SignPath Foundation](https://signpath.org).
-
 What is signed
 --------------
 
 Until December 2026, the installer for Windows
 (`py-words-v.VERSION-windows-x64-setup.exe`) of some releases was signed
-with Authenticode by SignPath Foundation's certificate. It was built from
-the source of this repository, at the tag of the release, by the workflow
-`.github/workflows/installers.yml` on GitHub's own runners, and sent to
-SignPath from that same workflow; each signing request was approved by
-hand.
+with Authenticode, when the workflow `.github/workflows/installers.yml`
+built it from the source of this repository, at the tag of the release.
 
-Since then the releases have no installers for Windows or macOS, and
-nothing is sent to SignPath. Whoever needs one of those installers makes
+Since then the releases have no installers for Windows or macOS, and no
+file of py-words is signed with Authenticode. Whoever needs one of those installers makes
 it from the source with `tools/bundle-installer.py` (see the README), and
 an installer made in that way is not signed by anybody. The software that
 an installer carries (Python and its standard library, with Tcl/Tk and the
@@ -37,8 +31,7 @@ py-words has one maintainer, who holds every role:
 - Approvers: [Nicolas Vaughan](https://github.com/nivaca)
 
 Changes proposed by anyone else (pull requests) are reviewed by him
-before they are merged. Multi-factor authentication is used for GitHub and
-for SignPath.
+before they are merged. Multi-factor authentication is used for GitHub.
 
 Privacy policy
 --------------

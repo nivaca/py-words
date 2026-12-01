@@ -5,35 +5,20 @@
 #   macOS     py-words-v.VERSION-macos-arm64.pkg, -macos-x86_64.pkg
 #   Linux     py-words-v.VERSION-linux-x86_64.run
 #
-# They are not made with each tag any more, only for the versions that
-# need them. Run on a tag (tools/release.py --installers starts it there),
-# they are added to the release of the tag, once tools/release.py has
-# published it (it is waited for, never made here), except the one for
-# Linux if the release already has it (signed by tools/release.py); run
-# by hand on a branch ("Run workflow"), they are only kept as artifacts
-# of the run.
-#
-# The installer for Windows of each run on a tag is also signed with
-# Authenticode by SignPath (CODE_SIGNING_POLICY.md), once the repository has the variables
-# SIGNPATH_ORGANIZATION_ID, SIGNPATH_PROJECT_SLUG and
-# SIGNPATH_SIGNING_POLICY_SLUG and the secret SIGNPATH_API_TOKEN; each
-# request waits until it is approved on SignPath (up to four hours). Without
-# them, those steps are skipped and the installer is not signed. To set it
-# up once accepted: in SignPath, add the trusted build system "GitHub.com"
-# and link it to the project, install the SignPath GitHub App on the
-# repository, and paste packaging/signpath/artifact-configuration.xml as
-# the project's artifact configuration; then add those variables and that
-# secret here (Settings > Secrets and variables > Actions).
+# It runs only by hand ("Run workflow"), on a branch, to check that they
+# are still made well; they are kept only as artifacts of the run. None is
+# published from here: the one for Linux is made and signed by
+# tools/release.py, and those for Windows and macOS are not published
+# (whoever needs one makes it on that system, as the README says).
 
 name: Installers
 
 on:
-  # (only by hand, no longer with each tag: tools/release.py --installers starts it on the tag)
+  # (solo a mano)
   workflow_dispatch:
 
 permissions:
-  contents: write             # (to add them to the release)
-  actions: read               # (SignPath fetches the installer from the artifacts of the run)
+  contents: read
 
 jobs:
   linux:
@@ -82,53 +67,6 @@ jobs:
           if (-not $found) { choco install innosetup -y --no-progress }
       - name: Build the installer
         run: python tools/bundle-installer.py --system windows
-      # Firmado por SignPath, si el repositorio tiene su proyecto, y solo en una etiqueta; con otro nombre, para que
-      # el artefacto sin firmar no choque con el firmado (installer-windows, que tiene el mismo archivo).
-      - name: The installer to sign
-        id: unsigned
-        if: vars.SIGNPATH_PROJECT_SLUG != '' && startsWith(github.ref, 'refs/tags/')
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $setup = Get-Item dist\*-windows-x64-setup.exe
-          $version = $setup.Name -replace '^py-words-v\.(.+)-windows-x64-setup\.exe$', '$1'
-          New-Item -ItemType Directory signing | Out-Null
-          Copy-Item $setup.FullName "signing\$($setup.BaseName)-unsigned.exe"
-          "version=$version" >> $env:GITHUB_OUTPUT
-          "name=$($setup.Name)" >> $env:GITHUB_OUTPUT
-      - name: Upload it for SignPath
-        id: upload-unsigned
-        if: vars.SIGNPATH_PROJECT_SLUG != '' && startsWith(github.ref, 'refs/tags/')
-        uses: actions/upload-artifact@v7
-        with:
-          path: signing/*-unsigned.exe
-          archive: false
-      - name: Sign it with SignPath (approved by hand)
-        if: vars.SIGNPATH_PROJECT_SLUG != '' && startsWith(github.ref, 'refs/tags/')
-        uses: signpath/github-action-submit-signing-request@v3
-        with:
-          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
-          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
-          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
-          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
-          github-artifact-id: ${{ steps.upload-unsigned.outputs.artifact-id }}
-          wait-for-completion: true
-          wait-for-completion-timeout-in-seconds: 14400
-          output-artifact-directory: signed
-          skip-decompress: true
-          parameters: |
-            version: ${{ toJSON(steps.unsigned.outputs.version) }}
-      - name: Check the signature, and put the signed installer in its place
-        if: vars.SIGNPATH_PROJECT_SLUG != '' && startsWith(github.ref, 'refs/tags/')
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $signed = @(Get-ChildItem signed\*.exe)
-          if ($signed.Count -ne 1) { throw "signed\ has $($signed.Count) files" }
-          $signature = Get-AuthenticodeSignature $signed[0].FullName
-          if ($signature.Status -ne 'Valid') { throw "the signature is $($signature.Status): $($signature.StatusMessage)" }
-          Write-Output "Signed by $($signature.SignerCertificate.Subject)"
-          Move-Item -Force $signed[0].FullName "dist\${{ steps.unsigned.outputs.name }}"
       - name: Install it, try it and remove it
         shell: pwsh
         run: |
@@ -193,46 +131,3 @@ jobs:
         with:
           name: installer-macos-${{ matrix.arch }}
           path: dist/*.pkg
-
-  release:
-    if: startsWith(github.ref, 'refs/tags/')
-    needs: [linux, windows, macos]
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/download-artifact@v8
-        with:
-          pattern: installer-*
-          path: installers
-          merge-multiple: true
-      - name: Add them to the release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          # tools/release.py hace la versión (con los archivos firmados) después de subir la etiqueta:
-          # aquí se la espera, publicada, y nunca se hace, o las dos se harían a la vez (3.30)
-          draft=""
-          for i in $(seq 1 120); do
-            draft="$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null || true)"
-            [ "$draft" = false ] && break
-            sleep 30
-          done
-          if [ "$draft" != false ]; then
-            echo "There is no release of $TAG after an hour: make it with tools/release.py, then run this again."
-            exit 1
-          fi
-          # The installer for Linux already there is kept: tools/release.py
-          # made and signed it (FILE.asc, SHA256SUMS), and this build would
-          # not match. Those of Windows and macOS are signed afterwards, by
-          # tools/release.py --installers.
-          have="$(gh release view "$TAG" --json assets --jq '.assets[].name')"
-          for f in installers/*; do
-            case "$f" in
-              *.run) if grep -qxF "$(basename "$f")" <<< "$have"; then
-                       echo "kept the signed $(basename "$f") already in the release"
-                       continue
-                     fi ;;
-            esac
-            gh release upload "$TAG" "$f" --clobber
-          done

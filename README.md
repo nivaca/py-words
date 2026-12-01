@@ -511,9 +511,7 @@ remakes a release.  It also sends the RPM to Copr (`copr-cli build
 py-words`; `--no-copr` skips this).  `--rpm`, which used to add the RPM,
 is still accepted and changes nothing.  The installers for Windows and
 macOS are not part of a release: whoever needs one makes it on that
-system (see "Installers").  `--installers`, which used to have them made
-on GitHub for a tag and signed them, is still in the script, but a
-release no longer runs it.  Everything but the RPM is made in `build/release/`
+system (see "Installers").  Everything but the RPM is made in `build/release/`
 (and the deposit for Zenodo in `build/zenodo/`), and both are deleted
 once all is published: only the RPM (also in `build/rpm/`), the zip and
 the source of the tag (`.tar.gz`) are kept here, in `dist/`, the newest of
@@ -2456,12 +2454,11 @@ Spanish meanings").
 Code signing policy
 -------------------
 
-Free code signing provided by [SignPath.io](https://about.signpath.io),
-certificate by [SignPath Foundation](https://signpath.org).  The installer
-for Windows was signed with Authenticode, and only when GitHub built it from
-this repository; every signing was approved by hand.  Since December 2026
+Until December 2026 the installer for Windows of some releases was signed
+with Authenticode, when GitHub built it from this repository.  Since then
 the releases have no installer for Windows, and one made by anybody from
-the source is not signed.  What is signed, the
+the source is not signed; the files of a release have only the OpenPGP
+signatures of "Checking a download".  What is signed, the
 team roles and the privacy policy (the program goes to the internet only
 when Logeion is chosen as the source of the entries) are in
 [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md).

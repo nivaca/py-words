@@ -513,9 +513,7 @@ quod editionem denuo facit.  Mittit etiam RPM ad Copr (`copr-cli build
 py-words`; `--no-copr` hoc omittit).  `--rpm`, quod olim RPM addebat,
 adhuc accipitur et nihil mutat.  Institutores pro Windows et macOS non
 sunt pars editionis: qui uno eget, eum in illo systemate facit (vide "De
-institutoribus").  `--installers`, quod olim eos in GitHub ex signo fieri
-iubebat et signabat, adhuc in scripto est, sed editio eo non iam utitur.
-Omnia praeter RPM in `build/release/` fiunt (et depositum pro
+institutoribus").  Omnia praeter RPM in `build/release/` fiunt (et depositum pro
 Zenodo in `build/zenodo/`), et ambae capsulae delentur cum omnia edita
 sunt: hic in `dist/` manent solum RPM (etiam in `build/rpm/`), zip et
 fons signi (`.tar.gz`), novissimum cuiusque.
@@ -2471,12 +2469,11 @@ Hispanicis").
 De codice signando (Code signing policy)
 ----------------------------------------
 
-Free code signing provided by [SignPath.io](https://about.signpath.io),
-certificate by [SignPath Foundation](https://signpath.org).  Instrumentum
-quo programma in Windows instituitur signo Authenticode signabatur, et
-tantum cum GitHub id ex hoc repositorio faciebat; quaeque signatio manu
-probabatur.  A Decembri 2026 editiones institutorem pro Windows non
-habent, et ille quem quilibet ex fonte facit non signatur.  Quid
+Usque ad Decembrem 2026, instrumentum quo programma in Windows
+instituitur quarundam editionum signo Authenticode signabatur, cum GitHub
+id ex hoc repositorio faciebat.  Ex tunc editiones institutorem pro
+Windows non habent, et ille quem quilibet ex fonte facit non signatur;
+fasciculi editionis solas subscriptiones OpenPGP habent (vide "Quomodo fasciculus acceptus probetur").  Quid
 signetur, quae munera sint, quomodo res privatae serventur (programma in
 interrete non it nisi cum Logeion fons vocabulorum eligitur), in
 [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md) scriptum est.

@@ -539,7 +539,9 @@ with the tag: I run it by hand, on a branch, only to see that the
 installers are still made well, and what it makes stays with the run.
 Whoever needs an installer for Windows or macOS makes it on that system,
 from the source, with `tools/bundle-installer.py`, as the README
-explains; nobody signs it.  The installer for Linux is made here with the
+explains; nobody signs it.  So `--installers` went out of
+`tools/release.py`, and the signing of the installer for Windows by
+SignPath out of the workflow.  The installer for Linux is made here with the
 other files, so it still comes with every release, signed.
 
 14. Collatinus again: the most usual readings first
