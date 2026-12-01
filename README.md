@@ -492,7 +492,10 @@ A release on GitHub and Codeberg, with its files, is made with
           [--no-rpm | --no-copr] [--only github|codeberg]
           [--no-android] [--dry-run] [--yes]
 
-It needs `gh` (GitHub) and `tea` (Codeberg), and a clean `main`.  It makes
+It needs `gh` (GitHub) and a clean `main`; Codeberg is reached through
+its API (`tools/codeberg.py`), with the token in `CODEBERG_TOKEN` or that
+of the login `codeberg` in tea's configuration (the program tea is not
+used).  It makes
 the zip, the AppImage, the installer for Linux (`--no-installer` leaves
 it out), the signed .deb (with `packaging/build-deb.py --sign`;
 `--no-deb` leaves it out) and the signed RPM (with
@@ -507,8 +510,10 @@ each forge (or keeps the existing one), attaching the files, their
 signatures and the public key, and replacing those of the same name.  It shows the
 commands and asks before running them; `--dry-run` only shows them.  If
 the tag is on another commit it stops, unless `--redo` moves it, which
-remakes a release.  It also sends the RPM to Copr (`copr-cli build
-py-words`; `--no-copr` skips this).  `--rpm`, which used to add the RPM,
+remakes a release.  Before the tag, it sends the RPM to Copr and waits for the
+build (`copr-cli build py-words`; `--no-copr` skips this): if the build
+fails, nothing is published.  The releases are made first on GitHub,
+then on Codeberg.  `--rpm`, which used to add the RPM,
 is still accepted and changes nothing.  The installers for Windows and
 macOS are not part of a release: whoever needs one makes it on that
 system (see "Installers").  Everything but the RPM is made in `build/release/`

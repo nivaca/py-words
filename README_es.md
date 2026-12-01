@@ -505,8 +505,10 @@ Una release en GitHub y en Codeberg, con sus archivos, se hace con
           [--no-rpm | --no-copr] [--only github|codeberg]
           [--no-android] [--dry-run] [--yes]
 
-Necesita `gh` (GitHub) y `tea` (Codeberg), y `main` sin cambios por
-confirmar.  Hace el zip, la AppImage, el instalador de Linux
+Necesita `gh` (GitHub) y `main` sin cambios por confirmar; a Codeberg
+llega por su API (`tools/codeberg.py`), con el token de `CODEBERG_TOKEN`
+o el del login `codeberg` de la configuración de tea (el programa tea no
+se usa).  Hace el zip, la AppImage, el instalador de Linux
 (`--no-installer` lo omite), el .deb firmado (con
 `packaging/build-deb.py --sign`; `--no-deb` lo omite) y el RPM firmado
 (con `packaging/build-rpm.sh --sign`; `--no-rpm` lo omite).  Después
@@ -520,8 +522,10 @@ forja (o conserva la que haya), a la que adjunta los archivos, sus firmas
 y la clave pública, que reemplazan a los del mismo nombre.
 Muestra las órdenes y pregunta antes de ejecutarlas; `--dry-run` solo
 las muestra.  Si el tag está en otro commit se detiene, a menos que
-`--redo` lo mueva, lo que rehace una release.  También envía el RPM a
-Copr (`copr-cli build py-words`; `--no-copr` lo omite).  `--rpm`, que
+`--redo` lo mueva, lo que rehace una release.  Antes del tag envía el RPM
+a Copr y espera la construcción (`copr-cli build py-words`; `--no-copr`
+lo omite): si falla, no se publica nada.  Las releases se hacen primero
+en GitHub y después en Codeberg.  `--rpm`, que
 antes añadía el RPM, se sigue aceptando y no cambia nada.  Los
 instaladores de Windows y de macOS no forman parte de una release: el que
 necesite uno lo hace en ese sistema (véase "Instaladores").  Todo, salvo

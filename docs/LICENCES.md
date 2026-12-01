@@ -110,7 +110,6 @@ is in what is distributed.
 | [Pillow](https://python-pillow.org) | putting the Windows icon (`.ico`) together | MIT-CMU License (`MIT-CMU`) |
 | [Git](https://git-scm.com) | the history of the code | GNU GPL, version 2 (`GPL-2.0-only`) |
 | [GitHub CLI](https://github.com/cli/cli) (`gh`) | publishing the releases on GitHub | MIT License (`MIT`) |
-| [tea](https://gitea.com/gitea/tea) | publishing the releases on Codeberg | MIT License (`MIT`) |
 | [actions/checkout](https://github.com/actions/checkout) and [actions/setup-python](https://github.com/actions/setup-python) | the tests on GitHub at each push | MIT License (`MIT`) |
 | [DejaVu fonts](https://dejavu-fonts.github.io) | the fonts of the tests of the windows on GitHub | Bitstream Vera licence, and public domain for the DejaVu changes |
 

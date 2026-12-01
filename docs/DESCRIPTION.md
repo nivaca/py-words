@@ -544,6 +544,15 @@ explains; nobody signs it.  So `--installers` went out of
 SignPath out of the workflow.  The installer for Linux is made here with the
 other files, so it still comes with every release, signed.
 
+Two more changes to `tools/release.py` came the same day.  It used tea to
+make the release on Codeberg, but tea hung on the TLS handshake, gave its
+JSON with broken keys and could not replace a file; the script now talks to
+Codeberg's API itself, through `tools/codeberg.py` (taken from py-abbr),
+with the same token.  And the RPM went to Copr only at the end, after the
+releases were made; now it goes before the tag, and the script waits for
+the build, which runs the tests again on each Fedora.  If it fails, nothing
+reaches GitHub or Codeberg.
+
 14. Collatinus again: the most usual readings first
 --------------------------------------------------
 

@@ -112,7 +112,6 @@ lo que se distribuye.
 | [Pillow](https://python-pillow.org) | armar el icono de Windows (`.ico`) | licencia MIT-CMU (`MIT-CMU`) |
 | [Git](https://git-scm.com) | la historia del código | GNU GPL, versión 2 (`GPL-2.0-only`) |
 | [GitHub CLI](https://github.com/cli/cli) (`gh`) | publicar las versiones en GitHub | licencia MIT (`MIT`) |
-| [tea](https://gitea.com/gitea/tea) | publicar las versiones en Codeberg | licencia MIT (`MIT`) |
 | [actions/checkout](https://github.com/actions/checkout) y [actions/setup-python](https://github.com/actions/setup-python) | las pruebas en GitHub con cada envío | licencia MIT (`MIT`) |
 | [fuentes DejaVu](https://dejavu-fonts.github.io) | las fuentes de las pruebas de las ventanas en GitHub | licencia de Bitstream Vera, y dominio público para los cambios de DejaVu |
 

@@ -493,7 +493,10 @@ Editio in GitHub et Codeberg, cum fasciculis suis, fit per
           [--no-rpm | --no-copr] [--only github|codeberg]
           [--no-android] [--dry-run] [--yes]
 
-Requirit `gh` (GitHub) et `tea` (Codeberg), et `main` mundum.  Facit zip,
+Requirit `gh` (GitHub) et `main` mundum; ad Codeberg per eius API
+adit (`tools/codeberg.py`), signo accessus ex `CODEBERG_TOKEN` vel ex
+nomine `codeberg` in configuratione programmatis tea (ipsum tea non
+adhibetur).  Facit zip,
 AppImage, institutorem pro Linux (`--no-installer` ipsum omittit),
 fasciculum .deb signatum (per `packaging/build-deb.py --sign`;
 `--no-deb` ipsum omittit) et RPM signatum (per `packaging/build-rpm.sh
@@ -509,8 +512,10 @@ subscriptiones et clavem publicam affigens et substituens eos eiusdem
 nominis.  Ostendit
 mandata et interrogat antequam ea currat; `--dry-run` solum ea ostendit.
 Si signum est in alia commissione, cessat, nisi `--redo` ipsum moveat,
-quod editionem denuo facit.  Mittit etiam RPM ad Copr (`copr-cli build
-py-words`; `--no-copr` hoc omittit).  `--rpm`, quod olim RPM addebat,
+quod editionem denuo facit.  Ante signum RPM ad Copr mittit et
+exspectat dum construatur (`copr-cli build py-words`; `--no-copr` hoc
+omittit): si construere non potest, nihil editur.  Editiones fiunt primum
+in GitHub, deinde in Codeberg.  `--rpm`, quod olim RPM addebat,
 adhuc accipitur et nihil mutat.  Institutores pro Windows et macOS non
 sunt pars editionis: qui uno eget, eum in illo systemate facit (vide "De
 institutoribus").  Omnia praeter RPM in `build/release/` fiunt (et depositum pro
