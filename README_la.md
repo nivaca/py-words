@@ -494,10 +494,12 @@ Si signum est in alia commissione, cessat, nisi `--redo` ipsum moveat,
 quod editionem denuo facit.  Mittit etiam RPM ad Copr (`copr-cli build
 py-words`; `--no-copr` hoc omittit).  `--rpm`, quod olim RPM addebat,
 adhuc accipitur et nihil mutat.  Institutores pro Windows et macOS hic
-fieri non possunt: cum signum impellitur, `installers.yml` eos facit et
-addit editioni in GitHub (servat institutorem pro Linux signatum qui iam
-ibi est, et `appimage.yml` servat AppImage signatam).  Cum finem fecit,
-`python3 tools/release.py --installers` eos inde trahit, signat (cum
+fieri non possunt, nec iam cum singulis editionibus fiunt, sed tantum cum
+petuntur: `python3 tools/release.py --installers` `installers.yml` in
+signo incipit (signum impulsum id non iam facit), qui eos facit et addit
+editioni in GitHub (servat institutorem pro Linux signatum qui iam ibi
+est, et `appimage.yml` servat AppImage signatam).  Cum finem fecit,
+idem iussum eos inde trahit, signat (cum
 summis eorum in `SHA256SUMS-installers`), affigit subscriptiones ambabus
 editionibus et institutores editioni in Codeberg, et `build/installers/`
 delet.  Omnia praeter RPM in `build/release/` fiunt (et depositum pro

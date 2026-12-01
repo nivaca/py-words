@@ -504,11 +504,12 @@ las muestra.  Si el tag está en otro commit se detiene, a menos que
 `--redo` lo mueva, lo que rehace una release.  También envía el RPM a
 Copr (`copr-cli build py-words`; `--no-copr` lo omite).  `--rpm`, que
 antes añadía el RPM, se sigue aceptando y no cambia nada.  Los
-instaladores de Windows y de macOS no se pueden hacer aquí: cuando se
-sube el tag, `installers.yml` los hace y los añade a la release de GitHub
-(conserva el instalador de Linux firmado que ya está allí, y
-`appimage.yml` conserva la AppImage firmada).  Cuando termina, `python3
-tools/release.py --installers` los baja de allí, los firma (con sus sumas
+instaladores de Windows y de macOS no se pueden hacer aquí, y ya no se
+hacen con cada versión, solo cuando se piden: `python3 tools/release.py
+--installers` arranca `installers.yml` sobre el tag (subirlo ya no lo
+hace), que los hace y los añade a la release de GitHub (conserva el
+instalador de Linux firmado que ya está allí, y `appimage.yml` conserva
+la AppImage firmada).  Cuando termina, la misma orden los baja de allí, los firma (con sus sumas
 en `SHA256SUMS-installers`), adjunta las firmas a las dos releases y los
 instaladores a la de Codeberg, y borra `build/installers/`.  Todo, salvo
 el RPM, se hace en `build/release/` (y el depósito para Zenodo en

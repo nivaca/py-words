@@ -491,11 +491,13 @@ the tag is on another commit it stops, unless `--redo` moves it, which
 remakes a release.  It also sends the RPM to Copr (`copr-cli build
 py-words`; `--no-copr` skips this).  `--rpm`, which used to add the RPM,
 is still accepted and changes nothing.  The installers for Windows and
-macOS cannot be made here: when the tag is pushed, `installers.yml` makes
+macOS cannot be made here, and they are no longer made for each
+release, only when wanted: `python3 tools/release.py --installers` starts
+`installers.yml` on the tag (pushing the tag no longer does), which makes
 them and adds them to the release on GitHub (it keeps the signed
 installer for Linux that is already there, and `appimage.yml` keeps the
-signed AppImage).  When it has finished, `python3 tools/release.py
---installers` downloads them from there, signs them (with their sums in
+signed AppImage).  When it has finished, the same command downloads them
+from there, signs them (with their sums in
 `SHA256SUMS-installers`), attaches the signatures to both releases and
 the installers to the release on Codeberg, and deletes
 `build/installers/`.  Everything but the RPM is made in `build/release/`

@@ -26,8 +26,7 @@
 name: Installers
 
 on:
-  push:
-    tags: ['*']
+  # (only by hand, no longer with each tag: tools/release.py --installers starts it on the tag)
   workflow_dispatch:
 
 permissions:

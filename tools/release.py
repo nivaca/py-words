@@ -70,14 +70,15 @@ Los repositorios se deducen de las direcciones de subida del remoto; tea
 usa el login llamado codeberg, salvo que --tea-login nombre otro.
 
 Cuando se sube la etiqueta, GitHub corre .github/workflows/appimage.yml,
-que vuelve a hacer el AppImage, y .github/workflows/installers.yml, que
-hace los instaladores de Windows y de macOS (que solo se pueden hacer en
-esos sistemas), los prueba y los adjunta a la versión de GitHub, junto
-con otra copia del de Linux.  Ninguno reemplaza el AppImage ni el
-instalador de Linux que ya estén en la versión: se quedan los firmados
-aquí.
-Cuando ese workflow termina, --installers (sin nada más) los baja de la
-versión de GitHub, los firma (ARCHIVO.asc, y sus sumas en
+que vuelve a hacer el AppImage.  Los instaladores de Windows y de macOS
+ya no se hacen solos con cada versión, solo cuando se piden:
+--installers (sin nada más) arranca .github/workflows/installers.yml
+sobre la etiqueta si la versión aún no los tiene; ese workflow los hace
+(solo se pueden hacer en esos sistemas), los prueba y los adjunta a la
+versión de GitHub, junto con otra copia del de Linux.  Ninguno reemplaza
+el AppImage ni el instalador de Linux que ya estén en la versión: se
+quedan los firmados aquí.  Cuando ese workflow termina, --installers los
+baja de la versión de GitHub, los firma (ARCHIVO.asc, y sus sumas en
 SHA256SUMS-installers, con su firma) y adjunta las firmas a las dos
 versiones, y los instaladores a la de Codeberg, que de otro modo quedaría
 sin ellos.  Después borra build/installers/: las dos forjas los tienen,
@@ -135,6 +136,18 @@ CI_INSTALLERS = [os.path.join('build', 'installers', name) for name in (
     f'py-words-v.{VERSION}-macos-x86_64.pkg')]
 #  Sus sumas, aparte de SHA256SUMS (hecho antes, sin ellos)
 CI_SUMS = os.path.join('build', 'installers', 'SHA256SUMS-installers')
+# Wait for the run of installers.yml started by hand on the tag ($1) of
+# the repository $2; then how each job ended (the download is what counts)
+WAIT_INSTALLERS = r"""
+sleep 20
+id=$(gh run list --repo "$2" --workflow installers.yml --branch "$1" \
+     --event workflow_dispatch --limit 1 --json databaseId \
+     --jq '.[0].databaseId')
+[ -n "$id" ] || { echo "no run of installers.yml for $1"; exit 1; }
+gh run watch "$id" --repo "$2" --interval 60 > /dev/null
+gh run view "$id" --repo "$2" --json jobs \
+   --jq '.jobs[] | "  \(.name): \(.conclusion)"'
+"""
 #  El .deb que hace packaging/build-deb.py (su REVISION es la 1) y su firma
 DEB = os.path.join(OUT, f'py-words_{VERSION}-1_all.deb')
 # La herramienta del repositorio APT de estos programas: el proyecto apt,
@@ -467,8 +480,15 @@ class Release:
                               '.assets[].name', check=False).split('\n')
         missing = [n for n in names if n not in on_github]
         if missing:
-            sys.exit(f'release.py: the release {TAG} on GitHub does not have '
-                     f'{", ".join(missing)} (has installers.yml finished?)')
+            # installers.yml ya no arranca con la etiqueta: se arranca aquí,
+            # sobre ella, y se espera; si algo faltara, la descarga falla
+            self.plan(f'Start installers.yml on GitHub for {TAG} '
+                      f'(the release lacks {", ".join(missing)})',
+                      'gh', 'workflow', 'run', 'installers.yml',
+                      '--ref', TAG, '--repo', repos['github'])
+            self.plan('Wait for it to finish (half an hour or so)',
+                      'bash', '-c', WAIT_INSTALLERS, 'wait', TAG,
+                      repos['github'])
         patterns = [a for n in names for a in ('--pattern', n)]
         self.plan('Download the installers from GitHub', 'gh', 'release',
                   'download', TAG, *patterns, '--dir',
