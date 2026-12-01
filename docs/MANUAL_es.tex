@@ -212,7 +212,8 @@ la primera página), con estos archivos:
   \texttt{py-words-v.VERSIÓN-macos-arm64.pkg} (Apple silicon),
   \texttt{py-words-v.VERSIÓN-macos-x86\_64.pkg} (Intel) y
   \texttt{py-words-v.VERSIÓN-linux-x86\_64.run}: los instaladores, para
-  Windows, macOS y Linux;
+  Windows, macOS y Linux (los de Windows y macOS, solo con algunas
+  versiones; véase la sección~\ref{sec:installers});
 \item \texttt{py-words-v.VERSIÓN-x86\_64.AppImage}: la AppImage, para
   cualquier Linux;
 \item \texttt{py-words-VERSIÓN-1.fc45.noarch.rpm}: el paquete de Fedora,
@@ -262,6 +263,11 @@ la anterior; los ajustes, el historial y la caché se conservan. Como en
 los paquetes, el diccionario instalado no se puede editar (la
 sección~\ref{sec:editing} dice cómo hacerlo de todos modos).
 
+El instalador para Linux viene con cada versión. Los de Windows y macOS
+vienen solo con algunas, pues la mayoría de las versiones cambia poco en
+esos sistemas: si la última release no los trae, tómelos de la más
+reciente que los tenga, o use el ZIP (sección~\ref{sec:zip}).
+
 \begin{description}
 \item[Windows] (10 o posterior, 64 bits). Ejecute el \texttt{.exe}.
   Instala solo para usted, sin permisos de administrador, a menos que en
@@ -294,6 +300,7 @@ sección~\ref{sec:editing} dice cómo hacerlo de todos modos).
 \end{description}
 
 \subsection{El ZIP, o una copia del repositorio}
+\label{sec:zip}
 
 \index{zip}\index{git}%
 Se descomprime el ZIP en cualquier parte, o se clona el repositorio:

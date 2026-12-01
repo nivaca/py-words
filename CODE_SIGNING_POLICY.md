@@ -9,10 +9,11 @@ What is signed
 
 The installer for Windows (`py-words-v.VERSION-windows-x64-setup.exe`) is
 signed with Authenticode by SignPath Foundation's certificate. It is built
-from the source of this repository, at the tag of each release, by the
-workflow `.github/workflows/installers.yml` on GitHub's own runners, and it
-is sent to SignPath from that same workflow; no installer built anywhere
-else is signed. Each signing request is approved by hand.
+from the source of this repository, at the tag of a release, by the
+workflow `.github/workflows/installers.yml` on GitHub's own runners (it is
+run only for the releases that have installers for Windows and macOS, not
+for every one), and it is sent to SignPath from that same workflow; no
+installer built anywhere else is signed. Each signing request is approved by hand.
 
 The software that the installer carries (Python and its standard library,
 with Tcl/Tk and the rest, listed with their licences in

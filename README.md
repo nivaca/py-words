@@ -115,6 +115,12 @@ needed.  Download it from the
 | macOS 11 or later, Intel              | `py-words-v.VERSION-macos-x86_64.pkg`      |
 | Linux on x86-64 (glibc 2.17 or later) | `py-words-v.VERSION-linux-x86_64.run`      |
 
+The installer for Linux comes with every version.  Those for Windows and
+macOS come only with some, since most versions change little on those
+systems: if the newest release has none, take them from the latest
+release that has them, or run the program from its folder with Python,
+as described above.
+
 Each one installs the program, the menu entries and the `py-words`
 command, which has the same commands as the AppImage (`py-words` opens
 the window, `py-words cli amicus` looks up a word, `py-words help` lists
@@ -313,8 +319,9 @@ From the release after 3.29 on, every file of a release is signed with
 the author's key, the same that signs the RPM: each comes with its
 detached OpenPGP signature, `FILE.asc`, and the release has also
 `SHA256SUMS`, with the SHA-256 sum of each file, and its signature,
-`SHA256SUMS.asc`.  The installers for Windows and macOS, made on GitHub
-after the rest, have their sums in `SHA256SUMS-installers`, signed too.
+`SHA256SUMS.asc`.  The installers for Windows and macOS, when a version
+has them, are made on GitHub after the rest and have their sums in
+`SHA256SUMS-installers`, signed too.
 The tag of the version is signed with the same key.  To check a download,
 import the key once, and then check the signature of the file, or its
 sum:

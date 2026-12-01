@@ -118,6 +118,12 @@ más.  Descárguelo de las
 | macOS 11 o posterior, Intel              | `py-words-v.VERSIÓN-macos-x86_64.pkg`      |
 | Linux en x86-64 (glibc 2.17 o posterior) | `py-words-v.VERSIÓN-linux-x86_64.run`      |
 
+El instalador para Linux viene con cada versión.  Los de Windows y macOS
+vienen solo con algunas, pues la mayoría de las versiones cambia poco en
+esos sistemas: si la última release no los trae, tómelos de la más
+reciente que los tenga, o ejecute el programa desde su carpeta con
+Python, como se explicó arriba.
+
 Cada uno instala el programa, las entradas del menú y la orden
 `py-words`, que tiene las mismas órdenes que la AppImage (`py-words` abre
 la ventana, `py-words cli amicus` busca una palabra, `py-words help`
@@ -324,9 +330,9 @@ Desde la versión siguiente a la 3.29, cada archivo de una release va
 firmado con la clave del autor, la misma que firma el RPM: cada uno trae
 su firma OpenPGP aparte, `ARCHIVO.asc`, y la release tiene además
 `SHA256SUMS`, con la suma SHA-256 de cada archivo, y su firma,
-`SHA256SUMS.asc`.  Los instaladores de Windows y de macOS, que GitHub hace
-después del resto, tienen sus sumas en `SHA256SUMS-installers`, también
-firmado.  El tag de la versión se firma con la misma clave.  Para
+`SHA256SUMS.asc`.  Cuando una versión trae instaladores de Windows y de
+macOS, GitHub los hace después del resto, y sus sumas están en
+`SHA256SUMS-installers`, también firmado.  El tag de la versión se firma con la misma clave.  Para
 comprobar una descarga, importe la clave una vez y luego compruebe la
 firma del archivo, o su suma:
 

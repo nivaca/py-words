@@ -210,7 +210,8 @@ the first page), with these files:
   \texttt{py-words-v.VERSION-macos-arm64.pkg} (Apple silicon),
   \texttt{py-words-v.VERSION-macos-x86\_64.pkg} (Intel) and
   \texttt{py-words-v.VERSION-linux-x86\_64.run}: the installers, for
-  Windows, macOS and Linux;
+  Windows, macOS and Linux (those for Windows and macOS only with some
+  versions; see section~\ref{sec:installers});
 \item \texttt{py-words-v.VERSION-x86\_64.AppImage}: the AppImage, for any
   Linux;
 \item \texttt{py-words-VERSION-1.fc45.noarch.rpm}: the Fedora package,
@@ -259,6 +260,11 @@ the history and the cache are kept. As in the packages, the installed
 dictionary cannot be edited (section~\ref{sec:editing} says how to do it
 anyway).
 
+The installer for Linux comes with every version. Those for Windows and
+macOS come only with some, since most versions change little on those
+systems: if the newest release has none, take them from the latest
+release that has them, or use the ZIP (section~\ref{sec:zip}).
+
 \begin{description}
 \item[Windows] (10 or later, 64-bit). Run the \texttt{.exe}. It installs
   for you alone, without administrator rights, unless you choose on its
@@ -289,6 +295,7 @@ anyway).
 \end{description}
 
 \subsection{The ZIP, or a copy of the repository}
+\label{sec:zip}
 
 \index{zip}\index{git}%
 Unpack the ZIP anywhere, or clone the repository:

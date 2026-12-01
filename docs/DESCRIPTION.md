@@ -529,6 +529,16 @@ Windows and macOS are made only on GitHub, after the release, so
 now signs them too, with a list of sums of their own.  The tests sign with
 a key made for them, in a folder of their own, never with mine.
 
+In December 2026, after 3.35, I stopped making the installers for Windows
+and macOS with every release.  Each run of those builds on GitHub took
+half an hour or so, GitHub often had no Mac free, so that the release
+waited for one, and most versions changed little for those systems.  The
+workflow no longer starts with the tag.  For the versions that need new
+installers, `tools/release.py --installers` starts it on the tag, waits
+for it to end and signs them as before; for the rest, the installers of
+an earlier release still serve.  The installer for Linux is made here
+with the other files, so it still comes with every release.
+
 14. Collatinus again: the most usual readings first
 --------------------------------------------------
 

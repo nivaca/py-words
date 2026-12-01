@@ -114,6 +114,11 @@ requiritur.  Trahe ipsum ex interreti ex
 | macOS 11 vel posterius, Intel              | `py-words-v.VERSION-macos-x86_64.pkg`      |
 | Linux in x86-64 (glibc 2.17 vel posterior) | `py-words-v.VERSION-linux-x86_64.run`      |
 
+Institutor pro Linux cum omni versione venit; illi pro Windows et macOS
+cum quibusdam tantum, quia plereque versiones parum in illis systematibus
+mutant.  Si editio novissima eos non habet, sume eos ex novissima que
+habet, vel curre programma ex capsula sua cum Python, ut supra dictum est.
+
 Quilibet instituit programma, locos in tabella et mandatum `py-words`,
 quod eadem mandata habet que AppImage (`py-words` aperit fenestram,
 `py-words cli amicus` querit verbum, `py-words help` ostendit cetera
@@ -315,8 +320,8 @@ Ab editione que 3.29 sequitur, unusquisque fasciculus editionis signatur
 clave auctoris, eadem qua RPM signatur: unusquisque habet subscriptionem
 suam OpenPGP seorsum, `FASCICULUS.asc`, et editio habet etiam
 `SHA256SUMS`, cum summa SHA-256 uniuscuiusque fasciculi, et subscriptionem
-eius, `SHA256SUMS.asc`.  Institutores pro Windows et macOS, qui in GitHub
-post cetera fiunt, summas suas habent in `SHA256SUMS-installers`, etiam
+eius, `SHA256SUMS.asc`.  Institutores pro Windows et macOS, cum
+versio eos habet, in GitHub post cetera fiunt et summas suas habent in `SHA256SUMS-installers`, etiam
 signato.  Signum versionis eadem clave signatur.  Ad fasciculum acceptum
 probandum, importa clavem semel, et deinde proba subscriptionem
 fasciculi, vel summam eius:

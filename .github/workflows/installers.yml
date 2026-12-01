@@ -5,14 +5,16 @@
 #   macOS     py-words-v.VERSION-macos-arm64.pkg, -macos-x86_64.pkg
 #   Linux     py-words-v.VERSION-linux-x86_64.run
 #
-# With each tag that is pushed, they are added to the release of the tag,
-# once tools/release.py has published it (it is waited for, never made
-# here), except the one for Linux if the release
-# already has it (signed by tools/release.py); run by hand ("Run workflow"), they are only
-# kept as artifacts of the run.
+# They are not made with each tag any more, only for the versions that
+# need them. Run on a tag (tools/release.py --installers starts it there),
+# they are added to the release of the tag, once tools/release.py has
+# published it (it is waited for, never made here), except the one for
+# Linux if the release already has it (signed by tools/release.py); run
+# by hand on a branch ("Run workflow"), they are only kept as artifacts
+# of the run.
 #
-# The installer for Windows of each tag is also signed with Authenticode by
-# SignPath (CODE_SIGNING_POLICY.md), once the repository has the variables
+# The installer for Windows of each run on a tag is also signed with
+# Authenticode by SignPath (CODE_SIGNING_POLICY.md), once the repository has the variables
 # SIGNPATH_ORGANIZATION_ID, SIGNPATH_PROJECT_SLUG and
 # SIGNPATH_SIGNING_POLICY_SLUG and the secret SIGNPATH_API_TOKEN; each
 # request waits until it is approved on SignPath (up to four hours). Without
