@@ -208,12 +208,9 @@ la primera página), con estos archivos:
 
 \index{appimage@AppImage}\index{fedora (copr, rpm)@Fedora (Copr, RPM)}\index{debian y ubuntu (deb)@Debian y Ubuntu (.deb)}\index{zip}%
 \begin{itemize}
-\item \texttt{py-words-v.VERSIÓN-windows-x64-setup.exe},
-  \texttt{py-words-v.VERSIÓN-macos-arm64.pkg} (Apple silicon),
-  \texttt{py-words-v.VERSIÓN-macos-x86\_64.pkg} (Intel) y
-  \texttt{py-words-v.VERSIÓN-linux-x86\_64.run}: los instaladores, para
-  Windows, macOS y Linux (los de Windows y macOS, solo con algunas
-  versiones; véase la sección~\ref{sec:installers});
+\item \texttt{py-words-v.VERSIÓN-linux-x86\_64.run}: el instalador para
+  Linux (los de Windows y macOS no se publican; cada cual se los hace,
+  como dice la sección~\ref{sec:installers});
 \item \texttt{py-words-v.VERSIÓN-x86\_64.AppImage}: la AppImage, para
   cualquier Linux;
 \item \texttt{py-words-VERSIÓN-1.fc45.noarch.rpm}: el paquete de Fedora,
@@ -263,10 +260,28 @@ la anterior; los ajustes, el historial y la caché se conservan. Como en
 los paquetes, el diccionario instalado no se puede editar (la
 sección~\ref{sec:editing} dice cómo hacerlo de todos modos).
 
-El instalador para Linux viene con cada versión. Los de Windows y macOS
-vienen solo con algunas, pues la mayoría de las versiones cambia poco en
-esos sistemas: si la última release no los trae, tómelos de la más
-reciente que los tenga, o use el ZIP (sección~\ref{sec:zip}).
+El instalador para Linux, \texttt{py-words-v.VERSIÓN-linux-x86\_64.run},
+viene con cada release. Los de Windows
+(\texttt{py-words-v.VERSIÓN-windows-x64-setup.exe}) y macOS
+(\texttt{py-words-v.VERSIÓN-macos-arm64.pkg} para Apple silicon,
+\texttt{-macos-x86\_64.pkg} para Intel) no se publican: el que necesite
+uno se lo hace, en ese sistema, a partir del código (una copia del
+repositorio, o el \texttt{.tar.gz} de una release; no el ZIP, que no
+trae \texttt{tools/} ni \texttt{packaging/}). En su carpeta, ejecute
+
+\begin{verbatim}
+> python tools\bundle-installer.py           (Windows)
+$ python3 tools/bundle-installer.py          (macOS)
+\end{verbatim}
+
+\noindent
+Necesita Python 3.13 o posterior, e internet la primera vez, para bajar
+el Python que va dentro del instalador. En Windows necesita además Inno
+Setup (\url{https://jrsoftware.org/isinfo.php}); en macOS,
+\texttt{pkgbuild} y \texttt{productbuild}, que vienen con el sistema.
+Hace el instalador para la arquitectura del computador y lo deja en
+\texttt{dist/}. Un instalador hecho así no lo firma nadie. Si prefiere
+no hacerlo, use el ZIP (sección~\ref{sec:zip}).
 
 \begin{description}
 \item[Windows] (10 o posterior, 64 bits). Ejecute el \texttt{.exe}.

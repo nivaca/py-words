@@ -104,8 +104,7 @@ construendum vel instituendum, et ipsum currere potes ubi est:
 
 Via simplicissima programma instituendi est per institutorem systematis
 tui.  Proprium Python 3.13 (cum Tk) secum fert, ita quod nichil aliud
-requiritur.  Trahe ipsum ex interreti ex
-[Releases](https://github.com/nivaca/py-words/releases) in GitHub:
+requiritur.
 
 | Systema                                    | Fasciculus                                 |
 |--------------------------------------------|--------------------------------------------|
@@ -114,10 +113,24 @@ requiritur.  Trahe ipsum ex interreti ex
 | macOS 11 vel posterius, Intel              | `py-words-v.VERSION-macos-x86_64.pkg`      |
 | Linux in x86-64 (glibc 2.17 vel posterior) | `py-words-v.VERSION-linux-x86_64.run`      |
 
-Institutor pro Linux cum omni versione venit; illi pro Windows et macOS
-cum quibusdam tantum, quia plereque versiones parum in illis systematibus
-mutant.  Si editio novissima eos non habet, sume eos ex novissima que
-habet, vel curre programma ex capsula sua cum Python, ut supra dictum est.
+Institutor pro Linux cum omni editione venit, in
+[GitHub](https://github.com/nivaca/py-words/releases) et in
+[Codeberg](https://codeberg.org/nivaca/py-words/releases).  Illi pro
+Windows et macOS non eduntur: qui uno eget, ipse eum facit, in illo
+systemate, ex fonte (exemplari repositorii, vel `.tar.gz` editionis; non
+ex ZIP, cui desunt `tools/` et `packaging/`).  In capsula eius curre
+
+    > python tools\bundle-installer.py          (Windows)
+    $ python3 tools/bundle-installer.py         (macOS)
+
+Requirit Python 3.13 vel posterius, et interrete prima vice, ut Python
+trahat quod in institutorem intrat.  In Windows requirit etiam
+[Inno Setup](https://jrsoftware.org/isinfo.php); in macOS, `pkgbuild` et
+`productbuild`, que cum systemate veniunt.  Facit institutorem pro
+architectura huius computatri et ponit eum in `dist/`; finis capituli
+"Quid ubi sit" ceteras optiones ostendit.  Institutor sic factus a nemine signatur.
+Si eum facere non vis, curre programma ex capsula sua cum Python, ut
+supra dictum est.
 
 Quilibet instituit programma, locos in tabella et mandatum `py-words`,
 quod eadem mandata habet que AppImage (`py-words` aperit fenestram,
@@ -320,9 +333,7 @@ Ab editione que 3.29 sequitur, unusquisque fasciculus editionis signatur
 clave auctoris, eadem qua RPM signatur: unusquisque habet subscriptionem
 suam OpenPGP seorsum, `FASCICULUS.asc`, et editio habet etiam
 `SHA256SUMS`, cum summa SHA-256 uniuscuiusque fasciculi, et subscriptionem
-eius, `SHA256SUMS.asc`.  Institutores pro Windows et macOS, cum
-versio eos habet, in GitHub post cetera fiunt et summas suas habent in `SHA256SUMS-installers`, etiam
-signato.  Signum versionis eadem clave signatur.  Ad fasciculum acceptum
+eius, `SHA256SUMS.asc`.  Signum versionis eadem clave signatur.  Ad fasciculum acceptum
 probandum, importa clavem semel, et deinde proba subscriptionem
 fasciculi, vel summam eius:
 
@@ -464,7 +475,9 @@ sequente) fieri potest in quolibet systemate.  Ille pro Windows requirit
 fiunt; `--stage-only` solum capsulam institutoris componit, ut
 inspiciatur.  Processus `.github/workflows/installers.yml` facit quattuor
 in GitHub, unumquemque in systemate suo, unumquemque instituit, probat et
-removet, et addit eos editioni cuiuslibet signi (tag) impulsi.
+removet.  Manu tantum curritur, in ramo, ut probetur eos adhuc recte
+fieri, et eos servat solum ut artefacta cursus: nullus illorum pro
+Windows et macOS editur.
 
 Icones in `icons/` omnes fiunt ex `icons/py-words.svg` per
 
@@ -498,16 +511,11 @@ mandata et interrogat antequam ea currat; `--dry-run` solum ea ostendit.
 Si signum est in alia commissione, cessat, nisi `--redo` ipsum moveat,
 quod editionem denuo facit.  Mittit etiam RPM ad Copr (`copr-cli build
 py-words`; `--no-copr` hoc omittit).  `--rpm`, quod olim RPM addebat,
-adhuc accipitur et nihil mutat.  Institutores pro Windows et macOS hic
-fieri non possunt, nec iam cum singulis editionibus fiunt, sed tantum cum
-petuntur: `python3 tools/release.py --installers` `installers.yml` in
-signo incipit (signum impulsum id non iam facit), qui eos facit et addit
-editioni in GitHub (servat institutorem pro Linux signatum qui iam ibi
-est, et `appimage.yml` servat AppImage signatam).  Cum finem fecit,
-idem iussum eos inde trahit, signat (cum
-summis eorum in `SHA256SUMS-installers`), affigit subscriptiones ambabus
-editionibus et institutores editioni in Codeberg, et `build/installers/`
-delet.  Omnia praeter RPM in `build/release/` fiunt (et depositum pro
+adhuc accipitur et nihil mutat.  Institutores pro Windows et macOS non
+sunt pars editionis: qui uno eget, eum in illo systemate facit (vide "De
+institutoribus").  `--installers`, quod olim eos in GitHub ex signo fieri
+iubebat et signabat, adhuc in scripto est, sed editio eo non iam utitur.
+Omnia praeter RPM in `build/release/` fiunt (et depositum pro
 Zenodo in `build/zenodo/`), et ambae capsulae delentur cum omnia edita
 sunt: hic in `dist/` manent solum RPM (etiam in `build/rpm/`), zip et
 fons signi (`.tar.gz`), novissimum cuiusque.
@@ -2465,8 +2473,10 @@ De codice signando (Code signing policy)
 
 Free code signing provided by [SignPath.io](https://about.signpath.io),
 certificate by [SignPath Foundation](https://signpath.org).  Instrumentum
-quo programma in Windows instituitur signo Authenticode signatur, et tantum
-cum GitHub id ex hoc repositorio facit; quaeque signatio manu probatur.  Quid
+quo programma in Windows instituitur signo Authenticode signabatur, et
+tantum cum GitHub id ex hoc repositorio faciebat; quaeque signatio manu
+probabatur.  A Decembri 2026 editiones institutorem pro Windows non
+habent, et ille quem quilibet ex fonte facit non signatur.  Quid
 signetur, quae munera sint, quomodo res privatae serventur (programma in
 interrete non it nisi cum Logeion fons vocabulorum eligitur), in
 [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md) scriptum est.

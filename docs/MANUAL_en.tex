@@ -206,12 +206,9 @@ the first page), with these files:
 
 \index{appimage@AppImage}\index{fedora (copr, rpm)@Fedora (Copr, RPM)}\index{debian and ubuntu (deb)@Debian and Ubuntu (.deb)}\index{zip}%
 \begin{itemize}
-\item \texttt{py-words-v.VERSION-windows-x64-setup.exe},
-  \texttt{py-words-v.VERSION-macos-arm64.pkg} (Apple silicon),
-  \texttt{py-words-v.VERSION-macos-x86\_64.pkg} (Intel) and
-  \texttt{py-words-v.VERSION-linux-x86\_64.run}: the installers, for
-  Windows, macOS and Linux (those for Windows and macOS only with some
-  versions; see section~\ref{sec:installers});
+\item \texttt{py-words-v.VERSION-linux-x86\_64.run}: the installer for
+  Linux (those for Windows and macOS are not published; you make them
+  yourself, as section~\ref{sec:installers} says);
 \item \texttt{py-words-v.VERSION-x86\_64.AppImage}: the AppImage, for any
   Linux;
 \item \texttt{py-words-VERSION-1.fc45.noarch.rpm}: the Fedora package,
@@ -260,10 +257,29 @@ the history and the cache are kept. As in the packages, the installed
 dictionary cannot be edited (section~\ref{sec:editing} says how to do it
 anyway).
 
-The installer for Linux comes with every version. Those for Windows and
-macOS come only with some, since most versions change little on those
-systems: if the newest release has none, take them from the latest
-release that has them, or use the ZIP (section~\ref{sec:zip}).
+The installer for Linux, \texttt{py-words-v.VERSION-linux-x86\_64.run},
+comes with every release. Those for Windows
+(\texttt{py-words-v.VERSION-windows-x64-setup.exe}) and macOS
+(\texttt{py-words-v.VERSION-macos-arm64.pkg} for Apple silicon,
+\texttt{-macos-x86\_64.pkg} for Intel) are not published: you make the
+one you need yourself, on that system, from the source (a clone of the
+repository, or the \texttt{.tar.gz} of a release; not the ZIP, which
+leaves out \texttt{tools/} and \texttt{packaging/}). In its folder, run
+
+\begin{verbatim}
+> python tools\bundle-installer.py           (Windows)
+$ python3 tools/bundle-installer.py          (macOS)
+\end{verbatim}
+
+\noindent
+It needs Python 3.13 or later, and the internet the first time, to
+download the Python that goes into the installer. On Windows it needs
+also Inno Setup (\url{https://jrsoftware.org/isinfo.php}); on macOS,
+\texttt{pkgbuild} and \texttt{productbuild}, which come with the system.
+It makes the installer for the computer's own architecture and writes it
+in \texttt{dist/}. An installer made in this way is not signed by
+anybody. If you prefer not to make one, use the ZIP
+(section~\ref{sec:zip}).
 
 \begin{description}
 \item[Windows] (10 or later, 64-bit). Run the \texttt{.exe}. It installs

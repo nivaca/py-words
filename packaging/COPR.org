@@ -235,8 +235,6 @@ copr-cli get nivaca/py-words          # project settings
 - [ ] Commit; =tools/release.py --notes-file F= (a signed tag vX.Y; every
       file signed and checked; publishes on both forges with the signed
       RPM, and builds it on COPR)
-- [ ] Only for a version that should have installers for Windows and
-      macOS (they are not made with each tag): =tools/release.py
-      --installers= (starts installers.yml on the tag, waits for it, signs
-      them, copies them to Codeberg, and deletes =build/installers/=)
+- [ ] No installers for Windows and macOS: they are not published (anyone
+      makes them with =tools/bundle-installer.py=, on that system)
 - [ ] =sudo dnf upgrade --refresh py-words= and smoke-test (=py-words cli amo=)

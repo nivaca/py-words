@@ -105,8 +105,7 @@ to build or to install, and you can run it from where it is:
 
 The simplest way to install the program is with the installer for your
 system.  It brings its own Python 3.13 (with Tk), so nothing else is
-needed.  Download it from the
-[Releases](https://github.com/nivaca/py-words/releases) on GitHub:
+needed.
 
 | System                                | File                                       |
 |---------------------------------------|--------------------------------------------|
@@ -115,11 +114,25 @@ needed.  Download it from the
 | macOS 11 or later, Intel              | `py-words-v.VERSION-macos-x86_64.pkg`      |
 | Linux on x86-64 (glibc 2.17 or later) | `py-words-v.VERSION-linux-x86_64.run`      |
 
-The installer for Linux comes with every version.  Those for Windows and
-macOS come only with some, since most versions change little on those
-systems: if the newest release has none, take them from the latest
-release that has them, or run the program from its folder with Python,
-as described above.
+The installer for Linux comes with every release, on
+[GitHub](https://github.com/nivaca/py-words/releases) and
+[Codeberg](https://codeberg.org/nivaca/py-words/releases).  Those for
+Windows and macOS are not published: you make the one you need yourself,
+on that system, from the source (a clone of the repository, or the
+`.tar.gz` of a release; not the ZIP, which leaves out `tools/` and
+`packaging/`).  In its folder, run
+
+    > python tools\bundle-installer.py          (Windows)
+    $ python3 tools/bundle-installer.py         (macOS)
+
+It needs Python 3.13 or later, and the internet the first time, to
+download the Python that goes into the installer.  On Windows it needs
+also [Inno Setup](https://jrsoftware.org/isinfo.php); on macOS,
+`pkgbuild` and `productbuild`, which come with the system.  It makes the
+installer for this computer's architecture and writes it in `dist/`;
+the end of "What is where" gives the other options.  An installer
+made in this way is not signed by anybody.  If you prefer not to make
+one, run the program from its folder with Python, as described above.
 
 Each one installs the program, the menu entries and the `py-words`
 command, which has the same commands as the AppImage (`py-words` opens
@@ -319,10 +332,7 @@ From the release after 3.29 on, every file of a release is signed with
 the author's key, the same that signs the RPM: each comes with its
 detached OpenPGP signature, `FILE.asc`, and the release has also
 `SHA256SUMS`, with the SHA-256 sum of each file, and its signature,
-`SHA256SUMS.asc`.  The installers for Windows and macOS, when a version
-has them, are made on GitHub after the rest and have their sums in
-`SHA256SUMS-installers`, signed too.
-The tag of the version is signed with the same key.  To check a download,
+`SHA256SUMS.asc`.  The tag of the version is signed with the same key.  To check a download,
 import the key once, and then check the signature of the file, or its
 sum:
 
@@ -463,7 +473,9 @@ tar.gz) can be made on any system.  The one for Windows needs
 made on those systems; `--stage-only` only lays out the folder of an
 installer, to look at it.  The workflow `.github/workflows/installers.yml`
 makes the four on GitHub, each on its own system, installs each one,
-tries it and removes it, and adds them to the release of each pushed tag.
+tries it and removes it.  It is run only by hand, on a branch, to check
+that they are still made well, and keeps them only as artifacts of the
+run: none of those for Windows and macOS is published.
 
 The icons in `icons/` are all made from `icons/py-words.svg` with
 
@@ -498,16 +510,10 @@ the tag is on another commit it stops, unless `--redo` moves it, which
 remakes a release.  It also sends the RPM to Copr (`copr-cli build
 py-words`; `--no-copr` skips this).  `--rpm`, which used to add the RPM,
 is still accepted and changes nothing.  The installers for Windows and
-macOS cannot be made here, and they are no longer made for each
-release, only when wanted: `python3 tools/release.py --installers` starts
-`installers.yml` on the tag (pushing the tag no longer does), which makes
-them and adds them to the release on GitHub (it keeps the signed
-installer for Linux that is already there, and `appimage.yml` keeps the
-signed AppImage).  When it has finished, the same command downloads them
-from there, signs them (with their sums in
-`SHA256SUMS-installers`), attaches the signatures to both releases and
-the installers to the release on Codeberg, and deletes
-`build/installers/`.  Everything but the RPM is made in `build/release/`
+macOS are not part of a release: whoever needs one makes it on that
+system (see "Installers").  `--installers`, which used to have them made
+on GitHub for a tag and signed them, is still in the script, but a
+release no longer runs it.  Everything but the RPM is made in `build/release/`
 (and the deposit for Zenodo in `build/zenodo/`), and both are deleted
 once all is published: only the RPM (also in `build/rpm/`), the zip and
 the source of the tag (`.tar.gz`) are kept here, in `dist/`, the newest of
@@ -2452,8 +2458,10 @@ Code signing policy
 
 Free code signing provided by [SignPath.io](https://about.signpath.io),
 certificate by [SignPath Foundation](https://signpath.org).  The installer
-for Windows is signed with Authenticode, and only when GitHub builds it from
-this repository; every signing is approved by hand.  What is signed, the
+for Windows was signed with Authenticode, and only when GitHub built it from
+this repository; every signing was approved by hand.  Since December 2026
+the releases have no installer for Windows, and one made by anybody from
+the source is not signed.  What is signed, the
 team roles and the privacy policy (the program goes to the internet only
 when Logeion is chosen as the source of the entries) are in
 [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md).

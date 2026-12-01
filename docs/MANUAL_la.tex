@@ -210,12 +210,9 @@ pagina), cum his fasciculis:
 
 \index{appimage@AppImage}\index{fedora (copr, rpm)@Fedora (Copr, RPM)}\index{debian et ubuntu (deb)@Debian et Ubuntu (.deb)}\index{zip}%
 \begin{itemize}
-\item \texttt{py-words-v.VERSIO-windows-x64-setup.exe},
-  \texttt{py-words-v.VERSIO-macos-arm64.pkg} (Apple silicon),
-  \texttt{py-words-v.VERSIO-macos-x86\_64.pkg} (Intel) et
-  \texttt{py-words-v.VERSIO-linux-x86\_64.run}: institutores, pro
-  Windows, macOS et Linux (illi pro Windows et macOS cum quibusdam
-  versionibus tantum; vide sectionem~\ref{sec:installers});
+\item \texttt{py-words-v.VERSIO-linux-x86\_64.run}: institutor pro
+  Linux (illi pro Windows et macOS non eduntur; quisque eos sibi facit,
+  ut sectio~\ref{sec:installers} dicit);
 \item \texttt{py-words-v.VERSIO-x86\_64.AppImage}: AppImage, pro
   quolibet Linux;
 \item \texttt{py-words-VERSIO-1.fc45.noarch.rpm}: fasciculus Fedore,
@@ -264,10 +261,28 @@ omnia removendi. Versio recentior priori substituitur; optiones, historia
 et cella servantur. Sicut in fasciculis, dictionarium institutum emendari
 non potest (sectio~\ref{sec:editing} dicit quomodo tamen fiat).
 
-Institutor pro Linux cum omni versione venit; illi pro Windows et macOS
-cum quibusdam tantum, quia plereque versiones parum in illis systematibus
-mutant. Si editio novissima eos non habet, sume eos ex novissima que
-habet, vel adhibe ZIP (sectio~\ref{sec:zip}).
+Institutor pro Linux, \texttt{py-words-v.VERSIO-linux-x86\_64.run}, cum
+omni editione venit. Illi pro Windows
+(\texttt{py-words-v.VERSIO-windows-x64-setup.exe}) et macOS
+(\texttt{py-words-v.VERSIO-macos-arm64.pkg} pro Apple silicon,
+\texttt{-macos-x86\_64.pkg} pro Intel) non eduntur: qui uno eget, ipse
+eum facit, in illo systemate, ex fonte (exemplari repositorii, vel
+\texttt{.tar.gz} editionis; non ex ZIP, cui desunt \texttt{tools/} et
+\texttt{packaging/}). In capsula eius curre
+
+\begin{verbatim}
+> python tools\bundle-installer.py           (Windows)
+$ python3 tools/bundle-installer.py          (macOS)
+\end{verbatim}
+
+\noindent
+Requirit Python 3.13 vel posterius, et interrete prima vice, ut Python
+trahat quod in institutorem intrat. In Windows requirit etiam Inno Setup
+(\url{https://jrsoftware.org/isinfo.php}); in macOS, \texttt{pkgbuild} et
+\texttt{productbuild}, que cum systemate veniunt. Facit institutorem pro
+architectura computatri et ponit eum in \texttt{dist/}. Institutor sic
+factus a nemine signatur. Si eum facere non vis, adhibe ZIP
+(sectio~\ref{sec:zip}).
 
 \begin{description}
 \item[Windows] (10 vel posterius, 64 bit). Curre \texttt{.exe}.
