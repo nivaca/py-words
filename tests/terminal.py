@@ -23,10 +23,13 @@ import time
 #  Segundos sin salida tras los cuales se da por hecho que el programa
 #  espera la siguiente tecla
 QUIET = 0.15
+#  Lo más que puede tardar en salir tras la última tecla: con todas las
+#  pruebas a la vez, la máquina va lenta (20 s no bastaron al editor)
+QUIT = 60
 
 
 def run(test, argv: list[str], keys, env: dict, size=(30, 100),
-        ready: bytes | None = None, start: float = 60, quit: float = 20,
+        ready: bytes | None = None, start: float = 60, quit: float = QUIT,
         name: str = 'the program') -> tuple[int, bytes]:
     """Runs ARGV with ENV in a terminal of SIZE (lines, columns), types
     KEYS ((text, at most seconds), ...), and returns (its exit status,
