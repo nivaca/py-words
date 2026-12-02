@@ -72,7 +72,7 @@ siguiente.
 | [Inno Setup](https://jrsoftware.org/isinfo.php) (solo Windows) | la herramienta que hace el instalador para Windows, y los programas de instalación y desinstalación que pone en él | Inno Setup License, una licencia permisiva propia (cualquier uso, conservando sus avisos de copyright) |
 
 `pkgbuild` y `productbuild`, que hacen el `.pkg` para macOS, son parte de
-las herramientas de línea de órdenes de Xcode, de Apple, y no van en el
+las herramientas de línea de comandos de Xcode, de Apple, y no van en el
 paquete; el instalador para Linux es un script de shell y un tar.gz,
 hechos con la biblioteca estándar de Python.
 

@@ -4,7 +4,7 @@ los análisis) y dónde están los ajustes.
 
 Todos los programas la muestran, en el idioma de la interfaz: "Ayuda" (y
 F1) en la ventana, la sección "Ayuda" de la página web, F1 en
-words_tui.py, ~H en la línea de órdenes interactiva y words.py --guide.
+words_tui.py, ~H en la línea de comandos interactiva y words.py --guide.
 Cada programa pasa sus propios párrafos sobre cómo usarlo (USING); el
 resto es común.  El ejemplo, las tablas de códigos y las abreviaturas se
 construyen a partir del programa y de sus datos, así que la ayuda no
@@ -73,7 +73,7 @@ SEARCHING = (
        'frequent first, with their meanings and forms.'),
 )
 
-#  Cómo se usa cada programa (la terminal y la línea de órdenes dan sus
+#  Cómo se usa cada programa (la terminal y la línea de comandos dan sus
 #  propias listas de teclas y de órdenes)
 WINDOW = (
     N_('Type in the box at the top and press Enter, or "Look up"; the '

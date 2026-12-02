@@ -38,7 +38,7 @@ estas:
 
 La dirección (~E, ~L), la fuente (~G) y el diccionario (~D) elegidos por
 última vez se guardan para el próximo inicio, también el de los otros
-programas; las palabras buscadas desde la línea de órdenes usan la fuente
+programas; las palabras buscadas desde la línea de comandos usan la fuente
 y el diccionario guardados (--local, --logeion y --dictionary los cambian
 para una sola ejecución).
 

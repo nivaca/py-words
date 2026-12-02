@@ -1,5 +1,5 @@
 """Pruebas del historial de búsquedas (history.py), en la línea de
-órdenes y en la ventana."""
+comandos y en la ventana."""
 
 import os
 import select

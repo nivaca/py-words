@@ -107,7 +107,7 @@
   </text>
   <text>
     <en>The developer modes (! in the command line), for special purposes.</en>
-    <tr>Los modos de desarrollo (! en la línea de órdenes), para usos especiales.</tr>
+    <tr>Los modos de desarrollo (! en la línea de comandos), para usos especiales.</tr>
   </text>
   <text>
     <en>Point at a setting to read more about it.  Changes apply at once and are kept for next time.</en>
@@ -123,7 +123,7 @@
   </text>
   <text>
     <en>Forget the earlier searches (in the window and the command line)?</en>
-    <tr>¿Olvidar las búsquedas anteriores (en la ventana y en la línea de órdenes)?</tr>
+    <tr>¿Olvidar las búsquedas anteriores (en la ventana y en la línea de comandos)?</tr>
   </text>
   <text>
     <en>Default settings</en>
@@ -135,7 +135,7 @@
   </text>
   <text>
     <en>Only in the interactive command line</en>
-    <tr>Solo en la línea de órdenes interactiva</tr>
+    <tr>Solo en la línea de comandos interactiva</tr>
   </text>
   <text>
     <en>Clear history</en>
@@ -203,7 +203,7 @@
   </text>
   <text>
     <en>On the command line, in a terminal, show results longer than the screen in the pager (less, or $PAGER: PgUp and PgDn scroll, / finds, q goes back); where there is none, pause after each screenful in interactive use.</en>
-    <tr>En la línea de órdenes, en una terminal, mostrar los resultados más largos que la pantalla en el paginador (less, o $PAGER: RePág y AvPág los desplazan, / busca, q vuelve); donde no lo hay, hacer una pausa tras cada pantalla en el uso interactivo.</tr>
+    <tr>En la línea de comandos, en una terminal, mostrar los resultados más largos que la pantalla en el paginador (less, o $PAGER: RePág y AvPág los desplazan, / busca, q vuelve); donde no lo hay, hacer una pausa tras cada pantalla en el uso interactivo.</tr>
   </text>
   <text>
     <en>The characters that start a command at the beginning of a line: reading a file (@), the parameters (#) and the developer modes (!).  They must be punctuation, and different from each other and from ~.</en>
@@ -1067,7 +1067,7 @@
   </text>
   <text>
     <en>Forget the earlier searches (also those of the window and the command line)?</en>
-    <tr>¿Olvidar las búsquedas anteriores (también las de la ventana y la línea de órdenes)?</tr>
+    <tr>¿Olvidar las búsquedas anteriores (también las de la ventana y la línea de comandos)?</tr>
   </text>
   <text>
     <en>Help</en>
@@ -1127,7 +1127,7 @@
   </text>
   <text>
     <en>Changes are kept for next time, also for the command line and the window.</en>
-    <tr>Los cambios se conservan para la próxima vez, también en la línea de órdenes y en la ventana.</tr>
+    <tr>Los cambios se conservan para la próxima vez, también en la línea de comandos y en la ventana.</tr>
   </text>
   <text>
     <en>Language of the interface</en>
@@ -2372,7 +2372,7 @@ Humanidades de la Universidad de los Andes, Bogotá, Colombia.</tr>
   </text>
   <text>
     <en>words.py --help lists the options of the command line.</en>
-    <tr>words.py --help lista las opciones de la línea de órdenes.</tr>
+    <tr>words.py --help lista las opciones de la línea de comandos.</tr>
   </text>
   <text>
     <en>{name} is a Latin dictionary that knows Latin grammar: it analyses a Latin word into the dictionary entries and the forms it can be, with their meanings, and finds the Latin for a word of the language of the meanings.</en>
@@ -2508,7 +2508,7 @@ Humanidades de la Universidad de los Andes, Bogotá, Colombia.</tr>
   </text>
   <text>
     <en>Each setting has its own help: in the Settings of the window and the web page, in F3 of the terminal, and with ? in the # and ! dialogues of the command line.  The parameters are for everyone, the developer modes for special purposes; the programs share them.</en>
-    <tr>Cada ajuste tiene su propia ayuda: en los Ajustes de la ventana y de la página web, en F3 de la terminal, y con ? en los diálogos # y ! de la línea de órdenes.  Los parámetros son para todos, los modos de desarrollo para fines especiales; los programas los comparten.</tr>
+    <tr>Cada ajuste tiene su propia ayuda: en los Ajustes de la ventana y de la página web, en F3 de la terminal, y con ? en los diálogos # y ! de la línea de comandos.  Los parámetros son para todos, los modos de desarrollo para fines especiales; los programas los comparten.</tr>
   </text>
   <text>
     <en>general or unknown</en>
@@ -2637,7 +2637,7 @@ Humanidades de la Universidad de los Andes, Bogotá, Colombia.</tr>
   </text>
   <text>
     <en>Parameters (# in the command line).</en>
-    <tr>Parámetros (# en la línea de órdenes).</tr>
+    <tr>Parámetros (# en la línea de comandos).</tr>
   </text>
   <text>
     <en>Show dictionary forms</en>
@@ -2774,7 +2774,7 @@ Humanidades de la Universidad de los Andes, Bogotá, Colombia.</tr>
   </text>
   <text>
     <en>"Search in" chooses where the words are looked up: Local, this dictionary, or Logeion (logeion.uchicago.edu), the dictionaries of the University of Chicago (Lewis and Short, Georges, Gaffiot, DMLBS, Du Cange …), which needs the internet.  Logeion does not analyse inflected forms, so each word is analysed here and Logeion is asked for its lemmas (arma: armum and armo; and arma itself, a headword of Lewis and Short's); the analysis is shown first, without its meanings (dixi: dix-ī 1SG.PRF.ACT.IND), and then Logeion's entries.  It searches in Latin only: the other direction, the language of the meanings, the fuzzy search and the dictionary editor (which edits this dictionary) are greyed out meanwhile.  The list beside "Search in" chooses Logeion's dictionary (Lewis and Short, Gaffiot …) or all of them; the short definition, the frequency and the examples are shown with any.  Its links to other words look them up; the others open in the browser.  In the terminal, F8 changes the source and F5 the dictionary; on the command line, --logeion and --dictionary, and in interactive mode ~G and ~D.  The source, the dictionary and the direction last chosen are kept for the next start.</en>
-    <tr>"Buscar en" elige dónde se buscan las palabras: Local, este diccionario, o Logeion (logeion.uchicago.edu), los diccionarios de la Universidad de Chicago (Lewis y Short, Georges, Gaffiot, DMLBS, Du Cange …), que necesita internet.  Logeion no analiza las formas flexionadas, así que cada palabra se analiza aquí y a Logeion se le piden sus lemas (arma: armum y armo; y arma misma, que es un lema de Lewis y Short); el análisis se muestra primero, sin sus significados (dixi: dix-ī 1SG.PRF.ACT.IND), y luego las entradas de Logeion.  Solo busca en latín: la otra dirección, el idioma de los significados, la búsqueda aproximada y el editor del diccionario (que edita este diccionario) quedan en gris mientras tanto.  La lista junto a "Buscar en" elige el diccionario de Logeion (Lewis y Short, Gaffiot …) o todos; la definición breve, la frecuencia y los ejemplos se muestran con cualquiera.  Sus enlaces a otras palabras las buscan; los demás se abren en el navegador.  En la terminal, F8 cambia la fuente y F5 el diccionario; en la línea de órdenes, --logeion y --dictionary, y en el modo interactivo ~G y ~D.  La fuente, el diccionario y la dirección elegidos por última vez se guardan para el próximo arranque.</tr>
+    <tr>"Buscar en" elige dónde se buscan las palabras: Local, este diccionario, o Logeion (logeion.uchicago.edu), los diccionarios de la Universidad de Chicago (Lewis y Short, Georges, Gaffiot, DMLBS, Du Cange …), que necesita internet.  Logeion no analiza las formas flexionadas, así que cada palabra se analiza aquí y a Logeion se le piden sus lemas (arma: armum y armo; y arma misma, que es un lema de Lewis y Short); el análisis se muestra primero, sin sus significados (dixi: dix-ī 1SG.PRF.ACT.IND), y luego las entradas de Logeion.  Solo busca en latín: la otra dirección, el idioma de los significados, la búsqueda aproximada y el editor del diccionario (que edita este diccionario) quedan en gris mientras tanto.  La lista junto a "Buscar en" elige el diccionario de Logeion (Lewis y Short, Gaffiot …) o todos; la definición breve, la frecuencia y los ejemplos se muestran con cualquiera.  Sus enlaces a otras palabras las buscan; los demás se abren en el navegador.  En la terminal, F8 cambia la fuente y F5 el diccionario; en la línea de comandos, --logeion y --dictionary, y en el modo interactivo ~G y ~D.  La fuente, el diccionario y la dirección elegidos por última vez se guardan para el próximo arranque.</tr>
   </text>
   <text>
     <en>Where the programs look words up: source = "local" (this dictionary) or "logeion" (the entries of Logeion for the lemmas of the words, which needs the internet); and dictionary = "all" or the code of the only dictionary of Logeion shown (dmlbs, as usual; ls, gaffiot …; words.py --dictionaries lists them).  Kept when changed with "Search in" and the list beside it in the window and on the web page, F8 and F5 in the terminal, and ~G and ~D in interactive mode; --logeion, --local and --dictionary change them for one run.</en>

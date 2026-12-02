@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Toma las capturas de pantalla del README: los cuatro programas (la línea
-de órdenes, la ventana, la terminal en pantalla completa y la página web),
+de comandos, la ventana, la terminal en pantalla completa y la página web),
 cada uno en inglés, en español y en latín, buscando la misma palabra.
 
     python3 tools/screenshots.py [-o FOLDER] [--only cli,gui,tui,web]
@@ -20,7 +20,7 @@ usuario:
   reduce cuando la ventana no cabría;
 * la página web (words_web.py) desde su servidor, en modo claro, tomada
   por Chrome sin ventana (--headless --screenshot);
-* la línea de órdenes (words.py, interactiva) y la terminal en pantalla
+* la línea de comandos (words.py, interactiva) y la terminal en pantalla
   completa (words_tui.py) en una terminal tmux oculta de tamaño fijo; lo
   que muestra, con sus colores, se escribe como una página web con aspecto
   de terminal, y Chrome la toma como la otra.

@@ -116,7 +116,7 @@ LEGAL = ('Universidad de los Andes | Vigilada Mineducación. Reconocimiento '
 HOME_PAGE = 'https://nicolasvaughan.org'
 
 #  Los ajustes que ofrece la página: los de la ventana (la pausa y los
-#  caracteres de las órdenes solo importan en la línea de órdenes
+#  caracteres de las órdenes solo importan en la línea de comandos
 #  interactiva)
 SHOWN = tuple(n for n in MODES + DEV_MODES
               if n not in COMMAND_LINE + ON_SCREEN)

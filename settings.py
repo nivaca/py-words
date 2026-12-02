@@ -117,7 +117,7 @@ REMOVED = ('have_output_file', 'write_output_to_file',
            'show_examples', 'do_examples', 'unknowns_only',
            'do_unknowns_only', 'word_list_check', 'do_only_initial_word')
 
-#  Ajustes que solo usa la línea de órdenes interactiva
+#  Ajustes que solo usa la línea de comandos interactiva
 COMMAND_LINE = ('pause_in_screen_output',)
 
 #  Ajustes que la ventana y la página web muestran en su pantalla

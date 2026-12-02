@@ -1,4 +1,4 @@
-"""Pruebas de los archivos de ajustes, la línea de órdenes, el modo
+"""Pruebas de los archivos de ajustes, la línea de comandos, el modo
 interactivo, el convertidor y el paginador."""
 
 import contextlib

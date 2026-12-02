@@ -85,7 +85,7 @@ Name: "spanish"; MessagesFile: "compiler:Languages\Spanish.isl"
 english.Comment=A Latin dictionary
 spanish.Comment=Diccionario latino
 english.TaskTerminal=Start menu entries for the &command line, the full-screen terminal version and the web page
-spanish.TaskTerminal=Entradas del menú Inicio para la &línea de órdenes, la versión de pantalla completa en la terminal y la página web
+spanish.TaskTerminal=Entradas del menú Inicio para la &línea de comandos, la versión de pantalla completa en la terminal y la página web
 english.TaskPath=Add the py-words &command to the PATH
 spanish.TaskPath=Añadir la &orden py-words al PATH
 english.GroupOther=Other tasks:

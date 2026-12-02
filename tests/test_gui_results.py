@@ -94,7 +94,7 @@ class WindowTests(unittest.TestCase):
         self.assertEqual(t.get(codes[0], codes[1]), '[XWXAO]')
         analysis = t.tag_ranges('analysis')
         self.assertEqual(t.get(analysis[0], analysis[1]), 'NOM.PL')
-        #  (el texto es el de la línea de órdenes)
+        #  (el texto es el de la línea de comandos)
         self.assertEqual(t.get('1.0', 'end-1c'),
                          self.app.shown[0])
 

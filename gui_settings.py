@@ -1,12 +1,12 @@
 """El diálogo de Ajustes de la ventana: cada parámetro (el diálogo # de la
-línea de órdenes) y cada modo de desarrollador (!), con lo que hace.
+línea de comandos) y cada modo de desarrollador (!), con lo que hace.
 
 Los cambios se aplican enseguida y se guardan en el archivo de
 configuración, como los de los diálogos # y ! cuando se guardan.  Un
 ajuste que solo tiene sentido con otro (trim_medieval necesita
 trim_output ...) aparece en gris mientras ese otro está desactivado, así
-como la línea de órdenes lo salta.  La pausa y los caracteres de las
-órdenes solo importan en la línea de órdenes interactiva; se ofrecen bajo
+como la línea de comandos lo salta.  La pausa y los caracteres de las
+órdenes solo importan en la línea de comandos interactiva; se ofrecen bajo
 su propio título.  Arriba están el idioma de la interfaz y las fuentes de
 las ventanas.
 """

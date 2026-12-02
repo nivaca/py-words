@@ -1,5 +1,5 @@
 """Pruebas de los colores de los resultados en una terminal (colours.py)
-y de dónde se usan: los resultados de la línea de órdenes en una terminal
+y de dónde se usan: los resultados de la línea de comandos en una terminal
 y las líneas de análisis de Logeion."""
 
 import io

@@ -1,4 +1,4 @@
-"""El historial de las búsquedas, que comparten la línea de órdenes y la
+"""El historial de las búsquedas, que comparten la línea de comandos y la
 ventana y que se guarda de una sesión a otra en un archivo:
 
     Linux     $XDG_STATE_HOME/py-words/history (normalmente ~/.local/state)

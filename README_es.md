@@ -29,7 +29,7 @@ Empezó como una traducción fiel
 de la versión en Ada que se mantiene en
 [mk270/whitakers-words](https://github.com/mk270/whitakers-words), y
 luego lo rehíce en Python idiomático, con los mismos análisis, una salida
-más fácil de leer y una línea de órdenes moderna, y rehíce sus datos,
+más fácil de leer y una línea de comandos moderna, y rehíce sus datos,
 de los archivos de texto de columnas fijas del original a XML.  Basta con tener
 Python 3.13 o posterior.  Y si no se quiere instalar nada, se puede usar
 en línea: <https://nivaca.pythonanywhere.com/> (véase "En línea").
@@ -46,9 +46,9 @@ oscuro):
 
 ![La ventana](docs/img/gui_es.png)
 
-en la línea de órdenes (`words.py`, interactivo):
+en la línea de comandos (`words.py`, interactivo):
 
-![La línea de órdenes](docs/img/cli_es.png)
+![La línea de comandos](docs/img/cli_es.png)
 
 en la terminal, a pantalla completa (`words_tui.py`):
 
@@ -153,7 +153,7 @@ porque una actualización lo reemplazaría; para editarlo, copie la carpeta
 de administrador (en `%LOCALAPPDATA%\Programs\py-words`), a menos que en
 su primera página elija instalar para todos los usuarios (en
 `C:\Program Files\py-words`).  Habla inglés o español.  Añade la ventana
-al menú Inicio y, si quiere, la línea de órdenes, la versión de pantalla
+al menú Inicio y, si quiere, la línea de comandos, la versión de pantalla
 completa en la terminal y la página web, un acceso directo en el
 escritorio y la orden `py-words` en el PATH.  Se quita desde
 "Aplicaciones instaladas" en la Configuración (o "Programas y
@@ -205,7 +205,7 @@ hágala ejecutable y ejecútela:
 
     $ chmod +x py-words-v.3.35-x86_64.AppImage
     $ ./py-words-v.3.35-x86_64.AppImage                # la ventana
-    $ ./py-words-v.3.35-x86_64.AppImage cli amicus     # la línea de órdenes
+    $ ./py-words-v.3.35-x86_64.AppImage cli amicus     # la línea de comandos
     $ ./py-words-v.3.35-x86_64.AppImage help           # los demás programas
 
 El primer argumento elige el programa: `gui` (por omisión), `cli`,
@@ -251,7 +251,7 @@ clon de git):
 Después `py-words` lo inicia, con las mismas órdenes que la AppImage:
 
     $ py-words                    # la ventana
-    $ py-words cli amicus         # la línea de órdenes
+    $ py-words cli amicus         # la línea de comandos
     $ py-words help               # los demás programas
 
 El programa va en `/usr/share/py-words`, donde no se puede escribir, así
@@ -365,7 +365,7 @@ vez
     $ python3 words_install.py
 
 Eso añade cuatro accesos, con el icono del programa: la ventana, la línea
-de órdenes, la versión de pantalla completa para la terminal (estas dos en
+de comandos, la versión de pantalla completa para la terminal (estas dos en
 una terminal) y la versión web (su servidor se ejecuta en una terminal y
 se abre el navegador).  Dónde quedan depende del sistema:
 
@@ -403,7 +403,7 @@ archivos"); y el historial de búsquedas (véase "Uso").
 Qué hay en cada sitio
 ---------------------
 
-    words.py            el diccionario (línea de órdenes e interactivo)
+    words.py            el diccionario (línea de comandos e interactivo)
     meanings.py         lo mismo, mostrando solo formas de diccionario y significados
     words_gui.py        el diccionario en una ventana
     words_tui.py        el diccionario en la terminal, a pantalla completa
@@ -598,7 +598,7 @@ la versión en línea.
 
 Los créditos (los autores, las fuentes y la traducción al español) solo
 aparecen cuando se piden: "Acerca de" en la ventana y al pie de la página web,
-F1 en `words_tui.py`, `~A` en la línea de órdenes interactiva y
+F1 en `words_tui.py`, `~A` en la línea de comandos interactiva y
 `--version`.
 
 ### El vocabulario de un texto
@@ -621,7 +621,7 @@ dudosa, y las palabras desconocidas se listan al final.
 En la ventana es "Vocabulario de las palabras" en el menú Diccionario
 (F5), para lo que hay en el cuadro de búsqueda, donde se puede pegar un
 párrafo entero, y "Vocabulario de un archivo…"; en la página web y en la
-app para Android, el botón "Vocabulario"; en la línea de órdenes, `-V` (o
+app para Android, el botón "Vocabulario"; en la línea de comandos, `-V` (o
 `--vocabulary`) con palabras o con un archivo (`-f`); y, en cualquier
 cuadro de búsqueda, una línea que empiece por `~V`.
 
@@ -632,7 +632,7 @@ los resultados: qué quiere decir cada línea, los códigos entre corchetes
 que siguen a cada entrada ([XXXBO]; véase "Los códigos entre corchetes")
 y las abreviaturas de los análisis, con un ejemplo sacado del
 diccionario.  En la ventana es "Ayuda" (o F1); en la página web, "Ayuda"
-al pie; en `words_tui.py`, F1; en la línea de órdenes interactiva, `~H`,
+al pie; en `words_tui.py`, F1; en la línea de comandos interactiva, `~H`,
 y `python3 words.py --guide` la imprime.  Sale en el idioma de la
 interfaz.
 
@@ -648,7 +648,7 @@ imágenes son las de `docs/img/` (véase "Capturas de pantalla").
 
 ### Logeion
 
-La ventana, `words_tui.py`, la línea de órdenes y la página web
+La ventana, `words_tui.py`, la línea de comandos y la página web
 (`words_web.py`) también pueden mostrar, en lugar de las entradas de este
 diccionario, las de [Logeion](https://logeion.uchicago.edu), los
 diccionarios latinos y griegos de la Universidad de Chicago: Lewis y
@@ -656,12 +656,12 @@ Short, el Elementary de Lewis, Georges, Gaffiot, el DMLBS, Du Cange y
 otros, con la definición breve, la frecuencia y ejemplos de su corpus.  En
 la ventana es "Buscar en" (Local o Logeion), encima de la dirección; en la
 página web, "Buscar en" (py-words o Logeion), junto a "Significados en";
-en `words_tui.py`, F8; en la línea de órdenes interactiva, `~G`.  La
+en `words_tui.py`, F8; en la línea de comandos interactiva, `~G`.  La
 última elección hecha en cualquiera de ellos se guarda para el próximo
 arranque de todos (`source` en la sección `[logeion]` del archivo de
 configuración), y también el diccionario de Logeion (véase más abajo) y la
 dirección, del latín al inglés o al revés (`to_latin` en `[search]`): los
-programas empiezan como se dejaron.  En la línea de órdenes, `--logeion`,
+programas empiezan como se dejaron.  En la línea de comandos, `--logeion`,
 `--local` y `--dictionary` los cambian para una ejecución, sin guardarlos.
 Necesita internet.
 
@@ -712,7 +712,7 @@ diccionario son de cada visitante y se guardan en las cookies de su
 navegador, como los demás ajustes; el archivo de configuración del
 servidor no se toca.
 
-En la línea de órdenes interactiva, `~G` cambia entre Logeion y este
+En la línea de comandos interactiva, `~G` cambia entre Logeion y este
 diccionario, y `~D` elige el diccionario de Logeion: `~D gaffiot`, o `~D`
 solo para una lista numerada (activa Logeion, como `--dictionary`).
 Ambos se guardan para el próximo arranque, como `~E` y `~L` guardan la
@@ -725,7 +725,7 @@ uno solo; mientras no se elija otro, es el DMLBS (el Dictionary of
 Medieval Latin from British Sources).  Para elegirlo: en la ventana, la
 lista junto a "Buscar en" (disponible cuando se elige Logeion); en
 `words_tui.py`, F5 (que, con Logeion, elige el diccionario en lugar del
-idioma de los significados); en la línea de órdenes, `--dictionary` con su
+idioma de los significados); en la línea de comandos, `--dictionary` con su
 código o su nombre (`--dictionary ls`, `--dictionary "Du Cange"`; no
 necesita `--logeion`, y `--dictionaries` los lista).  Se puede elegir
 Lewis & Short (`ls`), el Elementary de Lewis (`lewis`), Georges, Gaffiot
@@ -832,7 +832,7 @@ configuración (véase "Ajustes y archivos"). Para abrir el programa desde el me
 La ventana tiene cuatro menús: Diccionario (el editor del diccionario, los
 Ajustes y Salir), Editar (cortar, copiar y pegar), Ver (buscar en los
 resultados, el tamaño del texto, las fuentes y el modo oscuro) y Ayuda (la ayuda y los créditos).  Los
-resultados son el mismo texto que en la línea de órdenes, pero más fácil
+resultados son el mismo texto que en la línea de comandos, pero más fácil
 de recorrer con la vista: la palabra buscada va más grande, la forma de
 diccionario en negrita, y los códigos, las formas y las notas en otros
 colores.  Un clic en la primera palabra de una entrada la busca, y un
@@ -912,7 +912,7 @@ los colores.
 Las búsquedas se recuerdan, también entre sesiones: en el modo
 interactivo, Arriba y Abajo las traen de vuelta, y en la ventana las lista
 el cuadro donde se escriben las palabras (Abajo abre la lista, las más
-recientes primero).  La línea de órdenes y la ventana las comparten.  Se
+recientes primero).  La línea de comandos y la ventana las comparten.  Se
 guardan, las últimas 1000, en `$XDG_STATE_HOME/py-words/history` en Linux
 (normalmente `~/.local/state/py-words`), en
 `~/Library/Application Support/py-words` en macOS y en
@@ -1037,7 +1037,7 @@ las marcadas con * no están entre las estándar de Leipzig:
 
 Están en `data/gloss.xml`, y ahí se pueden cambiar.  Con el parámetro
 `use_glosses` desactivado ("Usar glosas" en los Ajustes de la ventana;
-`--no-glosses` en la línea de órdenes, para una ejecución), o sin ese
+`--no-glosses` en la línea de comandos, para una ejecución), o sin ese
 archivo, los análisis se escriben en palabras ("genitivo plural", "2.ª
 persona singular perfecto activo indicativo").
 
@@ -1071,7 +1071,7 @@ y las que la búsqueda hacia el latín nunca busca ("la", "los"...).
 Es el parámetro `fuzzy_search`, que está activado salvo que se desmarque:
 la casilla "Búsqueda aproximada" junto a "Significados en", en la ventana
 y en la página web; F3 en `words_tui.py`; el diálogo `#`; o
-`--no-fuzzy` en la línea de órdenes, para una sola ejecución.
+`--no-fuzzy` en la línea de comandos, para una sola ejecución.
 
 Ajustes y archivos
 ------------------
@@ -1663,7 +1663,7 @@ Cómo funciona
 | `gui_results.py` | los resultados en la ventana: estilos, enlaces, explicaciones, búsqueda |
 | `gui_theme.py`| el aspecto claro u oscuro de las ventanas                     |
 | `gui_settings.py` | el diálogo "Ajustes…" de la ventana                       |
-| `words.py`    | la línea de órdenes, el modo interactivo y los diálogos de ajustes |
+| `words.py`    | la línea de comandos, el modo interactivo y los diálogos de ajustes |
 | `tui.py`      | lo que comparten los dos programas de pantalla completa para la terminal |
 | `words_*.py`, `meanings.py` | los demás programas (véase más arriba)          |
 
@@ -1736,7 +1736,7 @@ Los análisis son los del programa original; en un corpus de 134 000
 palabras generadas, más del 99 % salen iguales.  Las diferencias son
 deliberadas:
 
-* la disposición de la salida y la línea de órdenes son nuevas;
+* la disposición de la salida y la línea de comandos son nuevas;
 * se corrigen errores que solo explica la estructura en Ada del original:
   raíces emparejadas con entradas del diccionario sin relación y de la
   misma longitud, resultados atribuidos al enclítico equivocado,
@@ -1928,7 +1928,7 @@ Versiones
     también sirven en los archivos.
   - En una terminal, los resultados más largos que la pantalla se abren
     en el paginador (`less`, o `$PAGER`), y los resultados de la línea de
-    órdenes y de `words_tui.py` salen en color (`NO_COLOR` lo desactiva).
+    comandos y de `words_tui.py` salen en color (`NO_COLOR` lo desactiva).
   - El sitio de `nicolasvaughan.org/py-words/` ya no existe, ni su
     código (`pages/`); el diccionario en línea está en
     nivaca.pythonanywhere.com.
@@ -1936,12 +1936,12 @@ Versiones
     minuto y medio en lugar de nueve).
 - 3.17:
   - Logeion como segunda fuente (véase "Logeion"): la ventana ("Buscar
-    en": Local o Logeion), `words_tui.py` (F8) y la línea de órdenes
+    en": Local o Logeion), `words_tui.py` (F8) y la línea de comandos
     (`--logeion`) pueden mostrar, en lugar de las entradas de este
     diccionario, las de Logeion para los lemas de las palabras, que se
     analizan aquí primero (Logeion no analiza las formas flexionadas).
     Una lista junto a "Buscar en" (F5 en la terminal, `--dictionary` en
-    la línea de órdenes) muestra solo uno de sus diccionarios, o todos.
+    la línea de comandos) muestra solo uno de sus diccionarios, o todos.
     Mientras tanto, la otra dirección, el idioma de los significados, la
     búsqueda aproximada y el editor del diccionario quedan en gris.
   - Ya no se hace el Flatpak, y la versión que funcionaba en el
@@ -2076,7 +2076,7 @@ Versiones
     acento, las casillas tienen una marca de verificación, el botón del
     modo oscuro no tiene borde, los resultados tienen más espacio entre
     las líneas y alrededor, y los controles están mejor espaciados.
-  - La ventana busca las palabras que se le dan en la línea de órdenes
+  - La ventana busca las palabras que se le dan en la línea de comandos
     (`python3 words_gui.py perspicio`; con `-e`, al latín).
 - 3.3:
   - "Acerca de" (en la ventana, la terminal, la página web, `~A` y
@@ -2267,7 +2267,7 @@ Versiones
   - "Búsqueda aproximada" salió de los Ajustes y pasó a la pantalla
     principal de la ventana y de la página web, como una casilla junto a
     "Significados en".  Marcarla o desmarcarla repite la búsqueda.  En
-    `words_tui.py` (F3) y en la línea de órdenes interactiva (`#`) sigue
+    `words_tui.py` (F3) y en la línea de comandos interactiva (`#`) sigue
     entre los ajustes.
 - 2.9:
   - La versión en línea arranca más rápido.  El programa se descarga a la
@@ -2279,7 +2279,7 @@ Versiones
 - 2.8:
   - Una ayuda en todos los programas ("Ayuda" y F1 en la ventana, "Ayuda"
     al pie de la página web, F1 en `words_tui.py`, `~H` y `--guide` en la
-    línea de órdenes) sobre cómo buscar y cómo leer los resultados, con
+    línea de comandos) sobre cómo buscar y cómo leer los resultados, con
     lo que significan los códigos entre corchetes (`[XXXBO]`) y las
     abreviaturas de los análisis.  Véanse "Ayuda" y "Los códigos entre
     corchetes".
@@ -2292,7 +2292,7 @@ Versiones
     de hasta tres grafías cercanas (*amicuss* encuentra *amicus*, "amgio"
     encuentra "amigo").  Es el parámetro `fuzzy_search`, activado salvo
     que se desmarque ("Búsqueda aproximada" en los Ajustes, `--no-fuzzy`
-    en la línea de órdenes).  Véanse "Búsqueda aproximada", y "Cómo
+    en la línea de comandos).  Véanse "Búsqueda aproximada", y "Cómo
     funciona" para los detalles.
   - `bundle-zip.py` también omite `local-only/` y el `TAGS` de un editor.
 - 2.6:
@@ -2391,20 +2391,20 @@ Versiones
     añade un acceso en el menú.
 - 1.6:
   - Las búsquedas se recuerdan entre sesiones, y las comparten la línea de
-    órdenes (Arriba y Abajo en el modo interactivo) y la ventana (la lista
+    comandos (Arriba y Abajo en el modo interactivo) y la ventana (la lista
     del cuadro donde se escriben las palabras).  `--clear-history`, o
     "Borrar historial" en los Ajustes de la ventana, las olvida.
   - Las opciones de la ventana (Recortar los resultados, Ejemplos ...)
     están solo en el diálogo de Ajustes, que las tiene todas.
 - 1.5:
   - La ventana tiene un diálogo "Ajustes…" con todos los parámetros y
-    modos de desarrollo de la línea de órdenes, cada uno con lo que hace;
+    modos de desarrollo de la línea de comandos, cada uno con lo que hace;
     los cambios se aplican al instante y se guardan en el archivo de
     configuración.
   - El nuevo parámetro `use_glosses` (activado por omisión) elige entre
     abreviaturas de glosado y palabras en los análisis: "Usar glosas" en
     los Ajustes de la ventana, el diálogo `#` o `--glosses` /
-    `--no-glosses` en la línea de órdenes.
+    `--no-glosses` en la línea de comandos.
 - 1.4:
   - Los análisis de las formas se escriben con abreviaturas de glosado,
     como en las Leipzig Glossing Rules: `GEN.PL` (antes "genitive

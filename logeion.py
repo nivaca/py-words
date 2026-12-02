@@ -1,7 +1,7 @@
 """Las entradas de Logeion (https://logeion.uchicago.edu), los diccionarios
 de latín y griego de la Universidad de Chicago, para las palabras
 buscadas: la segunda fuente de la ventana, la interfaz de terminal, la
-línea de órdenes y la página web, junto al diccionario propio del programa
+línea de comandos y la página web, junto al diccionario propio del programa
 ("local").
 
 Logeion tiene las entradas de muchos diccionarios (Lewis and Short,

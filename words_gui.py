@@ -3,7 +3,7 @@
 
 Se escriben palabras latinas (o, en la otra dirección, una palabra en el
 idioma de los significados) y se pulsa Enter; los resultados son los que
-muestra la línea de órdenes.  Las palabras WORD dadas se buscan enseguida
+muestra la línea de comandos.  Las palabras WORD dadas se buscan enseguida
 (con -e, hacia el latín).
 
 "Buscar en" ("Search in") elige dónde: Local (el diccionario de este
@@ -448,7 +448,7 @@ class App:
             return
         self.session = session
         #  los ajustes tal como se guardaron, que la ventana conserva para la
-        #  línea de órdenes (session.settings difiere en lo que la ventana no
+        #  línea de comandos (session.settings difiere en lo que la ventana no
         #  puede usar)
         self.saved = saved or session.settings.copy()
         self.languages = {tr(name): code for code, name in

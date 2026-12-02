@@ -3,7 +3,7 @@
 [--only-gui | --uninstall]
 
 Añade cuatro entradas que inician el programa desde esta carpeta, con el
-icono del programa: la ventana (words_gui.py), la línea de órdenes
+icono del programa: la ventana (words_gui.py), la línea de comandos
 (words.py, en una terminal), la versión de pantalla completa en la
 terminal (words_tui.py) y la versión web (words_web.py, cuyo servidor
 corre en una terminal y abre el navegador).  Con --only-gui, solo la de

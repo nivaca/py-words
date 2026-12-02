@@ -165,7 +165,7 @@ Analiza una palabra latina flexionada, o una línea entera de latín, en las
 entradas del diccionario y las formas que puede ser, con sus significados
 en español o en inglés, y encuentra el latín de una palabra española o
 inglesa. Se puede usar de cuatro maneras: en una ventana, en la línea de
-órdenes, en una terminal a pantalla completa y en un navegador web.
+comandos, en una terminal a pantalla completa y en un navegador web.
 También está en línea, sin nada que instalar, en
 \url{https://nivaca.pythonanywhere.com/}.
 
@@ -288,7 +288,7 @@ no hacerlo, use el ZIP (sección~\ref{sec:zip}).
   Instala solo para usted, sin permisos de administrador, a menos que en
   su primera página elija instalar para todos los usuarios. Habla inglés
   o español. Añade la ventana al menú Inicio y, si quiere, la línea de
-  órdenes, la versión de pantalla completa en la terminal y la página
+  comandos, la versión de pantalla completa en la terminal y la página
   web, un acceso directo en el escritorio y la orden \texttt{py-words} en
   el PATH. Se quita desde «Aplicaciones instaladas» en la Configuración,
   y entonces pregunta si quitar también sus ajustes. No está firmado, así
@@ -378,7 +378,7 @@ programas, con el mismo primer argumento que la AppImage:
 
 \begin{verbatim}
 $ py-words                 (la ventana)
-$ py-words cli amicus      (la línea de órdenes)
+$ py-words cli amicus      (la línea de comandos)
 $ py-words help            (los demás programas)
 \end{verbatim}
 
@@ -417,7 +417,7 @@ $ python3 words_install.py
 
 \noindent
 para añadir el programa al menú del sistema, con cuatro entradas: la
-ventana, la línea de órdenes y la versión de terminal a pantalla completa
+ventana, la línea de comandos y la versión de terminal a pantalla completa
 (estas dos se abren en una terminal), y la versión web (su servidor corre
 en una terminal, y se abre el navegador). En Linux van al menú de
 aplicaciones; en Windows, al menú Inicio, y en macOS, a
@@ -439,7 +439,7 @@ historial y la caché también pueden borrarse (sección~\ref{sec:files}).
 \section{Los cuatro programas}
 \label{sec:programs}
 
-\index{programas}\index{ventana}\index{linea de ordenes@línea de órdenes}\index{terminal a pantalla completa}\index{pagina web@página web}%
+\index{programas}\index{ventana}\index{linea de ordenes@línea de comandos}\index{terminal a pantalla completa}\index{pagina web@página web}%
 El mismo diccionario tiene cuatro caras, que comparten los ajustes y el
 historial de búsquedas:
 
@@ -449,7 +449,7 @@ Programa & Qué es\\
 \midrule
 \endhead
 \texttt{words\_gui.py} & la ventana (sección~\ref{sec:window})\\
-\texttt{words.py} & la línea de órdenes, con un modo interactivo (sección~\ref{sec:cli})\\
+\texttt{words.py} & la línea de comandos, con un modo interactivo (sección~\ref{sec:cli})\\
 \texttt{words\_tui.py} & la ventana, pero en una terminal, a pantalla completa (sección~\ref{sec:tui})\\
 \texttt{words\_web.py} & un pequeño servidor web, y el diccionario en el navegador (sección~\ref{sec:web})\\
 \texttt{meanings.py} & \texttt{words.py} solo con las formas de diccionario y los significados\\
@@ -513,7 +513,7 @@ empieza como se dejó.
 
 \index{resultados!enlaces}\index{resultados!explicaciones}\index{doble clic}\index{clic derecho}%
 Los resultados ocupan el resto de la ventana. Son el mismo texto que en la
-línea de órdenes, dispuesto para la vista: la palabra buscada va más
+línea de comandos, dispuesto para la vista: la palabra buscada va más
 grande, la forma de diccionario en negrita con su lema en color, los
 códigos y las notas en gris, y los análisis de las formas en azul. La
 primera palabra de una entrada es un enlace que la busca, y un doble clic
@@ -604,7 +604,7 @@ deja como está.
 
 \index{buscar!hacia el latin@hacia el latín}\index{categorias gramaticales@categorías gramaticales}%
 En la otra dirección (\menu{español\,$\rightarrow$\,latín} en la ventana,
-\texttt{-e} en la línea de órdenes), se escribe una palabra del idioma de
+\texttt{-e} en la línea de comandos), se escribe una palabra del idioma de
 los significados: se listan las entradas latinas cuyos significados la
 tienen, las mejores primero, seis como mucho, y luego cuántas más hay. Una
 categoría gramatical tras la palabra deja solo esa: \texttt{amigo ADJ}.
@@ -639,7 +639,7 @@ La búsqueda hacia el latín hace lo mismo con las palabras de los
 significados: \textit{corazn} encuentra \textit{corazón}, y
 \textit{amgio}, \textit{amigo}. Está activada mientras no se desactive:
 \menu{Búsqueda aproximada} en la ventana y en la página web, \key{F3} en
-la terminal, o \texttt{--no-fuzzy} en la línea de órdenes, para una sola
+la terminal, o \texttt{--no-fuzzy} en la línea de comandos, para una sola
 ejecución.
 
 \subsection{El vocabulario de un texto}
@@ -667,7 +667,7 @@ En la ventana es \menu{Diccionario\then Vocabulario de las palabras}
 (\key{F5}), para lo que hay en el cuadro de búsqueda (allí se puede pegar
 un párrafo entero), o \menu{Vocabulario de un archivo\ldots}; en la
 página web y en la app para Android, el botón \menu{Vocabulario}; en la
-línea de órdenes, \texttt{-V} con palabras o con un archivo
+línea de comandos, \texttt{-V} con palabras o con un archivo
 (\texttt{-f}); y, en cualquier cuadro de búsqueda, una línea que empiece
 por \texttt{\tl V}.
 
@@ -894,7 +894,7 @@ Leipzig, unidas por puntos; la persona y el número van juntos, así que
 indicativo activo. Las marcadas con * no están en la lista de Leipzig.
 Las abreviaturas son las mismas en los dos idiomas. Con el ajuste
 \texttt{use\_glosses} desactivado (\texttt{--no-glosses} en la línea de
-órdenes), los análisis se escriben en palabras: \enquote{acusativo
+comandos), los análisis se escriben en palabras: \enquote{acusativo
 singular}.
 
 \begin{longtable}{@{}lp{0.6\textwidth}@{}}
@@ -932,7 +932,7 @@ este tiene la palabra, tal como él los escribió en 1867, con su ortografía
 unos pocos vienen de Echave-Sustaeta; los demás se tradujeron del inglés.
 Se elige con \menu{Significados en} en la ventana y en la página web, con
 \key{F5} en la terminal, o con \texttt{--language en} en la línea de
-órdenes, para una sola ejecución. La búsqueda hacia el latín parte del
+comandos, para una sola ejecución. La búsqueda hacia el latín parte del
 idioma elegido.
 
 \subsection{El idioma de la interfaz}
@@ -945,7 +945,7 @@ código (EN, ES o LA), abajo a la derecha de la ventana y arriba en la
 página web, con \menu{Idioma de la interfaz} en los ajustes de la ventana
 y de la página web, con \key{F6} en la terminal (su código está a la
 derecha de la línea de arriba), o al final del diálogo \texttt{\#} de la línea de
-órdenes (\texttt{--interface en} o \texttt{--interface la} para una sola
+comandos (\texttt{--interface en} o \texttt{--interface la} para una sola
 ejecución). La ventana y la página web cambian en el acto. Cambiar la
 interfaz cambia también los significados al mismo idioma, si el
 diccionario lo tiene; no hay significados en latín, así que con la
@@ -963,7 +963,7 @@ mostrar las de Logeion (\url{https://logeion.uchicago.edu}), los
 diccionarios latinos y griegos de la Universidad de Chicago, con la
 definición breve, la frecuencia y ejemplos de su corpus. Necesita
 internet. Se elige con \menu{Buscar en} en la ventana y en la página web,
-\key{F8} en la terminal, \texttt{\tl G} en la línea de órdenes
+\key{F8} en la terminal, \texttt{\tl G} en la línea de comandos
 interactiva, o \texttt{--logeion} para una sola ejecución.
 
 \index{lemas}%
@@ -979,7 +979,7 @@ significados, la búsqueda aproximada y el editor quedan en gris.
 Las entradas pueden ser las de un diccionario de Logeion, o las de todos;
 mientras no se elija otro, es el DMLBS. Se elige con la lista que está
 junto a \menu{Buscar en}, con \key{F5} en la terminal (mientras Logeion
-está elegido), con \texttt{\tl D} en la línea de órdenes interactiva, o
+está elegido), con \texttt{\tl D} en la línea de comandos interactiva, o
 con \texttt{--dictionary} y su código:
 
 \begin{longtable}{@{}lp{0.7\textwidth}@{}}
@@ -1007,12 +1007,12 @@ acto, sin volver a preguntar a Logeion. En la ventana, los enlaces de una
 entrada a otras palabras buscan esas palabras, y los demás enlaces se
 abren en el navegador.
 
-\section{La línea de órdenes}
+\section{La línea de comandos}
 \label{sec:cli}
 
-\shot{cli_es}{1}{La línea de órdenes, interactiva, con \textit{perspicio}.}
+\shot{cli_es}{1}{La línea de comandos, interactiva, con \textit{perspicio}.}
 
-\index{linea de ordenes@línea de órdenes}%
+\index{linea de ordenes@línea de comandos}%
 \texttt{words.py} busca las palabras que se le dan, como una línea de
 latín, o, sin palabras, abre el modo interactivo
 (figura~\ref{fig:cli_es}). \texttt{meanings.py} es lo mismo que
@@ -1027,7 +1027,7 @@ $ python3 words.py --logeion arma
 $ python3 words.py --dictionary gaffiot arma
 \end{verbatim}
 
-\index{linea de ordenes@línea de órdenes!opciones}%
+\index{linea de ordenes@línea de comandos!opciones}%
 \begin{longtable}{@{}>{\raggedright}p{0.36\textwidth}p{0.58\textwidth}@{}}
 \toprule
 Opción & Qué hace\\
@@ -1062,7 +1062,7 @@ conservan lo que tenían.
 
 \subsection{El modo interactivo}
 
-\index{linea de ordenes@línea de órdenes!interactiva}%
+\index{linea de ordenes@línea de comandos!interactiva}%
 En el modo interactivo se busca cada línea que se escribe tras el
 indicador \texttt{=>}, salvo si empieza con una de estas:
 
@@ -1174,7 +1174,7 @@ el navegador, y \key{Ctrl+C} detiene el servidor.
 ventana, con lo que hace cada uno (al poner el puntero sobre un ajuste,
 aparece su explicación); un cambio se aplica en el acto. Son los mismos
 que los parámetros (\texttt{\#}) y los modos de desarrollador
-(\texttt{!}) de la línea de órdenes, \key{F3} en la terminal y los ajustes
+(\texttt{!}) de la línea de comandos, \key{F3} en la terminal y los ajustes
 de la página web. El diálogo tiene también \menu{Idioma de la interfaz},
 \menu{Fuente\ldots}, \menu{Borrar historial} y \menu{Ajustes por defecto}.
 Los ajustes conservan su nombre inglés, el mismo del archivo de
@@ -1210,7 +1210,7 @@ Parámetro & Qué hace, si está activado\\
 \multicolumn{2}{@{}l}{\itshape Modos de desarrollador}\\
 \texttt{show\_entry\_source} & de qué diccionario es cada entrada, y su número en él\\
 \texttt{pearse\_codes} & cada línea de los resultados empieza con un código (para otros programas)\\
-\texttt{pause\_in\_screen\_output} & los resultados largos en el paginador, en la línea de órdenes\\
+\texttt{pause\_in\_screen\_output} & los resultados largos en el paginador, en la línea de comandos\\
 \bottomrule
 \end{longtable}
 

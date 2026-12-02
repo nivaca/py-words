@@ -26,7 +26,7 @@ final, sin fechas, a partir de la lista "Versiones" del README.
   aparecen, las palabras dudosas contadas y las desconocidas al final. En
   la ventana, "Vocabulario de las palabras" (F5) y "Vocabulario de un
   archivo…" en el menú Diccionario; en la página web (y en la app para
-  Android), el botón "Vocabulario"; en la línea de órdenes, `-V`
+  Android), el botón "Vocabulario"; en la línea de comandos, `-V`
   (`--vocabulary`); en cualquier cuadro de búsqueda, una línea que empiece
   por `~V`. Nuevo módulo `vocabulary.py`.
 - **El acento**: con el nuevo parámetro `show_stress` (desactivado por
@@ -257,7 +257,7 @@ final, sin fechas, a partir de la lista "Versiones" del README.
 ## 3.22 — 2026-11-18
 
 - **La página web también puede mostrar las entradas de Logeion**, como
-  ya podían la ventana, la terminal y la línea de órdenes. "Search in"
+  ya podían la ventana, la terminal y la línea de comandos. "Search in"
   ("Buscar en": Local o Logeion) y una lista de los diccionarios de
   Logeion están junto a "Meanings in" ("Significados en"). Cada palabra
   se analiza aquí primero, y su análisis va antes de las entradas de
@@ -308,7 +308,7 @@ final, sin fechas, a partir de la lista "Versiones" del README.
   el diccionario de Logeion; también sirven en los archivos.
 - En una terminal, los resultados más largos que la pantalla se abren en
   el paginador (`less`, o `$PAGER`), y los resultados de la línea de
-  órdenes y de `words_tui.py` salen en color (`colours.py`; `NO_COLOR`
+  comandos y de `words_tui.py` salen en color (`colours.py`; `NO_COLOR`
   lo desactiva).
 - El sitio de `nicolasvaughan.org/py-words/` ya no existe, ni su código
   (`pages/`); el diccionario en línea está en nivaca.pythonanywhere.com.
@@ -321,12 +321,12 @@ final, sin fechas, a partir de la lista "Versiones" del README.
 ## 3.17 — 2026-11-13
 
 - **Logeion como segunda fuente.** La ventana ("Search in", "Buscar en":
-  Local o Logeion), `words_tui.py` (F8) y la línea de órdenes
+  Local o Logeion), `words_tui.py` (F8) y la línea de comandos
   (`--logeion`) pueden mostrar, en lugar de las entradas de este
   diccionario, las de Logeion (logeion.uchicago.edu) para los lemas de
   las palabras. py-words analiza primero las palabras, pues Logeion no
   analiza las formas flexionadas. Una lista junto a "Buscar en" (F5 en
-  la terminal, `--dictionary` en la línea de órdenes) muestra solo uno
+  la terminal, `--dictionary` en la línea de comandos) muestra solo uno
   de sus diccionarios (Lewis & Short, Gaffiot, Georges, Du Cange ...) o
   todos. Necesita internet.
 - Mientras tanto, la otra dirección, el idioma de los significados, la
@@ -490,7 +490,7 @@ final, sin fechas, a partir de la lista "Versiones" del README.
   de la página web en lugar del tema gris sencillo de Tk; en los dos
   modos "Look up" ("Buscar") va en el color de acento, las casillas
   tienen una marca de verificación y los resultados tienen más espacio.
-- La ventana busca las palabras que se le dan en su línea de órdenes
+- La ventana busca las palabras que se le dan en su línea de comandos
   (`python3 words_gui.py perspicio`; con `-e`, hacia el latín).
 - Algunas palabras mostraban dos veces el mismo significado (*diligo*,
   *abnego*, *os*): una definición de De Miguel o de Lewis y Short se
@@ -626,7 +626,7 @@ Este tag incluye también la 2.14.
   programa de William Whitaker, con su código y sus datos rediseñados en
   Python. Analiza palabras latinas y encuentra el latín de palabras
   inglesas o españolas, en una ventana (`words_gui.py`), en la línea de
-  órdenes (`words.py`), a pantalla completa en la terminal
+  comandos (`words.py`), a pantalla completa en la terminal
   (`words_tui.py`) y en un navegador web (`words_web.py`), con dos
   editores del diccionario.
 - Los textos en español de los programas y del README tratan al usuario
@@ -677,7 +677,7 @@ Estas versiones son anteriores al repositorio y no tienen fechas.
 - 1.7: `words_tui.py`, el diccionario a pantalla completa en la
   terminal.
 - 1.6: las búsquedas se recuerdan entre sesiones, y las comparten la
-  línea de órdenes y la ventana.
+  línea de comandos y la ventana.
 - 1.5: un diálogo "Settings…" ("Ajustes…") en la ventana; el parámetro
   `use_glosses`.
 - 1.4: los análisis se escriben con las abreviaturas de las Leipzig

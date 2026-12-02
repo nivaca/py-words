@@ -1,6 +1,6 @@
 """Pruebas de la segunda fuente, Logeion (logeion.py): los lemas que se
 piden, las páginas que se traen y se muestran, la fuente que se guarda, y
-la línea de órdenes, la ventana y la interfaz de terminal con ella.  A
+la línea de comandos, la ventana y la interfaz de terminal con ella.  A
 Logeion no se le pregunta nada: aquí lo reemplaza un cliente de sus
 páginas."""
 

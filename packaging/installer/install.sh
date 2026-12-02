@@ -439,7 +439,7 @@ do_install() {
         say "  py-words              the window" \
             "  py-words              la ventana"
         say "  py-words cli amicus   the command line" \
-            "  py-words cli amicus   la línea de órdenes"
+            "  py-words cli amicus   la línea de comandos"
         say "  py-words help         the other programs" \
             "  py-words help         los demás programas"
         say "  py-words uninstall    remove it" \
