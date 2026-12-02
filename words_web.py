@@ -980,7 +980,9 @@ class WebApp:
             self._keep('theme', self.theme)
             return self._back(start_response, form)
         try:
-            config.update(APPEARANCE, {'dark_mode': 'dark' in form})
+            #  (keeping the other keys of the section: windows)
+            config.update(APPEARANCE, {**config.section(APPEARANCE),
+                                       'dark_mode': 'dark' in form})
         except (OSError, ConfigError) as e:
             self.message = tr('The settings were not saved: {error}',
                               error=e)

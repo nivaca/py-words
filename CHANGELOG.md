@@ -29,6 +29,12 @@ without dates, from the list "Version" of the README.
   PySide6 and certifi (and windows-curses on Windows), and run the
   program in it. Nothing is built or installed: the scripts are run from
   the folder, as before.
+- **Qt or Tk, as one likes.** Settings… in the window has a new choice,
+  "Windows made with": Qt (PySide6) or Tk. It serves the window and the
+  editor, is kept in `[appearance]` of `config.toml` (`windows = "qt"` or
+  `"tk"`), and applies from the next start; the dialogue offers to start
+  again at once. Without the chosen one, the other is used. The moon and
+  the web page, which also write `[appearance]`, now keep this key.
 
 ## 3.37 — 2026-12-02
 

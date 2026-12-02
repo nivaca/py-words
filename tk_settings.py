@@ -16,7 +16,9 @@ las ventanas.
 import tkinter as tk
 from tkinter import messagebox, ttk
 
+import config
 import interface
+import version
 from tk_fonts import scaled
 from helptext import HELP
 from interface import tr
@@ -43,6 +45,7 @@ class SettingsDialog:
         win.geometry(scaled(win, '720x620'))
 
         self.interface_row(win, fonts)
+        self.windows_row(win)
         notebook = ttk.Notebook(win)
         notebook.pack(fill='both', expand=True, padx=8, pady=(8, 0))
         notes = (tr('Parameters (# in the command line).'),
@@ -113,6 +116,50 @@ class SettingsDialog:
         box.bind('<Enter>', lambda e: self.help.config(
             text=tr(HELP['interface'])))
         self.interface_box = box
+
+    def windows_row(self, win):
+        """What the windows are made with, Qt or Tk (for the next start;
+        the program can start again at once)."""
+        names = [version.WINDOWS_NAMES[w] for w in version.WINDOWS]
+        row = ttk.Frame(win, padding=(10, 6, 10, 0))
+        row.pack(fill='x')
+        ttk.Label(row, text=tr('Windows made with:')).pack(side='left')
+        box = ttk.Combobox(row, state='readonly', width=14, values=names)
+        #  (estas ventanas son de Tk)
+        box.set(version.WINDOWS_NAMES['tk'])
+        box.pack(side='left', padx=6)
+        box.bind('<<ComboboxSelected>>',
+                 lambda e: self.choose_windows(box))
+        box.bind('<Enter>', lambda e: self.help.config(
+            text=tr(HELP['windows'])))
+        self.windows_box = box
+
+    def choose_windows(self, box):
+        value = version.WINDOWS[box.current()]
+        if value == 'tk' and version.chosen_windows() == 'tk':
+            return
+        #  PySide6 has to load here, or there is nothing to choose
+        if not version.windows_available(value):
+            messagebox.showerror(
+                self.name, tr('The windows of {windows} cannot be opened '
+                              'here: it is not installed.',
+                              windows=version.WINDOWS_NAMES[value]),
+                parent=self.win)
+            box.set(version.WINDOWS_NAMES['tk'])
+            return
+        try:
+            version.choose_windows(value)
+        except (OSError, config.ConfigError) as e:
+            messagebox.showerror(
+                self.name, tr('The settings were not saved: {error}',
+                              error=e), parent=self.win)
+            return
+        if value != 'tk' and messagebox.askyesno(
+                self.name, tr('The windows will be made with {windows} '
+                              'from the next start.  Start again now?',
+                              windows=version.WINDOWS_NAMES[value]),
+                parent=self.win):
+            version.restart()
 
     def scrolled(self, parent) -> tuple[ttk.Frame, ttk.Frame]:
         """A scrolling area (for the long lists), and the frame in it."""

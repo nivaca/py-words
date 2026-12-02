@@ -1766,6 +1766,9 @@ Versiones
   - Capsula est inceptum uv (`pyproject.toml`, `uv.lock`):
     `uv run words_gui.py` ambitum suum facit, cum PySide6, et fenestram
     aperit.
+  - Optiones… in fenestra: "Fenestre facte per" Qt (PySide6) vel Tk,
+    pro fenestra et editore, ab initio proximo (`windows` in
+    `[appearance]` fasciculi `config.toml`).
 - 3.37:
   - Fenestre (dictionarium et editor eius) fiunt per Qt, mediante
     PySide6, loco Tk: eedem fenestre, optiones et claves, aspectu

@@ -84,6 +84,11 @@ HELP = {
     'interface':
         N_('The language of the menus, buttons, messages and help of the '
            'programs (en, es, la).'),
+    'windows':
+        N_('What the windows of the dictionary and of the editor are made '
+           'with: Qt (PySide6), the usual, or Tk, the older and plainer '
+           'windows, which need nothing but Python.  The change applies '
+           'when the program starts again.'),
     'save':
         N_('Save these settings in the configuration file, config.toml (on '
            'Linux in ~/.config/py-words), to be used at the next start.  '

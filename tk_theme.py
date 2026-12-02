@@ -105,7 +105,9 @@ class Theme:
         self.dark = bool(dark)
         self.apply()
         try:
-            config.update(SECTION, {'dark_mode': self.dark})
+            #  (con las demás claves de la sección, como windows)
+            config.update(SECTION, {**config.section(SECTION),
+                                    'dark_mode': self.dark})
         except (OSError, config.ConfigError):
             pass                        # (entonces dura esta sesión)
 

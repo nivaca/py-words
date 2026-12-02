@@ -1814,6 +1814,9 @@ Versiones
   - La carpeta es un proyecto de uv (`pyproject.toml`, `uv.lock`):
     `uv run words_gui.py` hace su entorno, con PySide6, y abre la
     ventana.
+  - Ajustes… en la ventana: "Ventanas hechas con" Qt (PySide6) o Tk,
+    para la ventana y el editor, desde el próximo arranque
+    (`windows` en `[appearance]` de `config.toml`).
 - 3.37:
   - Las ventanas (el diccionario y su editor) se hacen con Qt, mediante
     PySide6, en lugar de Tk: las mismas ventanas, ajustes y teclas, con

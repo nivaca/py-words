@@ -28,6 +28,13 @@ final, sin fechas, a partir de la lista "Versiones" del README.
   PySide6 y certifi (y windows-curses en Windows), y ejecutan el programa
   en él. No se compila ni se instala nada: los scripts se ejecutan desde
   la carpeta, como antes.
+- **Qt o Tk, a gusto.** Ajustes… en la ventana tiene una elección
+  nueva, "Ventanas hechas con": Qt (PySide6) o Tk. Vale para la ventana y
+  el editor, se guarda en `[appearance]` de `config.toml` (`windows =
+  "qt"` o `"tk"`) y se aplica desde el próximo arranque; el diálogo ofrece
+  volver a arrancar enseguida. Si falta la elegida, se usa la otra. La
+  luna y la página web, que también escriben `[appearance]`, conservan
+  ahora esta clave.
 
 ## 3.37 — 2026-12-02
 

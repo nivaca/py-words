@@ -2354,8 +2354,8 @@ Humanidades de la Universidad de los Andes, Bogotá, Colombia.</tr>
     <tr>Modo oscuro</tr>
   </text>
   <text>
-    <en>The look of the windows and the web page: dark_mode = true for dark, false for light (none: the web page follows the system).  Also changed with the moon (or sun) in the window and on the web page.</en>
-    <tr>El aspecto de las ventanas y de la página web: dark_mode = true para oscuro, false para claro (si no hay: la página web sigue al sistema).  También se cambia con la luna (o el sol) en la ventana y en la página web.</tr>
+    <en>The look of the windows and the web page: dark_mode = true for dark, false for light (none: the web page follows the system).  Also changed with the moon (or sun) in the window and on the web page.  windows = "qt" or "tk": what the windows are made with, Qt (PySide6) or Tk (Settings… in the window).</en>
+    <tr>El aspecto de las ventanas y de la página web: dark_mode = true para oscuro, false para claro (si no hay: la página web sigue al sistema).  También se cambia con la luna (o el sol) en la ventana y en la página web.  windows = "qt" o "tk": con qué se hacen las ventanas, Qt (PySide6) o Tk (Ajustes… en la ventana).</tr>
   </text>
   <!-- The help (guide.py) -->
   <text>
@@ -3027,5 +3027,21 @@ Humanidades de la Universidad de los Andes, Bogotá, Colombia.</tr>
   <text>
     <en>PySide6 (Qt for Python) is not installed: using the older windows of Tk.  ({error})</en>
     <tr>PySide6 (Qt para Python) no está instalado: se usan las ventanas antiguas, de Tk.  ({error})</tr>
+  </text>
+  <text>
+    <en>Windows made with:</en>
+    <tr>Ventanas hechas con:</tr>
+  </text>
+  <text>
+    <en>The windows of {windows} cannot be opened here: it is not installed.</en>
+    <tr>Las ventanas de {windows} no se pueden abrir aquí: no está instalado.</tr>
+  </text>
+  <text>
+    <en>The windows will be made with {windows} from the next start.  Start again now?</en>
+    <tr>Las ventanas se harán con {windows} desde el próximo arranque.  ¿Volver a arrancar ahora?</tr>
+  </text>
+  <text>
+    <en>What the windows of the dictionary and of the editor are made with: Qt (PySide6), the usual, or Tk, the older and plainer windows, which need nothing but Python.  The change applies when the program starts again.</en>
+    <tr>Con qué se hacen las ventanas del diccionario y del editor: Qt (PySide6), lo habitual, o Tk, las ventanas antiguas y más sencillas, que no necesitan más que Python.  El cambio se aplica cuando el programa vuelve a arrancar.</tr>
   </text>
 </interface>

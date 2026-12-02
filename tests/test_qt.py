@@ -287,5 +287,73 @@ class UserPySideTests(unittest.TestCase):
                 version.check_pyside(fallback=False)
 
 
+class WindowsChoiceTests(unittest.TestCase):
+    """The choice of the windows, Qt or Tk, in config.toml."""
+
+    def setUp(self):
+        import tempfile
+        self.tmp = tempfile.TemporaryDirectory()
+        self.old = os.environ['PY_WORDS_CONFIG']
+        os.environ['PY_WORDS_CONFIG'] = self.tmp.name
+
+    def tearDown(self):
+        os.environ['PY_WORDS_CONFIG'] = self.old
+        self.tmp.cleanup()
+
+    def test_kept_with_the_dark_mode(self):
+        import config
+        import version
+        self.assertEqual(version.chosen_windows(), 'qt')    # (the usual)
+        config.update('appearance', {'dark_mode': True})
+        version.choose_windows('tk')
+        self.assertEqual(version.chosen_windows(), 'tk')
+        self.assertIs(config.section('appearance')['dark_mode'], True)
+        config.update('appearance', {'windows': 'gtk'})     # (nonsense)
+        self.assertEqual(version.chosen_windows(), 'qt')
+
+    def test_the_moon_keeps_the_choice(self):
+        """The dark mode, changed in the window, leaves windows alone."""
+        from unittest import mock
+        import config
+        import version
+        version.choose_windows('tk')
+        theme = mock.Mock(dark=False)
+        if isolate.display():
+            import gui_theme
+            gui_theme.Theme.set(theme, True)
+        self.assertEqual(version.chosen_windows(), 'tk')
+        if isolate.display():
+            self.assertIs(config.section('appearance')['dark_mode'], True)
+
+    def test_tk_when_chosen(self):
+        from unittest import mock
+        import version
+        version.choose_windows('tk')
+        with mock.patch.object(version, '_have_tk', return_value=True):
+            self.assertFalse(version.check_pyside())
+        #  (sin Tk: Qt, como siempre)
+        with mock.patch.object(version, '_have_tk', return_value=False), \
+                mock.patch.object(version, '_user_pyside',
+                                  return_value=False):
+            try:
+                self.assertTrue(version.check_pyside())
+            except SystemExit:
+                pass                        # (no PySide6 here at all)
+
+    def test_started_again(self):
+        """The same options and arguments; words_gui_tk.py starts again
+        as words_gui.py, which chooses."""
+        from unittest import mock
+        import version
+        with mock.patch.object(sys, 'argv', ['/p/words_gui_tk.py', 'amo']), \
+                mock.patch.object(sys, 'orig_argv',
+                                  ['python3', '-s', '/p/words_gui_tk.py',
+                                   'amo']), \
+                mock.patch('os.execv') as execv:
+            version.restart()
+        python, argv = execv.call_args.args
+        self.assertEqual(argv, [python, '-s', '/p/words_gui.py', 'amo'])
+
+
 if __name__ == '__main__':
     unittest.main()

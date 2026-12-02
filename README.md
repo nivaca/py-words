@@ -1761,6 +1761,9 @@ Version
   - The folder is a project of uv (`pyproject.toml`, `uv.lock`):
     `uv run words_gui.py` makes its environment, with PySide6, and runs
     the window.
+  - Settings… in the window: "Windows made with" Qt (PySide6) or Tk,
+    for the window and the editor, from the next start
+    (`windows` in `[appearance]` of `config.toml`).
 - 3.37:
   - The windows (the dictionary and its editor) are made with Qt, through
     PySide6, instead of Tk: the same windows, settings and keys, with a

@@ -19,7 +19,9 @@ from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QFrame,
                                QPushButton, QScrollArea, QTabWidget,
                                QVBoxLayout, QWidget)
 
+import config
 import interface
+import version
 from helptext import HELP
 from interface import tr
 from gui_theme import ask, error
@@ -67,6 +69,7 @@ class SettingsDialog(QDialog):
         self.help.setContentsMargins(4, 8, 4, 4)
 
         layout.addLayout(self.interface_row(fonts))
+        layout.addLayout(self.windows_row())
         tabs = QTabWidget()
         layout.addWidget(tabs, 1)
         notes = (tr('Parameters (# in the command line).'),
@@ -141,6 +144,47 @@ class SettingsDialog(QDialog):
         self.explain(box, tr(HELP['interface']))
         self.interface_box = box
         return row
+
+    def windows_row(self) -> QHBoxLayout:
+        """What the windows are made with, Qt or Tk (for the next start;
+        the program can start again at once)."""
+        row = QHBoxLayout()
+        row.addWidget(QLabel(tr('Windows made with:')))
+        box = QComboBox()
+        box.addItems([version.WINDOWS_NAMES[w] for w in version.WINDOWS])
+        #  (estas ventanas son de Qt, aunque el archivo diga otra cosa)
+        box.setCurrentIndex(version.WINDOWS.index('qt'))
+        box.textActivated.connect(lambda text: self.choose_windows(box))
+        row.addWidget(box)
+        row.addStretch()
+        self.explain(box, tr(HELP['windows']))
+        self.windows_box = box
+        return row
+
+    def choose_windows(self, box):
+        value = version.WINDOWS[box.currentIndex()]
+        if value == version.chosen_windows() and value == 'qt':
+            return
+        #  Tk tiene que estar, o no hay nada que elegir
+        if not version.windows_available(value):
+            error(self, self.name,
+                  tr('The windows of {windows} cannot be opened here: it '
+                     'is not installed.',
+                     windows=version.WINDOWS_NAMES[value]))
+            box.setCurrentIndex(version.WINDOWS.index('qt'))
+            return
+        try:
+            version.choose_windows(value)
+        except (OSError, config.ConfigError) as e:
+            error(self, self.name,
+                  tr('The settings were not saved: {error}', error=e))
+            return
+        if value != 'qt' and ask(
+                self, self.name,
+                tr('The windows will be made with {windows} from the next '
+                   'start.  Start again now?',
+                   windows=version.WINDOWS_NAMES[value])):
+            version.restart()
 
     @staticmethod
     def scrolled() -> tuple[QScrollArea, QVBoxLayout]:

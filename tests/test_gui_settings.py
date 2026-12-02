@@ -189,6 +189,38 @@ class SettingsDialogTests(unittest.TestCase):
         self.assertTrue(self.app.setting('trim_output'))
         self.assertTrue(self.dialog.boxes['trim_output'].isChecked())
 
+    def test_windows_of_tk(self):
+        """Choosing Tk keeps it in [appearance], with dark_mode, and asks
+        whether to start again; without Tk, it says so and keeps Qt."""
+        from unittest import mock
+        import config
+        import gui_settings
+        import version
+        config.update('appearance', {'dark_mode': True})
+        box = self.dialog.windows_box
+        self.assertEqual(box.currentText(), 'Qt (PySide6)')
+        tk_index = version.WINDOWS.index('tk')
+        with mock.patch.object(version, 'windows_available',
+                               return_value=False), \
+                mock.patch.object(gui_settings, 'error') as error:
+            box.setCurrentIndex(tk_index)
+            self.dialog.choose_windows(box)
+        error.assert_called_once()
+        self.assertEqual(box.currentText(), 'Qt (PySide6)')
+        self.assertNotIn('windows', config.section('appearance'))
+        with mock.patch.object(version, 'windows_available',
+                               return_value=True), \
+                mock.patch.object(gui_settings, 'ask',
+                                  return_value=False) as ask, \
+                mock.patch.object(version, 'restart') as restart:
+            box.setCurrentIndex(tk_index)
+            self.dialog.choose_windows(box)
+        ask.assert_called_once()
+        restart.assert_not_called()
+        self.assertEqual(config.section('appearance'),
+                         {'dark_mode': True, 'windows': 'tk'})
+        self.assertEqual(version.chosen_windows(), 'tk')
+
 
 if __name__ == '__main__':
     unittest.main()

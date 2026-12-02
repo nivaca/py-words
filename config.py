@@ -162,7 +162,9 @@ INTRO = {
     'appearance': N_('The look of the windows and the web page: dark_mode = '
                      'true for dark, false for light (none: the web page '
                      'follows the system).  Also changed with the moon (or '
-                     'sun) in the window and on the web page.'),
+                     'sun) in the window and on the web page.  windows = '
+                     '"qt" or "tk": what the windows are made with, Qt '
+                     '(PySide6) or Tk (Settings… in the window).'),
     'logeion': N_('Where the programs look words up: source = "local" (this '
                   'dictionary) or "logeion" (the entries of Logeion for the '
                   'lemmas of the words, which needs the internet); and '

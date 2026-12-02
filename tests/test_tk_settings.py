@@ -195,6 +195,27 @@ class SettingsDialogTests(unittest.TestCase):
         self.assertTrue(self.app.setting('trim_output'))
         self.assertTrue(self.dialog.vars['trim_output'].get())
 
+    def test_windows_of_qt(self):
+        """Choosing Qt keeps it in [appearance], with dark_mode, and asks
+        whether to start again (yes: it starts again)."""
+        from unittest import mock
+        import config
+        import tk_settings
+        import version
+        config.update('appearance', {'dark_mode': False})
+        box = self.dialog.windows_box
+        self.assertEqual(box.get(), 'Tk')
+        box.current(version.WINDOWS.index('qt'))
+        with mock.patch.object(version, 'windows_available',
+                               return_value=True), \
+                mock.patch.object(tk_settings.messagebox, 'askyesno',
+                                  return_value=True), \
+                mock.patch.object(version, 'restart') as restart:
+            self.dialog.choose_windows(box)
+        restart.assert_called_once()
+        self.assertEqual(config.section('appearance'),
+                         {'dark_mode': False, 'windows': 'qt'})
+
 
 if __name__ == '__main__':
     unittest.main()

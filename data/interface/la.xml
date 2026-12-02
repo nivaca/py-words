@@ -2355,8 +2355,8 @@ Artium et Humanitatum Universitatis de los Andes, Bogotá, Columbia.</tr>
     <tr>Modus obscurus</tr>
   </text>
   <text>
-    <en>The look of the windows and the web page: dark_mode = true for dark, false for light (none: the web page follows the system).  Also changed with the moon (or sun) in the window and on the web page.</en>
-    <tr>Aspectus fenestrarum et pagine interretialis: dark_mode = true pro obscuro, false pro lucido (nullum: pagina interretialis sequitur systema).  Mutatur etiam per lunam (vel solem) in fenestra et in pagina interretiali.</tr>
+    <en>The look of the windows and the web page: dark_mode = true for dark, false for light (none: the web page follows the system).  Also changed with the moon (or sun) in the window and on the web page.  windows = "qt" or "tk": what the windows are made with, Qt (PySide6) or Tk (Settings… in the window).</en>
+    <tr>Aspectus fenestrarum et pagine interretialis: dark_mode = true pro obscuro, false pro lucido (nullum: pagina interretialis sequitur systema).  Mutatur etiam per lunam (vel solem) in fenestra et in pagina interretiali.  windows = "qt" vel "tk": quo fenestre fiant, Qt (PySide6) vel Tk (Optiones… in fenestra).</tr>
   </text>
   <text>
     <en>{name}: help</en>
@@ -3025,5 +3025,21 @@ Artium et Humanitatum Universitatis de los Andes, Bogotá, Columbia.</tr>
   <text>
     <en>PySide6 (Qt for Python) is not installed: using the older windows of Tk.  ({error})</en>
     <tr>PySide6 (Qt pro Python) non est institutum: adhibentur fenestre antiquiores, Tk.  ({error})</tr>
+  </text>
+  <text>
+    <en>Windows made with:</en>
+    <tr>Fenestre facte per:</tr>
+  </text>
+  <text>
+    <en>The windows of {windows} cannot be opened here: it is not installed.</en>
+    <tr>Fenestre {windows} hic aperiri non possunt: non est institutum.</tr>
+  </text>
+  <text>
+    <en>The windows will be made with {windows} from the next start.  Start again now?</en>
+    <tr>Fenestre per {windows} fient ab initio proximo.  Nunc denuo incipere?</tr>
+  </text>
+  <text>
+    <en>What the windows of the dictionary and of the editor are made with: Qt (PySide6), the usual, or Tk, the older and plainer windows, which need nothing but Python.  The change applies when the program starts again.</en>
+    <tr>Quo fenestre dictionarii et editoris fiant: Qt (PySide6), usitatum, vel Tk, fenestre antiquiores et simpliciores, que nichil nisi Python requirunt.  Mutatio valet cum programma denuo incipit.</tr>
   </text>
 </interface>

@@ -144,6 +144,9 @@ def check_pyside(fallback: bool = True) -> bool:
     first tried in another process; if that one dies and the same import
     works without the user's packages (python -s), the program starts
     again that way; if it dies in both, PySide6 counts as missing."""
+    #  (Tk, if chosen in the settings of the window and there)
+    if fallback and chosen_windows() == 'tk' and _have_tk():
+        return False
     error = None
     if _user_pyside() and not _imports_pyside(sys.executable):
         if _imports_pyside(sys.executable, '-s'):
@@ -168,6 +171,59 @@ def check_pyside(fallback: bool = True) -> bool:
         print(tr(TK_FALLBACK, error=error), file=sys.stderr)
         return False
     sys.exit(tr(PYSIDE_MISSING, name=NAME, error=error))
+
+
+#  What the windows are made with: Qt (PySide6, the usual) or Tk, chosen in
+#  the settings of the window and kept in [appearance] of config.toml
+WINDOWS = ('qt', 'tk')
+WINDOWS_NAMES = {'qt': 'Qt (PySide6)', 'tk': 'Tk'}
+WINDOWS_SECTION = 'appearance'
+
+
+def chosen_windows() -> str:
+    """'qt' or 'tk', as the configuration says ('qt' if it says nothing)."""
+    try:
+        import config
+        value = config.section(WINDOWS_SECTION).get('windows')
+    except Exception:               # (an unreadable file: the usual)
+        value = None
+    return value if value in WINDOWS else 'qt'
+
+
+def choose_windows(value: str) -> None:
+    """Keeps VALUE ('qt' or 'tk') for the next start, with the other keys
+    of the section.  Raises OSError or config.ConfigError if it cannot."""
+    import config
+    config.update(WINDOWS_SECTION, {**config.section(WINDOWS_SECTION),
+                                    'windows': value})
+
+
+def windows_available(value: str) -> bool:
+    """Whether the windows of VALUE can be opened here: PySide6 loads (in a
+    process of its own, with or without the user's packages), or Tk is
+    there."""
+    if value == 'tk':
+        return _have_tk()
+    return _imports_pyside(sys.executable) or \
+        _imports_pyside(sys.executable, '-s')
+
+
+def restart() -> None:
+    """Starts the program again, with the same options and arguments, so
+    that the choice of windows is read anew.  A window of Tk opened
+    directly (words_gui_tk.py) starts again as words_gui.py, which
+    chooses."""
+    script = sys.argv[0]
+    #  las opciones de Python, antes del script (-s ...)
+    try:
+        options = sys.orig_argv[1:sys.orig_argv.index(script)]
+    except ValueError:
+        options = []
+    #  words_gui_tk.py -> words_gui.py
+    if script.endswith('_tk.py'):
+        script = script[:-len('_tk.py')] + '.py'
+    os.execv(sys.executable,
+             [sys.executable, *options, script, *sys.argv[1:]])
 
 
 def _have_tk() -> bool:

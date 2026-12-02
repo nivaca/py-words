@@ -1171,6 +1171,13 @@ command line, \key{F3} in the terminal, and the settings of the web page.
 The dialogue also has \menu{Language of the interface}, \menu{Font\ldots},
 \menu{Clear history} and \menu{Default settings}.
 
+\index{windows!Qt or Tk}%
+\menu{Windows made with} chooses between the usual windows, made with Qt
+(PySide6), and the older and plainer ones, made with Tk. The choice is kept
+in \texttt{[appearance]} of \texttt{config.toml} (\texttt{windows = "qt"} or
+\texttt{"tk"}), serves the window and the editor, and applies from the next
+start; the dialogue offers to start again at once.
+
 \index{parameters!what the results show}%
 \begin{longtable}{@{}>{\raggedright}p{0.36\textwidth}p{0.58\textwidth}@{}}
 \toprule

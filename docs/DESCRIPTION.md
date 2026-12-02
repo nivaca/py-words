@@ -712,11 +712,17 @@ The folder also became a project of uv: a `pyproject.toml` and a
 scripts run from where it is; `uv run words_gui.py` makes an environment
 with Python 3.13 and PySide6 and opens the window there, which is the
 easiest way to try the windows without touching the system's Python.
+Since both kinds of windows were there again, I let them be chosen: the
+Settings of the window have "Windows made with", Qt or Tk, kept in
+`[appearance]` of `config.toml` and read by `words_gui.py` and
+`words_edit_gui.py` when they start.  The moon of the window and the web
+page wrote that section whole, with `dark_mode` alone, and would have
+erased the choice; now they keep the other keys.
 
 Testing
 -------
 
-The program has unit tests and regression tests (`tests/`), 491 in total,
+The program has unit tests and regression tests (`tests/`), 497 in total,
 that run with Python 3.13 (the oldest it supports) and with the latest
 Python; `tools/test.py` runs them all at once, each class of tests in a
 process of its own, in about a minute and a half.  The regression tests
@@ -738,5 +744,5 @@ stand-in for its Python.  The signing of a release is tested with a key
 made in the test, and the order of the results with words whose most
 usual reading is known (suis, amor, Aeneas, rosarum), in context (cum
 before an ablative or a subjunctive), and the vocabulary and the stress
-with their own examples.  The program now has 54 files, around 21,400
+with their own examples.  The program now has 54 files, around 21,500
 lines (the windows of Tk, kept as a reserve, are some 3,000 of them).
