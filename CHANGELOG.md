@@ -3,7 +3,6 @@
 All notable changes to py-words. The releases, with the zip, the
 AppImage, the installers (from 3.29), the signed .deb and the signed RPM,
 are on
-[Codeberg](https://codeberg.org/nivaca/py-words/releases) and
 [GitHub](https://github.com/nivaca/py-words/releases); the RPM for
 Fedora is also on Copr, in `nivaca/py-words`. The repository starts at
 2.13 (2026-10-22); the versions before it are summed up at the end,

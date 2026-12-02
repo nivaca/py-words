@@ -70,7 +70,7 @@ py-words está bajo la GPL, versión 3 o posterior, y no usa más bibliotecas qu
 
 ## Ambiente
 
-Fue desarrollado en Fedora Linux 44 con KDE Plasma, con Python 3.14 para el trabajo diario y Python 3.13 para comprobar que sigue funcionando con la versión mínima. El código se gestiona con git, en un solo repositorio publicado en GitHub (`https://github.com/nivaca/py-words`) y en Codeberg (https://codeberg.org/nivaca/py-words).
+Fue desarrollado en Fedora Linux 44 con KDE Plasma, con Python 3.14 para el trabajo diario y Python 3.13 para comprobar que sigue funcionando con la versión mínima. El código se gestiona con git, en un solo repositorio publicado en GitHub (`https://github.com/nivaca/py-words`); desde diciembre de 2026 ya no se publica en Codeberg.
 
 La manera más sencilla de instalarlo, desde la 3.29, es el instalador de cada sistema, con un Python propio: un programa de instalación para Windows (hecho con Inno Setup), un `.pkg` para macOS y un `.run` para Linux, que instalan el programa, las entradas del menú y la orden `py-words`, y se quitan con su desinstalador o con `py-words uninstall`. Los hace `tools/bundle-installer.py`. El de Linux viene con cada versión; los de Windows y macOS, que solo se pueden hacer en esos sistemas, dejaron de publicarse en diciembre de 2026: cada vuelta del flujo de GitHub que los hacía tardaba cerca de media hora, y la mayoría de las versiones cambia poco en esos sistemas. Quien necesite uno lo hace en su sistema, a partir del código, con `python3 tools/bundle-installer.py` (en Windows hace falta además Inno Setup); el instalador queda en `build/installers/` y no va firmado. El flujo `installers.yml` se corre solo a mano, para comprobar que se siguen haciendo bien.
 

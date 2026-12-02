@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
-"""Publica una versión de py-words en GitHub (con gh) y en Codeberg (por
-su API, con tools/codeberg.py): la etiqueta vVERSION (la versión de version.py), firmada, con el
-zip, el AppImage, el instalador de Linux (.run), el .deb y el RPM firmado
+"""Publica una versión de py-words en GitHub (con gh): la etiqueta vVERSION
+(la versión de version.py), firmada, con el zip, el AppImage, el instalador de Linux (.run), el .deb y el RPM firmado
 adjuntos (el RPM se publica también en Copr), cada uno con su firma
 (ARCHIVO.asc), con SHA256SUMS y su firma, y con la clave pública que las
 comprueba todas.
@@ -14,8 +13,7 @@ que se publica, antes de publicar nada.
                              [--no-build] [--no-appimage] [--no-installer]
                              [--no-deb]
                              [--no-rpm | --no-copr]
-                             [--only github|codeberg] [--remote REMOTE]
-                             [--codeberg-login LOGIN] [--no-android]
+                             [--remote REMOTE] [--no-android]
                              [--dry-run] [--yes]
 
 En orden, y cada paso solo si hace falta:
@@ -39,17 +37,16 @@ En orden, y cada paso solo si hace falta:
    (copr-cli build, proyecto nivaca/py-words) y espera el resultado.  Copr
    lo construye para cada Fedora del proyecto, corre otra vez las pruebas y
    lo firma con su propia clave; si falla, la versión se detiene aquí y
-   nada llega a las forjas.  Cada construcción necesita una
+   nada llega a GitHub.  Cada construcción necesita una
    versión-release mayor que la anterior, así que el spec debe haberse
    subido de versión (rpmdev-bumpspec, véase packaging/COPR.org);
 4. pone la etiqueta vVERSION en HEAD, firmada con la misma clave (git tag
    --sign), y la comprueba (git tag --verify).  Si la etiqueta ya está en
    otro commit, se detiene, salvo que --redo la mueva;
-5. sube main y la etiqueta al remoto (origin, que sube tanto a GitHub como
-   a Codeberg; --redo sube la etiqueta con --force);
-6. en cada forja (primero GitHub, después Codeberg), crea la versión de
-   la etiqueta, o conserva la que exista, y le adjunta los archivos,
-   reemplazando los del mismo nombre;
+5. sube main y la etiqueta al remoto (origin, en GitHub; --redo sube la
+   etiqueta con --force);
+6. en GitHub, crea la versión de la etiqueta, o conserva la que exista, y
+   le adjunta los archivos, reemplazando los del mismo nombre;
 7. salvo con --no-apt o --no-deb, añade el paquete de Debian al repositorio
    APT de estos programas, github.com/nivaca/apt, con su herramienta
    (../apt/tools/apt_repo.py: el índice firmado y comprobado);
@@ -58,19 +55,16 @@ En orden, y cada paso solo si hace falta:
    diga PY_WORDS_ANDROID), corre su
    tools/update-py-words.py --tag vVERSION, que pone esta versión en la app
    y publica la versión de la app que la lleva; pregunta antes por su
-   cuenta.  --no-android lo omite, igual que --only codeberg (el submódulo
-   de la app trae py-words de GitHub).
+   cuenta.  --no-android lo omite.
 
 Antes de hacer nada, muestra las órdenes que va a correr y pregunta; con
 --yes no pregunta, y con --dry-run solo las muestra.  Las notas de una
 versión nueva son las de --notes o --notes-file, o si no las que GitHub
-hace a partir de los commits (en Codeberg, ninguna); una versión que ya
-existe conserva sus notas.
+hace a partir de los commits; una versión que ya existe conserva sus
+notas.
 
-Los repositorios se deducen de las direcciones de subida del remoto.  Para
-la API de Codeberg se usa el token de CODEBERG_TOKEN o, si no, el del login
-llamado codeberg en la configuración de tea (~/.config/tea/config.yml),
-salvo que --codeberg-login nombre otro; el programa tea no se usa.
+El repositorio de GitHub se deduce de la dirección de subida del remoto.
+Desde diciembre de 2026 las versiones ya no se publican en Codeberg.
 
 Cuando se sube la etiqueta, GitHub corre .github/workflows/appimage.yml,
 que vuelve a hacer el AppImage, pero no reemplaza el que ya esté en la
@@ -242,9 +236,7 @@ class Release:
     # Las comprobaciones -----------------------------------------------
 
     def check(self):
-        tools = ('git', 'gpg') + tuple(
-            t for t, f in (('gh', 'github'),)
-            if f in self.forges)
+        tools = ('git', 'gpg', 'gh')
         if self.args.rpm:
             tools += ('rpmbuild',) + (
                 () if self.args.no_copr else ('copr-cli',))
@@ -275,21 +267,18 @@ class Release:
             sys.exit(f'release.py: there is no {PUBLIC_KEY}, the public '
                      'key published with the release')
 
-    def repos(self) -> dict:
-        """{forge: owner/name}, from the push addresses of the remote."""
+    def repo(self) -> str:
+        """The owner/name on GitHub, from the push addresses of the
+        remote."""
         urls = self.read('git', 'remote', 'get-url', '--push', '--all',
                          self.args.remote).split('\n')
-        found = {}
         for url in urls:
-            m = re.search(r'(github\.com|codeberg\.org)[:/]+'
-                          r'([^/]+/[^/]+?)(?:\.git)?/?$', url)
+            m = re.search(r'github\.com[:/]+([^/]+/[^/]+?)(?:\.git)?/?$',
+                          url)
             if m:
-                found['github' if 'github' in m[1] else 'codeberg'] = m[2]
-        for forge in self.forges:
-            if forge not in found:
-                sys.exit(f'release.py: the remote {self.args.remote} does '
-                         f'not push to {forge} (git remote -v)')
-        return found
+                return m[1]
+        sys.exit(f'release.py: the remote {self.args.remote} does not push '
+                 'to GitHub (git remote -v)')
 
     # Steps ------------------------------------------------------------
 
@@ -353,10 +342,9 @@ class Release:
                       '--verify', TAG)
         self.plan(f'Push {BRANCH}', 'git', 'push', self.args.remote,
                   BRANCH)
-        #  Con --redo la etiqueta se sube siempre con --force: el remoto
-        #  puede subir a varias forjas, y aquí solo se ve la primera
+        #  Con --redo la etiqueta se sube siempre con --force
         if self.args.redo:
-            self.plan('Push the tag (replacing it on the forges)', 'git',
+            self.plan('Push the tag (replacing it on GitHub)', 'git',
                       'push', '--force', self.args.remote,
                       f'refs/tags/{TAG}')
             return
@@ -371,12 +359,12 @@ class Release:
         self.plan('Push the tag', 'git', 'push', self.args.remote,
                   f'refs/tags/{TAG}')
 
-    def notes(self, github: bool) -> list[str]:
+    def notes(self) -> list[str]:
         if self.args.notes_file:
             return ['--notes-file', self.args.notes_file]
         if self.args.notes:
             return ['--notes', self.args.notes]
-        return ['--generate-notes'] if github else []
+        return ['--generate-notes']
 
     def github(self, repo: str):
         exists = subprocess.run(
@@ -389,36 +377,7 @@ class Release:
         else:
             self.plan('GitHub: make the release', 'gh', 'release',
                       'create', TAG, *self.files, '--title', TAG,
-                      '--verify-tag', *self.notes(True), '--repo', repo)
-
-    def codeberg(self, repo: str):
-        """The release on Codeberg, by its API (tools/codeberg.py, not tea):
-        made if it is not there, else its files replaced (those of the same
-        name are deleted first)."""
-        sys.path.insert(0, os.path.join(ROOT, 'tools'))
-        import codeberg
-
-        codeberg.LOGIN = self.args.codeberg_login
-        #  Se mira ya (solo se lee) si el repositorio y la versión existen
-        try:
-            codeberg.call('GET', f'/repos/{repo}')
-            exists = codeberg.release(repo, TAG) is not None
-        except codeberg.CodebergError as e:
-            if ': 404 ' in str(e):
-                sys.exit(f'release.py: Codeberg has no repository {repo}, or '
-                         f'the login {self.args.codeberg_login!r} cannot see '
-                         'it (make it on codeberg.org first, or use --only '
-                         'github)')
-            sys.exit(f'release.py: Codeberg: {e}')
-        tool = [sys.executable, os.path.join('tools', 'codeberg.py'),
-                '--repo', repo, '--login', self.args.codeberg_login]
-        if exists:
-            self.plan('Codeberg: attach the files to the release (replacing '
-                      'those of the same name)', *tool, 'upload', TAG,
-                      *self.files)
-        else:
-            self.plan('Codeberg: make the release', *tool, 'create', TAG,
-                      '--title', TAG, *self.notes(False), *self.files)
+                      '--verify-tag', *self.notes(), '--repo', repo)
 
     def copr(self):
         if self.args.no_build and not os.path.isfile(
@@ -462,7 +421,6 @@ class Release:
 
     def __call__(self):
         args = self.args
-        self.forges = [args.only] if args.only else ['github', 'codeberg']
         self.files = [ZIP] + ([] if args.no_appimage else [APPIMAGE])
         if not args.no_installer:
             self.files.append(INSTALLER)
@@ -473,16 +431,15 @@ class Release:
             self.files.append(rpm())
         self.files.append(PUBLIC_KEY)
         self.check()
-        repos = self.repos()
+        repo = self.repo()
         self.build()
         self.sign()
-        #  Copr va primero: si su construcción falla, nada llega a las forjas
+        #  Copr va primero: si su construcción falla, nada llega a GitHub
         if args.rpm and not args.no_copr:
             self.copr()
         self.tag()
         self.zenodo_collect()
-        for forge in self.forges:
-            getattr(self, forge)(repos[forge])
+        self.github(repo)
         if not args.no_deb and not args.no_apt:
             self.apt()
         self.zenodo_upload()
@@ -494,7 +451,7 @@ class Release:
         """Once all is published: dist/ keeps the RPM (copied by
         build-rpm.sh), the zip and the source of the tag, the newest of each;
         the rest of build/release/ and build/zenodo/ is deleted, as it is on
-        the forges and on Zenodo."""
+        GitHub and on Zenodo."""
         self.plan('Keep the zip and the source in dist/, in place of older '
                   'ones', sys.executable, os.path.join('tools', 'release.py'),
                   '--keep-in-dist')
@@ -506,7 +463,7 @@ class Release:
         """Put this version in py-words for Android and release the app,
         with that project's own script, if there is a clone of it."""
         script = os.path.join(ANDROID, 'tools', 'update-py-words.py')
-        if self.args.no_android or 'github' not in self.forges:
+        if self.args.no_android:
             return
         if not os.path.isfile(script):
             print(f'\n(No py-words for Android at {ANDROID}; the app is '
@@ -531,7 +488,7 @@ class Release:
 def main(argv=None):
     parser = argparse.ArgumentParser(
         prog='tools/release.py',
-        description=f'Publish {TAG} on GitHub and Codeberg, with the zip, '
+        description=f'Publish {TAG} on GitHub, with the zip, '
                     'the AppImage, the installer for Linux, the .deb and '
                     'the RPM (also on Copr), all signed.')
     parser.add_argument('--redo', action='store_true',
@@ -565,15 +522,8 @@ def main(argv=None):
     parser.add_argument('--no-apt', action='store_true',
                         help='do not add the Debian package to the APT '
                              'repository (github.com/nivaca/apt)')
-    parser.add_argument('--only', choices=('github', 'codeberg'),
-                        help='publish on one forge only')
     parser.add_argument('--remote', default='origin',
                         help='the remote to push to (default: origin)')
-    parser.add_argument('--codeberg-login', '--tea-login',
-                        default='codeberg',
-                        help="the login in tea's configuration whose token "
-                             "is used for Codeberg's API (default: "
-                             'codeberg)')
     parser.add_argument('--no-android', action='store_true',
                         help='do not put this version in py-words for '
                              'Android afterwards (its '

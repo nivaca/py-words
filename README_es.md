@@ -118,8 +118,7 @@ más.
 | Linux en x86-64 (glibc 2.17 o posterior) | `py-words-v.VERSIÓN-linux-x86_64.run`      |
 
 El instalador para Linux viene con cada release, en
-[GitHub](https://github.com/nivaca/py-words/releases) y en
-[Codeberg](https://codeberg.org/nivaca/py-words/releases).  Los de
+[GitHub](https://github.com/nivaca/py-words/releases).  Los de
 Windows y macOS no se publican: el que lo necesite se lo hace, en ese
 sistema, a partir del código (una copia del repositorio, o el `.tar.gz`
 de una release; no el ZIP, que no trae `tools/` ni `packaging/`).  En su
@@ -326,8 +325,7 @@ instala de tres maneras, todas con el mismo APK firmado, así que
 cualquiera de ellas actualiza a las otras:
 
 - desde las versiones publicadas de la app, en
-  [GitHub](https://github.com/nivaca/py-words-android/releases) o en
-  [Codeberg](https://codeberg.org/nivaca/py-words-android/releases):
+  [GitHub](https://github.com/nivaca/py-words-android/releases):
   descargue `py-words-android-VERSIÓN.apk` y ábralo en el teléfono;
 - con [Obtainium](https://github.com/ImranR98/Obtainium), añadiendo la
   app con la dirección `https://github.com/nivaca/py-words-android`;
@@ -499,17 +497,13 @@ Los iconos de `icons/` se hacen todos a partir de `icons/py-words.svg` con
 que dibuja cada tamaño con Inkscape (el Flatpak, si lo hay) y arma el
 `.ico` con Pillow y el `.icns` como lo hace `words_install.py`.
 
-Una release en GitHub y en Codeberg, con sus archivos, se hace con
+Una release en GitHub, con sus archivos, se hace con
 
     $ python3 tools/release.py [--redo] [--notes TEXTO | --notes-file ARCHIVO]
           [--no-build] [--no-appimage] [--no-installer] [--no-deb]
-          [--no-rpm | --no-copr] [--only github|codeberg]
-          [--no-android] [--dry-run] [--yes]
+          [--no-rpm | --no-copr] [--no-android] [--dry-run] [--yes]
 
-Necesita `gh` (GitHub) y `main` sin cambios por confirmar; a Codeberg
-llega por su API (`tools/codeberg.py`), con el token de `CODEBERG_TOKEN`
-o el del login `codeberg` de la configuración de tea (el programa tea no
-se usa).  Hace el zip, la AppImage, el instalador de Linux
+Necesita `gh` (GitHub) y `main` sin cambios por confirmar.  Hace el zip, la AppImage, el instalador de Linux
 (`--no-installer` lo omite), el .deb firmado (con
 `packaging/build-deb.py --sign`; `--no-deb` lo omite) y el RPM firmado
 (con `packaging/build-rpm.sh --sign`; `--no-rpm` lo omite).  Después
@@ -518,15 +512,15 @@ firma con solo la clave pública que se publica,
 `packaging/RPM-GPG-KEY-py-words` (`tools/sign_release.py`; véase "Cómo
 comprobar una descarga"); si una no se comprueba, se detiene antes de
 publicar nada.  Pone al commit el tag `vVERSIÓN`, firmado con la misma
-clave, y lo comprueba, sube `main` y el tag, y hace la release en cada
-forja (o conserva la que haya), a la que adjunta los archivos, sus firmas
+clave, y lo comprueba, sube `main` y el tag, y hace la release en
+GitHub (o conserva la que haya), a la que adjunta los archivos, sus firmas
 y la clave pública, que reemplazan a los del mismo nombre.
 Muestra las órdenes y pregunta antes de ejecutarlas; `--dry-run` solo
 las muestra.  Si el tag está en otro commit se detiene, a menos que
 `--redo` lo mueva, lo que rehace una release.  Antes del tag envía el RPM
 a Copr y espera la construcción (`copr-cli build py-words`; `--no-copr`
-lo omite): si falla, no se publica nada.  Las releases se hacen primero
-en GitHub y después en Codeberg.  `--rpm`, que
+lo omite): si falla, no se publica nada.  Desde diciembre de 2026 las
+releases ya no se publican en Codeberg.  `--rpm`, que
 antes añadía el RPM, se sigue aceptando y no cambia nada.  Los
 instaladores de Windows y de macOS no forman parte de una release: el que
 necesite uno lo hace en ese sistema (véase "Instaladores").  Todo, salvo

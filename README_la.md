@@ -114,8 +114,7 @@ requiritur.
 | Linux in x86-64 (glibc 2.17 vel posterior) | `py-words-v.VERSION-linux-x86_64.run`      |
 
 Institutor pro Linux cum omni editione venit, in
-[GitHub](https://github.com/nivaca/py-words/releases) et in
-[Codeberg](https://codeberg.org/nivaca/py-words/releases).  Illi pro
+[GitHub](https://github.com/nivaca/py-words/releases).  Illi pro
 Windows et macOS non eduntur: qui uno eget, ipse eum facit, in illo
 systemate, ex fonte (exemplari repositorii, vel `.tar.gz` editionis; non
 ex ZIP, cui desunt `tools/` et `packaging/`).  In capsula eius curre
@@ -315,8 +314,7 @@ editionem applicationis.  Applicatio tribus modis instituitur, semper
 eodem fasciculo APK subscripto, ita ut quilibet modus ceteros renovet:
 
 - ex editionibus applicationis, in
-  [GitHub](https://github.com/nivaca/py-words-android/releases) vel
-  [Codeberg](https://codeberg.org/nivaca/py-words-android/releases):
+  [GitHub](https://github.com/nivaca/py-words-android/releases):
   trahe ex interreti `py-words-android-VERSION.apk` et aperi ipsum in
   telephono;
 - per [Obtainium](https://github.com/ImranR98/Obtainium), addendo
@@ -487,17 +485,13 @@ Icones in `icons/` omnes fiunt ex `icons/py-words.svg` per
 quod unamquamque magnitudinem pingit per Inkscape (Flatpak, si adest) et
 componit `.ico` per Pillow et `.icns` sicut `words_install.py` facit.
 
-Editio in GitHub et Codeberg, cum fasciculis suis, fit per
+Editio in GitHub, cum fasciculis suis, fit per
 
     $ python3 tools/release.py [--redo] [--notes TEXT | --notes-file FILE]
           [--no-build] [--no-appimage] [--no-installer] [--no-deb]
-          [--no-rpm | --no-copr] [--only github|codeberg]
-          [--no-android] [--dry-run] [--yes]
+          [--no-rpm | --no-copr] [--no-android] [--dry-run] [--yes]
 
-Requirit `gh` (GitHub) et `main` mundum; ad Codeberg per eius API
-adit (`tools/codeberg.py`), signo accessus ex `CODEBERG_TOKEN` vel ex
-nomine `codeberg` in configuratione programmatis tea (ipsum tea non
-adhibetur).  Facit zip,
+Requirit `gh` (GitHub) et `main` mundum.  Facit zip,
 AppImage, institutorem pro Linux (`--no-installer` ipsum omittit),
 fasciculum .deb signatum (per `packaging/build-deb.py --sign`;
 `--no-deb` ipsum omittit) et RPM signatum (per `packaging/build-rpm.sh
@@ -508,15 +502,15 @@ subscriptionem probat sola clave publica que editur,
 fasciculus acceptus probetur"); si una non probatur, cessat antequam
 quicquam edat.  Signat commissionem ut `vVERSION`, signo eadem clave
 signato, quod probat, impellit `main` et signum, et facit editionem in
-unaquaque officina (vel servat eam que iam est), fasciculos, eorum
+GitHub (vel servat eam que iam est), fasciculos, eorum
 subscriptiones et clavem publicam affigens et substituens eos eiusdem
 nominis.  Ostendit
 mandata et interrogat antequam ea currat; `--dry-run` solum ea ostendit.
 Si signum est in alia commissione, cessat, nisi `--redo` ipsum moveat,
 quod editionem denuo facit.  Ante signum RPM ad Copr mittit et
 exspectat dum construatur (`copr-cli build py-words`; `--no-copr` hoc
-omittit): si construere non potest, nihil editur.  Editiones fiunt primum
-in GitHub, deinde in Codeberg.  `--rpm`, quod olim RPM addebat,
+omittit): si construere non potest, nihil editur.  Ab Decembri 2026
+editiones in Codeberg iam non eduntur.  `--rpm`, quod olim RPM addebat,
 adhuc accipitur et nihil mutat.  Institutores pro Windows et macOS non
 sunt pars editionis: qui uno eget, eum in illo systemate facit (vide "De
 institutoribus").  Omnia praeter RPM in `build/release/` fiunt (et depositum pro

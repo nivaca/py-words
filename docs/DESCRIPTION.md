@@ -553,6 +553,14 @@ releases were made; now it goes before the tag, and the script waits for
 the build, which runs the tests again on each Fedora.  If it fails, nothing
 reaches GitHub or Codeberg.
 
+A few days later, still in December 2026, I gave up Codeberg altogether,
+for this and my other projects.  py-words is now on GitHub only: the
+repository there is the one that is pushed to, and the releases are made
+only there.  The copy on Codeberg became private, kept as an old copy, so
+`tools/release.py` lost its step for Codeberg and its options for it, and
+`tools/codeberg.py` went away.  The F-Droid repository of the Android app
+still lives on Codeberg's pages, as before.
+
 14. Collatinus again: the most usual readings first
 --------------------------------------------------
 
