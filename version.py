@@ -15,7 +15,7 @@ NAME = 'py-words'
 #  README, el título de docs/DESCRIPCIÓN_es.md, las notas de
 #  "Version"/"Versiones", y Version: y %changelog de
 #  packaging/py-words.spec (rpmdev-bumpspec).
-VERSION = '3.37'
+VERSION = '3.38'
 URL = 'https://github.com/nivaca/py-words'
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -125,20 +125,80 @@ PYSIDE_MISSING = ('The windows of {name} need PySide6 (Qt for Python): '
                   'install python3-pyside6 (Fedora), '
                   'python3-pyside6.qtwidgets (Debian, Ubuntu) or, with pip, '
                   'PySide6-Essentials.  ({error})')
+#  (said on the terminal when the windows of Tk are used instead)
+TK_FALLBACK = ('PySide6 (Qt for Python) is not installed: using the older '
+               'windows of Tk.  ({error})')
 
 
-def check_pyside():
-    """Stops with a clear message if PySide6 is not installed (or does not
-    load).  The windows (words_gui.py, words_edit_gui.py) call this before
-    importing it."""
-    try:
-        import PySide6.QtWidgets  # noqa: F401
-    except ImportError as e:
-        #  (en el idioma de la interfaz, si se puede)
+def check_pyside(fallback: bool = True) -> bool:
+    """Whether the windows of Qt can be used: True if PySide6 loads.  If it
+    does not, and FALLBACK and Tk are there, False (the windows of Tk are
+    used instead, words_gui_tk.py ...); otherwise it stops with a clear
+    message.  The windows (words_gui.py, words_edit_gui.py) call this
+    before importing PySide6.
+
+    A PySide6 installed with pip in the user's own site-packages (~/.local)
+    can be mixed with the system's one and make Python abort while loading
+    it, which no except catches.  So, if there is one there, the import is
+    first tried in another process; if that one dies and the same import
+    works without the user's packages (python -s), the program starts
+    again that way; if it dies in both, PySide6 counts as missing."""
+    error = None
+    if _user_pyside() and not _imports_pyside(sys.executable):
+        if _imports_pyside(sys.executable, '-s'):
+            os.execv(sys.executable,
+                     [sys.executable, '-s', *sys.orig_argv[1:]])
+        error = 'PySide6 does not load'
+    if error is None:
         try:
-            import interface
-            interface.use_configured()
-            text = interface.tr(PYSIDE_MISSING, name=NAME, error=e)
-        except Exception:
-            text = PYSIDE_MISSING.format(name=NAME, error=e)
-        sys.exit(text)
+            import PySide6.QtWidgets  # noqa: F401
+            return True
+        except ImportError as e:
+            error = e
+    #  (en el idioma de la interfaz, si se puede)
+    try:
+        import interface
+        interface.use_configured()
+        tr = interface.tr
+    except Exception:
+        def tr(text, **kw):
+            return text.format(**kw)
+    if fallback and _have_tk():
+        print(tr(TK_FALLBACK, error=error), file=sys.stderr)
+        return False
+    sys.exit(tr(PYSIDE_MISSING, name=NAME, error=error))
+
+
+def _have_tk() -> bool:
+    """Whether Python has Tk (tkinter), for the windows of reserve."""
+    try:
+        import tkinter  # noqa: F401
+        return True
+    except ImportError:
+        return False
+
+
+def _user_pyside() -> bool:
+    """Whether the user's own site-packages, in use, has PySide6 or
+    shiboken6 (pip install --user)."""
+    if sys.flags.no_user_site:
+        return False
+    try:
+        import site
+        folder = site.getusersitepackages()
+    except Exception:
+        return False
+    return any(os.path.exists(os.path.join(folder, name))
+               for name in ('PySide6', 'shiboken6'))
+
+
+def _imports_pyside(python: str, *options: str) -> bool:
+    """Whether PYTHON (with OPTIONS) imports PySide6's widgets without
+    dying, in a process of its own."""
+    try:
+        return subprocess.run(
+            [python, *options, '-c', 'import PySide6.QtWidgets'],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            timeout=60).returncode == 0
+    except (OSError, subprocess.SubprocessError):
+        return False

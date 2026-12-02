@@ -3022,4 +3022,8 @@ Artium et Humanitatum Universitatis de los Andes, Bogotá, Columbia.</tr>
     <en>The windows of {name} need PySide6 (Qt for Python): install python3-pyside6 (Fedora), python3-pyside6.qtwidgets (Debian, Ubuntu) or, with pip, PySide6-Essentials.  ({error})</en>
     <tr>Fenestrae programmatis {name} PySide6 (Qt pro Python) requirunt: institue python3-pyside6 (Fedora), python3-pyside6.qtwidgets (Debian, Ubuntu) vel, per pip, PySide6-Essentials.  ({error})</tr>
   </text>
+  <text>
+    <en>PySide6 (Qt for Python) is not installed: using the older windows of Tk.  ({error})</en>
+    <tr>PySide6 (Qt pro Python) non est institutum: adhibentur fenestre antiquiores, Tk.  ({error})</tr>
+  </text>
 </interface>

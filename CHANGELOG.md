@@ -8,6 +8,22 @@ Fedora is also on Copr, in `nivaca/py-words`. The repository starts at
 2.13 (2026-10-22); the versions before it are summed up at the end,
 without dates, from the list "Version" of the README.
 
+## 3.38 — 2026-12-02
+
+- **The windows of Tk as a reserve.** When PySide6 is not installed, the
+  window and the editor open in their older form, made with Tk
+  (`words_gui_tk.py`, `words_edit_gui_tk.py`, and the modules `tk_*.py`,
+  as they were in 3.36), and say so on the terminal. Only if Tk is
+  missing too do they stop, saying what to install. Their tests came back
+  with them.
+- **No crash with a PySide6 of pip.** A PySide6 installed with pip in the
+  user's own folder (`~/.local`) was loaded together with the system's,
+  and Python aborted while starting the windows, with no message. The
+  RPM and the .deb now start Python without the user's packages
+  (`python3 -s`); run from the folder, the windows try PySide6 first in a
+  process of their own, and start again without those packages when only
+  that works.
+
 ## 3.37 — 2026-12-02
 
 - **The windows are Qt.** The dictionary window and the editor window

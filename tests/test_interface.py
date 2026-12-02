@@ -77,7 +77,8 @@ def program_texts() -> set[str]:
               words_tui.HELP_NOTE, words_edit.HELP_TEXT]
     texts += words_web.USAGE.split('\n\n')
     texts += ARGPARSE
-    texts += [version.CREDITS_TEXT, version.AUTHOR, version.PYSIDE_MISSING]
+    texts += [version.CREDITS_TEXT, version.AUTHOR, version.PYSIDE_MISSING,
+              version.TK_FALLBACK]
     return {interface.key_of(t) for t in texts if t.strip()}
 
 

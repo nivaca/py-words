@@ -230,5 +230,62 @@ class WindowTests(unittest.TestCase):
         w.help_window.close()
 
 
+class UserPySideTests(unittest.TestCase):
+    """A PySide6 of pip in ~/.local that makes Python abort: the windows
+    start again without the user's packages (python -s)."""
+
+    def test_started_again_without_the_user_packages(self):
+        from unittest import mock
+        import version
+        tried = []
+
+        def imports(python, *options):
+            tried.append(options)
+            return options == ('-s',)       # (dies without -s)
+        with mock.patch.object(version, '_user_pyside', return_value=True), \
+                mock.patch.object(version, '_imports_pyside', imports), \
+                mock.patch('os.execv') as execv:
+            version.check_pyside()
+        self.assertEqual(tried, [(), ('-s',)])
+        python, argv = execv.call_args.args
+        self.assertEqual(argv[:2], [python, '-s'])
+
+    def test_nothing_when_it_loads(self):
+        from unittest import mock
+        import version
+        with mock.patch.object(version, '_user_pyside', return_value=True), \
+                mock.patch.object(version, '_imports_pyside',
+                                  return_value=True), \
+                mock.patch('os.execv') as execv:
+            try:
+                version.check_pyside()
+            except SystemExit:
+                pass                        # (no PySide6 here at all)
+        execv.assert_not_called()
+
+    def test_tk_without_pyside(self):
+        """Without PySide6, the windows of Tk if Tk is there (False), and
+        a message on the terminal; without either, the program stops."""
+        import contextlib
+        import io
+        from unittest import mock
+        import version
+        gone = {'PySide6': None, 'PySide6.QtWidgets': None}
+        with mock.patch.object(version, '_user_pyside', return_value=False), \
+                mock.patch.dict(sys.modules, gone):
+            with mock.patch.object(version, '_have_tk', return_value=True), \
+                    contextlib.redirect_stderr(io.StringIO()) as said:
+                self.assertFalse(version.check_pyside())
+            self.assertIn('windows of Tk', said.getvalue())
+            with mock.patch.object(version, '_have_tk',
+                                   return_value=False), \
+                    self.assertRaises(SystemExit) as stop:
+                version.check_pyside()
+            self.assertIn('python3-pyside6', str(stop.exception.code))
+            #  (fallback=False: the message, even with Tk)
+            with self.assertRaises(SystemExit):
+                version.check_pyside(fallback=False)
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -1,4 +1,4 @@
-\newcommand*{\version}{3.37}
+\newcommand*{\version}{3.38}
 
 \documentclass[12pt,
               article,
@@ -236,6 +236,11 @@ $ python3 -m pip install PySide6-Essentials    (Windows, macOS)
 \end{verbatim}
 
 \noindent
+Without PySide6 the windows open in their older form, made with Tk, if
+Python has it (\texttt{python3-tkinter} on Fedora, \texttt{python3-tk} on
+Debian); without either, they say what to install.
+
+\noindent
 \texttt{python3 --version} says which Python you have; if it is too old,
 the program says so and stops. The commands in this manual use
 \texttt{python3}; on Windows, write \texttt{python} instead. The
@@ -334,10 +339,10 @@ The AppImage is a single file that brings its own Python, with Qt (glibc 2.28 or
 executable and run it:
 
 \begin{verbatim}
-$ chmod +x py-words-v.3.37-x86_64.AppImage
-$ ./py-words-v.3.37-x86_64.AppImage              (the window)
-$ ./py-words-v.3.37-x86_64.AppImage cli amicus   (the command line)
-$ ./py-words-v.3.37-x86_64.AppImage help         (the others)
+$ chmod +x py-words-v.3.38-x86_64.AppImage
+$ ./py-words-v.3.38-x86_64.AppImage              (the window)
+$ ./py-words-v.3.38-x86_64.AppImage cli amicus   (the command line)
+$ ./py-words-v.3.38-x86_64.AppImage help         (the others)
 \end{verbatim}
 
 \noindent\index{dictionary editors!read-only data}%
@@ -388,7 +393,7 @@ system's Python and PySide6. It needs Python 3.13 or later (Debian 13, Ubuntu
 25.04 or later); \texttt{apt} installs \texttt{python3-pyside6.qtwidgets} with it:
 
 \begin{verbatim}
-$ sudo apt install ./py-words_3.37-1_all.deb
+$ sudo apt install ./py-words_3.38-1_all.deb
 \end{verbatim}
 
 \noindent
@@ -1324,8 +1329,9 @@ names, and last in the folder \texttt{data} next to the program.
 \begin{description}
 \item[The program says that Python is too old] install Python 3.13 or
   later, or use the AppImage.
-\item[The window does not open: it needs PySide6] install PySide6
-  (section~\ref{sec:install}).
+\item[The window does not open, or looks plainer] install PySide6
+  (section~\ref{sec:install}); without it, the older windows of Tk are
+  used.
 \item[A word is not found] check \menu{Fuzzy search}, and the settings
   \texttt{use\_tricks} and \texttt{medieval\_spellings}; an unknown word
   with a capital is taken as a name, unless

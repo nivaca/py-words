@@ -3024,4 +3024,8 @@ Humanidades de la Universidad de los Andes, Bogotá, Colombia.</tr>
     <en>The windows of {name} need PySide6 (Qt for Python): install python3-pyside6 (Fedora), python3-pyside6.qtwidgets (Debian, Ubuntu) or, with pip, PySide6-Essentials.  ({error})</en>
     <tr>Las ventanas de {name} necesitan PySide6 (Qt para Python): instale python3-pyside6 (Fedora), python3-pyside6.qtwidgets (Debian, Ubuntu) o, con pip, PySide6-Essentials.  ({error})</tr>
   </text>
+  <text>
+    <en>PySide6 (Qt for Python) is not installed: using the older windows of Tk.  ({error})</en>
+    <tr>PySide6 (Qt para Python) no está instalado: se usan las ventanas antiguas, de Tk.  ({error})</tr>
+  </text>
 </interface>

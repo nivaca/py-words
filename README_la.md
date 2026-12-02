@@ -77,8 +77,10 @@ etiam PySide6, id est Qt pro Python:
     $ sudo apt install python3-pyside6.qtwidgets     # Debian, Ubuntu
     $ python3 -m pip install PySide6-Essentials      # alibi (Windows, macOS)
 
-Sine eo, fenestre dicunt quid desit et clauduntur; cetera programmata
-operantur ut antea.
+Sine eo, fenestre aperiuntur in forma sua antiquiore, per Tk facta, si
+Python id habet (`python3-tkinter` in Fedora, `python3-tk` in Debian et
+Ubuntu); sine utroque, dicunt quid instituendum sit.  Cetera programmata
+neutro indigent.
 
 Ut scias quod Python habeas, curre `python3 --version`.  Python quod cum
 macOS venit potest esse nimis vetus; tunc institue recentius ex
@@ -157,7 +159,7 @@ removeat.  Institutor non est signatus, ideo SmartScreen de eo monere
 potest: elige "More info" et deinde "Run anyway".  Potest etiam curri sine
 interrogationibus:
 
-    > py-words-v.3.37-windows-x64-setup.exe /VERYSILENT /CURRENTUSER /TASKS="terminal,path"
+    > py-words-v.3.38-windows-x64-setup.exe /VERYSILENT /CURRENTUSER /TASKS="terminal,path"
 
 **macOS.**  Aperi `.pkg`.  Ponit `py-words.app` (fenestram) in
 Applications et, nisi ea omittas sub "Customize", `py-words (CLI)`,
@@ -175,7 +177,7 @@ fasciculum in Finder cum Control et elige "Open").  Ad ipsum removendum:
 **Linux.**  Fasciculus `.run` est scriptum testae (shell) cum programmate
 intus:
 
-    $ sh py-words-v.3.37-linux-x86_64.run
+    $ sh py-words-v.3.38-linux-x86_64.run
 
 Cursum ab usore communi, instituit pro te solo, in
 `~/.local/share/py-words`, cum mandato in `~/.local/bin`; cursum cum
@@ -199,10 +201,10 @@ systematibus cum glibc 2.28 vel posteriore (ab anno 2018).  Trahe ex interreti
 [Releases](https://github.com/nivaca/py-words/releases) in GitHub, fac
 ipsum exsecutabilem et curre:
 
-    $ chmod +x py-words-v.3.37-x86_64.AppImage
-    $ ./py-words-v.3.37-x86_64.AppImage                # fenestra
-    $ ./py-words-v.3.37-x86_64.AppImage cli amicus     # linea mandatorum
-    $ ./py-words-v.3.37-x86_64.AppImage help           # cetera programmata
+    $ chmod +x py-words-v.3.38-x86_64.AppImage
+    $ ./py-words-v.3.38-x86_64.AppImage                # fenestra
+    $ ./py-words-v.3.38-x86_64.AppImage cli amicus     # linea mandatorum
+    $ ./py-words-v.3.38-x86_64.AppImage help           # cetera programmata
 
 Primum argumentum eligit programma: `gui` (quod ponitur nisi aliud
 dicatur), `cli`, `tui`, `web`, `edit`, `edit-gui`, `check` vel `convert`;
@@ -233,7 +235,7 @@ Vel trahe ex interreti `py-words-VERSION-1.fc45.noarch.rpm` et
 (fasciculus est signatus; importa clavem eius semel) et institue ipsum:
 
     $ sudo rpm --import RPM-GPG-KEY-py-words
-    $ sudo dnf install ./py-words-3.37-1.fc45.noarch.rpm
+    $ sudo dnf install ./py-words-3.38-1.fc45.noarch.rpm
 
 Currit in quolibet Fedora cum Python 3.13 vel posteriore, quicumque sit
 numerus `fc` in nomine eius.  Vel construe ipsum ex capsula programmatis
@@ -277,7 +279,7 @@ tabella et iconem.  Trahe ex interreti `py-words_VERSION-1_all.deb` ex
 [Releases](https://github.com/nivaca/py-words/releases) in GitHub et
 institue ipsum:
 
-    $ sudo apt install ./py-words_3.37-1_all.deb
+    $ sudo apt install ./py-words_3.38-1_all.deb
 
 Requirit Python 3.13 vel posteriorem (Debian 13, Ubuntu 25.04 vel
 posteriores); `apt` simul instituit `python3-pyside6.qtwidgets`.  Subscriptio est
@@ -285,7 +287,7 @@ seorsum: `py-words_VERSION-1_all.deb.asc` est subscriptio OpenPGP facta
 eadem clave qua RPM, et sic probatur:
 
     $ gpg --import RPM-GPG-KEY-py-words
-    $ gpg --verify py-words_3.37-1_all.deb.asc py-words_3.37-1_all.deb
+    $ gpg --verify py-words_3.38-1_all.deb.asc py-words_3.38-1_all.deb
 
 Vel adde semel repositorium APT programmatum meorum
 ([github.com/nivaca/apt](https://github.com/nivaca/apt)), eadem clave
@@ -339,7 +341,7 @@ probandum, importa clavem semel, et deinde proba subscriptionem
 fasciculi, vel summam eius:
 
     $ gpg --import RPM-GPG-KEY-py-words
-    $ gpg --verify py-words-v.3.37.zip.asc py-words-v.3.37.zip
+    $ gpg --verify py-words-v.3.38.zip.asc py-words-v.3.38.zip
     $ gpg --verify SHA256SUMS.asc SHA256SUMS && sha256sum -c --ignore-missing SHA256SUMS
 
 RPM etiam intus subscriptionem suam fert: post `sudo rpm --import
@@ -419,7 +421,7 @@ distribuendum:
 
     $ python3 tools/bundle-zip.py [-o FOLDER] [--tests]
 
-Hoc scribit `build/release/py-words-v.3.37.zip` (cum versione programmatis; `-o`
+Hoc scribit `build/release/py-words-v.3.38.zip` (cum versione programmatis; `-o`
 dat aliam capsulam), cum programmate intra capsulam eiusdem nominis.
 Continet programmata, data, icones et documenta, et fasciculum `COMMIT`
 cum commissione ex qua factum est, quam "De programmate" ostendit.  Non continet
@@ -434,7 +436,7 @@ In Linux, AppImage (vide "De AppImage (Linux)") fit per
     $ python3 tools/bundle-appimage.py [-o FOLDER] [--python APPIMAGE]
           [--python-version VERSION] [--appimagetool APPIMAGE]
 
-Scribit `build/release/py-words-v.3.37-x86_64.AppImage` (`-o` dat aliam
+Scribit `build/release/py-words-v.3.38-x86_64.AppImage` (`-o` dat aliam
 capsulam), cum eisdem fasciculis quibus zip (sed non `words_install.py`),
 proprio Python cum PySide6, et loco in tabella et iconibus.  Python
 (Python 3.13, ex [python-appimage](https://github.com/niess/python-appimage)),
@@ -451,7 +453,7 @@ Institutores (vide "De institutoribus") fiunt per
           [--stage-only]
 
 Pro hoc systemate, nisi `--system` et `--arch` aliud dicant, scribit
-`build/installers/py-words-v.3.37-linux-x86_64.run` vel parem eius pro
+`build/installers/py-words-v.3.38-linux-x86_64.run` vel parem eius pro
 Windows vel macOS (`-o` dat aliam capsulam; in `build/installers/`
 delentur institutores
 versionum priorum pro eodem systemate).  Quilibet continet fasciculos zip
@@ -1620,6 +1622,7 @@ Quomodo operetur
 | `gui_results.py` | inventa in fenestra: stili, nexus, expositiones, inquisitio |
 | `gui_theme.py`| aspectus clarus vel obscurus fenestrarum, icon, interrogationes |
 | `gui_settings.py` | dialogus "Optiones…" fenestre                             |
+| `tk_*.py`, `words_*_tk.py` | fenestre antiquiores, per Tk, cum PySide6 deest |
 | `words.py`    | linea mandatorum, modus interactivus et dialogi optionum      |
 | `tui.py`      | que duo programmata terminalia in tota area visuali communia habent |
 | `words_*.py`, `meanings.py` | cetera programmata (vide supra)                 |
@@ -1744,6 +1747,12 @@ laboris inventa non mutant.  Sine PySide6 omittuntur;
 Versiones
 ---------
 
+- 3.38:
+  - Sine PySide6, fenestre aperiuntur in forma sua antiquiore, per Tk
+    (`words_gui_tk.py`, `words_edit_gui_tk.py`).
+  - PySide6 per pip in `~/.local` institutum fenestras iam non frangit:
+    RPM et .deb Python sine fasciculis usoris incipiunt, et ex capsula
+    fenestre ita denuo incipiunt cum opus est.
 - 3.37:
   - Fenestre (dictionarium et editor eius) fiunt per Qt, mediante
     PySide6, loco Tk: eedem fenestre, optiones et claves, aspectu

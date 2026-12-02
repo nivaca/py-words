@@ -1,4 +1,4 @@
-\newcommand*{\version}{3.37}
+\newcommand*{\version}{3.38}
 
 \documentclass[12pt,
               article,
@@ -241,6 +241,12 @@ $ python3 -m pip install PySide6-Essentials    (Windows, macOS)
 \end{verbatim}
 
 \noindent
+Sine PySide6, fenestre aperiuntur in forma sua antiquiore, per Tk facta,
+si Python id habet (\texttt{python3-tkinter} in Fedora,
+\texttt{python3-tk} in Debian); sine utroque, dicunt quid instituendum
+sit.
+
+\noindent
 \texttt{python3 --version} dicit quod Python habeatur; si nimis antiquum
 est, programma hoc dicit et cessat. Mandata huius libri utuntur
 \texttt{python3}; in Windows scribitur \texttt{python}. Institutores,
@@ -338,10 +344,10 @@ AppImage est unus fasciculus qui suum proprium Python fert, cum Qt (glibc 2.28 v
 exsecutabilis et aperitur:
 
 \begin{verbatim}
-$ chmod +x py-words-v.3.37-x86_64.AppImage
-$ ./py-words-v.3.37-x86_64.AppImage              (fenestra)
-$ ./py-words-v.3.37-x86_64.AppImage cli amicus   (in terminali)
-$ ./py-words-v.3.37-x86_64.AppImage help         (cetera)
+$ chmod +x py-words-v.3.38-x86_64.AppImage
+$ ./py-words-v.3.38-x86_64.AppImage              (fenestra)
+$ ./py-words-v.3.38-x86_64.AppImage cli amicus   (in terminali)
+$ ./py-words-v.3.38-x86_64.AppImage help         (cetera)
 \end{verbatim}
 
 \noindent\index{editores dictionarii!data que scribi non possunt}%
@@ -390,7 +396,7 @@ et PySide6 systematis. Requirit Python 3.13 vel posteriorem (Debian 13, Ubuntu
 25.04 vel posteriores); \texttt{apt} simul instituit \texttt{python3-pyside6.qtwidgets}:
 
 \begin{verbatim}
-$ sudo apt install ./py-words_3.37-1_all.deb
+$ sudo apt install ./py-words_3.38-1_all.deb
 \end{verbatim}
 
 \noindent
@@ -1332,8 +1338,9 @@ capsula quam fasciculus configurationis nominat, et ultimo in capsula
 \begin{description}
 \item[Programma dicit Python esse nimis antiquum] institue Python 3.13
   vel posterius, vel utere AppImage.
-\item[Fenestra non aperitur: PySide6 requirit] institue PySide6
-  (capitulum~\ref{sec:install}).
+\item[Fenestra non aperitur, vel simplicior videtur] institue PySide6
+  (capitulum~\ref{sec:install}); sine eo adhibentur fenestre
+  antiquiores, Tk.
 \item[Verbum non invenitur] inspice \menu{Inquisitio approximata}, et optiones
   \texttt{use\_tricks} et \texttt{medieval\_spellings}; verbum ignotum
   cum littera maiuscula habetur pro nomine proprio, nisi

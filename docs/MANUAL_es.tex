@@ -1,4 +1,4 @@
-\newcommand*{\version}{3.37}
+\newcommand*{\version}{3.38}
 
 \documentclass[12pt,
               article,
@@ -239,6 +239,11 @@ $ python3 -m pip install PySide6-Essentials    (Windows, macOS)
 \end{verbatim}
 
 \noindent
+Sin PySide6, las ventanas se abren en su forma antigua, hecha con Tk, si
+Python lo tiene (\texttt{python3-tkinter} en Fedora, \texttt{python3-tk}
+en Debian); sin ninguno de los dos, dicen qué instalar.
+
+\noindent
 \texttt{python3 --version} dice qué Python hay; si es demasiado antiguo,
 el programa lo dice y se detiene. Las órdenes de este manual usan
 \texttt{python3}; en Windows se escribe \texttt{python}. Los
@@ -338,10 +343,10 @@ La AppImage es un solo archivo que trae su propio Python, con Qt (glibc 2.28 o p
 ejecutable y se abre:
 
 \begin{verbatim}
-$ chmod +x py-words-v.3.37-x86_64.AppImage
-$ ./py-words-v.3.37-x86_64.AppImage              (la ventana)
-$ ./py-words-v.3.37-x86_64.AppImage cli amicus   (en la terminal)
-$ ./py-words-v.3.37-x86_64.AppImage help         (los demás)
+$ chmod +x py-words-v.3.38-x86_64.AppImage
+$ ./py-words-v.3.38-x86_64.AppImage              (la ventana)
+$ ./py-words-v.3.38-x86_64.AppImage cli amicus   (en la terminal)
+$ ./py-words-v.3.38-x86_64.AppImage help         (los demás)
 \end{verbatim}
 
 \noindent\index{editores del diccionario!datos de solo lectura}%
@@ -393,7 +398,7 @@ Ubuntu 25.04 o posteriores); \texttt{apt} instala con él
 \texttt{python3-pyside6.qtwidgets}:
 
 \begin{verbatim}
-$ sudo apt install ./py-words_3.37-1_all.deb
+$ sudo apt install ./py-words_3.38-1_all.deb
 \end{verbatim}
 
 \noindent
@@ -1353,8 +1358,9 @@ carpeta que nombre el archivo de configuración y por último en la carpeta
 \begin{description}
 \item[El programa dice que Python es demasiado antiguo] instale Python
   3.13 o posterior, o use la AppImage.
-\item[La ventana no se abre: necesita PySide6] instale PySide6
-  (sección~\ref{sec:install}).
+\item[La ventana no se abre, o se ve más sencilla] instale PySide6
+  (sección~\ref{sec:install}); sin él se usan las ventanas antiguas, de
+  Tk.
 \item[Una palabra no se encuentra] compruebe \menu{Búsqueda aproximada}
   y los ajustes \texttt{use\_tricks} y \texttt{medieval\_spellings}; una
   palabra desconocida con mayúscula se toma como un nombre, salvo que

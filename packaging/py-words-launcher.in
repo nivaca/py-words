@@ -62,4 +62,6 @@ elif script="$(program "$1")"; then
 else
     script=words_gui.py
 fi
-exec @PYTHON@ "$PROGRAM/$script" "$@"
+#  (-s: without the user's own packages in ~/.local, whose PySide6, if pip
+#  put one there, would be mixed with the system's and make Python abort)
+exec @PYTHON@ -s "$PROGRAM/$script" "$@"

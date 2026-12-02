@@ -76,6 +76,19 @@ def _xvfb():
 
 _xvfb()
 _has_display = None
+#  Un PySide6 de pip en ~/.local que hace abortar a Python (mezclado con
+#  el del sistema): las pruebas usan entonces el del sistema, sin los
+#  paquetes del usuario, como hacen las ventanas (version.check_pyside)
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(
+    __file__))))
+import version  # noqa: E402
+if version._user_pyside() and not version._imports_pyside(sys.executable) \
+        and version._imports_pyside(sys.executable, '-s'):
+    import site  # noqa: E402
+    _user = site.getusersitepackages()
+    sys.path[:] = [p for p in sys.path if p != _user]
+    os.environ['PYTHONNOUSERSITE'] = '1'    # (y los programas que corren)
+
 #  Las ventanas de Qt, fuera de la vista: sin pantalla, y con el mismo
 #  tamaño y las mismas fuentes en todos los computadores
 if os.environ.get('PY_WORDS_TEST_DISPLAY') != 'screen':
@@ -95,3 +108,23 @@ def display() -> bool:
         except ImportError:
             pass
     return _has_display
+
+
+_has_tk = None
+
+
+def tk_display() -> bool:
+    """Whether the windows of Tk (the reserve ones, without PySide6) can
+    be opened: a Tk made and destroyed, for unittest.skipUnless."""
+    global _has_tk
+    if _has_tk is None:
+        _has_tk = False
+        if os.environ.get('DISPLAY') or os.environ.get('WAYLAND_DISPLAY') \
+                or sys.platform in ('win32', 'darwin'):
+            try:
+                import tkinter
+                tkinter.Tk().destroy()
+                _has_tk = True
+            except Exception:
+                pass
+    return _has_tk

@@ -693,10 +693,25 @@ The tests of the windows now run on Qt's "offscreen" platform, so they
 need no display, and `tools/screenshots.py` takes the window in the same
 way.
 
+The same day, the windows installed by the RPM crashed on my other
+computer before showing anything: Python aborted, with no message.  There
+pip had once put a PySide6 6.12 in my own folder, `~/.local`, incomplete
+but with its shiboken6, and Python, which looks there first, loaded that
+shiboken6 under the PySide6 6.11 of Fedora.  The two do not fit, and the
+error is a fatal one, which no `except` can catch.  So in 3.38 the RPM
+and the .deb start Python with `-s`, without the user's packages, since
+everything they need comes from the system; and, run from the folder, the
+windows first try PySide6 in a process of their own when there is one in
+`~/.local`, and start again with `-s` if only that works.  In the same
+version the windows of Tk came back, as a reserve: when PySide6 is not
+installed, `words_gui.py` and `words_edit_gui.py` open the older windows
+(`words_gui_tk.py`, `words_edit_gui_tk.py` and the modules `tk_*.py`,
+taken back from 3.36 with their tests), and say so on the terminal.
+
 Testing
 -------
 
-The program has unit tests and regression tests (`tests/`), 439 in total,
+The program has unit tests and regression tests (`tests/`), 490 in total,
 that run with Python 3.13 (the oldest it supports) and with the latest
 Python; `tools/test.py` runs them all at once, each class of tests in a
 process of its own, in about a minute and a half.  The regression tests
@@ -718,5 +733,5 @@ stand-in for its Python.  The signing of a release is tested with a key
 made in the test, and the order of the results with words whose most
 usual reading is known (suis, amor, Aeneas, rosarum), in context (cum
 before an ablative or a subjunctive), and the vocabulary and the stress
-with their own examples.  The program now has 48 files, around 18,300
-lines.
+with their own examples.  The program now has 54 files, around 21,400
+lines (the windows of Tk, kept as a reserve, are some 3,000 of them).

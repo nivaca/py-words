@@ -10,7 +10,7 @@
 # Build with packaging/build-rpm.sh, which makes the source tarball.
 
 Name:           py-words
-Version:        3.37
+Version:        3.38
 Release:        1%{?dist}
 Summary:        Latin dictionary and parser (Latin-English and Latin-Spanish)
 
@@ -107,6 +107,11 @@ bash check-py-words cli --version | grep -q '%{version}'
 %{_datadir}/icons/hicolor/*/apps/py-words.*
 
 %changelog
+* Wed Dec 02 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 3.38-1
+- Version 3.38: the windows of Tk as a reserve without PySide6; the launcher
+  runs python3 -s, so that a PySide6 of pip in ~/.local cannot make the windows
+  abort
+
 * Wed Dec 02 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 3.37-1
 - Version 3.37: the windows are made with Qt (PySide6) instead of Tk; requires
   python3-pyside6

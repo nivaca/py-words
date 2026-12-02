@@ -178,3 +178,13 @@ def yes(answer: str | None) -> bool:
     English or in the language in use: s, sí)."""
     first = (answer or '').strip().lower()[:1]
     return bool(first) and first in ('y', tr('y').lower()[:1])
+
+
+def translate_tk(root) -> None:
+    """Tk's own dialogues (Yes, No, Cancel ...) in the language in use, if
+    Tk has it (for the windows of Tk, when PySide6 is missing)."""
+    try:
+        root.tk.call('package', 'require', 'msgcat')
+        root.tk.call('::msgcat::mclocale', _code)
+    except Exception:               # (tkinter.TclError: no msgcat)
+        pass

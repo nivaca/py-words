@@ -15,7 +15,12 @@ diccionario (o todos).
 
 from version import check_pyside, check_python
 check_python()          # (antes de los módulos que lo necesitan)
-check_pyside()          # (y la biblioteca de las ventanas)
+#  Started as a program, without PySide6: the windows of Tk, if there are
+#  any.  (Imported, as by the tests, it needs PySide6.)
+if __name__ == '__main__' and not check_pyside():
+    import sys
+    import words_gui_tk
+    sys.exit(words_gui_tk.main())
 
 import html
 import os
