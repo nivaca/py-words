@@ -50,7 +50,7 @@ Hay 451 pruebas automáticas; `python3 tools/test.py` las corre todas a la vez, 
 
 La versión en línea se probó en un navegador manejado por un script (búsquedas en los dos sentidos, los enlaces de los resultados, el botón Atrás, el modo oscuro, la interfaz en español y los ajustes que se conservan al recargar), tanto desde un servidor local como desde el sitio entonces publicado. Las pruebas corren en Python 3.13, la versión mínima, y en la más reciente; con cada push a la rama principal, un flujo de trabajo de GitHub las corre. Las ventanas se revisaron además a ojo, con capturas de pantalla, y con un Python demasiado viejo el programa da un mensaje claro en lugar de un error.
 
-Los instaladores se prueban en GitHub, cada uno en su sistema (Windows, macOS en Apple silicon y en Intel, Linux como usuario y como root): se instala, se comprueba que su Python tenga Tk, curses y HTTPS, se busca una palabra y se desinstala, verificando que no quede nada. El de Linux lo hacen, instalan y quitan también las pruebas locales, con un Python simulado.
+Los instaladores se prueban en GitHub, cuando su flujo de trabajo se lanza a mano (ya no con cada versión), cada uno en su sistema (Windows, macOS en Apple silicon y en Intel, Linux como usuario y como root): se instala, se comprueba que su Python tenga Tk, curses y HTTPS, se busca una palabra y se desinstala, verificando que no quede nada. El de Linux lo hacen, instalan y quitan también las pruebas locales, con un Python simulado.
 
 ## Plataforma
 
