@@ -556,7 +556,7 @@ reaches GitHub or Codeberg.
 A few days later, still in December 2026, I gave up Codeberg altogether,
 for this and my other projects.  py-words is now on GitHub only: the
 repository there is the one that is pushed to, and the releases are made
-only there.  The copy on Codeberg became private, kept as an old copy, so
+only there.  The repository on Codeberg is no longer kept up to date;
 `tools/release.py` lost its step for Codeberg and its options for it, and
 `tools/codeberg.py` went away.  The F-Droid repository of the Android app
 still lives on Codeberg's pages, as before.
@@ -659,7 +659,10 @@ Python; `tools/test.py` runs them all at once, each class of tests in a
 process of its own, in about a minute and a half.  The regression tests
 run the inputs inherited from the Ada version and compare the output with
 expected files already reviewed.  The editors are tested by using them as
-a user does, in a terminal and in a window, and the languages with a
+a user does, in a terminal and in a window (a program that fills the
+terminal has up to 60 seconds to quit after its last key: with every test
+running at once, the editor fell behind the keys typed ahead, and 20
+seconds were not always enough), and the languages with a
 Spanish file of their own.  The online version was tried in a browser
 controlled by a script (searches in both directions, the links of the
 results, the Back button, dark mode, the Spanish interface, and the

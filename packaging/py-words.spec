@@ -10,7 +10,7 @@
 # Build with packaging/build-rpm.sh, which makes the source tarball.
 
 Name:           py-words
-Version:        3.35
+Version:        3.36
 Release:        1%{?dist}
 Summary:        Latin dictionary and parser (Latin-English and Latin-Spanish)
 
@@ -107,6 +107,10 @@ bash check-py-words cli --version | grep -q '%{version}'
 %{_datadir}/icons/hicolor/*/apps/py-words.*
 
 %changelog
+* Wed Dec 02 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 3.36-1
+- Version 3.36: the releases on GitHub only, the RPM on Copr first; the
+  installers for Windows and macOS no longer published
+
 * Sat Nov 28 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 3.35-1
 - Version 3.35: reading in context (a tagger over the LASLA tag counts, from
   Collatinus); the vocabulary of a text; the stress (show_stress)

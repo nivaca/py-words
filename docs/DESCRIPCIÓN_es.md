@@ -1,4 +1,4 @@
-# py-words 3.35: descripción
+# py-words 3.36: descripción
 
 ## Análisis
 

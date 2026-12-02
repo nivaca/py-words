@@ -8,6 +8,24 @@ Fedora is also on Copr, in `nivaca/py-words`. The repository starts at
 2.13 (2026-10-22); the versions before it are summed up at the end,
 without dates, from the list "Version" of the README.
 
+## 3.36 — 2026-12-01
+
+- The installers for Windows and macOS are no longer published with the
+  releases. Whoever needs one makes it on that system from the source,
+  with `tools/bundle-installer.py` (Python 3.13; Inno Setup on Windows,
+  pkgbuild on macOS; unsigned); it now writes them in `build/installers/`,
+  not in `dist/`. The workflow `installers.yml` runs only by hand, to
+  check that they are still made well. The installer for Linux (`.run`)
+  still comes with every release, signed.
+- The releases are on GitHub only; they are no longer published on
+  Codeberg. `tools/release.py` sends the RPM to Copr first and waits for
+  the build, and only then makes the tag, pushes it and makes the release
+  on GitHub, so that nothing is published if the build fails. The
+  Zenodo deposit links only to the tag on GitHub.
+- The tests give a program that fills the terminal up to 60 seconds to
+  quit after its last key (20 before): with every test at once, the
+  editor fell behind the keys typed ahead.
+
 ## 3.35 — 2026-11-28
 
 - **Reading in context.** In a line of several words, the reading of each
