@@ -707,11 +707,16 @@ version the windows of Tk came back, as a reserve: when PySide6 is not
 installed, `words_gui.py` and `words_edit_gui.py` open the older windows
 (`words_gui_tk.py`, `words_edit_gui_tk.py` and the modules `tk_*.py`,
 taken back from 3.36 with their tests), and say so on the terminal.
+The folder also became a project of uv: a `pyproject.toml` and a
+`uv.lock`, without a package to build, since the program is a folder of
+scripts run from where it is; `uv run words_gui.py` makes an environment
+with Python 3.13 and PySide6 and opens the window there, which is the
+easiest way to try the windows without touching the system's Python.
 
 Testing
 -------
 
-The program has unit tests and regression tests (`tests/`), 490 in total,
+The program has unit tests and regression tests (`tests/`), 491 in total,
 that run with Python 3.13 (the oldest it supports) and with the latest
 Python; `tools/test.py` runs them all at once, each class of tests in a
 process of its own, in about a minute and a half.  The regression tests

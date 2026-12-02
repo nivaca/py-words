@@ -108,5 +108,24 @@ class CommitTests(unittest.TestCase):
                          f'Commit: {version.URL}/commit/' + 'c' * 40)
 
 
+class UvProjectTests(unittest.TestCase):
+    """pyproject.toml (the project of uv) says what version.py says."""
+
+    def test_version_and_python(self):
+        import tomllib
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        with open(os.path.join(root, 'pyproject.toml'), 'rb') as f:
+            project = tomllib.load(f)['project']
+        self.assertEqual(project['version'], VERSION)
+        self.assertEqual(project['requires-python'],
+                         '>=' + '.'.join(map(str, version.MIN_PYTHON)))
+        self.assertEqual(project['license'], 'GPL-3.0-or-later')
+        #  (el uv.lock, hecho para este pyproject.toml)
+        with open(os.path.join(root, 'uv.lock'), 'rb') as f:
+            lock = tomllib.load(f)
+        self.assertIn(VERSION, [p.get('version') for p in lock['package']
+                                if p['name'] == 'py-words'])
+
+
 if __name__ == '__main__':
     unittest.main()

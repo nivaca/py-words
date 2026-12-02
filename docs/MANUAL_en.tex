@@ -332,6 +332,17 @@ $ python3 words.py amicus          (a first test)
 $ python3 words_gui.py             (the window)
 \end{verbatim}
 
+\noindent
+\index{uv}%
+The folder is also a project of uv (\texttt{pyproject.toml}): with uv,
+the first \texttt{uv run} makes an environment with Python 3.13 and
+PySide6, and nothing else needs to be installed by hand.
+
+\begin{verbatim}
+$ uv run words.py amicus
+$ uv run words_gui.py
+\end{verbatim}
+
 \subsection{The AppImage (Linux)}
 
 \index{appimage@AppImage}%

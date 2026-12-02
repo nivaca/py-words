@@ -104,6 +104,15 @@ construendum vel instituendum, et ipsum currere potes ubi est:
     $ python3 words.py amicus                  # a first test
     $ python3 words_gui.py                     # the window
 
+Capsula est etiam inceptum [uv](https://docs.astral.sh/uv/)
+(`pyproject.toml`, `uv.lock`).  Cum uv nichil aliud manu instituendum
+est: primum `uv run` ambitum facit in `.venv`, cum Python 3.13 et
+PySide6, et programma in eo currit:
+
+    $ uv run words.py amicus                   # linea mandatorum
+    $ uv run words_gui.py                      # fenestra
+    $ uv run python tools/test.py              # probationes
+
 ### De institutoribus (Windows, macOS, Linux)
 
 Via simplicissima programma instituendi est per institutorem systematis
@@ -1719,6 +1728,7 @@ De probationibus
     $ python3 tools/test.py                    # all, at once (1–2 minutes)
     $ python3 tools/test.py test_cli test_editor.TranslationTests
     $ python3 -m unittest discover -s tests    # all, one after the other
+    $ uv run python tools/test.py              # all, in the environment of uv
 
 `tools/test.py` currit quamque classem probationum in processu proprio,
 tot simul quot processores computatrum habet (`-j` hoc mutat), ita quod
@@ -1753,6 +1763,9 @@ Versiones
   - PySide6 per pip in `~/.local` institutum fenestras iam non frangit:
     RPM et .deb Python sine fasciculis usoris incipiunt, et ex capsula
     fenestre ita denuo incipiunt cum opus est.
+  - Capsula est inceptum uv (`pyproject.toml`, `uv.lock`):
+    `uv run words_gui.py` ambitum suum facit, cum PySide6, et fenestram
+    aperit.
 - 3.37:
   - Fenestre (dictionarium et editor eius) fiunt per Qt, mediante
     PySide6, loco Tk: eedem fenestre, optiones et claves, aspectu

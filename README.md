@@ -105,6 +105,15 @@ to build or to install, and you can run it from where it is:
     $ python3 words.py amicus                  # a first test
     $ python3 words_gui.py                     # the window
 
+The folder is also a project of [uv](https://docs.astral.sh/uv/)
+(`pyproject.toml`, `uv.lock`).  With uv, nothing else needs to be
+installed by hand: the first `uv run` makes an environment in `.venv`,
+with a Python 3.13 and PySide6, and runs the program in it:
+
+    $ uv run words.py amicus                   # the command line
+    $ uv run words_gui.py                      # the window
+    $ uv run python tools/test.py              # the tests
+
 ### Installers (Windows, macOS, Linux)
 
 The simplest way to install the program is with the installer for your
@@ -1715,6 +1724,7 @@ Testing
     $ python3 tools/test.py                    # all, at once (1–2 minutes)
     $ python3 tools/test.py test_cli test_editor.TranslationTests
     $ python3 -m unittest discover -s tests    # all, one after the other
+    $ uv run python tools/test.py              # all, in the environment of uv
 
 `tools/test.py` runs each class of tests in a process of its own, as many
 at a time as the computer has processors (`-j` changes it), so the whole
@@ -1748,6 +1758,9 @@ Version
   - A PySide6 installed with pip in `~/.local` no longer makes the windows
     crash: the RPM and the .deb start Python without the user's packages,
     and from the folder the windows start again so when they must.
+  - The folder is a project of uv (`pyproject.toml`, `uv.lock`):
+    `uv run words_gui.py` makes its environment, with PySide6, and runs
+    the window.
 - 3.37:
   - The windows (the dictionary and its editor) are made with Qt, through
     PySide6, instead of Tk: the same windows, settings and keys, with a

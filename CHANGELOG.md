@@ -23,6 +23,12 @@ without dates, from the list "Version" of the README.
   (`python3 -s`); run from the folder, the windows try PySide6 first in a
   process of their own, and start again without those packages when only
   that works.
+- **A project of uv.** The folder has a `pyproject.toml` and a
+  `uv.lock`: `uv run words.py amicus`, `uv run words_gui.py` or `uv run
+  python tools/test.py` make an environment in `.venv`, with Python 3.13,
+  PySide6 and certifi (and windows-curses on Windows), and run the
+  program in it. Nothing is built or installed: the scripts are run from
+  the folder, as before.
 
 ## 3.37 — 2026-12-02
 

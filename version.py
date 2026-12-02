@@ -14,7 +14,8 @@ NAME = 'py-words'
 #  Al subir la versión: también el nombre del zip y del RPM en los dos
 #  README, el título de docs/DESCRIPCIÓN_es.md, las notas de
 #  "Version"/"Versiones", y Version: y %changelog de
-#  packaging/py-words.spec (rpmdev-bumpspec).
+#  packaging/py-words.spec (rpmdev-bumpspec), y version en pyproject.toml
+#  (con "uv lock" después).
 VERSION = '3.38'
 URL = 'https://github.com/nivaca/py-words'
 

@@ -106,6 +106,7 @@ is in what is distributed.
 
 | Software | What for | Licence |
 |---|---|---|
+| [uv](https://github.com/astral-sh/uv) (Astral) | the project's environment (`pyproject.toml`, `uv.lock`): `uv run` with Python 3.13 and PySide6 | MIT License or Apache License 2.0 (`MIT OR Apache-2.0`) |
 | [Xvfb](https://www.x.org) (X.Org) | a virtual display for the tests of the windows and for the screenshots | MIT License and GNU GPL, version 2 (`MIT AND GPL-2.0-only`) |
 | [tmux](https://github.com/tmux/tmux) | running the terminal programs out of sight for the screenshots | ISC License (`ISC`) |
 | [ImageMagick](https://imagemagick.org) | taking, joining and trimming the screenshots | ImageMagick License (`ImageMagick`), based on the Apache License 2.0 |

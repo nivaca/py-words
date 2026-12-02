@@ -1,0 +1,45 @@
+[project]
+name = "py-words"
+version = "3.38"
+description = "A Latin dictionary and parser: Latin-English-Latin and Latin-Spanish-Latin, with inflectional morphology"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENCE.txt"]
+authors = [
+    { name = "Nicolas Vaughan", email = "nicolasvaughan@proton.me" }
+]
+# (3.13, not later: the web version runs on PythonAnywhere, which has no newer Python)
+requires-python = ">=3.13"
+keywords = ["latin", "dictionary", "morphology", "parser", "whitaker", "words"]
+classifiers = [
+    "Environment :: Console",
+    "Environment :: Console :: Curses",
+    "Environment :: Web Environment",
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: Education",
+    "Natural Language :: English",
+    "Natural Language :: Latin",
+    "Natural Language :: Spanish",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Education",
+    "Topic :: Text Processing :: Linguistic",
+]
+# The command line, the terminal in full screen and the web page use only
+# the standard library; these are for the windows (PySide6), for curses on
+# Windows, and for the certificates of Logeion where the system lacks some.
+dependencies = [
+    "pyside6-essentials>=6.9",
+    "windows-curses>=2.4; sys_platform == 'win32'",
+    "certifi>=2024.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/nivaca/py-words"
+Source = "https://github.com/nivaca/py-words"
+
+# The program is a folder of scripts (words.py, words_gui.py ...), run from
+# where it is, not a package to install: uv only makes its environment
+# (.venv) and runs them there, e.g. "uv run words.py amicus".
+[tool.uv]
+package = false

@@ -25,3 +25,4 @@ docs/*.synctex.gz
 docs/*.idx
 docs/*.ind
 docs/*.ilg
+.venv

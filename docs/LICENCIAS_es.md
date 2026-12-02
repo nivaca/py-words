@@ -108,6 +108,7 @@ lo que se distribuye.
 
 | Software | Para qué | Licencia |
 |---|---|---|
+| [uv](https://github.com/astral-sh/uv) (Astral) | el entorno del proyecto (`pyproject.toml`, `uv.lock`): `uv run` con Python 3.13 y PySide6 | licencia MIT o licencia Apache 2.0 (`MIT OR Apache-2.0`) |
 | [Xvfb](https://www.x.org) (X.Org) | una pantalla virtual para las pruebas de las ventanas y para las capturas | licencia MIT y GNU GPL, versión 2 (`MIT AND GPL-2.0-only`) |
 | [tmux](https://github.com/tmux/tmux) | ejecutar los programas de terminal fuera de la vista para las capturas | licencia ISC (`ISC`) |
 | [ImageMagick](https://imagemagick.org) | tomar, unir y recortar las capturas | licencia de ImageMagick (`ImageMagick`), basada en la Apache License 2.0 |

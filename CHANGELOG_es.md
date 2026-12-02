@@ -22,6 +22,12 @@ final, sin fechas, a partir de la lista "Versiones" del README.
   desde la carpeta, las ventanas prueban primero PySide6 en un proceso
   aparte, y vuelven a arrancar sin esos paquetes cuando solo así
   funciona.
+- **Un proyecto de uv.** La carpeta tiene un `pyproject.toml` y un
+  `uv.lock`: `uv run words.py amicus`, `uv run words_gui.py` o `uv run
+  python tools/test.py` hacen un entorno en `.venv`, con Python 3.13,
+  PySide6 y certifi (y windows-curses en Windows), y ejecutan el programa
+  en él. No se compila ni se instala nada: los scripts se ejecutan desde
+  la carpeta, como antes.
 
 ## 3.37 — 2026-12-02
 

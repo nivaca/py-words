@@ -109,6 +109,15 @@ compilar ni instalar nada, y se ejecuta ahí mismo:
     $ python3 words.py amicus                  # una primera prueba
     $ python3 words_gui.py                     # la ventana
 
+La carpeta es también un proyecto de [uv](https://docs.astral.sh/uv/)
+(`pyproject.toml`, `uv.lock`).  Con uv no hay que instalar nada más a
+mano: el primer `uv run` hace un entorno en `.venv`, con un Python 3.13 y
+PySide6, y ejecuta el programa en él:
+
+    $ uv run words.py amicus                   # la línea de comandos
+    $ uv run words_gui.py                      # la ventana
+    $ uv run python tools/test.py              # las pruebas
+
 ### Instaladores (Windows, macOS, Linux)
 
 La manera más sencilla de instalar el programa es con el instalador de su
@@ -1766,6 +1775,7 @@ Pruebas
     $ python3 tools/test.py                    # todas, a la vez (1-2 minutos)
     $ python3 tools/test.py test_cli test_editor.TranslationTests
     $ python3 -m unittest discover -s tests    # todas, una tras otra
+    $ uv run python tools/test.py              # todas, en el entorno de uv
 
 `tools/test.py` ejecuta cada clase de pruebas en un proceso propio,
 tantas a la vez como procesadores tenga el equipo (`-j` lo cambia), así
@@ -1801,6 +1811,9 @@ Versiones
     ventanas: el RPM y el .deb arrancan Python sin los paquetes del
     usuario, y desde la carpeta las ventanas vuelven a arrancar así cuando
     hace falta.
+  - La carpeta es un proyecto de uv (`pyproject.toml`, `uv.lock`):
+    `uv run words_gui.py` hace su entorno, con PySide6, y abre la
+    ventana.
 - 3.37:
   - Las ventanas (el diccionario y su editor) se hacen con Qt, mediante
     PySide6, en lugar de Tk: las mismas ventanas, ajustes y teclas, con
