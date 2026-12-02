@@ -1,268 +1,299 @@
 """Los resultados en la ventana: el mismo texto que imprime words.py,
 dispuesto para la vista y con cosas en las que hacer clic.
 
-* Cada línea lleva el estilo de lo que es, que la disposición de los
-  resultados indica (véase render.py): la palabra buscada (en negrita,
-  más grande), la línea de una entrada (su forma de diccionario en
-  negrita, sus códigos entre corchetes en gris), el significado, las
-  formas (raíz-desinencia y el análisis, en otro color) y las notas entre
-  paréntesis (en gris).  Con los códigos de Pearse (un modo de
-  desarrollador) la disposición es otra, y el texto se muestra tal cual.
-* La primera palabra de una entrada es un enlace a su propia búsqueda; un
-  doble clic en cualquier palabra la busca (hacia el latín, si es una
-  palabra de los significados).
-* Al señalar los códigos ([XXXBO]) o un análisis (GEN.PL) se muestra qué
-  significan, con las palabras de la ayuda (guide.py).
-* Un clic derecho ofrece Copiar, Buscar la palabra (o buscarla en latín),
-  Seleccionar todo y Buscar en los resultados; Ctrl-F abre una barra para
-  buscar un texto en los resultados.
-* Las entradas de Logeion (véase logeion.py) se muestran con sus propios
-  estilos, ajustadas al ancho de los resultados (y de nuevo cuando este
-  cambia); sus enlaces a otras palabras de Logeion las buscan, y los
-  demás se abren en el navegador.
+* cada línea lleva el estilo de lo que es (véase layout.py): la palabra
+  buscada (en negrita, más grande), la línea de una entrada (su forma de
+  diccionario en negrita y en color, sus códigos entre corchetes en
+  gris), el significado, las formas (el análisis en otro color) y las
+  notas (en gris, en cursiva).  Con los códigos de Pearse el texto se
+  muestra tal cual;
+* la forma de diccionario de una entrada es un enlace a su búsqueda, y un
+  doble clic en una palabra la busca (hacia el latín, si es una palabra de
+  los significados);
+* al señalar los códigos o un análisis, un globo dice qué significan;
+* un clic derecho ofrece Copiar, Buscar la palabra, Seleccionar todo y
+  Buscar en los resultados; Ctrl-F abre la barra de búsqueda;
+* las entradas de Logeion se ajustan al ancho de los resultados, y de
+  nuevo cuando este cambia.
 
-Los colores siguen el aspecto claro u oscuro (<<ThemeChanged>>), y las
-fuentes el tamaño elegido (<<FontsChanged>>).
+El texto se escribe con un QTextCursor, no como HTML, para que los
+espacios de las columnas queden como vienen.  Los colores siguen el
+aspecto claro u oscuro, y las fuentes las elegidas: cuando cambian, lo
+mostrado se dibuja otra vez.
 """
 
 from __future__ import annotations
 
-import sys
-import tkinter as tk
 import webbrowser
-from tkinter import font as tkfont, ttk
+
+from PySide6.QtCore import QTimer, Qt, Signal
+from PySide6.QtGui import (QColor, QFont, QFontInfo, QKeySequence,
+                           QTextBlockFormat, QTextCharFormat, QTextCursor,
+                           QTextDocument)
+from PySide6.QtWidgets import (QHBoxLayout, QLabel, QLineEdit, QMenu,
+                               QPushButton, QTextBrowser, QTextEdit,
+                               QVBoxLayout, QWidget)
 
 import logeion
 from interface import tr
+from layout import FORM_LINE, CODES, HEADWORD, WORD, analysis_of, kind_of
 from logeion_api import entry_target
 from logeion_render import Style
 from logeion_text import styled_segments
-from layout import (FORM_LINE, CODES, HEADWORD, WORD,  # noqa: F401
-                    analysis_of, kind_of)
 
 #  Los colores de lo que lleva estilo, en el aspecto claro y en el oscuro
 COLOURS = {
     False: {'headword': '#8a2c1f', 'form': '#55534d', 'analysis': '#245a8a',
-            'muted': '#77756e', 'found': '#ffe58a', 'found_now': '#ffb84d',
-            'tip': '#ffffe8', 'tip_fg': '#1d1d1b'},
+            'muted': '#77756e', 'found': '#ffe58a', 'found_now': '#ffb84d'},
     True: {'headword': '#e8957f', 'form': '#b8b4aa', 'analysis': '#8fb8e0',
-           'muted': '#9a9890', 'found': '#5c4d16', 'found_now': '#8a5f10',
-           'tip': '#34343a', 'tip_fg': '#e8e6e1'},
+           'muted': '#9a9890', 'found': '#5c4d16', 'found_now': '#8a5f10'},
 }
+#  Cuánto más alta que el texto es cada línea (en por ciento)
+LINE_HEIGHT = 125
 
 
-def unbind(widget, bound):
-    """Takes the BOUND commands, [(event, funcid)] of bind(..., add='+'),
-    off WIDGET, and only those (tkinter's unbind takes off all those of the
-    event in Pythons before 3.13)."""
-    if not widget.winfo_exists():
-        return
-    for event, funcid in bound:
-        script = widget.bind(event)
-        widget.bind(event, '\n'.join(line for line in script.split('\n')
-                                     if funcid not in line))
-        try:
-            widget.deletecommand(funcid)
-        except tk.TclError:     # (gone already: from 3.15, a bind without
-            pass                # add deletes the commands it replaces)
+class View(QTextBrowser):
+    """The text of the results, with the double click and the menu of a
+    right click."""
+
+    double_clicked = Signal(int)        # (la posición en el texto)
+
+    def __init__(self, owner: 'Results'):
+        super().__init__()
+        self.owner = owner
+        self.setObjectName('results')
+        self.setOpenLinks(False)
+        self.setOpenExternalLinks(False)
+        self.setTextInteractionFlags(Qt.TextBrowserInteraction)
+        self.document().setDocumentMargin(14)
+
+    def mouseDoubleClickEvent(self, event):
+        position = self.cursorForPosition(event.position().toPoint())
+        if not self.owner.double_click(position.position()):
+            super().mouseDoubleClickEvent(event)
+
+    def contextMenuEvent(self, event):
+        position = self.cursorForPosition(event.pos()).position()
+        self.owner.menu(position).exec(event.globalPos())
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        self.owner.rewrap_later()
 
 
-class Results(ttk.Frame):
-    """The results, with their scroll bar and the find bar.  ON_LOOKUP
-    (query, to_latin) looks a word up; EXPLAIN_CODES and EXPLAIN_ANALYSIS
-    give the text of the tooltips ('' for none)."""
+class Results(QWidget):
+    """The results, with the find bar.  ON_LOOKUP(query, to_latin) looks a
+    word up; EXPLAIN_CODES and EXPLAIN_ANALYSIS give the text of the
+    tooltips ('' for none)."""
 
-    def __init__(self, parent, fonts, theme, on_lookup,
+    def __init__(self, fonts, theme, on_lookup,
                  explain_codes=lambda codes: '',
                  explain_analysis=lambda analysis: ''):
-        super().__init__(parent)
+        super().__init__()
         self.fonts, self.theme = fonts, theme
         self.on_lookup = on_lookup
         self.explain_codes = explain_codes
         self.explain_analysis = explain_analysis
-        self.links: dict[str, tuple[str, bool]] = {}
-        self.urls: dict[str, str] = {}  # (links to open in the browser)
+        self.links: list[tuple[str, bool]] = []
+        self.urls: list[str] = []
         self.logeion_words = None       # (los resultados de Logeion mostrados)
         self.logeion_width = 0
         self.logeion_dictionary = logeion.ALL
-        self.rewrap_after = None
         self.to_latin_words = False     # (lo buscado no es latín)
-        self.tip = None
-        self.tip_after = None
-        self.matches: list[str] = []
+        self.shown = None               # (cómo dibujar otra vez lo mostrado)
+        self.matches: list[QTextCursor] = []
         self.match = -1
 
-        box = ttk.Frame(self)
-        box.pack(fill='both', expand=True)
-        self.text = tk.Text(box, wrap='word', font=fonts.text, padx=14,
-                            pady=10, state='disabled', borderwidth=0,
-                            highlightthickness=1, spacing1=1, spacing2=2,
-                            spacing3=1)
-        bar = ttk.Scrollbar(box, command=self.text.yview)
-        self.text.config(yscrollcommand=bar.set)
-        bar.pack(side='right', fill='y', padx=(2, 0))
-        self.text.pack(side='left', fill='both', expand=True)
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(6)
+        self.text = View(self)
+        self.text.anchorClicked.connect(self._follow)
+        layout.addWidget(self.text)
         self.find_bar = self._find_bar()
+        layout.addWidget(self.find_bar)
+        self.find_bar.hide()
 
-        self.word_font = tkfont.Font(self)
-        self.bold_font = tkfont.Font(self)
-        self.note_font = tkfont.Font(self)
-        self.bold_italic_font = tkfont.Font(self)
-        self.restyle()
-        #  En la ventana, para que se quiten cuando esto se destruya (la
-        #  ventana construye uno nuevo cuando cambia la interfaz)
-        top = self.winfo_toplevel()
-        bound = [(event, top.bind(event, lambda e: self.restyle(), add='+'))
-                 for event in ('<<ThemeChanged>>', '<<FontsChanged>>')]
-        self.bind('<Destroy>', lambda e: e.widget is self and unbind(
-            top, bound), add='+')
+        self.rewrap_timer = QTimer(self)
+        self.rewrap_timer.setSingleShot(True)
+        self.rewrap_timer.setInterval(150)
+        self.rewrap_timer.timeout.connect(self._rewrap)
+        theme.changed.connect(self.redraw)
+        fonts.changed.connect(self.redraw)
+        self._formats()
 
-        t = self.text
-        t.tag_bind('link', '<Enter>', lambda e: t.config(cursor='hand2'))
-        t.tag_bind('link', '<Leave>', lambda e: t.config(cursor=''))
-        t.tag_bind('link', '<ButtonRelease-1>', self._follow)
-        for tag in ('codes', 'analysis'):
-            t.tag_bind(tag, '<Enter>', lambda e, tag=tag: self._tip_later(
-                e, tag))
-            t.tag_bind(tag, '<Leave>', lambda e: self._tip_hide())
-        t.bind('<Double-Button-1>', self._double_click)
-        t.bind('<Configure>', lambda e: self._rewrap_later(), add='+')
-        menu_button = '<Button-2>' if sys.platform == 'darwin' \
-            else '<Button-3>'
-        t.bind(menu_button, self._menu)
-        t.bind('<Control-f>', lambda e: self.show_find())
+    # Los estilos ----------------------------------------------------------
 
-    # Estilos ---------------------------------------------------------------
-
-    def restyle(self):
-        """The fonts and colours of the styled parts (after a change of the
-        look or of the fonts)."""
-        base = tkfont.Font(font=self.fonts.text).actual()
-        family, size = base['family'], base['size']
-        self.word_font.config(family=family, size=size + 2, weight='bold')
-        self.bold_font.config(family=family, size=size, weight='bold')
-        self.note_font.config(family=family, size=size, slant='italic')
-        self.bold_italic_font.config(family=family, size=size,
-                                     weight='bold', slant='italic')
+    def _formats(self):
+        """The formats of the styled parts, in the fonts and colours now
+        chosen."""
         c = COLOURS[self.theme.dark]
-        t = self.text
-        t.tag_config('word', font=self.word_font, spacing1=8, spacing3=3)
-        t.tag_config('entry', font=self.bold_font)
-        t.tag_config('headword', foreground=c['headword'])
-        t.tag_config('codes', foreground=c['muted'], font=self.fonts.text)
-        t.tag_config('note', foreground=c['muted'], font=self.note_font)
-        t.tag_config('detail', foreground=c['muted'])
-        t.tag_config('form', foreground=c['form'])
-        t.tag_config('analysis', foreground=c['analysis'])
-        t.tag_config('link', underline=False)
-        #  (las entradas de Logeion)
-        t.tag_config('lg_title', font=self.word_font, spacing1=6,
-                     spacing3=2)
-        t.tag_config('lg_section', font=self.bold_font,
-                     foreground=c['headword'], spacing1=4)
-        t.tag_config('lg_bold', font=self.bold_font)
-        t.tag_config('lg_italic', font=self.note_font)
-        t.tag_config('lg_bold_italic', font=self.bold_italic_font)
-        t.tag_config('lg_dim', foreground=c['muted'])
-        t.tag_config('lg_example', foreground=c['analysis'])
-        t.tag_config('lg_link', foreground=self.theme.palette['link'])
-        t.tag_config('found', background=c['found'])
-        t.tag_config('found_now', background=c['found_now'])
-        t.tag_raise('found_now')
-        #  (el texto seleccionado, en los colores de la selección, por encima
-        #  de los de las etiquetas: el de la forma de diccionario es el de la
-        #  propia selección en el modo claro)
-        t.tag_raise('sel')
-        if self.tip is not None:
-            self._tip_hide()
-        if self.logeion_words is not None:      # (el ancho de las fuentes)
-            self._rewrap_later()
+        base = QFont(self.fonts.text)
+        self.text.setFont(base)
 
-    # La presentación -------------------------------------------------------
+        def fmt(colour=None, bold=False, italic=False, larger=0):
+            f = QTextCharFormat()
+            font = QFont(base)
+            font.setBold(bold)
+            font.setItalic(italic)
+            if larger:
+                font.setPointSize(base.pointSize() + larger)
+            f.setFont(font)
+            if colour:
+                f.setForeground(QColor(colour))
+            return f
+        link = self.theme.palette['link']
+        self.f = {
+            'plain': fmt(), 'word': fmt(bold=True, larger=2),
+            'entry': fmt(bold=True), 'headword': fmt(c['headword'], True),
+            'codes': fmt(c['muted']), 'note': fmt(c['muted'], italic=True),
+            'detail': fmt(c['muted']), 'form': fmt(c['form']),
+            'analysis': fmt(c['analysis']), 'meaning': fmt(),
+            'lg_title': fmt(bold=True, larger=2),
+            'lg_section': fmt(c['headword'], True),
+            'lg_bold': fmt(bold=True), 'lg_italic': fmt(italic=True),
+            'lg_bold_italic': fmt(bold=True, italic=True),
+            'lg_dim': fmt(c['muted']), 'lg_example': fmt(c['analysis']),
+            'lg_link': fmt(link)}
+        self.colours = c
 
-    def _start(self):
-        t = self.text
-        t.config(state='normal')
-        t.delete('1.0', 'end')
-        for tag in list(self.links) + list(self.urls):
-            t.tag_delete(tag)
-        self.links = {}
-        self.urls = {}
+    def redraw(self):
+        """Draws again what is shown (after a change of the look or of the
+        fonts)."""
+        self._formats()
+        if self.shown is not None:
+            top = self.text.verticalScrollBar().value()
+            function, args = self.shown
+            function(*args)
+            self.text.verticalScrollBar().setValue(top)
+
+    # La presentación ------------------------------------------------------
+
+    def _start(self) -> QTextCursor:
+        self.links, self.urls = [], []
         self.logeion_words = None
-        self._clear_found()
+        self.matches, self.match = [], -1
+        document = QTextDocument(self.text)
+        document.setDocumentMargin(14)
+        document.setDefaultFont(self.fonts.text)
+        self.text.setDocument(document)
+        self.text.setExtraSelections([])
+        return QTextCursor(document)
 
     def _end(self):
-        self.text.config(state='disabled')
-        self.text.yview_moveto(0)
-        if self.find_bar.winfo_ismapped() and self.find_entry.get():
+        self.text.verticalScrollBar().setValue(0)
+        if self.find_bar.isVisible() and self.find_entry.text():
             self._search()
+
+    @staticmethod
+    def _block(kind: str = '') -> QTextBlockFormat:
+        b = QTextBlockFormat()
+        b.setLineHeight(LINE_HEIGHT, 1)     # (ProportionalHeight)
+        if kind in ('word', 'lg_head'):
+            b.setTopMargin(10)
+            b.setBottomMargin(3)
+        return b
+
+    def _new_line(self, cursor: QTextCursor, kind: str = ''):
+        """A new block for a line of KIND (the first one is there
+        already)."""
+        if cursor.position() == 0 and cursor.block().length() == 1 and \
+                not cursor.block().previous().isValid():
+            cursor.setBlockFormat(self._block(kind))
+        else:
+            cursor.insertBlock(self._block(kind))
 
     def show_plain(self, text: str):
         """TEXT as it is (a message, or results in another layout)."""
-        self._start()
-        self.text.insert('1.0', text)
+        self.shown = (self.show_plain, (text,))
+        cursor = self._start()
+        for line in text.split('\n'):
+            self._new_line(cursor)
+            cursor.insertText(line, self.f['plain'])
         self._end()
 
-    def show(self, text: str, to_latin: bool = False, styled: bool = True):
+    def show_text(self, text: str, to_latin: bool = False,
+                  styled: bool = True):
         """The results TEXT; TO_LATIN: they are of a search to Latin (the
         words looked up are not Latin)."""
         if not styled:
             self.show_plain(text)
             return
+        self.shown = (self.show_text, (text, to_latin, styled))
         self.to_latin_words = to_latin
-        self._start()
+        cursor = self._start()
         for line in text.split('\n'):
-            self._line(line)
-        self.text.delete('end-1c')              # (the last newline)
+            self._line(cursor, line)
         self._end()
 
-    def _line(self, line: str):
-        t = self.text
+    def _line(self, cursor: QTextCursor, line: str):
+        """One line of the results, in its style."""
         kind = kind_of(line)
-        start = t.index('end-1c')
-        t.insert('end', line + '\n', kind)
+        self._new_line(cursor, kind)
+        base = self.f.get(kind, self.f['plain'])
+        #  los trozos con su propio estilo: (inicio, fin, formato)
+        pieces = []
         if kind == 'entry':
             m = HEADWORD.match(line)
             if m:
-                self._link(start, m.start(1), m.end(1), m.group(1), False)
-                t.tag_add('headword', f'{start}+{m.start(1)}c',
-                          f'{start}+{m.end(1)}c')
+                pieces.append((m.start(1), m.end(1),
+                               self._link_format(self.f['headword'],
+                                                 m.group(1), False)))
             for m in CODES.finditer(line):
-                t.tag_add('codes', f'{start}+{m.start()}c',
-                          f'{start}+{m.end()}c')
+                f = QTextCharFormat(self.f['codes'])
+                f.setToolTip(self.explain_codes(m.group(0).strip('[]')))
+                pieces.append((m.start(), m.end(), f))
         elif kind == 'form':
             m = FORM_LINE.fullmatch(line)
             analysis = analysis_of(m.group(4))
             if analysis:
-                at = m.start(4)
-                t.tag_add('analysis', f'{start}+{at}c',
-                          f'{start}+{at + len(analysis)}c')
+                f = QTextCharFormat(self.f['analysis'])
+                f.setToolTip(self.explain_analysis(analysis))
+                pieces.append((m.start(4), m.start(4) + len(analysis), f))
+        at = 0
+        for begin, end, f in sorted(pieces, key=lambda p: p[0]):
+            if begin > at:
+                cursor.insertText(line[at:begin], base)
+            cursor.insertText(line[begin:end], f)
+            at = end
+        if at < len(line):
+            cursor.insertText(line[at:], base)
 
-    def _link(self, line_start: str, begin: int, end: int, query: str,
-              to_latin: bool):
-        tag = f'link{len(self.links)}'
-        self.links[tag] = (query, to_latin)
-        self.text.tag_add('link', f'{line_start}+{begin}c',
-                          f'{line_start}+{end}c')
-        self.text.tag_add(tag, f'{line_start}+{begin}c',
-                          f'{line_start}+{end}c')
+    def _link_format(self, f: QTextCharFormat, query: str,
+                     to_latin: bool) -> QTextCharFormat:
+        """F, as a link that looks QUERY up."""
+        out = QTextCharFormat(f)
+        out.setAnchor(True)
+        out.setAnchorHref(f'look:{len(self.links)}')
+        self.links.append((query, to_latin))
+        return out
 
     def show_welcome(self, text: str, examples: list[tuple[str, str, bool]]):
         """The text shown before the first search, with EXAMPLES to click:
         (label, query, to Latin)."""
-        self._start()
-        t = self.text
-        t.insert('end', text + '\n\n' + tr('Try, for example:') + '  ')
+        self.shown = (self.show_welcome, (text, examples))
+        cursor = self._start()
+        #  (un texto, no columnas: en la fuente de la ventana)
+        #  (la familia que de verdad se usa: un alias como "Sans Serif"
+        #  tomaría el tipo de ancho fijo del documento)
+        ui = QFont(QFontInfo(self.font()).family(), self.font().pointSize())
+        ui.setStyleHint(QFont.SansSerif)
+        normal = QTextCharFormat()
+        normal.setFont(ui)
+        example = QTextCharFormat(normal)
+        example.setFontWeight(QFont.Bold)
+        example.setForeground(QColor(self.colours['headword']))
+        for line in text.split('\n'):
+            self._new_line(cursor)
+            cursor.insertText(line, normal)
+        self._new_line(cursor)
+        self._new_line(cursor)
+        cursor.insertText(tr('Try, for example:') + '  ', normal)
         for i, (label, query, to_latin) in enumerate(examples):
             if i:
-                t.insert('end', '  ·  ')
-            line_start = t.index('end-1c linestart')
-            column = int(t.index('end-1c').split('.')[1])
-            t.insert('end', label)
-            self._link(line_start, column, column + len(label), query,
-                       to_latin)
-            t.tag_add('headword', f'{line_start}+{column}c',
-                      f'{line_start}+{column + len(label)}c')
+                cursor.insertText('  ·  ', normal)
+            cursor.insertText(label, self._link_format(example, query,
+                                                       to_latin))
         self._end()
 
     def show_logeion(self, words: list, dictionary: str = logeion.ALL):
@@ -271,269 +302,272 @@ class Results(ttk.Frame):
         whose code is DICTIONARY."""
         self.logeion_dictionary = dictionary
         self._show_logeion(words, self._width())
-        self.text.yview_moveto(0)
+        self.text.verticalScrollBar().setValue(0)
 
     def _width(self) -> int:
         """How many characters of the text font fit in a line."""
-        t = self.text
-        font = tkfont.Font(font=t.cget('font'))
-        pixels = t.winfo_width() - 2 * (int(t.cget('padx')) +
-                                        int(t.cget('highlightthickness')))
+        margin = 2 * self.text.document().documentMargin()
+        pixels = self.text.viewport().width() - margin
         if pixels < 50:                 # (aún no dibujado)
-            pixels = t.winfo_reqwidth()
-        return max(30, pixels // max(1, font.measure('0')) - 1)
+            pixels = 600
+        advance = self.text.fontMetrics().horizontalAdvance('0') or 8
+        return max(30, int(pixels // advance) - 1)
 
     def _show_logeion(self, words: list, width: int):
-        top = self.text.yview()[0]
-        self._start()
+        self.shown = (self._show_logeion_again, (words,))
+        cursor = self._start()
         self.logeion_words, self.logeion_width = words, width
-        t = self.text
         lines = logeion.render(words, Style(True), width,
                                self.logeion_dictionary, wrap_analysis=False)
-        for n, (kind, line) in enumerate(lines):
+        for kind, line in lines:
             if kind == logeion.ANALYSIS:
-                self._line(line)        # (como los de este programa)
+                self._line(cursor, line)    # (como los de este programa)
                 continue
-            line_start = t.index('end-1c')
+            self._new_line(cursor, 'lg_head' if kind == logeion.HEAD
+                           else '')
             for piece, codes, url in styled_segments(line):
-                start = t.index('end-1c')
-                t.insert('end', piece, self._tags(codes))
+                f = self._format(codes)
+                if kind == logeion.HEAD:
+                    f = QTextCharFormat(self.f['lg_title'])
                 if url:
-                    self._url(start, t.index('end-1c'), url)
-            if kind == logeion.HEAD:
-                t.tag_add('word', line_start, 'end-1c')
-            t.insert('end', '\n')
-        self.text.delete('end-1c')              # (the last newline)
+                    f = self._url_format(f, url)
+                cursor.insertText(piece, f)
         self._end()
-        self.text.yview_moveto(top)
 
-    @staticmethod
-    def _tags(codes: tuple) -> tuple:
-        """The tags of a piece of an entry of Logeion with the ANSI CODES
+    def _show_logeion_again(self, words):
+        self._show_logeion(words, self._width())
+
+    def _format(self, codes: tuple) -> QTextCharFormat:
+        """The format of a piece of an entry of Logeion with the ANSI CODES
         (those of logeion_render.Style)."""
         if 4 in codes:
-            return ('lg_title',)
+            return self.f['lg_title']
         if 36 in codes:
-            return ('lg_section',)
-        tags = []
+            return self.f['lg_section']
         if 1 in codes and 3 in codes:
-            tags.append('lg_bold_italic')
+            f = QTextCharFormat(self.f['lg_bold_italic'])
         elif 1 in codes:
-            tags.append('lg_bold')
+            f = QTextCharFormat(self.f['lg_bold'])
         elif 3 in codes:
-            tags.append('lg_italic')
+            f = QTextCharFormat(self.f['lg_italic'])
+        else:
+            f = QTextCharFormat(self.f['plain'])
         if 2 in codes:
-            tags.append('lg_dim')
+            f.setForeground(QColor(self.colours['muted']))
         if 32 in codes:
-            tags.append('lg_example')
-        return tuple(tags)
+            f.setForeground(QColor(self.colours['analysis']))
+        return f
 
-    def _url(self, start: str, end: str, url: str):
+    def _url_format(self, f: QTextCharFormat, url: str) -> QTextCharFormat:
         """A link of an entry of Logeion: to a word of Logeion, looked up;
         else, to open in the browser."""
+        out = QTextCharFormat(f)
+        out.setForeground(QColor(self.theme.palette['link']))
+        out.setAnchor(True)
         target = entry_target(url)
-        n = len(self.links) + len(self.urls)
-        tag = f'link{n}'
         if target is not None:
-            self.links[tag] = (target[0], False)
+            out.setAnchorHref(f'look:{len(self.links)}')
+            self.links.append((target[0], False))
         else:
-            self.urls[tag] = url
-        for name in ('link', 'lg_link', tag):
-            self.text.tag_add(name, start, end)
+            out.setAnchorHref(f'url:{len(self.urls)}')
+            self.urls.append(url)
+        return out
 
-    def _rewrap_later(self):
+    def rewrap_later(self):
         """Wraps the entries of Logeion again, a moment after the width
         changes (as the window is being resized)."""
-        if self.logeion_words is None:
-            return
-        if self.rewrap_after is not None:
-            self.after_cancel(self.rewrap_after)
-        self.rewrap_after = self.after(150, self._rewrap)
+        if self.logeion_words is not None:
+            self.rewrap_timer.start()
 
     def _rewrap(self):
-        self.rewrap_after = None
         if self.logeion_words is not None and \
                 self._width() != self.logeion_width:
+            top = self.text.verticalScrollBar().value()
             self._show_logeion(self.logeion_words, self._width())
+            self.text.verticalScrollBar().setValue(top)
 
-    # Los clics -------------------------------------------------------------
+    # Los clics ------------------------------------------------------------
 
-    def _follow(self, event):
-        if self.text.tag_ranges('sel'):         # (una selección, no un clic)
+    def _follow(self, url):
+        kind, _, n = url.toString().partition(':')
+        if self.text.textCursor().hasSelection():   # (una selección)
             return
-        for tag in self.text.tag_names('current'):
-            if tag in self.links:
-                self.on_lookup(*self.links[tag])
-                return 'break'
-            if tag in self.urls:
-                webbrowser.open(self.urls[tag])
-                return 'break'
+        if kind == 'look':
+            self.on_lookup(*self.links[int(n)])
+        elif kind == 'url':
+            webbrowser.open(self.urls[int(n)])
 
-    def _word_at(self, index: str) -> tuple[str, bool] | None:
-        """(the word at INDEX, whether to look it up to Latin), or None."""
-        t = self.text
-        if self.logeion_words is not None:      # (Latin, as it is)
-            word = t.get(f'{index} wordstart', f'{index} wordend')
-            return (word, False) if WORD.fullmatch(word) and \
-                len(word) > 1 else None
-        line = t.get(f'{index} linestart', f'{index} lineend')
-        kind = kind_of(line)
-        if kind == 'form':
-            #  (the whole form, not a piece of stem-ending: arm-a is arma)
-            m = FORM_LINE.fullmatch(line)
-            column = int(t.index(index).split('.')[1])
-            if m.start(2) <= column < m.end(2):
-                return m.group(2).replace('-', ''), False
-        word = t.get(f'{index} wordstart', f'{index} wordend')
-        if not WORD.fullmatch(word) or len(word) < 2:
+    def word_at(self, position: int) -> tuple[str, bool] | None:
+        """(the word at POSITION, whether to look it up to Latin), or
+        None."""
+        block = self.text.document().findBlock(position)
+        line = block.text()
+        column = position - block.position()
+        if self.logeion_words is None:
+            kind = kind_of(line)
+            if kind == 'form':
+                #  (la forma entera, no un trozo de raíz-desinencia: arm-a
+                #  es arma)
+                m = FORM_LINE.fullmatch(line)
+                if m.start(2) <= column < m.end(2):
+                    return m.group(2).replace('-', ''), False
+        else:
+            kind = 'logeion'                # (Latin, as it is)
+        word = next((m.group(0) for m in WORD.finditer(line)
+                     if m.start() <= column <= m.end()), '')
+        if len(word) < 2:
             return None
         to_latin = kind == 'meaning' or (kind == 'word' and
                                          self.to_latin_words)
         return word, to_latin
 
-    def _double_click(self, event):
-        found = self._word_at(f'@{event.x},{event.y}')
+    def double_click(self, position: int) -> bool:
+        found = self.word_at(position)
         if found:
             self.on_lookup(*found)
-            return 'break'
+            return True
+        return False
 
-    def _menu(self, event):
+    def menu(self, position: int) -> QMenu:
+        """The menu of a right click at POSITION."""
         t = self.text
-        menu = tk.Menu(t, tearoff=False)
-        has_selection = bool(t.tag_ranges('sel'))
-        menu.add_command(label=tr('Copy'),
-                         state='normal' if has_selection else 'disabled',
-                         command=lambda: t.event_generate('<<Copy>>'))
-        found = self._word_at(f'@{event.x},{event.y}')
+        menu = QMenu(t)
+        copy = menu.addAction(tr('Copy'), t.copy)
+        copy.setEnabled(t.textCursor().hasSelection())
+        copy.setShortcut(QKeySequence.Copy)
+        found = self.word_at(position)
         if found:
             word, to_latin = found
             label = tr('Find “{word}” in Latin', word=word) if to_latin \
                 else tr('Look up “{word}”', word=word)
-            menu.add_command(label=label,
-                             command=lambda: self.on_lookup(word, to_latin))
-        menu.add_command(label=tr('Select all'),
-                         command=lambda: t.tag_add('sel', '1.0', 'end'))
-        menu.add_separator()
-        menu.add_command(label=tr('Find in results…'),
-                         accelerator='Ctrl+F', command=self.show_find)
-        menu.tk_popup(event.x_root, event.y_root)
-        return 'break'
+            menu.addAction(label, lambda: self.on_lookup(word, to_latin))
+        menu.addAction(tr('Select all'), t.selectAll)
+        menu.addSeparator()
+        find = menu.addAction(tr('Find in results…'), self.show_find)
+        find.setShortcut(QKeySequence.Find)
+        return menu
 
-    # Tooltips --------------------------------------------------------------
+    # La búsqueda ----------------------------------------------------------
 
-    def _tip_later(self, event, tag: str):
-        self._tip_hide()
-        index = self.text.index(f'@{event.x},{event.y}')
-        self.tip_after = self.after(
-            350, lambda: self._tip_show(tag, index, event.x_root,
-                                        event.y_root))
-
-    def _tip_show(self, tag: str, index: str, x: int, y: int):
-        self.tip_after = None
-        ranges = self.text.tag_prevrange(tag, f'{index}+1c')
-        if not ranges:
-            return
-        shown = self.text.get(*ranges)
-        if tag == 'codes':
-            text = self.explain_codes(shown.strip('[]'))
-        else:
-            text = self.explain_analysis(shown)
-        if not text:
-            return
-        c = COLOURS[self.theme.dark]
-        tip = self.tip = tk.Toplevel(self)
-        tip.wm_overrideredirect(True)
-        tk.Label(tip, text=text, justify='left', background=c['tip'],
-                 foreground=c['tip_fg'], font=self.fonts.text, padx=8,
-                 pady=4, borderwidth=1, relief='solid').pack()
-        tip.wm_geometry(f'+{x + 12}+{y + 16}')
-
-    def _tip_hide(self):
-        if self.tip_after is not None:
-            self.after_cancel(self.tip_after)
-            self.tip_after = None
-        if self.tip is not None:
-            self.tip.destroy()
-            self.tip = None
-
-    # La búsqueda -----------------------------------------------------------
-
-    def _find_bar(self) -> ttk.Frame:
-        bar = ttk.Frame(self, padding=(0, 4, 0, 0))
-        ttk.Label(bar, text=tr('Find:')).pack(side='left')
-        self.find_entry = ttk.Entry(bar, width=24)
-        self.find_entry.pack(side='left', padx=(4, 6))
-        ttk.Button(bar, text=tr('Previous'),
-                   command=lambda: self._step(-1)).pack(side='left')
-        ttk.Button(bar, text=tr('Next'),
-                   command=lambda: self._step(1)).pack(side='left',
-                                                       padx=(4, 0))
-        self.find_count = ttk.Label(bar, style='Muted.TLabel')
-        self.find_count.pack(side='left', padx=8)
-        ttk.Button(bar, text=tr('Close'),
-                   command=self.hide_find).pack(side='right')
-        e = self.find_entry
-        e.bind('<KeyRelease>', self._typed)
-        e.bind('<Return>', lambda ev: self._step(1))
-        e.bind('<Shift-Return>', lambda ev: self._step(-1))
-        e.bind('<Escape>', lambda ev: self.hide_find())
+    def _find_bar(self) -> QWidget:
+        bar = QWidget()
+        row = QHBoxLayout(bar)
+        row.setContentsMargins(0, 0, 0, 0)
+        row.addWidget(QLabel(tr('Find:')))
+        self.find_entry = FindEntry(self)
+        self.find_entry.setMaximumWidth(260)
+        self.find_entry.textEdited.connect(lambda _: self._search())
+        row.addWidget(self.find_entry)
+        previous = QPushButton(tr('Previous'))
+        previous.clicked.connect(lambda: self.step(-1))
+        following = QPushButton(tr('Next'))
+        following.clicked.connect(lambda: self.step(1))
+        row.addWidget(previous)
+        row.addWidget(following)
+        self.find_count = QLabel()
+        self.find_count.setObjectName('muted')
+        row.addWidget(self.find_count)
+        row.addStretch()
+        close = QPushButton(tr('Close'))
+        close.clicked.connect(self.hide_find)
+        row.addWidget(close)
         return bar
 
     def show_find(self):
-        if not self.find_bar.winfo_ismapped():
-            self.find_bar.pack(fill='x')
-        self.find_entry.focus_set()
-        self.find_entry.select_range(0, 'end')
-        return 'break'
+        self.find_bar.show()
+        self.find_entry.setFocus()
+        self.find_entry.selectAll()
 
     def hide_find(self):
-        self.find_bar.pack_forget()
-        self._clear_found()
-        self.find_count.config(text='')
-        self.text.focus_set()
-
-    def _clear_found(self):
-        self.text.tag_remove('found', '1.0', 'end')
-        self.text.tag_remove('found_now', '1.0', 'end')
+        self.find_bar.hide()
         self.matches, self.match = [], -1
-
-    def _typed(self, event):
-        if event.keysym not in ('Return', 'Escape', 'Shift_L', 'Shift_R'):
-            self._search()
+        self.text.setExtraSelections([])
+        self.find_count.setText('')
+        self.text.setFocus()
 
     def _search(self):
         """Marks every place where the text of the find bar is."""
-        self._clear_found()
-        wanted = self.find_entry.get()
+        self.matches, self.match = [], -1
+        wanted = self.find_entry.text()
         if not wanted:
-            self.find_count.config(text='')
+            self.find_count.setText('')
+            self.text.setExtraSelections([])
             return
-        t = self.text
-        count = tk.IntVar()
-        index = '1.0'
+        document = self.text.document()
+        cursor = QTextCursor(document)
         while True:
-            index = t.search(wanted, index, 'end', nocase=True, count=count)
-            if not index or not count.get():
+            cursor = document.find(wanted, cursor)
+            if cursor.isNull():
                 break
-            end = f'{index}+{count.get()}c'
-            t.tag_add('found', index, end)
-            self.matches.append(index)
-            index = end
+            self.matches.append(QTextCursor(cursor))
         if self.matches:
-            self.find_count.config(text=tr('{count} found',
-                                           count=len(self.matches)))
-            self._step(1)
+            self.find_count.setText(tr('{count} found',
+                                       count=len(self.matches)))
+            self.step(1)
         else:
-            self.find_count.config(text=tr('Not found'))
+            self.find_count.setText(tr('Not found'))
+            self.text.setExtraSelections([])
 
-    def _step(self, step: int):
+    def step(self, step: int):
+        """The next (or previous) place found, marked and shown."""
         if not self.matches:
-            return 'break'
+            return
         self.match = (self.match + step) % len(self.matches)
-        index = self.matches[self.match]
-        t = self.text
-        t.tag_remove('found_now', '1.0', 'end')
-        end = t.index(f'{index}+{len(self.find_entry.get())}c')
-        t.tag_add('found_now', index, end)
-        t.see(index)
-        return 'break'
+        marks = []
+        for i, cursor in enumerate(self.matches):
+            mark = QTextEdit.ExtraSelection()
+            mark.cursor = cursor
+            mark.format.setBackground(QColor(self.colours[
+                'found_now' if i == self.match else 'found']))
+            marks.append(mark)
+        self.text.setExtraSelections(marks)
+        now = QTextCursor(self.matches[self.match])
+        now.clearSelection()
+        self.text.setTextCursor(now)
+        self.text.ensureCursorVisible()
+
+    def plain_text(self) -> str:
+        return self.text.toPlainText()
+
+    def anchors(self) -> list[tuple[str, str]]:
+        """(text, href) of every link shown (for the tests)."""
+        out = []
+        block = self.text.document().begin()
+        while block.isValid():
+            it = block.begin()
+            while not it.atEnd():
+                frag = it.fragment()
+                f = frag.charFormat()
+                if f.isAnchor():
+                    out.append((frag.text(), f.anchorHref()))
+                it += 1
+            block = block.next()
+        return out
+
+    def tooltip_at(self, text: str) -> str:
+        """The tooltip of the first piece TEXT shown (for the tests)."""
+        found = self.text.document().find(text)
+        if found.isNull():
+            return ''
+        c = QTextCursor(found)
+        c.setPosition(found.selectionStart() + 1)
+        return c.charFormat().toolTip()
+
+
+class FindEntry(QLineEdit):
+    """The box of the find bar: Enter goes to the next place, Shift-Enter
+    to the previous one, Escape closes the bar."""
+
+    def __init__(self, owner: Results):
+        super().__init__()
+        self.owner = owner
+
+    def keyPressEvent(self, event):
+        key = event.key()
+        if key in (Qt.Key_Return, Qt.Key_Enter):
+            self.owner.step(-1 if event.modifiers() & Qt.ShiftModifier
+                            else 1)
+        elif key == Qt.Key_Escape:
+            self.owner.hide_find()
+        else:
+            super().keyPressEvent(event)

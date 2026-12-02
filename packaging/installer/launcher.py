@@ -16,11 +16,10 @@ el RPM y el .deb:
 Está en la carpeta de la instalación, junto a python/ (el Python propio)
 y program/ (el programa).  Lo corre ese Python: en Windows, bin/py-words.cmd;
 en Linux y macOS, bin/py-words.  Antes de pasar al programa le prepara el
-entorno: el Tcl/Tk del Python propio y, si el sistema no los ofrece, los
-certificados de certifi (para Logeion).
+entorno: si el sistema no los ofrece, los certificados de certifi (para
+Logeion).  Las ventanas usan el PySide6 que va con el Python propio.
 """
 
-import glob
 import os
 import ssl
 import subprocess
@@ -53,24 +52,6 @@ def usage() -> str:
               f'  {"uninstall".ljust(width)}  remove py-words', '',
               '"py-words COMMAND --help" tells what each one takes.']
     return '\n'.join(lines)
-
-
-def tcl_tk(env: dict) -> None:
-    """Points Tcl and Tk to the libraries of the bundled Python, unless
-    the environment already says where they are.  (On Windows, Python
-    finds them by itself.)"""
-    if WINDOWS:
-        return
-    lib = os.path.join(sys.base_prefix, 'lib')
-    for name, script, variable in (('tcl', 'init.tcl', 'TCL_LIBRARY'),
-                                   ('tk', 'tk.tcl', 'TK_LIBRARY')):
-        if env.get(variable):
-            continue
-        #  (tcl8.6, tcl9.0 ...: el más nuevo que tenga su script)
-        found = [d for d in sorted(glob.glob(os.path.join(lib, name + '[89].*')))
-                 if os.path.isfile(os.path.join(d, script))]
-        if found:
-            env[variable] = found[-1]
 
 
 def certificates(env: dict) -> None:
@@ -118,7 +99,6 @@ def main(argv: list[str]) -> int:
     else:
         script = 'words_gui.py'
     env = dict(os.environ)
-    tcl_tk(env)
     certificates(env)
     command = [sys.executable, os.path.join(PROGRAM, script), *argv]
     if not WINDOWS:

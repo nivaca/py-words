@@ -13,7 +13,7 @@ Since then the releases have no installers for Windows or macOS, and no
 file of py-words is signed with Authenticode. Whoever needs one of those installers makes
 it from the source with `tools/bundle-installer.py` (see the README), and
 an installer made in that way is not signed by anybody. The software that
-an installer carries (Python and its standard library, with Tcl/Tk and the
+an installer carries (Python and its standard library, Qt and PySide6, and the
 rest, listed with their licences in [docs/LICENCES.md](docs/LICENCES.md))
 is not signed by this project either: it is that of its own maintainers.
 

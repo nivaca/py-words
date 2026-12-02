@@ -1,4 +1,4 @@
-\newcommand*{\version}{3.36}
+\newcommand*{\version}{3.37}
 
 \documentclass[12pt,
               article,
@@ -190,8 +190,8 @@ is in Spanish too (section~\ref{sec:languages}).
 
 \index{licence}%
 \texttt{py-words} is free software, under the GNU General Public License,
-version 3 or later. It uses only Python and its standard library (with Tk
-for the windows and curses for the terminal), so it needs nothing else; the
+version 3 or later. It uses only Python and its standard library (with curses
+for the terminal), and PySide6, that is, Qt, for the windows; the
 full list of the software it uses, with its licences, is in
 \texttt{docs/LICENCES.md}. WORDS and its data were given by Whitaker
 \enquote{for any and all use}, and the text of Lewis and Short comes from
@@ -225,16 +225,14 @@ with these files:
 
 \subsection{What is needed}
 
-\index{python@Python}\index{tk@Tk}%
-Only Python 3.13 or later. The windows (the dictionary and its editor)
-need Tk, which comes with Python on Windows and with the installers of
-python.org on macOS. On Linux, and with Homebrew's Python on macOS, it may
-be a separate package:
+\index{python@Python}\index{pyside6@PySide6 (Qt)}%
+Python 3.13 or later. The windows (the dictionary and its editor) need
+also PySide6, that is, Qt for Python; the other programs do not:
 
 \begin{verbatim}
-$ sudo dnf install python3-tkinter      (Fedora)
-$ sudo apt install python3-tk           (Debian, Ubuntu)
-$ brew install python-tk                (macOS, Homebrew)
+$ sudo dnf install python3-pyside6             (Fedora)
+$ sudo apt install python3-pyside6.qtwidgets   (Debian, Ubuntu)
+$ python3 -m pip install PySide6-Essentials    (Windows, macOS)
 \end{verbatim}
 
 \noindent
@@ -248,7 +246,7 @@ so they need nothing of this.
 \label{sec:installers}
 
 \index{installers}\index{macos and windows@macOS and Windows}%
-The simplest way. Each installer brings its own Python 3.13, with Tk, and
+The simplest way. Each installer brings its own Python 3.13, with Qt, and
 installs the program, the entries of the menu, the \texttt{py-words}
 command (with the same first argument as the AppImage, below) and a way
 to remove it all. A newer version replaces the older one; the settings,
@@ -332,14 +330,14 @@ $ python3 words_gui.py             (the window)
 \subsection{The AppImage (Linux)}
 
 \index{appimage@AppImage}%
-The AppImage is a single file that brings its own Python, with Tk. Make it
+The AppImage is a single file that brings its own Python, with Qt (glibc 2.28 or later). Make it
 executable and run it:
 
 \begin{verbatim}
-$ chmod +x py-words-v.3.36-x86_64.AppImage
-$ ./py-words-v.3.36-x86_64.AppImage              (the window)
-$ ./py-words-v.3.36-x86_64.AppImage cli amicus   (the command line)
-$ ./py-words-v.3.36-x86_64.AppImage help         (the others)
+$ chmod +x py-words-v.3.37-x86_64.AppImage
+$ ./py-words-v.3.37-x86_64.AppImage              (the window)
+$ ./py-words-v.3.37-x86_64.AppImage cli amicus   (the command line)
+$ ./py-words-v.3.37-x86_64.AppImage help         (the others)
 \end{verbatim}
 
 \noindent\index{dictionary editors!read-only data}%
@@ -355,7 +353,7 @@ system.
 
 \index{fedora (copr, rpm)@Fedora (Copr, RPM)}%
 The easiest way is the Copr repository. The package uses Fedora's own
-Python and Tk, and adds four entries to the menu of the system, with the
+Python and PySide6, and adds four entries to the menu of the system, with the
 icon:
 
 \begin{verbatim}
@@ -386,11 +384,11 @@ AppImage.
 
 \index{debian and ubuntu (deb)@Debian and Ubuntu (.deb)}%
 The \texttt{.deb} package installs the same as the RPM, and also uses the
-system's Python and Tk. It needs Python 3.13 or later (Debian 13, Ubuntu
-25.04 or later); \texttt{apt} installs \texttt{python3-tk} with it:
+system's Python and PySide6. It needs Python 3.13 or later (Debian 13, Ubuntu
+25.04 or later); \texttt{apt} installs \texttt{python3-pyside6.qtwidgets} with it:
 
 \begin{verbatim}
-$ sudo apt install ./py-words_3.36-1_all.deb
+$ sudo apt install ./py-words_3.37-1_all.deb
 \end{verbatim}
 
 \noindent
@@ -1326,7 +1324,7 @@ names, and last in the folder \texttt{data} next to the program.
 \begin{description}
 \item[The program says that Python is too old] install Python 3.13 or
   later, or use the AppImage.
-\item[The window does not open: no module named tkinter] install Tk
+\item[The window does not open: it needs PySide6] install PySide6
   (section~\ref{sec:install}).
 \item[A word is not found] check \menu{Fuzzy search}, and the settings
   \texttt{use\_tricks} and \texttt{medieval\_spellings}; an unknown word

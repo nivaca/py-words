@@ -9,6 +9,7 @@ import io
 import os
 import ssl
 import sys
+import time
 import unittest
 import urllib.error
 from unittest import mock
@@ -524,144 +525,143 @@ class KeptTests(InteractiveTests):
             run('--local', '--logeion', 'arma')
 
 
-@unittest.skipUnless(isolate.display(), 'needs a display')
+@unittest.skipUnless(isolate.display(), 'needs PySide6')
 class WindowTests(unittest.TestCase):
 
     def setUp(self):
-        import gc
-        import tkinter as tk
         import config
+        import interface
+        interface.use('en')
+        from gui_theme import application
         import words_gui
-        self.root = tk.Tk()
+        self.qt = application()
         forget_choices(self)
         #  (todos los diccionarios: las páginas falsas no tienen DMLBS)
         config.update(logeion.SECTION, {'dictionary': logeion.ALL})
-        self.app = words_gui.App(self.root, DATA)
+        self.app = words_gui.App(DATA)
         self.app.logeion = logeion.Logeion(Client())
+        self.addCleanup(self.close, self.app)
+        self.wait(lambda: self.app.session is not None and
+                  not self.app.busy)
 
-        def close():
-            self.root.destroy()
-            del self.root, self.app
-            gc.collect()        # (Tk debe liberarse aquí)
-        self.addCleanup(close)
-        self.wait(lambda: self.app.session is not None)
+    def close(self, window):
+        window.close()
+        window.deleteLater()
+        self.qt.processEvents()
 
-    def wait(self, ready, times=800):
-        for _ in range(times):
+    def wait(self, ready, seconds=60):
+        end = time.time() + seconds
+        while time.time() < end:
+            self.qt.processEvents()
             if ready():
                 return
-            self.root.update()
-            self.root.after(25)
+            time.sleep(0.01)
         self.fail('timed out')
 
     def choose(self, source):
-        self.app.source.set(source)
-        self.app.choose_source()
+        self.app.set_source(source)
+        self.app.choose_source(source)
+
+    def text(self):
+        return self.app.results.plain_text()
 
     def test_selector(self):
         app = self.app
-        self.assertEqual(app.source.get(), logeion.LOCAL)
-        self.assertEqual(str(app.to_latin['state']), 'normal')
-        app.reverse.set(True)
+        self.assertEqual(app.source, logeion.LOCAL)
+        self.assertTrue(app.to_latin.isEnabled())
+        app.set_direction(True)
         self.choose(logeion.LOGEION)
-        self.assertFalse(app.reverse.get())
+        self.assertFalse(app.reverse)
         for widget in (app.to_latin, app.fuzzy_box, app.language):
-            self.assertEqual(str(widget['state']), 'disabled')
+            self.assertFalse(widget.isEnabled())
         #  (el editor edita este diccionario, no el de Logeion)
-        edit = app.dictionary_menu
-        self.assertEqual(edit.entrycget(0, 'label'), 'Edit dictionary…')
-        self.assertEqual(str(edit.entrycget(0, 'state')), 'disabled')
+        self.assertEqual(app.edit_action.text(), 'Edit dictionary…')
+        self.assertFalse(app.edit_action.isEnabled())
         with mock.patch('words_edit_gui.EditorWindow') as editor:
             app.edit_dictionary()
         editor.assert_not_called()
         self.assertEqual(logeion.saved_source(), logeion.LOGEION)
         self.choose(logeion.LOCAL)
-        self.assertEqual(str(app.to_latin['state']), 'normal')
-        self.assertEqual(str(app.language['state']), 'readonly')
-        self.assertEqual(str(edit.entrycget(0, 'state')), 'normal')
+        self.assertTrue(app.to_latin.isEnabled())
+        self.assertTrue(app.language.isEnabled())
+        self.assertTrue(app.edit_action.isEnabled())
 
     def test_results(self):
-        app, t = self.app, self.app.text
+        app = self.app
         self.choose(logeion.LOGEION)
         app.look_up('arma')
-        self.wait(lambda: app.shown_words is not None and
-                  str(app.button['state']) == 'normal')
-        self.assertEqual(t.get('1.0', '1.end'), 'arma  →  armum, armo')
-        self.assertIn('word', t.tag_names('1.0'))
+        self.wait(lambda: app.shown_words is not None and not app.busy)
+        lines = self.text().split('\n')
+        self.assertEqual(lines[0], 'arma  →  armum, armo')
         #  (the analysis, styled like this program's results)
-        self.assertEqual(t.get('2.0', '2.end'),
+        self.assertEqual(lines[1],
                          '  armum, armi  noun, 2nd declension, neuter')
-        self.assertIn('headword', t.tag_names('2.3'))
-        self.assertIn('analysis', t.tag_names('3.end-2c'))
-        text = t.get('1.0', 'end')
+        text = self.text()
         self.assertIn('Lewis & Short', text)
         self.assertIn('Logeion has no entry for armum', text)
         self.assertIn('• arma, weapons', text)
         self.assertNotIn('\033', text)
         #  un enlace a una palabra de Logeion la busca; otro, el navegador
-        self.assertIn(('armo', False), app.results.links.values())
-        self.assertEqual(list(app.results.urls.values()),
-                         ['https://example.org/arms'])
-        self.assertTrue(t.tag_ranges('lg_section'))
-        self.assertTrue(t.tag_ranges('lg_italic'))
+        self.assertIn(('armo', False), app.results.links)
+        self.assertEqual(app.results.urls, ['https://example.org/arms'])
         #  un doble clic en una palabra la busca, en latín
-        index = t.search('weapons', '1.0')
-        self.assertEqual(app.results._word_at(f'{index}+2c'),
+        self.assertEqual(app.results.word_at(text.index('weapons') + 2),
                          ('weapons', False))
         #  back to this dictionary
         self.choose(logeion.LOCAL)
-        self.wait(lambda: app.shown is not None and
-                  str(app.button['state']) == 'normal')
-        self.assertIn('armum, armi  noun', t.get('1.0', 'end'))
+        self.wait(lambda: not app.busy and
+                  'armum, armi  noun' in self.text())
         self.assertIsNone(app.results.logeion_words)
 
     def test_dictionary(self):
-        app, t = self.app, self.app.text
-        names = list(app.dictionaries['values'])
+        app = self.app
+        names = [app.dictionaries.itemText(i)
+                 for i in range(app.dictionaries.count())]
         self.assertEqual(names[:2], ['All dictionaries', 'Lewis & Short'])
-        self.assertEqual(str(app.dictionaries['state']), 'disabled')
+        self.assertFalse(app.dictionaries.isEnabled())
         self.choose(logeion.LOGEION)
-        self.assertEqual(str(app.dictionaries['state']), 'readonly')
+        self.assertTrue(app.dictionaries.isEnabled())
         app.look_up('arma')
-        self.wait(lambda: app.shown_words is not None and
-                  str(app.button['state']) == 'normal')
-        self.assertIn('Lewis & Short', t.get('1.0', 'end'))
+        self.wait(lambda: app.shown_words is not None and not app.busy)
+        self.assertIn('Lewis & Short', self.text())
         asked = list(app.logeion.client.asked)
-        app.dictionaries.set('Gaffiot 2016')
+        app.dictionaries.setCurrentText('Gaffiot 2016')
         app.choose_dictionary()
-        text = t.get('1.0', 'end')
+        text = self.text()
         self.assertIn('ustensiles', text)
         self.assertNotIn('\nLewis & Short\n', text)
         self.assertIn('Gaffiot 2016 has no entry for armo', text)
         self.assertEqual(app.logeion.client.asked, asked)   # (not again)
         self.assertEqual(logeion.saved_dictionary(), 'gaffiot')
         self.choose(logeion.LOCAL)
-        self.assertEqual(str(app.dictionaries['state']), 'disabled')
+        self.assertFalse(app.dictionaries.isEnabled())
 
     def test_direction_kept(self):
         import words_gui
         from session import saved_to_latin
-        self.app.to_latin.invoke()              # (a click)
+        self.app.to_latin.click()
         self.assertTrue(saved_to_latin())
-        other = words_gui.App(self.root, DATA)
-        self.assertTrue(other.reverse.get())
+        other = words_gui.App(DATA)
+        self.addCleanup(self.close, other)
+        self.assertTrue(other.reverse)
         #  (words given to look up have their own direction, not kept)
-        given = words_gui.App(self.root, DATA, 'amicus')
-        self.assertFalse(given.reverse.get())
-        given.look_up('friend', True)
-        self.app.to_language.invoke()
+        given = words_gui.App(DATA, 'amicus')
+        self.addCleanup(self.close, given)
+        self.assertFalse(given.reverse)
+        self.app.to_language.click()
         self.assertFalse(saved_to_latin())
 
     def test_wrapped_to_the_width(self):
         app = self.app
+        app.resize(900, 600)
+        app.show()
         long = page('arma', ' '.join(['arms'] * 100))
         app.logeion = logeion.Logeion(Client({'arma': long}))
         self.choose(logeion.LOGEION)
         app.look_up('arma')
-        self.wait(lambda: app.shown_words is not None and
-                  str(app.button['state']) == 'normal')
+        self.wait(lambda: app.shown_words is not None and not app.busy)
         width = app.results.logeion_width
-        lines = app.text.get('1.0', 'end').split('\n')
+        lines = self.text().split('\n')
         self.assertLessEqual(max(map(len, lines)), width)
         self.assertGreater(width, 30)
 

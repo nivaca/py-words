@@ -15,7 +15,7 @@ NAME = 'py-words'
 #  README, el título de docs/DESCRIPCIÓN_es.md, las notas de
 #  "Version"/"Versiones", y Version: y %changelog de
 #  packaging/py-words.spec (rpmdev-bumpspec).
-VERSION = '3.36'
+VERSION = '3.37'
 URL = 'https://github.com/nivaca/py-words'
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -118,3 +118,27 @@ def check_python():
         need = '.'.join(map(str, MIN_PYTHON))
         sys.exit(f'{NAME} needs Python {need} or later; this is Python '
                  f'{sys.version.split()[0]}.')
+
+
+#  The windows' library, and the packages that give it on each system
+PYSIDE_MISSING = ('The windows of {name} need PySide6 (Qt for Python): '
+                  'install python3-pyside6 (Fedora), '
+                  'python3-pyside6.qtwidgets (Debian, Ubuntu) or, with pip, '
+                  'PySide6-Essentials.  ({error})')
+
+
+def check_pyside():
+    """Stops with a clear message if PySide6 is not installed (or does not
+    load).  The windows (words_gui.py, words_edit_gui.py) call this before
+    importing it."""
+    try:
+        import PySide6.QtWidgets  # noqa: F401
+    except ImportError as e:
+        #  (en el idioma de la interfaz, si se puede)
+        try:
+            import interface
+            interface.use_configured()
+            text = interface.tr(PYSIDE_MISSING, name=NAME, error=e)
+        except Exception:
+            text = PYSIDE_MISSING.format(name=NAME, error=e)
+        sys.exit(text)

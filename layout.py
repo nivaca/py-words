@@ -1,6 +1,6 @@
 """La disposición de los resultados (véase render.py): qué es cada línea,
 cosa que la ventana (gui_results.py) y la página web (words_web.py)
-necesitan saber para disponerla.  Aquí no hay Tk: la página web no lo
+necesitan saber para disponerla.  Aquí no hay Qt: la página web no lo
 tiene.
 
 Las clases de línea, según su sangría: la palabra buscada (sin sangría),

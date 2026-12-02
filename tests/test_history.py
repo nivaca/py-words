@@ -10,7 +10,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(
     __file__))))                        # el programa, desde cualquier carpeta
-import isolate  # noqa: F401,E402  (before anything that reads settings)
+import isolate  # noqa: E402  (before anything that reads settings)
 
 import history  # noqa: E402
 from history import History  # noqa: E402
@@ -157,56 +157,53 @@ class CommandLineHistoryTests(unittest.TestCase):
         self.assertIn('amīc-ōrum', out)
 
 
+@unittest.skipUnless(isolate.display(), 'needs PySide6')
 class WindowHistoryTests(unittest.TestCase):
 
     def setUp(self):
-        try:
-            import tkinter
-            tkinter.Tk().destroy()
-        except Exception:
-            self.skipTest('needs a display')
         self.tmp = tempfile.TemporaryDirectory()
         self.old = os.environ['PY_WORDS_HISTORY']
         os.environ['PY_WORDS_HISTORY'] = os.path.join(self.tmp.name,
-                                                             'history')
+                                                      'history')
 
     def tearDown(self):
         os.environ['PY_WORDS_HISTORY'] = self.old
         self.tmp.cleanup()
 
     def test_searches_are_listed(self):
-        import gc
-        import tkinter as tk
         import words_gui
+        from gui_theme import application
+        qt = application()
         History().add('rem acu tetigisti')      # (from the command line)
-        root = tk.Tk()
-        app = words_gui.App(root, os.path.join(ROOT, 'data'))
+        app = words_gui.App(os.path.join(ROOT, 'data'))
+
+        def items():
+            return [app.entry.itemText(i) for i in range(app.entry.count())]
+
+        def wait(ready):
+            end = time.time() + 60
+            while not ready():
+                qt.processEvents()
+                if time.time() > end:
+                    self.fail('timed out')
+                time.sleep(0.01)
         try:
-            self.assertEqual(list(app.entry.cget('values')),
-                             ['rem acu tetigisti'])
-            for _ in range(800):
-                if app.session is not None:
-                    break
-                root.update()
-                root.after(25)
-            app.entry.insert(0, 'amicorum')
+            self.assertEqual(items(), ['rem acu tetigisti'])
+            wait(lambda: app.session is not None and not app.busy)
+            app.entry.setEditText('amicorum')
             app.lookup()
-            for _ in range(800):
-                if 'amīc-ōrum' in app.text.get('1.0', 'end'):
-                    break
-                root.update()
-                root.after(25)
-            self.assertEqual(list(app.entry.cget('values')),
-                             ['amicorum', 'rem acu tetigisti'])
+            wait(lambda: not app.busy and
+                 'amīc-ōrum' in app.results.plain_text())
+            self.assertEqual(items(), ['amicorum', 'rem acu tetigisti'])
             self.assertEqual(History().items,
                              ['rem acu tetigisti', 'amicorum'])
             app.clear_history()
-            self.assertEqual(list(app.entry.cget('values') or ()), [])
+            self.assertEqual(items(), [])
             self.assertEqual(History().items, [])
         finally:
-            root.destroy()
-            del root, app
-            gc.collect()
+            app.close()
+            app.deleteLater()
+            qt.processEvents()
 
 
 if __name__ == '__main__':

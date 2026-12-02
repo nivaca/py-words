@@ -1,9 +1,9 @@
 """Pruebas del diálogo de ajustes de la ventana (gui_settings.py)."""
 
-import gc
 import os
 import sys
 import tempfile
+import time
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(
@@ -14,59 +14,68 @@ DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(
     __file__))), 'data')
 
 
-@unittest.skipUnless(isolate.display(), 'needs a display')
+@unittest.skipUnless(isolate.display(), 'needs PySide6')
 class SettingsDialogTests(unittest.TestCase):
 
     def setUp(self):
-        import tkinter as tk
+        import interface
+        interface.use('en')
         import words_gui
+        from gui_theme import application
+        self.qt = application()
         self.tmp = tempfile.TemporaryDirectory()
         self.old = os.environ['PY_WORDS_CONFIG']
         os.environ['PY_WORDS_CONFIG'] = self.tmp.name
-        self.root = tk.Tk()
-        self.app = words_gui.App(self.root, DATA)
-        for _ in range(800):            # (el diccionario se carga en un hilo)
-            if self.app.session is not None:
-                break
-            self.root.update()
-            self.root.after(25)
-        self.assertIsNotNone(self.app.session)
+        self.app = words_gui.App(DATA)
+        self.wait(lambda: self.app.session is not None and
+                  not self.app.busy)    # (el diccionario se carga en un hilo)
         self.app.settings_dialog()
         self.dialog = self.app.settings_window
 
     def tearDown(self):
-        self.root.destroy()
-        del self.root, self.app, self.dialog
-        gc.collect()        # (Tk debe liberarse aquí, no en otro hilo)
+        self.dialog.close()
+        self.app.close()
+        self.app.deleteLater()
+        self.qt.processEvents()
         os.environ['PY_WORDS_CONFIG'] = self.old
         self.tmp.cleanup()
 
+    def wait(self, ready, seconds=60):
+        end = time.time() + seconds
+        while not ready():
+            self.qt.processEvents()
+            if time.time() > end:
+                self.fail('timed out')
+            time.sleep(0.01)
+
     def test_language_of_the_meanings(self):
         import spanish
+        app = self.app
         data = spanish.datadir(tempfile.mkdtemp(dir=self.tmp.name))
-        self.app.datadir = data
-        self.app.reload()                   # (la carpeta con español)
-        for _ in range(800):
-            self.root.update()
-            self.root.after(25)
-            if 'Spanish' in self.app.language['values']:
-                break
-        self.assertEqual(self.app.language.get(), 'English')
-        self.app.language.set('Spanish')
-        self.app.choose_language()
-        self.assertEqual(self.app.saved.language, 'es')
-        self.assertEqual(self.app.session.language.code, 'es')
-        self.assertEqual(self.app.to_latin['text'], 'Spanish → Latin')
+        app.datadir = data
+        app.reload()                        # (la carpeta con español)
+
+        def names():
+            return [app.language.itemText(i)
+                    for i in range(app.language.count())]
+        self.wait(lambda: 'Spanish' in names() and not app.busy)
+        self.assertEqual(app.language.currentText(), 'English')
+        app.language.setCurrentText('Spanish')
+        app.choose_language()
+        self.assertEqual(app.saved.language, 'es')
+        self.assertEqual(app.session.language.code, 'es')
+        self.assertEqual(app.to_latin.text(), 'Spanish → Latin')
 
     def toggle(self, name):
-        var = self.dialog.vars[name]
-        var.set(not var.get())
-        self.dialog.toggled(name)
+        box = self.dialog.boxes[name]
+        box.setChecked(not box.isChecked())     # (calls toggled)
 
     def test_every_setting_is_offered(self):
         from settings import MODES, DEV_MODES, CHARACTERS, ON_SCREEN
-        names = set(MODES) | set(DEV_MODES) | {n for _, n in CHARACTERS}
-        self.assertEqual(set(self.dialog.vars), names - set(ON_SCREEN))
+        names = set(MODES) | set(DEV_MODES)
+        self.assertEqual(set(self.dialog.boxes), names - set(ON_SCREEN))
+        self.assertEqual(set(self.dialog.entries),
+                         {n for _, n in CHARACTERS})
 
     def test_a_change_applies_and_is_saved(self):
         import config
@@ -75,7 +84,7 @@ class SettingsDialogTests(unittest.TestCase):
         self.assertIs(config.section('parameters')['explain_codes'], True)
         # un cambio hecho por otra vía aparece en el diálogo
         self.app.change_setting('explain_codes', False)
-        self.assertFalse(self.dialog.vars['explain_codes'].get())
+        self.assertFalse(self.dialog.boxes['explain_codes'].isChecked())
         self.toggle('show_entry_source')
         self.assertIs(config.section('developer')['show_entry_source'],
                       True)
@@ -83,31 +92,24 @@ class SettingsDialogTests(unittest.TestCase):
     def test_glosses(self):
         """Use glosses, in the dialogue, switches the analyses."""
         app = self.app
-        self.assertTrue(self.dialog.vars['use_glosses'].get())
+        self.assertTrue(self.dialog.boxes['use_glosses'].isChecked())
         self.assertIn('GEN.PL', app.session.lookup('amicorum'))
         self.toggle('use_glosses')
         self.assertIn('genitive plural', app.session.lookup('amicorum'))
 
-    def boxes(self):
-        """The boxes of the window (not of the dialogue)."""
-        def boxes(widget):
-            for child in widget.winfo_children():
-                if child.winfo_class() == 'TCheckbutton':
-                    yield child
-                yield from boxes(child)
-        return [b for b in boxes(self.root)
-                if b.winfo_toplevel() is self.root]
-
-    def test_boxes_in_the_window(self):
-        """The settings are in the dialogue, but for "Fuzzy search", beside
-        "Meanings in"; and the window has the dark mode button: a moon,
-        and a sun while the window is dark."""
+    def test_dark_mode_button(self):
+        """The window has the dark mode button: a moon, and a sun while
+        the window is dark."""
         import words_gui
-        self.assertEqual([b.cget('text') for b in self.boxes()],
-                         ['Fuzzy search', words_gui.MOON])
-        self.app.dark.set(True)
-        self.assertEqual(self.app.dark_box.cget('text'), words_gui.SUN)
-        self.app.dark.set(False)
+        app = self.app
+        before = app.theme.dark
+        try:
+            app.choose_dark(False)
+            self.assertEqual(app.dark_button.text(), words_gui.MOON)
+            app.choose_dark(True)
+            self.assertEqual(app.dark_button.text(), words_gui.SUN)
+        finally:
+            app.choose_dark(before)
 
     def test_interface_button(self):
         """Beside the moon, the code of the language of the interface;
@@ -115,39 +117,39 @@ class SettingsDialogTests(unittest.TestCase):
         rebuilt window shows its code."""
         import interface
         app = self.app
-        self.assertEqual(app.interface_button.cget('text'), 'EN')
+        self.assertEqual(app.interface_button.text(), 'EN')
         try:
             app.choose_interface('es')
             self.assertEqual(app.saved.interface, 'es')
-            self.assertEqual(app.interface_button.cget('text'), 'ES')
-            self.assertEqual(app.button.cget('text'), 'Buscar')
+            self.assertEqual(app.interface_button.text(), 'ES')
+            self.assertEqual(app.button.text(), 'Buscar')
         finally:
             app.choose_interface('en')
             interface.use('en')
-        self.assertEqual(app.interface_button.cget('text'), 'EN')
+        self.assertEqual(app.interface_button.text(), 'EN')
 
     def test_fuzzy_search(self):
-        """The "Fuzzy search" box changes the setting, and keeps it."""
+        """The "Fuzzy search" box, in the window, changes the setting, and
+        keeps it."""
         import config
         app = self.app
-        box = self.boxes()[0]
-        self.assertTrue(app.fuzzy.get())
+        self.assertTrue(app.fuzzy_box.isChecked())
         self.assertIn('(near spellings: amicus)',
                       app.session.lookup('amicuss'))
-        box.invoke()
+        app.fuzzy_box.click()
         self.assertFalse(app.session.settings.fuzzy_search)
         self.assertIs(config.section('parameters')['fuzzy_search'], False)
         self.assertNotIn('near spellings', app.session.lookup('amicuss'))
         app.change_setting('fuzzy_search', True)    # (as from elsewhere)
-        self.assertTrue(app.fuzzy.get())
+        self.assertTrue(app.fuzzy_box.isChecked())
 
     def test_dependent_settings(self):
         box = self.dialog.boxes['medieval_spellings']
-        self.assertFalse(box.instate(['disabled']))
+        self.assertTrue(box.isEnabled())
         self.toggle('use_tricks')
-        self.assertTrue(box.instate(['disabled']))
+        self.assertFalse(box.isEnabled())
         self.toggle('use_tricks')
-        self.assertFalse(box.instate(['disabled']))
+        self.assertTrue(box.isEnabled())
 
     def test_pause_is_kept_for_the_command_line(self):
         import config
@@ -163,37 +165,29 @@ class SettingsDialogTests(unittest.TestCase):
         self.assertFalse(self.app.session.settings.pause_in_screen_output)
 
     def test_characters(self):
-        import gui_settings
+        from unittest import mock
         errors = []
-        old = gui_settings.messagebox.showerror
-        gui_settings.messagebox.showerror = \
-            lambda *a, **kw: errors.append(a[1])
-        try:
-            var = self.dialog.vars['start_file_character']
-            var.set('%')
+        entry = self.dialog.entries['start_file_character']
+        with mock.patch('gui_settings.error',
+                        lambda parent, title, text: errors.append(text)):
+            entry.setText('%')
             self.dialog.character('start_file_character')
             self.assertEqual(self.app.setting('start_file_character'), '%')
-            var.set('#')                        # (el de los parámetros)
+            entry.setText('#')                  # (el de los parámetros)
             self.dialog.character('start_file_character')
-            self.assertEqual(self.app.setting('start_file_character'), '%')
-            self.assertEqual(var.get(), '%')
-            self.assertEqual(len(errors), 1)
-        finally:
-            gui_settings.messagebox.showerror = old
+        self.assertEqual(self.app.setting('start_file_character'), '%')
+        self.assertEqual(entry.text(), '%')
+        self.assertEqual(len(errors), 1)
 
     def test_usual_settings(self):
-        import gui_settings
+        from unittest import mock
         self.toggle('explain_codes')
         self.toggle('trim_output')
-        old = gui_settings.messagebox.askyesno
-        gui_settings.messagebox.askyesno = lambda *a, **kw: True
-        try:
+        with mock.patch('gui_settings.ask', lambda *a, **kw: True):
             self.dialog.usual()
-        finally:
-            gui_settings.messagebox.askyesno = old
         self.assertFalse(self.app.setting('explain_codes'))
         self.assertTrue(self.app.setting('trim_output'))
-        self.assertTrue(self.dialog.vars['trim_output'].get())
+        self.assertTrue(self.dialog.boxes['trim_output'].isChecked())
 
 
 if __name__ == '__main__':

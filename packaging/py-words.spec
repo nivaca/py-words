@@ -10,7 +10,7 @@
 # Build with packaging/build-rpm.sh, which makes the source tarball.
 
 Name:           py-words
-Version:        3.36
+Version:        3.37
 Release:        1%{?dist}
 Summary:        Latin dictionary and parser (Latin-English and Latin-Spanish)
 
@@ -27,8 +27,8 @@ BuildRequires:  python3-devel
 BuildRequires:  desktop-file-utils
 
 Requires:       python3 >= 3.13
-# The window (words_gui.py) and the dictionary editor's window are Tk.
-Requires:       python3-tkinter
+# The window (words_gui.py) and the dictionary editor's window are Qt.
+Requires:       python3-pyside6
 Requires:       hicolor-icon-theme
 
 %description
@@ -107,6 +107,10 @@ bash check-py-words cli --version | grep -q '%{version}'
 %{_datadir}/icons/hicolor/*/apps/py-words.*
 
 %changelog
+* Wed Dec 02 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 3.37-1
+- Version 3.37: the windows are made with Qt (PySide6) instead of Tk; requires
+  python3-pyside6
+
 * Wed Dec 02 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 3.36-1
 - Version 3.36: the releases on GitHub only, the RPM on Copr first; the
   installers for Windows and macOS no longer published

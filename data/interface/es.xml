@@ -3004,4 +3004,24 @@ Humanidades de la Universidad de los Andes, Bogotá, Colombia.</tr>
     <en>Mark the stressed vowel of the forms with an acute accent (dómin-us, amī́c-us, am-ā́bat), by the rule of the penult, where its length is known.</en>
     <tr>Marcar con un acento agudo la vocal acentuada de las formas (dómin-us, amī́c-us, am-ā́bat), por la regla de la penúltima, donde se conoce su cantidad.</tr>
   </text>
+  <text>
+    <en>Yes</en>
+    <tr>Sí</tr>
+  </text>
+  <text>
+    <en>No</en>
+    <tr>No</tr>
+  </text>
+  <text>
+    <en>Cancel</en>
+    <tr>Cancelar</tr>
+  </text>
+  <text>
+    <en>Search…</en>
+    <tr>Buscar…</tr>
+  </text>
+  <text>
+    <en>The windows of {name} need PySide6 (Qt for Python): install python3-pyside6 (Fedora), python3-pyside6.qtwidgets (Debian, Ubuntu) or, with pip, PySide6-Essentials.  ({error})</en>
+    <tr>Las ventanas de {name} necesitan PySide6 (Qt para Python): instale python3-pyside6 (Fedora), python3-pyside6.qtwidgets (Debian, Ubuntu) o, con pip, PySide6-Essentials.  ({error})</tr>
+  </text>
 </interface>

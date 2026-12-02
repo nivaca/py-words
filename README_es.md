@@ -61,8 +61,8 @@ y en un navegador web (`words_web.py`):
 Estas doce imágenes (cuatro programas, tres idiomas: las latinas están
 en [README_la.md](README_la.md)) se hacen con
 `python3 tools/screenshots.py`, que ejecuta cada programa sin mostrarlo y
-las guarda en `docs/img/`. Necesita Linux con sesión gráfica,
-ImageMagick, tmux y Chrome; con `--help` verá las opciones.
+las guarda en `docs/img/`. Necesita Linux con PySide6, ImageMagick, tmux
+y Chrome; con `--help` verá las opciones.
 
 Instalación
 -----------
@@ -70,17 +70,20 @@ Instalación
 ### Qué se necesita
 
 Los instaladores (véase "Instaladores", más abajo), la AppImage y los
-paquetes no necesitan nada más: los dos primeros traen su propio Python, y
-los paquetes instalan lo que les hace falta.  Para ejecutar el programa
-desde su carpeta basta con Python 3.13 o posterior: el programa no usa
-nada fuera de la biblioteca estándar.  Las ventanas (el diccionario y el editor) necesitan
-Tk, que viene con Python en Windows y con los instaladores de
-[python.org](https://www.python.org/downloads/) en macOS.  En Linux, y
-con el Python de Homebrew en macOS, puede ser un paquete aparte:
+paquetes no necesitan nada más: los dos primeros traen su propio Python
+y Qt, y los paquetes instalan lo que les hace falta.  Para ejecutar el
+programa desde su carpeta hace falta Python 3.13 o posterior: la línea de
+comandos, la versión de pantalla completa para la terminal y la página
+web no usan nada fuera de la biblioteca estándar.  Las ventanas (el
+diccionario y el editor) necesitan además PySide6, es decir, Qt para
+Python:
 
-    $ sudo dnf install python3-tkinter         # Fedora
-    $ sudo apt install python3-tk              # Debian, Ubuntu
-    $ brew install python-tk                   # macOS con Homebrew
+    $ sudo dnf install python3-pyside6               # Fedora
+    $ sudo apt install python3-pyside6.qtwidgets     # Debian, Ubuntu
+    $ python3 -m pip install PySide6-Essentials      # en otros (Windows, macOS)
+
+Sin él, las ventanas dicen qué falta y se cierran; los demás programas
+funcionan como siempre.
 
 Para ver qué Python tiene, ejecute `python3 --version`.  El Python que
 trae macOS puede ser demasiado antiguo: en ese caso, instale uno más
@@ -107,8 +110,8 @@ compilar ni instalar nada, y se ejecuta ahí mismo:
 ### Instaladores (Windows, macOS, Linux)
 
 La manera más sencilla de instalar el programa es con el instalador de su
-sistema.  Trae su propio Python 3.13 (con Tk), así que no hace falta nada
-más.
+sistema.  Trae su propio Python 3.13 y Qt (PySide6), así que no hace
+falta nada más.
 
 | Sistema                                  | Archivo                                    |
 |------------------------------------------|--------------------------------------------|
@@ -161,7 +164,7 @@ instalador no está firmado, así que SmartScreen puede advertir de él:
 elija "Más información" y luego "Ejecutar de todas formas".  También se
 puede ejecutar sin preguntas:
 
-    > py-words-v.3.36-windows-x64-setup.exe /VERYSILENT /CURRENTUSER /TASKS="terminal,path"
+    > py-words-v.3.37-windows-x64-setup.exe /VERYSILENT /CURRENTUSER /TASKS="terminal,path"
 
 **macOS.**  Abra el `.pkg`.  Pone `py-words.app` (la ventana) en
 Aplicaciones y, a menos que las deje fuera en "Personalizar",
@@ -180,7 +183,7 @@ paquete en el Finder y elija "Abrir").  Para quitarlo:
 **Linux.**  El archivo `.run` es un script de shell con el programa
 dentro:
 
-    $ sh py-words-v.3.36-linux-x86_64.run
+    $ sh py-words-v.3.37-linux-x86_64.run
 
 Ejecutado como usuario normal, instala solo para usted, en
 `~/.local/share/py-words`, con la orden en `~/.local/bin`; con `sudo`,
@@ -197,15 +200,16 @@ instalador habla inglés o español, según el idioma del entorno.
 ### Una AppImage (Linux)
 
 En Linux hay también una AppImage, un solo archivo que trae su propio
-Python (con Tk), así que no hace falta nada más.  Descargue
+Python y Qt (PySide6), así que no hace falta nada más; funciona en
+sistemas con glibc 2.28 o posterior (de 2018 en adelante).  Descargue
 `py-words-v.VERSIÓN-x86_64.AppImage` de las
 [Releases](https://github.com/nivaca/py-words/releases) de GitHub,
 hágala ejecutable y ejecútela:
 
-    $ chmod +x py-words-v.3.36-x86_64.AppImage
-    $ ./py-words-v.3.36-x86_64.AppImage                # la ventana
-    $ ./py-words-v.3.36-x86_64.AppImage cli amicus     # la línea de comandos
-    $ ./py-words-v.3.36-x86_64.AppImage help           # los demás programas
+    $ chmod +x py-words-v.3.37-x86_64.AppImage
+    $ ./py-words-v.3.37-x86_64.AppImage                # la ventana
+    $ ./py-words-v.3.37-x86_64.AppImage cli amicus     # la línea de comandos
+    $ ./py-words-v.3.37-x86_64.AppImage help           # los demás programas
 
 El primer argumento elige el programa: `gui` (por omisión), `cli`,
 `tui`, `web`, `edit`, `edit-gui`, `check` o `convert`; los argumentos
@@ -223,7 +227,7 @@ Gear Lever la añaden al menú.
 ### Un paquete RPM (Fedora)
 
 En Fedora (y otros sistemas con paquetes RPM) el programa se puede
-instalar como paquete, que usa el Python y el Tk del sistema y añade los
+instalar como paquete, que usa el Python y el PySide6 del sistema y añade los
 cuatro accesos del menú y el icono.  Lo más sencillo es desde
 [Copr](https://copr.fedorainfracloud.org/coprs/nivaca/py-words/), así
 `dnf upgrade` trae cada versión nueva:
@@ -237,7 +241,7 @@ O descargue `py-words-VERSIÓN-1.fc45.noarch.rpm` y
 paquete va firmado; importe su clave una vez) e instálelo:
 
     $ sudo rpm --import RPM-GPG-KEY-py-words
-    $ sudo dnf install ./py-words-3.36-1.fc45.noarch.rpm
+    $ sudo dnf install ./py-words-3.37-1.fc45.noarch.rpm
 
 Funciona en cualquier Fedora con Python 3.13 o posterior, sea cual sea
 el número `fc` de su nombre.  O hágalo desde la carpeta del programa (un
@@ -279,21 +283,21 @@ cómo publicarlo en Copr, de Fedora.
 ### Un paquete .deb (Debian, Ubuntu)
 
 En Debian, Ubuntu y los sistemas derivados de ellos hay también un
-paquete, que, como el RPM, usa el Python y el Tk del sistema y añade los
+paquete, que, como el RPM, usa el Python y el PySide6 del sistema y añade los
 cuatro accesos del menú y el icono.  Descargue
 `py-words_VERSIÓN-1_all.deb` de las
 [Releases](https://github.com/nivaca/py-words/releases) de GitHub e
 instálelo:
 
-    $ sudo apt install ./py-words_3.36-1_all.deb
+    $ sudo apt install ./py-words_3.37-1_all.deb
 
 Necesita Python 3.13 o posterior (Debian 13, Ubuntu 25.04 o posteriores);
-`apt` instala con él `python3-tk`.  La firma va aparte:
+`apt` instala con él `python3-pyside6.qtwidgets`.  La firma va aparte:
 `py-words_VERSIÓN-1_all.deb.asc` es una firma OpenPGP hecha con la misma
 clave que el RPM, y se comprueba así:
 
     $ gpg --import RPM-GPG-KEY-py-words
-    $ gpg --verify py-words_3.36-1_all.deb.asc py-words_3.36-1_all.deb
+    $ gpg --verify py-words_3.37-1_all.deb.asc py-words_3.37-1_all.deb
 
 O añada, una vez, el repositorio APT de mis programas
 ([github.com/nivaca/apt](https://github.com/nivaca/apt)), firmado con la
@@ -346,7 +350,7 @@ comprobar una descarga, importe la clave una vez y luego compruebe la
 firma del archivo, o su suma:
 
     $ gpg --import RPM-GPG-KEY-py-words
-    $ gpg --verify py-words-v.3.36.zip.asc py-words-v.3.36.zip
+    $ gpg --verify py-words-v.3.37.zip.asc py-words-v.3.37.zip
     $ gpg --verify SHA256SUMS.asc SHA256SUMS && sha256sum -c --ignore-missing SHA256SUMS
 
 El RPM lleva además su firma dentro: después de `sudo rpm --import
@@ -427,7 +431,7 @@ Para llevarlo a otro sitio, copie la carpeta o haga un zip del programa:
 
     $ python3 tools/bundle-zip.py [-o CARPETA] [--tests]
 
-Eso escribe `build/release/py-words-v.3.36.zip` (con la versión del programa; `-o`
+Eso escribe `build/release/py-words-v.3.37.zip` (con la versión del programa; `-o`
 da otra carpeta), con el programa dentro de una carpeta del mismo
 nombre.  Lleva los programas,
 los datos, los iconos y los documentos, y un archivo `COMMIT` con el
@@ -443,11 +447,11 @@ En Linux, la AppImage (vea "Una AppImage") se hace con
     $ python3 tools/bundle-appimage.py [-o CARPETA] [--python APPIMAGE]
           [--python-version VERSIÓN] [--appimagetool APPIMAGE]
 
-Eso escribe `build/release/py-words-v.3.36-x86_64.AppImage` (`-o` da otra
-carpeta), con los mismos archivos que el zip (menos `words_install.py`), un Python propio y la entrada del
-menú y los iconos.  El Python (Python
-3.13 con Tk, de [python-appimage](https://github.com/niess/python-appimage))
-y [appimagetool](https://github.com/AppImage/appimagetool) se descargan
+Eso escribe `build/release/py-words-v.3.37-x86_64.AppImage` (`-o` da otra
+carpeta), con los mismos archivos que el zip (menos `words_install.py`), un Python propio con PySide6, y la entrada
+del menú y los iconos.  El Python (Python 3.13, de
+[python-appimage](https://github.com/niess/python-appimage)), las ruedas
+de PySide6 (las mismas de los instaladores) y [appimagetool](https://github.com/AppImage/appimagetool) se descargan
 la primera vez y se guardan en `~/.cache/py-words-build`; `--python` y
 `--appimagetool` dan otros en su lugar.  El workflow
 `.github/workflows/appimage.yml` la hace en GitHub, y la añade a la
@@ -460,23 +464,26 @@ Los instaladores (véase "Instaladores") se hacen con
           [--stage-only]
 
 Para este sistema, a menos que `--system` y `--arch` digan otra cosa,
-eso escribe `build/installers/py-words-v.3.36-linux-x86_64.run` o su
+eso escribe `build/installers/py-words-v.3.37-linux-x86_64.run` o su
 equivalente de Windows o de macOS (`-o` da otra carpeta; en
 `build/installers/` se borran los
 instaladores de versiones anteriores para el mismo sistema).  Cada uno
 lleva los archivos del zip (menos `words_install.py`), un Python propio y
 `packaging/installer/launcher.py`, que es la orden `py-words`.  El Python
-es Python 3.13 con Tk, de
+es Python 3.13, de
 [python-build-standalone](https://github.com/astral-sh/python-build-standalone),
 de una versión fija cuyas sumas de comprobación están en el script; sin
 las pruebas, IDLE, pip ni los archivos para compilar extensiones.  Lleva
 además [certifi](https://pypi.org/project/certifi/) (los certificados para
 Logeion, junto a los del sistema: estos pueden no estar donde ese Python
-los busca, y a Windows le faltan algunas raíces hasta que las baja) y,
-para Windows, [windows-curses](https://pypi.org/project/windows-curses/).
-Todo se descarga la primera vez, se comprueba y se guarda en
+los busca, y a Windows le faltan algunas raíces hasta que las baja),
+PySide6 para las ventanas (la versión 6.9, cuyas ruedas corren en más
+sistemas que las más nuevas: glibc 2.28 en Linux, macOS 12; sin Designer
+ni las demás herramientas de Qt) y, para Windows,
+[windows-curses](https://pypi.org/project/windows-curses/).  Todo se
+descarga la primera vez, se comprueba y se guarda en
 `~/.cache/py-words-build`; `--python` da otro Python, y `--no-extras`
-deja fuera los otros dos.
+deja fuera los demás.
 
 El instalador de Linux (`packaging/installer/install.sh` seguido de un
 tar.gz) se puede hacer en cualquier sistema.  El de Windows necesita
@@ -1653,9 +1660,9 @@ Cómo funciona
 | `helptext.py` | la ayuda de los ajustes (`?` en los diálogos `#` y `!`)       |
 | `version.py`  | el nombre, la versión y los créditos, y el Python necesario   |
 | `history.py`  | el historial de búsquedas                                     |
-| `gui_fonts.py`| las fuentes de las ventanas: zoom, el diálogo "Fuente…"       |
+| `gui_fonts.py`| las fuentes de las ventanas (Qt): zoom, el diálogo "Fuente…"  |
 | `gui_results.py` | los resultados en la ventana: estilos, enlaces, explicaciones, búsqueda |
-| `gui_theme.py`| el aspecto claro u oscuro de las ventanas                     |
+| `gui_theme.py`| el aspecto claro u oscuro de las ventanas, el icono, las preguntas |
 | `gui_settings.py` | el diálogo "Ajustes…" de la ventana                       |
 | `words.py`    | la línea de comandos, el modo interactivo y los diálogos de ajustes |
 | `tui.py`      | lo que comparten los dos programas de pantalla completa para la terminal |
@@ -1775,17 +1782,22 @@ diccionario o de las palabras conocidas.  Tras un cambio deliberado en la
 salida, regenere los archivos esperados con `UPDATE_GOLDEN=1` y revíselos
 con `git diff`.
 
-Las pruebas de las ventanas se ejecutan en una pantalla virtual propia,
-como hace `tools/screenshots.py`, si Xvfb está instalado (`sudo dnf
-install xorg-x11-server-Xvfb`, o `xvfb` en Debian y Ubuntu): no se ve
-nada en la pantalla, y la escala y las fuentes del escritorio no cambian
-los resultados.  Sin Xvfb usan la pantalla, o se omiten si no la hay;
-`PY_WORDS_TEST_DISPLAY=screen` usa la pantalla de todos modos, para
-verlas.
+Las pruebas de las ventanas se ejecutan fuera de la vista, como hace
+`tools/screenshots.py`: Qt las dibuja en su plataforma "offscreen", así
+que no se ve nada en la pantalla, y la escala y las fuentes del
+escritorio no cambian los resultados.  Sin PySide6 se omiten;
+`PY_WORDS_TEST_DISPLAY=screen` usa la pantalla, para verlas.
 
 Versiones
 ---------
 
+- 3.37:
+  - Las ventanas (el diccionario y su editor) se hacen con Qt, mediante
+    PySide6, en lugar de Tk: las mismas ventanas, ajustes y teclas, con
+    un aspecto más cuidado (campos redondeados, el botón principal en el
+    color de la página web, un modo oscuro que cambia todas las ventanas
+    a la vez). El RPM y el .deb necesitan PySide6; la AppImage y los
+    instaladores lo traen.
 - 3.36:
   - Los instaladores para Windows y macOS ya no se publican: se hacen en
     ese sistema a partir del código fuente, con
@@ -2596,6 +2608,6 @@ available to anyone who wishes to use them, for whatever purpose.
 
 El resto del software libre que usa py-words, con la licencia de cada
 uno, está en [docs/LICENCIAS_es.md](docs/LICENCIAS_es.md): Python y su
-biblioteca estándar, Tcl/Tk y ncurses, lo que llevan o necesitan la
+biblioteca estándar, Qt y PySide6, ncurses, lo que llevan o necesitan la
 AppImage y el RPM, y las herramientas con que se hace, se prueba y se
 publica py-words.

@@ -9,7 +9,7 @@ wrote, in the Ada version maintained at
 both the code and the data have been redesigned, and it now includes a new
 English dictionary (Lewis and Short) and two new Spanish ones
 (Echave-Sustaeta and De Miguel).  Here I explain how it was made, in
-fifteen stages.
+sixteen stages.
 
 The dictionary has six sources: WORDS, by William Whitaker, the starting
 point of the program and of the entries; R. E. Latham's *Revised Medieval
@@ -29,9 +29,9 @@ others, and the README names all the sources and people it thanks).
 py-words is free software, under the GNU General Public License, version 3
 or later; the data of WORDS are free for any use, by permission of
 Whitaker.  It uses no libraries outside Python's standard library, which
-is under the Python Software Foundation License; the windows use Tcl/Tk
-(under a BSD-style licence) and the terminal ncurses (under an MIT-style
-one).  [LICENCES.md](LICENCES.md) lists all the software it uses, with
+is under the Python Software Foundation License, but for the windows,
+which use Qt through PySide6 (both under the GNU LGPL, version 3); the
+terminal uses ncurses (under an MIT-style licence).  [LICENCES.md](LICENCES.md) lists all the software it uses, with
 its licences.
 
 Nicolas Vaughan is Associate Professor of Literature at the School of Arts
@@ -650,16 +650,60 @@ on the word.  A small bug of Python taught me something here: an empty
 string is "in" any string, so a final i after a vowel (diei) was first
 read as a consonant.
 
+16. Windows in Qt
+-----------------
+
+Since the first version the windows had been made with Tk, because it
+comes with Python and asks nothing more of the user.  That choice had a
+price that grew with each version.  Tk draws its own widgets, plain and
+grey; the dark mode needed colours set widget by widget, and some parts
+(the check boxes, the scroll bars, the menus on Linux) never followed
+them well.  On screens with scaling the Tk 8.6 of the AppImage came out
+small, and needed its own code to read the scaling of the desktop.  So in
+3.37 I wrote both windows again with Qt, through PySide6.
+
+I first made them beside the old ones, with the same names for their
+parts, so that the two could be compared and the tests moved over one by
+one; when the new ones did everything the old ones did, they took their
+names, and the Tk code was removed.  The modules kept their division:
+`gui_theme.py` for the look, `gui_fonts.py` for the fonts,
+`gui_results.py` for the results, `gui_settings.py` for the dialogue of
+the settings.  The look is Qt's Fusion style with a palette in the
+colours of the web page and a short style sheet: rounded fields, the main
+button in the accent colour, and the dark mode, which now changes every
+open window at once, as Qt repaints each widget with the new palette.
+The tick of the check boxes was the one thing the style sheet could not
+draw in the dark colours, and it is drawn once by the program as a small
+image.  The results are written with a text cursor, not as HTML, so that
+the text stays exactly that of the command line, and the styles, links
+and explanations are formats on it.  The dictionary is still loaded and
+searched in a thread of its own; a small object of Qt passes the results
+back to the window, which Tk did with a timer.
+
+Two things needed care.  PySide6, unlike Tk, is not in the standard
+library, and I did not want the other programs to depend on it: only the
+windows import it, and without it they say what to install and stop.
+And the AppImage and the installers had to bring it.  I chose PySide6 6.9
+and not the newest version, because its wheels run with glibc 2.28 and
+macOS 12, against 2.34 and macOS 14 for 6.12; the tools for developers
+that come in the wheels (Designer, lupdate and others, some 80 MB) are
+left out, by their exact names, since a pattern like `designer*` would
+also have removed QtDesigner on systems whose file names ignore case.
+The tests of the windows now run on Qt's "offscreen" platform, so they
+need no display, and `tools/screenshots.py` takes the window in the same
+way.
+
 Testing
 -------
 
-The program has unit tests and regression tests (`tests/`), 451 in total,
+The program has unit tests and regression tests (`tests/`), 439 in total,
 that run with Python 3.13 (the oldest it supports) and with the latest
 Python; `tools/test.py` runs them all at once, each class of tests in a
 process of its own, in about a minute and a half.  The regression tests
 run the inputs inherited from the Ada version and compare the output with
 expected files already reviewed.  The editors are tested by using them as
-a user does, in a terminal and in a window (a program that fills the
+a user does, in a terminal and in a window (the windows drawn by Qt
+off screen; a program that fills the
 terminal has up to 60 seconds to quit after its last key: with every test
 running at once, the editor fell behind the keys typed ahead, and 20
 seconds were not always enough), and the languages with a
@@ -674,5 +718,5 @@ stand-in for its Python.  The signing of a release is tested with a key
 made in the test, and the order of the results with words whose most
 usual reading is known (suis, amor, Aeneas, rosarum), in context (cum
 before an ablative or a subjunctive), and the vocabulary and the stress
-with their own examples.  The program now has 48 files, around 18,400
+with their own examples.  The program now has 48 files, around 18,300
 lines.

@@ -1,28 +1,47 @@
-"""El diálogo de Ajustes de la ventana: cada parámetro (el diálogo # de la
-línea de comandos) y cada modo de desarrollador (!), con lo que hace.
+"""El diálogo de Ajustes de la ventana: cada parámetro (el diálogo # de
+la línea de comandos) y cada modo de desarrollador (!), con lo que hace.
 
-Los cambios se aplican enseguida y se guardan en el archivo de
-configuración, como los de los diálogos # y ! cuando se guardan.  Un
-ajuste que solo tiene sentido con otro (trim_medieval necesita
-trim_output ...) aparece en gris mientras ese otro está desactivado, así
-como la línea de comandos lo salta.  La pausa y los caracteres de las
-órdenes solo importan en la línea de comandos interactiva; se ofrecen bajo
-su propio título.  Arriba están el idioma de la interfaz y las fuentes de
-las ventanas.
+Los cambios se aplican enseguida y se
+guardan en el archivo de configuración.  Un ajuste que solo tiene sentido
+con otro aparece en gris mientras ese otro está desactivado.  La pausa y
+los caracteres de las órdenes solo importan en la línea de comandos
+interactiva, y van bajo su propio título.  Arriba están el idioma de la
+interfaz y las fuentes; abajo, la explicación entera del ajuste que está
+bajo el ratón.
 """
 
-import tkinter as tk
-from tkinter import messagebox, ttk
+from __future__ import annotations
+
+from PySide6.QtCore import QEvent, QObject, Qt
+from PySide6.QtGui import QFont
+from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QFrame,
+                               QGridLayout, QHBoxLayout, QLabel, QLineEdit,
+                               QPushButton, QScrollArea, QTabWidget,
+                               QVBoxLayout, QWidget)
 
 import interface
-from gui_fonts import scaled
 from helptext import HELP
 from interface import tr
+from gui_theme import ask, error
 from settings import (CHARACTERS, COMMAND_LINE, DEPENDS, DEV_MODES, GROUPS,
                       MODES, ON_SCREEN, Settings, first_sentence,
                       is_command_character, label)
 
-class SettingsDialog:
+
+class Hover(QObject):
+    """Shows a text in the help line while the mouse is over a widget."""
+
+    def __init__(self, show, text: str, parent):
+        super().__init__(parent)
+        self.show, self.text = show, text
+
+    def eventFilter(self, watched, event):
+        if event.type() == QEvent.Enter:
+            self.show(self.text)
+        return False
+
+
+class SettingsDialog(QDialog):
     """GET(name) gives a setting's value and CHANGE(name, value) changes
     it (the window applies and saves it)."""
 
@@ -30,170 +49,173 @@ class SettingsDialog:
                  clear_history=None, fonts=None):
         """CLEAR_HISTORY, if given, forgets the earlier searches; FONTS,
         if given, opens the fonts dialogue (FONTS(parent))."""
-        self.get = get
-        self.change = change
-        self.name = name
-        self.vars: dict[str, tk.Variable] = {}
-        self.boxes: dict[str, ttk.Checkbutton] = {}
-        self.win = win = tk.Toplevel(parent)
-        win.title(tr('{name}: settings', name=name))
-        win.transient(parent.winfo_toplevel())
-        win.geometry(scaled(win, '720x620'))
+        super().__init__(parent)
+        self.get, self.change, self.name = get, change, name
+        self.boxes: dict[str, QCheckBox] = {}
+        self.entries: dict[str, QLineEdit] = {}
+        self.setWindowTitle(tr('{name}: settings', name=name))
+        self.resize(760, 640)
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(14, 12, 14, 12)
+        #  la explicación entera del ajuste señalado
+        self.help = QLabel(tr('Point at a setting to read more about it.  '
+                              'Changes apply at once and are kept for next '
+                              'time.'))
+        self.help.setWordWrap(True)
+        self.help.setMinimumHeight(self.fontMetrics().lineSpacing() * 4)
+        self.help.setAlignment(Qt.AlignTop | Qt.AlignLeft)
+        self.help.setContentsMargins(4, 8, 4, 4)
 
-        self.interface_row(win, fonts)
-        notebook = ttk.Notebook(win)
-        notebook.pack(fill='both', expand=True, padx=8, pady=(8, 0))
+        layout.addLayout(self.interface_row(fonts))
+        tabs = QTabWidget()
+        layout.addWidget(tabs, 1)
         notes = (tr('Parameters (# in the command line).'),
                  tr('Parameters (# in the command line).'),
                  tr('The developer modes (! in the command line), for '
                     'special purposes.'))
         for (title, names), note in zip(GROUPS, notes):
-            title = tr(title)
-            outer, frame = self.scrolled(notebook)
-            notebook.add(outer, text=title)
-            ttk.Label(frame, text=note, style='Muted.TLabel').pack(
-                anchor='w', pady=(0, 6))
+            page, column = self.scrolled()
+            tabs.addTab(page, tr(title))
+            muted = QLabel(note)
+            muted.setObjectName('muted')
+            column.addWidget(muted)
             for name in names:
                 if name not in COMMAND_LINE + ON_SCREEN:
-                    self.row(frame, name)
+                    self.row(column, name)
             if names is DEV_MODES:
-                self.command_line(frame)
+                self.command_line(column)
+            column.addStretch()
 
-        self.help = ttk.Label(win, wraplength=690, justify='left',
-                              padding=(10, 6),
-                              text=tr('Point at a setting to read more '
-                                      'about it.  Changes apply at once and '
-                                      'are kept for next time.'))
-        self.help.pack(fill='x')
-        buttons = ttk.Frame(win, padding=(8, 0, 8, 8))
-        buttons.pack(fill='x')
-        close = ttk.Button(buttons, text=tr('Close'), command=win.destroy)
-        close.pack(side='right')
-        ttk.Button(buttons, text=tr('Default settings'),
-                   command=self.usual).pack(side='right', padx=(0, 6))
+        layout.addWidget(self.help)
+
+        buttons = QHBoxLayout()
         if clear_history:
+            forget = QPushButton(tr('Clear history'))
+
             def clear():
-                if messagebox.askyesno(
-                        self.name, tr('Forget the earlier searches (in the '
-                                      'window and the command line)?'),
-                        parent=self.win):
+                if ask(self, self.name, tr('Forget the earlier searches (in '
+                                           'the window and the command '
+                                           'line)?')):
                     clear_history()
-            ttk.Button(buttons, text=tr('Clear history'),
-                       command=clear).pack(side='left')
-        win.bind('<Escape>', lambda e: win.destroy())
-        close.focus_set()
+            forget.clicked.connect(clear)
+            buttons.addWidget(forget)
+        buttons.addStretch()
+        usual = QPushButton(tr('Default settings'))
+        usual.clicked.connect(self.usual)
+        close = QPushButton(tr('Close'))
+        close.clicked.connect(self.close)
+        close.setDefault(True)
+        buttons.addWidget(usual)
+        buttons.addWidget(close)
+        layout.addLayout(buttons)
         self.refresh()
 
     # La construcción ------------------------------------------------------
 
-    def interface_row(self, win, fonts=None):
+    def explain(self, widget, text: str):
+        """TEXT in the help line while the mouse is over WIDGET."""
+        widget.installEventFilter(Hover(self.help.setText, text, widget))
+
+    def interface_row(self, fonts=None) -> QHBoxLayout:
         """The language of the interface (the window is built again in
         it), and the button of the fonts dialogue."""
         names = interface.names()
         codes = {name: code for code, name in names.items()}
-        row = ttk.Frame(win, padding=(10, 8, 10, 0))
-        row.pack(fill='x')
-        ttk.Label(row, text=tr('Language of the interface:')).pack(
-            side='left')
-        box = ttk.Combobox(row, state='readonly', width=12,
-                           values=list(codes))
-        box.set(names.get(self.get('interface'), names['en']))
-        box.pack(side='left', padx=6)
+        row = QHBoxLayout()
+        row.addWidget(QLabel(tr('Language of the interface:')))
+        box = QComboBox()
+        box.addItems(list(codes))
+        box.setCurrentText(names.get(self.get('interface'), names['en']))
 
-        def chosen(event):
-            code = codes.get(box.get())
+        def chosen(text):
+            code = codes.get(text)
             if code and code != self.get('interface'):
                 self.change('interface', code)
-        box.bind('<<ComboboxSelected>>', chosen)
+        box.textActivated.connect(chosen)
+        row.addWidget(box)
+        row.addStretch()
         if fonts is not None:
-            ttk.Button(row, text=tr('Font…'),
-                       command=lambda: fonts(win)).pack(side='right')
-        box.bind('<Enter>', lambda e: self.help.config(
-            text=tr(HELP['interface'])))
+            button = QPushButton(tr('Font…'))
+            button.clicked.connect(lambda: fonts(self))
+            row.addWidget(button)
+        self.explain(box, tr(HELP['interface']))
         self.interface_box = box
+        return row
 
-    def scrolled(self, parent) -> tuple[ttk.Frame, ttk.Frame]:
-        """A scrolling area (for the long lists), and the frame in it."""
-        outer = ttk.Frame(parent)
-        canvas = tk.Canvas(outer, highlightthickness=0, borderwidth=0)
-        bar = ttk.Scrollbar(outer, orient='vertical', command=canvas.yview)
-        canvas.configure(yscrollcommand=bar.set)
-        bar.pack(side='right', fill='y')
-        canvas.pack(side='left', fill='both', expand=True)
-        inner = ttk.Frame(canvas, padding=(10, 10))
-        window = canvas.create_window((0, 0), window=inner, anchor='nw')
-        inner.bind('<Configure>', lambda e: canvas.configure(
-            scrollregion=canvas.bbox('all')))
-        canvas.bind('<Configure>', lambda e: canvas.itemconfigure(
-            window, width=e.width))
+    @staticmethod
+    def scrolled() -> tuple[QScrollArea, QVBoxLayout]:
+        """A scrolling page (for the long lists), and its column."""
+        area = QScrollArea()
+        area.setWidgetResizable(True)
+        area.setFrameShape(QFrame.NoFrame)
+        inner = QWidget()
+        column = QVBoxLayout(inner)
+        column.setContentsMargins(14, 12, 14, 12)
+        column.setSpacing(2)
+        area.setWidget(inner)
+        return area, column
 
-        def wheel(event):
-            step = -1 if (event.num == 4 or event.delta > 0) else 1
-            canvas.yview_scroll(step, 'units')
-        for widget in (canvas, inner):
-            widget.bind('<Enter>', lambda e: (
-                canvas.bind_all('<MouseWheel>', wheel),
-                canvas.bind_all('<Button-4>', wheel),
-                canvas.bind_all('<Button-5>', wheel)))
-        canvas.bind('<Leave>', lambda e: (
-            canvas.unbind_all('<MouseWheel>'),
-            canvas.unbind_all('<Button-4>'),
-            canvas.unbind_all('<Button-5>')))
-        return outer, inner
-
-    def row(self, parent, name: str):
-        """A checkbox for setting NAME, with what it does."""
-        var = tk.BooleanVar(value=self.get(name))
-        box = ttk.Checkbutton(parent, text=label(name), variable=var,
-                              command=lambda: self.toggled(name))
-        box.pack(anchor='w')
-        text = ttk.Label(parent, text=first_sentence(tr(HELP.get(name, ''))),
-                         style='Muted.TLabel', wraplength=620,
-                         justify='left')
-        text.pack(anchor='w', padx=(24, 0), pady=(0, 6))
+    def row(self, column: QVBoxLayout, name: str):
+        """A check box for setting NAME, with what it does under it."""
+        box = QCheckBox(label(name))
+        box.toggled.connect(lambda _, n=name: self.toggled(n))
+        column.addWidget(box)
+        text = QLabel(first_sentence(tr(HELP.get(name, ''))))
+        text.setObjectName('muted')
+        text.setWordWrap(True)
+        text.setContentsMargins(26, 0, 0, 8)
+        column.addWidget(text)
         for widget in (box, text):
-            widget.bind('<Enter>', lambda e: self.help.config(
-                text=tr(HELP.get(name, ''))))
-        self.vars[name] = var
+            self.explain(widget, tr(HELP.get(name, '')))
         self.boxes[name] = box
 
-    def command_line(self, parent):
+    def command_line(self, column: QVBoxLayout):
         """The settings that only the interactive command line uses."""
-        ttk.Separator(parent).pack(fill='x', pady=8)
-        ttk.Label(parent, text=tr('Only in the interactive command line'),
-                  font='TkHeadingFont').pack(anchor='w', pady=(0, 6))
+        line = QFrame()
+        line.setFrameShape(QFrame.HLine)
+        line.setFrameShadow(QFrame.Plain)
+        column.addSpacing(8)
+        column.addWidget(line)
+        heading = QLabel(tr('Only in the interactive command line'))
+        bold = QFont(heading.font())
+        bold.setBold(True)
+        heading.setFont(bold)
+        heading.setContentsMargins(0, 6, 0, 6)
+        column.addWidget(heading)
         for name in COMMAND_LINE:
-            self.row(parent, name)
-        grid = ttk.Frame(parent)
-        grid.pack(anchor='w', pady=(4, 0))
+            self.row(column, name)
+        grid = QGridLayout()
         for i, (_, name) in enumerate(CHARACTERS):
-            ttk.Label(grid, text=label(name)).grid(row=i, column=0,
-                                                   sticky='w', pady=2)
-            var = tk.StringVar(value=self.get(name))
-            entry = ttk.Entry(grid, textvariable=var, width=3)
-            entry.grid(row=i, column=1, sticky='w', padx=8)
-            for event in ('<FocusOut>', '<Return>'):
-                entry.bind(event, lambda e, n=name: self.character(n))
-            entry.bind('<Enter>', lambda e: self.help.config(
-                text=tr(HELP['characters'])))
-            self.vars[name] = var
-        ttk.Label(parent, text=first_sentence(tr(HELP['characters'])),
-                  style='Muted.TLabel', wraplength=620,
-                         justify='left').pack(
-                      anchor='w', pady=(2, 6))
+            grid.addWidget(QLabel(label(name)), i, 0)
+            entry = QLineEdit()
+            entry.setMaxLength(1)
+            entry.setFixedWidth(self.fontMetrics().horizontalAdvance('MM')
+                                + 24)
+            entry.editingFinished.connect(lambda n=name: self.character(n))
+            grid.addWidget(entry, i, 1)
+            self.explain(entry, tr(HELP['characters']))
+            self.entries[name] = entry
+        grid.setColumnStretch(2, 1)
+        column.addLayout(grid)
+        note = QLabel(first_sentence(tr(HELP['characters'])))
+        note.setObjectName('muted')
+        note.setWordWrap(True)
+        column.addWidget(note)
 
-    # Changes --------------------------------------------------------------
+    # Los cambios ----------------------------------------------------------
 
     def toggled(self, name: str):
-        self.change(name, self.vars[name].get())
+        value = self.boxes[name].isChecked()
+        if value == self.get(name):
+            return
+        self.change(name, value)
         for child, parent in DEPENDS.items():
-            if parent == name and not self.vars[name].get() and \
-                    self.get(child):
+            if parent == name and not value and self.get(child):
                 self.change(child, False)
         self.refresh()
 
     def character(self, name: str):
-        value = self.vars[name].get().strip()
+        value = self.entries[name].text().strip()
         if value == self.get(name):
             return
         others = {self.get(n) for _, n in CHARACTERS if n != name} | {'~'}
@@ -201,17 +223,15 @@ class SettingsDialog:
                 value not in others:
             self.change(name, value)
         else:
-            messagebox.showerror(
-                self.name, tr('“{value}” cannot be {setting}: it must be one '
-                              'punctuation character, different from the '
-                              'others and from ~.', value=value,
-                              setting=label(name).lower()), parent=self.win)
+            error(self, self.name, tr(
+                '“{value}” cannot be {setting}: it must be one punctuation '
+                'character, different from the others and from ~.',
+                value=value, setting=label(name).lower()))
         self.refresh()
 
     def usual(self):
-        if not messagebox.askyesno(
-                self.name, tr('Go back to the default value of every '
-                              'setting?'), parent=self.win):
+        if not ask(self, self.name, tr('Go back to the default value of '
+                                       'every setting?')):
             return
         usual = Settings()
         for name in MODES + DEV_MODES + tuple(n for _, n in CHARACTERS):
@@ -221,16 +241,19 @@ class SettingsDialog:
 
     def refresh(self):
         """Shows the values (after a change here or in the window)."""
-        if not self.win.winfo_exists():
-            return
-        for name, var in self.vars.items():
-            if var.get() != self.get(name):
-                var.set(self.get(name))
-        box = getattr(self, 'interface_box', None)
-        if box is not None:
-            names = interface.names()
-            box.set(names.get(self.get('interface'), names['en']))
+        for name, box in self.boxes.items():
+            if box.isChecked() != bool(self.get(name)):
+                box.blockSignals(True)
+                box.setChecked(bool(self.get(name)))
+                box.blockSignals(False)
+        for name, entry in self.entries.items():
+            if not entry.hasFocus():
+                entry.setText(self.get(name))
+        names = interface.names()
+        self.interface_box.blockSignals(True)
+        self.interface_box.setCurrentText(
+            names.get(self.get('interface'), names['en']))
+        self.interface_box.blockSignals(False)
         for child, parent in DEPENDS.items():
             if child in self.boxes:
-                self.boxes[child].state(
-                    ['!disabled'] if self.get(parent) else ['disabled'])
+                self.boxes[child].setEnabled(bool(self.get(parent)))

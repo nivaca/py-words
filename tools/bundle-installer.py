@@ -8,7 +8,7 @@ sistemas:
                                       [--stage-only] [--iscc ISCC]
 
 Cada uno lleva el programa (los archivos del zip de bundle-zip.py, sin
-words_install.py), un Python 3.13 con Tk del proyecto
+words_install.py), un Python 3.13 del proyecto
 python-build-standalone (https://github.com/astral-sh/python-build-standalone),
 recortado, y packaging/installer/launcher.py, que da la orden py-words con
 las mismas órdenes que el AppImage (gui, cli, tui, web ...):
@@ -26,8 +26,8 @@ las mismas órdenes que el AppImage (gui, cli, tui, web ...):
   aplicaciones de Terminal y la orden en /usr/local/bin, cada parte
   opcional (packaging/installer/macos/).  Necesita macOS (o --stage-only).
 
-El Python y los paquetes extra (certifi; en Windows, windows-curses para
-words_tui.py) se descargan la primera vez, se comprueban con su SHA-256 y
+El Python y los paquetes extra (PySide6 para las ventanas, certifi y, en
+Windows, windows-curses para words_tui.py) se descargan la primera vez, se comprueban con su SHA-256 y
 se guardan en ~/.cache/py-words-build.  --python da otro tarball de
 python-build-standalone (sin comprobarlo), y --no-extras deja fuera los
 paquetes extra.  --stage-only arma la carpeta del instalador en la
@@ -125,6 +125,60 @@ WINDOWS_CURSES = Wheel(
     'b65e0961d3c39716388b39c08b3040bfb4f2c/'
     'windows_curses-2.4.2-cp313-cp313-win_amd64.whl',
     '1bf3d0c902374b6c430a954adcb686a5ecd7a31fc4195d31136385b5c1bea925')
+
+#  PySide6 (Qt), para las ventanas: sus partes esenciales y shiboken6, de
+#  una versión fija.  La 6.9 y no la más nueva, porque sus ruedas corren en
+#  más sistemas: glibc 2.28 en Linux x86_64 y macOS 12 (la 6.12 pide glibc
+#  2.34 y macOS 14).  Las ruedas son abi3, así que sirven al Python 3.13.
+PYSIDE = 'https://files.pythonhosted.org/packages/'
+PYSIDE_WHEELS = {
+    ('linux', 'x86_64'): (
+        Wheel(PYSIDE + '85/e8/9396cf11a60f80175bb3c5c1d498d84e87b7af653ab4ea'
+              '001acf821a3981/pyside6_essentials-6.9.3-cp39-abi3-'
+              'manylinux_2_28_x86_64.whl',
+              'c70d5544e892b201a677b615156fab6a0fef865e7fc287f55a0eae00a682e83f'),
+        Wheel(PYSIDE + 'be/82/c1c6932f9849bc5e75c93c38a29419505a6e3e0037261e'
+              '28f3e7ecbf2751/shiboken6-6.9.3-cp39-abi3-'
+              'manylinux_2_28_x86_64.whl',
+              'f3f5337a3a8fc660ba1462265bd9a2bdda9588f8d90fbc3d5ac4ce3134c11e59')),
+    ('linux', 'aarch64'): (
+        Wheel(PYSIDE + '57/a5/0187b2845a6fa534217988f9351c0b85ba1c04e8fd31f1'
+              'e3c13ba1c4386e/pyside6_essentials-6.9.3-cp39-abi3-'
+              'manylinux_2_39_aarch64.whl',
+              'e22e517c592657e291c0cbe7d04078ab415cb225188d7e895f8f7adcdba755d2'),
+        Wheel(PYSIDE + '4a/fc/026f4c8660494e513fd8c6d95d4d694d490795c6880f1f'
+              'd23ec996a83e13/shiboken6-6.9.3-cp39-abi3-'
+              'manylinux_2_39_aarch64.whl',
+              'f66e82510e3a3170a42e3ef865329559b69811ce83102ad1ee57920319427c10')),
+    ('windows', 'x64'): (
+        Wheel(PYSIDE + 'a0/52/b558c79bc32310361a37d1e894c2251a3557daec380be5'
+              'f6d2a9223e8ef3/pyside6_essentials-6.9.3-cp39-abi3-win_amd64.whl',
+              '21f98077c135864473089e59a6a0bd828e64c6644b3dd7267b102da4a2ee8f21'),
+        Wheel(PYSIDE + '50/be/f6bb3fc89623dd01ac67cd6be357e585ea5081536b2750'
+              '08b6c8d6fa7c28/shiboken6-6.9.3-cp39-abi3-win_amd64.whl',
+              'f1498176d2d5bcade7d662e1fc5143980fb008b6c78b966289d29a4ae86cd0c6')),
+}
+#  (macOS: one universal wheel for both architectures)
+PYSIDE_WHEELS['macos', 'arm64'] = PYSIDE_WHEELS['macos', 'x86_64'] = (
+    Wheel(PYSIDE + '80/a9/51549844900837c70e5c89cbd840956c2533732ef4f05c2b6'
+          '56e35ca8182/pyside6_essentials-6.9.3-cp39-abi3-'
+          'macosx_12_0_universal2.whl',
+          'ad3664ff0ced9f92ed7872e512c86328894d29f262e6c3400400232a36dda357'),
+    Wheel(PYSIDE + '6b/ed/eac552326349629f8c3a89b57a754a860d9665aea78c17277'
+          '7395905d36b/shiboken6-6.9.3-cp39-abi3-macosx_12_0_universal2.whl',
+          'e9b240828790b8e21a50e66449a5aa8b99f9b8a538c80c1a325fa04f8364985e'))
+
+#  Lo que se quita de PySide6: las herramientas de desarrollo (Designer,
+#  lupdate, qmlls ..., unos 80 MB), las cabeceras, los tipos y QML, que
+#  las ventanas no usan.  Son nombres exactos, sin comodines: en Windows y
+#  macOS los nombres no distinguen mayúsculas, y "designer*" se habría
+#  llevado QtDesigner.
+PYSIDE_TOOLS = ('assistant', 'designer', 'linguist', 'lrelease', 'lupdate',
+                'qmlformat', 'qmllint', 'qmlls', 'qmlcachegen',
+                'qmltyperegistrar', 'qmlimportscanner', 'balsam',
+                'balsamui', 'svgtoqml', 'rcc', 'uic')
+PYSIDE_LEFT_OUT = ('Qt/libexec', 'Qt/qml', 'Qt/metatypes', 'include',
+                   'typesystems', 'glue', 'scripts')
 
 #  Lo que se quita del Python (no lo usa el programa): las pruebas, IDLE,
 #  pip, los archivos para compilar extensiones ...  (Not share/terminfo:
@@ -233,7 +287,7 @@ def older(folder: str, system: str, arch: str) -> list[str]:
 
 
 def file_version() -> str:
-    """VERSION with four numbers, as Windows wants it: 3.36.0.0."""
+    """VERSION with four numbers, as Windows wants it: 3.37.0.0."""
     numbers = [n for n in VERSION.split('.') if n.isdigit()]
     return '.'.join((numbers + ['0'] * 4)[:4])
 
@@ -347,7 +401,26 @@ def add_wheels(python: str, system: str, wheels: list[Wheel]):
     os.makedirs(target, exist_ok=True)
     for wheel in wheels:
         with zipfile.ZipFile(download(wheel.url, wheel.sha256)) as z:
-            z.extractall(target)
+            for info in z.infolist():
+                path = z.extract(info, target)
+                #  (los permisos de los archivos, como los dejó la rueda:
+                #  las bibliotecas de Qt tienen que poder ejecutarse)
+                mode = info.external_attr >> 16
+                if mode & 0o111:
+                    os.chmod(path, mode & 0o777)
+    pyside = os.path.join(target, 'PySide6')
+    if os.path.isdir(pyside):
+        for entry in os.listdir(pyside):
+            #  (designer, designer.exe, Designer.app ...; and the .pyi)
+            stem = entry.split('.')[0]
+            if stem in PYSIDE_TOOLS or stem.lower() in ('designer',
+                                                       'assistant',
+                                                       'linguist') \
+                    and not entry.startswith('Qt') \
+                    or entry.endswith('.pyi'):
+                remove(os.path.join(pyside, entry))
+        for folder in PYSIDE_LEFT_OUT:
+            remove(os.path.join(pyside, *folder.split('/')))
 
 
 def add_program(image: str, commit: str | None) -> str:
@@ -673,7 +746,7 @@ def build(system: str, arch: str, output: str, python: str | None = None,
                          f'(only: {", ".join(a for s, a in TRIPLES if s == system)})')
     tarball = python or python_tarball(system, arch)
     wheels = ([CERTIFI] + ([WINDOWS_CURSES] if system == 'windows' else [])
-              if extras else [])
+              + list(PYSIDE_WHEELS[system, arch]) if extras else [])
     if stage_only:
         work = os.path.join(output, f'py-words-{system}-{arch}')
         if os.path.exists(work):

@@ -1,36 +1,39 @@
-"""El aspecto claro u oscuro de las ventanas (el diccionario, sus diálogos
-de ajustes y de fuentes, el editor).
+"""El aspecto claro u oscuro de las ventanas (el diccionario, sus
+diálogos y el editor), y lo que comparten: el icono, las preguntas con
+botones traducidos y el paso de un hilo de trabajo a la ventana.
 
-Los dos aspectos se dibujan con el tema "clam" de Tk en los colores de la
-página web, salvo el modo claro en Windows y macOS, que conserva el tema
-propio del sistema (Linux no tiene ninguno que valga la pena conservar:
-el "default" de Tk es el de los noventa).  La elección se guarda para la
-próxima vez en la sección [appearance] del archivo de configuración
-(dark_mode = true o false; la página web, que la comparte, sigue al
-sistema si no la hay), y cambia a la vez todas las ventanas abiertas: los
-widgets de ttk por medio de su estilo, los demás (textos, listas) por
-medio de la base de datos de opciones de Tk para los que se creen
-después, y uno por uno para los que ya existen.
+Los dos aspectos usan el estilo Fusion de Qt en los colores de la página
+web, con los bordes redondeados y un botón principal en el color de
+acento; en Windows y macOS el modo claro conserva el estilo propio del
+sistema.  La elección se guarda en la sección [appearance] del archivo
+de configuración (dark_mode = true o false), la misma que usa la página
+web, y cambia a la vez todas las ventanas abiertas: Qt repinta cada widget con la paleta
+nueva, y lo que tiene colores propios (los resultados) escucha la señal
+`changed`.
 
-Algunos widgets usan un estilo propio, que sigue el tema: Muted.TLabel
-(indicaciones, en gris), Error.TLabel (problemas), Link.TLabel,
-Accent.TButton (el botón principal de una ventana, en el color de
-acento) y Flat.Toolbutton (un botón sin borde).
+Algunos widgets llevan un nombre de objeto que la hoja de estilo usa:
+"accent" (el botón principal), "flat" (un botón sin borde), "muted" y
+"error" (etiquetas en gris y en rojo) y "results" (los resultados).
 """
 
+from __future__ import annotations
+
+import os
 import sys
-import tkinter as tk
-from tkinter import font as tkfont, ttk
+import tempfile
+import threading
+
+from PySide6.QtCore import QObject, QPointF, Qt, Signal
+from PySide6.QtGui import QColor, QIcon, QImage, QPainter, QPalette, QPen
+from PySide6.QtWidgets import QApplication, QMessageBox, QStyleFactory
 
 import config
+from interface import tr
 
 SECTION = 'appearance'
-OWN_THEME = 'clam'
-DARK_THEME = OWN_THEME
 
-#  Los colores de los dos aspectos (como los de la página web: la
-#  ventana es sus paneles, y lo que se escribe o se muestra está en su
-#  página)
+#  Los colores de los dos aspectos, como los de la página web: la ventana
+#  es sus paneles, y lo que se escribe o se muestra está en su página
 DARK = {
     'background': '#242428', 'foreground': '#e8e6e1',
     'field': '#1b1b1d', 'select': '#8a2c1f', 'select_fg': '#ffffff',
@@ -48,56 +51,120 @@ LIGHT = {
     'focus': '#c0573f',
 }
 
-#  The Tk (not ttk) widgets the option database colours
-TK_CLASSES = ('Text', 'Listbox', 'Canvas', 'Toplevel', 'Tk', 'Frame',
-              'Menu')
+#  The style sheet of our own look (the colours go in by name)
+SHEET = '''
+QLineEdit, QComboBox, QSpinBox, QFontComboBox, QPlainTextEdit {
+    border: 1px solid %(border)s; border-radius: 6px;
+    padding: 4px 8px; background: %(field)s;
+    selection-background-color: %(select)s;
+    selection-color: %(select_fg)s;
+}
+QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QPlainTextEdit:focus {
+    border-color: %(focus)s;
+}
+QComboBox QAbstractItemView {
+    border: 1px solid %(border)s; background: %(field)s;
+    selection-background-color: %(select)s;
+    selection-color: %(select_fg)s;
+}
+QPushButton {
+    border: 1px solid %(border)s; border-radius: 6px;
+    padding: 5px 14px; background: %(active)s;
+}
+QPushButton:hover { background: %(border)s; }
+QPushButton:focus { border-color: %(focus)s; }
+QPushButton:disabled { color: %(disabled)s; }
+QPushButton#accent {
+    background: %(accent)s; color: %(accent_fg)s;
+    border-color: %(accent)s; font-weight: bold; padding: 5px 20px;
+}
+QPushButton#accent:hover { background: %(accent_active)s; }
+QPushButton#accent:disabled {
+    background: %(active)s; color: %(disabled)s; border-color: %(border)s;
+}
+QToolButton#flat {
+    border: none; border-radius: 6px; padding: 2px 8px;
+    background: transparent;
+}
+QToolButton#flat:hover { background: %(active)s; }
+QToolButton#flat::menu-indicator { image: none; width: 0; }
+QTextBrowser, QListWidget {
+    border: 1px solid %(border)s; border-radius: 8px;
+    background: %(field)s;
+}
+QTabWidget::pane { border: 1px solid %(border)s; border-radius: 8px; }
+QTabBar::tab {
+    padding: 6px 14px; border: none; background: transparent;
+}
+QTabBar::tab:selected {
+    background: %(active)s; border-radius: 6px;
+}
+QCheckBox::indicator, QRadioButton::indicator {
+    width: 14px; height: 14px; border: 1px solid %(muted)s;
+    background: %(field)s;
+}
+QCheckBox::indicator { border-radius: 4px; }
+QRadioButton::indicator { border-radius: 8px; }
+QCheckBox::indicator:checked {
+    background: %(accent)s; border-color: %(accent)s; image: url(%(tick)s);
+}
+QRadioButton::indicator:checked {
+    border-color: %(accent)s;
+    background: qradialgradient(cx: 0.5, cy: 0.5, radius: 0.5,
+        fx: 0.5, fy: 0.5, stop: 0 %(accent)s, stop: 0.45 %(accent)s,
+        stop: 0.55 %(field)s, stop: 1 %(field)s);
+}
+QCheckBox::indicator:disabled, QRadioButton::indicator:disabled {
+    border-color: %(border)s; background: %(active)s;
+}
+QListWidget::item { padding: 3px 4px; }
+QListWidget::item:selected {
+    background: %(select)s; color: %(select_fg)s;
+}
+QScrollArea { border: none; background: transparent; }
+QScrollArea > QWidget > QWidget { background: transparent; }
+QStatusBar { border-top: 1px solid %(border)s; }
+QStatusBar::item { border: none; }
+QToolTip {
+    background: %(field)s; color: %(foreground)s;
+    border: 1px solid %(border)s; padding: 4px;
+}
+'''
+#  (also in the system's own look: only the labels' colours)
+LABELS = '''
+QLabel#muted { color: %(muted)s; }
+QLabel#error { color: %(error)s; }
+'''
 
 
-class Theme:
-    """The look of one Tk application.  Use `Theme.of(widget)`, which
-    makes it once (and applies the saved choice)."""
+class Theme(QObject):
+    """The look of the application.  Use `Theme.of()`, which makes it once
+    (and applies the saved choice)."""
+
+    changed = Signal()
+
+    _theme: 'Theme | None' = None
 
     @classmethod
-    def of(cls, widget) -> 'Theme':
-        root = widget._root()
-        theme = getattr(root, '_py_words_theme', None)
-        if theme is None:
-            theme = root._py_words_theme = cls(root)
-        return theme
+    def of(cls) -> 'Theme':
+        if cls._theme is None:
+            cls._theme = cls()
+        return cls._theme
 
-    def __init__(self, root):
-        self.root = root
-        self.style = ttk.Style(root)
-        self.usual_theme = self.style.theme_use()
-        #  (los sistemas con un tema propio lo conservan en el modo claro)
-        self.native = sys.platform in ('win32', 'darwin') and \
-            self.usual_theme not in ('default', 'classic', 'alt', 'clam')
-        self.usual = self._usual_colours()
-        self.ticks = None               # (las imágenes de las casillas)
+    def __init__(self):
+        super().__init__()
+        app = QApplication.instance()
+        self.app = app
+        #  (Windows y macOS conservan su estilo propio en el modo claro)
+        self.native_style = app.style().name()
+        self.native = sys.platform in ('win32', 'darwin')
+        self.usual_palette = QPalette(app.palette())
         self.dark = config.section(SECTION).get('dark_mode') is True
         self.apply()
 
-    def _usual_colours(self) -> dict:
-        """The colours of the Tk widgets, as the system gives them."""
-        text = tk.Text(self.root)
-        listbox = tk.Listbox(self.root)
-        try:
-            return {
-                'background': self.root.cget('background'),
-                'field': text.cget('background'),
-                'foreground': text.cget('foreground'),
-                'insert': text.cget('insertbackground'),
-                'select': text.cget('selectbackground'),
-                'select_fg': text.cget('selectforeground'),
-                'list': listbox.cget('background'),
-                'list_fg': listbox.cget('foreground'),
-                'border': text.cget('highlightbackground'),
-                'focus': text.cget('highlightcolor')}
-        finally:
-            text.destroy()
-            listbox.destroy()
-
-    # La elección ------------------------------------------------------------
+    @property
+    def palette(self) -> dict:
+        return DARK if self.dark else LIGHT
 
     def set(self, dark: bool):
         """Changes the look, and keeps the choice."""
@@ -106,243 +173,178 @@ class Theme:
         try:
             config.update(SECTION, {'dark_mode': self.dark})
         except (OSError, config.ConfigError):
-            pass                        # (entonces dura esta sesión)
-
-    # La aplicación ----------------------------------------------------------
-
-    @property
-    def palette(self) -> dict:
-        return DARK if self.dark else LIGHT
+            pass                        # (then it lasts this session)
 
     def apply(self):
         p = self.palette
-        if self.dark or not self.native:
-            self.style.theme_use(OWN_THEME)
-            self._styles(p)
-            colours = self._tk_colours(p)
+        app = self.app
+        if self.native and not self.dark:
+            app.setStyle(QStyleFactory.create(self.native_style))
+            app.setPalette(self.usual_palette)
+            app.setStyleSheet(LABELS % p)
         else:
-            self.style.theme_use(self.usual_theme)
-            colours = dict(self.usual)
-        self.style.configure('Muted.TLabel', foreground=p['muted'])
-        self.style.configure('Error.TLabel', foreground=p['error'])
-        self.style.configure('Link.TLabel', foreground=p['link'])
-        self.colours = colours
-        self._options(colours)
-        self._recolour(self.root, colours)
-        #  (para lo que tiene colores propios, como los resultados con estilo)
-        self.root.event_generate('<<ThemeChanged>>', when='tail')
+            app.setStyle(QStyleFactory.create('Fusion'))
+            app.setPalette(_palette(p))
+            app.setStyleSheet((SHEET + LABELS) % dict(p, tick=_tick(
+                p['accent_fg'])))
+        self.changed.emit()
 
-    def _styles(self, d: dict):
-        """The ttk styles of clam, in the colours D."""
-        s = self.style
-        s.configure('.', background=d['background'],
-                    foreground=d['foreground'], fieldbackground=d['field'],
-                    bordercolor=d['border'], lightcolor=d['background'],
-                    darkcolor=d['background'], troughcolor=d['field'],
-                    selectbackground=d['select'],
-                    selectforeground=d['select_fg'],
-                    insertcolor=d['foreground'], arrowcolor=d['foreground'],
-                    indicatorbackground=d['field'],
-                    indicatorforeground=d['foreground'],
-                    focuscolor=d['focus'])
-        s.map('.', foreground=[('disabled', d['disabled'])],
-              background=[('active', d['active'])])
-        s.configure('TButton', background=d['active'], padding=(10, 3),
-                    lightcolor=d['active'], darkcolor=d['active'],
-                    anchor='center')
-        s.map('TButton', background=[('pressed', d['border']),
-                                     ('active', d['border'])],
-              lightcolor=[('pressed', d['border']), ('active', d['border'])],
-              darkcolor=[('pressed', d['border']), ('active', d['border'])],
-              bordercolor=[('focus', d['focus'])])
-        #  the main button: filled with the accent
-        s.configure('Accent.TButton', background=d['accent'],
-                    foreground=d['accent_fg'], bordercolor=d['accent'],
-                    lightcolor=d['accent'], darkcolor=d['accent'])
-        hover = [('disabled', d['active']), ('pressed', d['accent_active']),
-                 ('active', d['accent_active'])]
-        s.map('Accent.TButton', background=hover, lightcolor=hover,
-              darkcolor=hover,
-              bordercolor=[('disabled', d['border']),
-                           ('focus', d['focus'])],
-              foreground=[('disabled', d['disabled'])])
-        #  un botón sin borde (como el del modo oscuro), solo con una sombra
-        #  bajo el ratón
-        s.configure('Flat.Toolbutton', background=d['background'],
-                    relief='flat', borderwidth=0)
-        s.map('Flat.Toolbutton', relief=[('selected', 'flat'),
-                                         ('pressed', 'flat')],
-              background=[('pressed', d['border']), ('active', d['active']),
-                          ('selected', d['background'])])
-        for name in ('TEntry', 'TCombobox', 'TSpinbox'):
-            s.configure(name, padding=(4, 2), lightcolor=d['field'],
-                        darkcolor=d['field'])
-            s.map(name, fieldbackground=[('readonly', d['field']),
-                                         ('disabled', d['background'])],
-                  foreground=[('disabled', d['disabled'])],
-                  selectbackground=[('focus', d['select'])],
-                  bordercolor=[('focus', d['focus'])],
-                  lightcolor=[('focus', d['focus'])])
-        #  (clam sets these widgets' own colours, which '.' does not
-        #  change; the boxes are sized from the text)
-        size = max(10, int(tkfont.nametofont('TkDefaultFont')
-                           .metrics('linespace') * 0.7))
-        for name in ('TCheckbutton', 'TRadiobutton'):
-            s.configure(name, indicatorbackground=d['field'],
-                        indicatorforeground=d['accent'],
-                        indicatorsize=size, upperbordercolor=d['border'],
-                        lowerbordercolor=d['border'])
-            s.map(name, indicatorbackground=[
-                ('disabled', d['background']), ('pressed', d['active'])])
-        self._ticks(d, size)
-        for name in ('TCombobox', 'TSpinbox', 'TScrollbar'):
-            s.configure(name, background=d['active'],
-                        arrowcolor=d['foreground'], troughcolor=d['field'],
-                        bordercolor=d['border'], lightcolor=d['active'],
-                        darkcolor=d['active'])
-            s.map(name, background=[('active', d['border']),
-                                    ('pressed', d['border']),
-                                    ('readonly', d['active'])],
-                  arrowcolor=[('disabled', d['disabled'])])
-        s.configure('TScrollbar', troughcolor=d['background'],
-                    bordercolor=d['background'], gripcount=0, arrowsize=12)
-        s.configure('TNotebook', background=d['background'])
-        s.configure('TNotebook.Tab', background=d['background'])
-        s.map('TNotebook.Tab', background=[('selected', d['active'])])
 
-    def _ticks(self, d: dict, size: int):
-        """The check boxes with a tick (clam draws a cross): images in the
-        colours D, made once and drawn again when they change."""
-        s = self.style
-        if self.ticks is None:
-            self.ticks = {state: tk.PhotoImage(master=self.root)
-                          for state in ('off', 'on', 'off_disabled',
-                                        'on_disabled')}
-            t = self.ticks
-            s.element_create('Tick.indicator', 'image', t['off'],
-                             ('selected', 'disabled', t['on_disabled']),
-                             ('disabled', t['off_disabled']),
-                             ('selected', t['on']), sticky='', padding=0)
-            s.layout('TCheckbutton', [('Checkbutton.padding', {
-                'sticky': 'nswe', 'children': [
-                    ('Tick.indicator', {'side': 'left', 'sticky': ''}),
-                    ('Checkbutton.focus', {
-                        'side': 'left', 'sticky': 'w', 'children': [
-                            ('Checkbutton.label', {'sticky': 'nswe'})]})]})])
-            s.configure('TCheckbutton', padding=2)
-        for state, (fill, edge, mark) in {
-                'off': (d['field'], d['border'], None),
-                'on': (d['accent'], d['accent'], d['accent_fg']),
-                'off_disabled': (d['background'], d['border'], None),
-                'on_disabled': (d['active'], d['border'], d['disabled']),
-                }.items():
-            _draw_box(self.ticks[state], size, fill, edge, mark,
-                      d['background'])
+def _palette(p: dict) -> QPalette:
+    """The palette of Qt in the colours P."""
+    pal = QPalette()
+    c = {k: QColor(v) for k, v in p.items()}
+    for role, colour in (
+            (QPalette.Window, c['background']),
+            (QPalette.WindowText, c['foreground']),
+            (QPalette.Base, c['field']),
+            (QPalette.AlternateBase, c['active']),
+            (QPalette.Text, c['foreground']),
+            (QPalette.Button, c['active']),
+            (QPalette.ButtonText, c['foreground']),
+            (QPalette.BrightText, c['error']),
+            (QPalette.Highlight, c['select']),
+            (QPalette.HighlightedText, c['select_fg']),
+            (QPalette.Link, c['link']),
+            (QPalette.LinkVisited, c['link']),
+            (QPalette.PlaceholderText, c['muted']),
+            (QPalette.ToolTipBase, c['field']),
+            (QPalette.ToolTipText, c['foreground']),
+            (QPalette.Light, c['active']),
+            (QPalette.Midlight, c['active']),
+            (QPalette.Mid, c['border']),
+            (QPalette.Dark, c['border']),
+            (QPalette.Shadow, c['border'])):
+        pal.setColor(role, colour)
+    #  (lo seleccionado se ve igual sin el foco: la lista del editor)
+    for role in (QPalette.Highlight, QPalette.HighlightedText):
+        pal.setColor(QPalette.Inactive, role, pal.color(QPalette.Active,
+                                                        role))
+    #  lo que no se puede usar, en gris
+    for role in (QPalette.WindowText, QPalette.Text, QPalette.ButtonText):
+        pal.setColor(QPalette.Disabled, role, c['disabled'])
+    return pal
 
-    @staticmethod
-    def _tk_colours(d: dict) -> dict:
-        return {'background': d['background'], 'field': d['field'],
-                'foreground': d['foreground'], 'insert': d['foreground'],
-                'select': d['select'], 'select_fg': d['select_fg'],
-                'list': d['field'], 'list_fg': d['foreground'],
-                'border': d['border'], 'focus': d['border']}
 
-    def _options(self, c: dict):
-        """The colours of the Tk widgets made from now on (also the lists
-        of the comboboxes)."""
-        add = self.root.option_add
-        for cls in ('Toplevel', 'Tk', 'Frame', 'Canvas',
-                    self.root.winfo_class()):
-            add(f'*{cls}.background', c['background'], 'interactive')
-        for cls, bg, fg in (('Text', c['field'], c['foreground']),
-                            ('Listbox', c['list'], c['list_fg'])):
-            add(f'*{cls}.background', bg, 'interactive')
-            add(f'*{cls}.foreground', fg, 'interactive')
-            add(f'*{cls}.selectBackground', c['select'], 'interactive')
-            add(f'*{cls}.selectForeground', c['select_fg'], 'interactive')
-        #  (una selección donde el texto no tiene el foco, como en los
-        #  resultados, en los que no se puede escribir, sería gris claro bajo
-        #  el texto blanco)
-        add('*Text.inactiveSelectBackground', c['select'], 'interactive')
-        add('*Text.insertBackground', c['insert'], 'interactive')
-        add('*Text.highlightBackground', c['border'], 'interactive')
-        add('*Text.highlightColor', c['focus'], 'interactive')
-        add('*Scrollbar.background', c['background'], 'interactive')
-        add('*Scrollbar.troughColor', c['field'], 'interactive')
-        add('*TCombobox*Listbox.background', c['list'], 'interactive')
-        add('*TCombobox*Listbox.foreground', c['list_fg'], 'interactive')
-        #  (the menu bar, its menus and the menu of a right click)
-        for option, value in self._menu_colours(c).items():
-            add(f'*Menu.{option}', value, 'interactive')
-
-    def _menu_colours(self, c: dict) -> dict:
-        """The colours of the menus: those of the window, and of a
-        selection for the item pointed at."""
-        colours = {'background': c['background'],
-                   'foreground': c['foreground'],
-                   'activeBackground': c['select'],
-                   'activeForeground': c['select_fg']}
-        if self.dark or not self.native:
-            colours['disabledForeground'] = self.palette['disabled']
-        return colours
-
-    def _recolour(self, widget, c: dict):
-        """The colours of the Tk widgets already there."""
-        cls = widget.winfo_class()
-        if isinstance(widget, (tk.Tk, tk.Toplevel)):
-            cls = 'Toplevel'            # (whatever its class, e.g. py-words)
+def _tick(colour: str) -> str:
+    """The file of the tick of the check boxes, in COLOUR: a PNG drawn
+    once in the cache folder (the style sheet can only take a file), with
+    one twice as large beside it for screens with scaling (@2x)."""
+    from lexicon import cache_dir
+    folder = cache_dir() or tempfile.gettempdir()
+    path = os.path.join(folder, f'tick-{colour.lstrip("#")}.png')
+    for scale, name in ((1, path), (2, path[:-4] + '@2x.png')):
+        if os.path.isfile(name):
+            continue
+        size = 14 * scale
+        image = QImage(size, size, QImage.Format_ARGB32)
+        image.fill(Qt.transparent)
+        painter = QPainter(image)
+        painter.setRenderHint(QPainter.Antialiasing)
+        pen = QPen(QColor(colour), 2 * scale)
+        pen.setCapStyle(Qt.RoundCap)
+        pen.setJoinStyle(Qt.RoundJoin)
+        painter.setPen(pen)
+        #  dos trazos: de la izquierda abajo, y arriba a la derecha
+        painter.drawPolyline([QPointF(3 * scale, 7.4 * scale),
+                              QPointF(5.6 * scale, 10 * scale),
+                              QPointF(11 * scale, 4.4 * scale)])
+        painter.end()
         try:
-            if cls in ('Tk', 'Toplevel', 'Frame', 'Canvas'):
-                widget.configure(background=c['background'])
-                if cls == 'Canvas':
-                    widget.configure(highlightbackground=c['background'])
-            elif cls == 'Text':
-                widget.configure(background=c['field'],
-                                 foreground=c['foreground'],
-                                 insertbackground=c['insert'],
-                                 selectbackground=c['select'],
-                                 selectforeground=c['select_fg'],
-                                 inactiveselectbackground=c['select'],
-                                 highlightbackground=c['border'],
-                                 highlightcolor=c['focus'])
-            elif cls == 'Scrollbar':
-                widget.configure(background=c['background'],
-                                 troughcolor=c['field'],
-                                 activebackground=c['background'])
-            elif cls == 'Listbox':
-                widget.configure(background=c['list'],
-                                 foreground=c['list_fg'],
-                                 selectbackground=c['select'],
-                                 selectforeground=c['select_fg'])
-            elif cls == 'Menu':
-                widget.configure(**{option.lower(): value for option, value
-                                    in self._menu_colours(c).items()})
-        except tk.TclError:
-            pass
-        for child in widget.winfo_children():
-            self._recolour(child, c)
+            os.makedirs(folder, exist_ok=True)
+        except OSError:
+            return ''                   # (then a box filled, without a tick)
+        if not image.save(name):
+            return ''
+    return path.replace(os.sep, '/')
 
 
-def _draw_box(image: tk.PhotoImage, size: int, fill: str, edge: str,
-              mark: str | None, around: str):
-    """A check box of SIZE pixels in IMAGE: filled with FILL, its edge
-    EDGE (its corners in AROUND, a little round), and a tick in MARK; on
-    its right, a space before the label."""
-    image.blank()
-    image.config(width=size + max(4, size // 3), height=size)
-    image.put(edge, to=(0, 0, size, size))
-    image.put(fill, to=(1, 1, size - 1, size - 1))
-    for x, y in ((0, 0), (size - 1, 0), (0, size - 1), (size - 1, size - 1)):
-        image.put(around, to=(x, y, x + 1, y + 1))
-    if mark is None:
-        return
-    #  the tick: two strokes, from the left down to the bottom, and up to
-    #  the right
-    pen = max(2, round(size / 7))
-    points = [(0.22, 0.52), (0.42, 0.72), (0.80, 0.30)]
-    for (x1, y1), (x2, y2) in zip(points, points[1:]):
-        steps = size * 2
-        for i in range(steps + 1):
-            x = round((x1 + (x2 - x1) * i / steps) * size - pen / 2)
-            y = round((y1 + (y2 - y1) * i / steps) * size - pen / 2)
-            image.put(mark, to=(x, y, x + pen, y + pen))
+# El icono ---------------------------------------------------------------
+
+#  La clase de la ventana, que los archivos .desktop nombran en
+#  StartupWMClass, y la carpeta de sus iconos
+WM_CLASS = 'py-words'
+ICON_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'icons',
+                        'linux', 'icons', 'hicolor')
+
+
+def icon() -> QIcon:
+    """The program's icon, in every size there is (empty if the icons are
+    not there)."""
+    out = QIcon()
+    for size in (16, 32, 48, 128, 256):
+        path = os.path.join(ICON_DIR, f'{size}x{size}', 'apps',
+                            WM_CLASS + '.png')
+        if os.path.isfile(path):
+            out.addFile(path)
+    return out
+
+
+def application(argv: list[str] | None = None) -> QApplication:
+    """The application of Qt (made once), with the program's name and
+    icon."""
+    app = QApplication.instance()
+    if app is None:
+        if sys.platform == 'win32':
+            #  para que la barra de tareas muestre el icono de la ventana,
+            #  no el de Python
+            try:
+                import ctypes
+                ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(
+                    WM_CLASS)
+            except (AttributeError, OSError):
+                pass
+        app = QApplication([sys.argv[0]] + list(argv or []))
+        app.setApplicationName(WM_CLASS)
+        app.setDesktopFileName(WM_CLASS)
+        app.setWindowIcon(icon())
+    return app
+
+
+# Las preguntas ------------------------------------------------------------
+
+def ask(parent, title: str, text: str, cancel: bool = False) -> bool | None:
+    """Asks TEXT with the buttons Yes and No (and Cancel, if CANCEL), in
+    the language of the interface: True, False, or None for Cancel (or
+    Escape)."""
+    box = QMessageBox(QMessageBox.Question, title, text, parent=parent)
+    yes = box.addButton(tr('Yes'), QMessageBox.YesRole)
+    no = box.addButton(tr('No'), QMessageBox.NoRole)
+    stay = box.addButton(tr('Cancel'), QMessageBox.RejectRole) \
+        if cancel else None
+    box.setDefaultButton(yes)
+    box.setEscapeButton(stay or no)
+    box.exec()
+    clicked = box.clickedButton()
+    if clicked is yes:
+        return True
+    if clicked is no:
+        return False
+    return None
+
+
+def error(parent, title: str, text: str):
+    """TEXT, a problem, with a button to close it."""
+    box = QMessageBox(QMessageBox.Critical, title, text, parent=parent)
+    box.addButton(tr('Close'), QMessageBox.AcceptRole)
+    box.exec()
+
+
+# Los hilos --------------------------------------------------------------
+
+class Bridge(QObject):
+    """Passes calls from a thread of work to the window's own: `later(f,
+    *args)` calls F(*ARGS) there (Qt can only be used from its thread)."""
+
+    _call = Signal(object, object)
+
+    def __init__(self):
+        super().__init__()
+        self._call.connect(lambda f, args: f(*args), Qt.QueuedConnection)
+
+    def later(self, function, *args):
+        self._call.emit(function, args)
+
+    def run(self, work):
+        """Runs WORK in a thread of its own."""
+        threading.Thread(target=work, daemon=True).start()

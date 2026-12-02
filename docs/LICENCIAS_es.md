@@ -23,8 +23,8 @@ repositorio. py-words no lo incluye: viene con Python o con el sistema.
 
 | Software | Para qué lo usa py-words | Licencia |
 |---|---|---|
-| [Python](https://www.python.org) 3.13 o posterior, con su biblioteca estándar | todo: py-words solo usa la biblioteca estándar, sin otros paquetes de Python | Licencia de la Python Software Foundation, versión 2 (`Python-2.0.1`); algunos módulos de la biblioteca estándar tienen sus propias licencias permisivas (MIT, BSD, Apache-2.0...) |
-| [Tcl/Tk](https://www.tcl-lang.org), mediante `tkinter` | la ventana (`words_gui.py`) y el editor del diccionario en una ventana (`words_edit_gui.py`) | licencia de Tcl/Tk (`TCL`), de tipo BSD |
+| [Python](https://www.python.org) 3.13 o posterior, con su biblioteca estándar | todo: py-words solo usa la biblioteca estándar, sin otros paquetes de Python que PySide6 para las ventanas | Licencia de la Python Software Foundation, versión 2 (`Python-2.0.1`); algunos módulos de la biblioteca estándar tienen sus propias licencias permisivas (MIT, BSD, Apache-2.0...) |
+| [Qt](https://www.qt.io) 6, mediante [PySide6](https://wiki.qt.io/Qt_for_Python) (Qt para Python) y su shiboken6 | la ventana (`words_gui.py`) y el editor del diccionario en una ventana (`words_edit_gui.py`), desde la versión 3.37 (antes, Tcl/Tk mediante `tkinter`) | GNU LGPL, versión 3 (`LGPL-3.0-only`; los dos se ofrecen también bajo la GPL, versión 2 o 3); py-words solo los usa como bibliotecas, sin cambios y cargadas al ejecutarse, y no copia nada de su código |
 | [ncurses](https://invisible-island.net/ncurses/), mediante `curses` (Linux y macOS) | la pantalla completa de la terminal (`words_tui.py`) y el editor de terminal (`words_edit.py`) | de tipo MIT (`MIT-open-group`) |
 | [windows-curses](https://github.com/zephyrproject-rtos/windows-curses) (solo en Windows; se instala aparte) | `curses` en Windows, para esos mismos dos programas | Licencia de la Python Software Foundation; está hecho sobre PDCurses, que es de dominio público |
 
@@ -50,8 +50,9 @@ siguiente.
 
 | Software | Qué es en la AppImage | Licencia |
 |---|---|---|
-| Python, compilado por [python-appimage](https://github.com/niess/python-appimage) | el Python 3.13 de la AppImage, con Tcl/Tk y ncurses | Python, bajo la licencia de la Python Software Foundation; la herramienta python-appimage, bajo la GNU GPL, versión 3 (`GPL-3.0`), y su `AppRun` y otros archivos, bajo la licencia MIT |
-| Tcl/Tk y ncurses, dentro de ese Python | como en la sección 1 | `TCL`; `MIT-open-group` |
+| Python, compilado por [python-appimage](https://github.com/niess/python-appimage) | el Python 3.13 de la AppImage, con ncurses (sin los archivos de Tcl/Tk) | Python, bajo la licencia de la Python Software Foundation; la herramienta python-appimage, bajo la GNU GPL, versión 3 (`GPL-3.0`), y su `AppRun` y otros archivos, bajo la licencia MIT |
+| ncurses, dentro de ese Python | como en la sección 1 | `MIT-open-group` |
+| PySide6 6.9 (PySide6-Essentials) y shiboken6, con las bibliotecas de Qt 6.9 que traen sus ruedas de [PyPI](https://pypi.org/project/PySide6-Essentials/) | las ventanas, como en la sección 1 (sin Designer ni las demás herramientas de Qt) | `LGPL-3.0-only`; las pocas bibliotecas que Qt lleva en las ruedas (ICU y otras), bajo sus propias licencias permisivas, que Qt enumera. Las bibliotecas siguen siendo archivos aparte, que pueden cambiarse por otros; su código fuente está en [qt.io](https://download.qt.io/official_releases/) y en PyPI |
 | las descripciones de terminales (terminfo) de ncurses | se copian del sistema al hacer la AppImage, para que su ncurses, más antiguo, pueda leerlas | `MIT-open-group` |
 | [appimagetool](https://github.com/AppImage/appimagetool) y el [runtime de AppImage](https://github.com/AppImage/type2-runtime) | la herramienta que hace la AppImage, y el pequeño programa del comienzo que la monta y la ejecuta | licencia MIT (`MIT`) |
 
@@ -68,6 +69,7 @@ siguiente.
 | Python, compilado por [python-build-standalone](https://github.com/astral-sh/python-build-standalone) | el Python 3.13 de los instaladores, con Tcl/Tk (y ncurses, salvo en Windows) | Python, bajo la licencia de la Python Software Foundation (`Python-2.0.1`); los scripts de compilación de python-build-standalone, bajo la Mozilla Public License 2.0 (`MPL-2.0`) |
 | las bibliotecas dentro de ese Python: Tcl/Tk, ncurses y sus descripciones de terminales, OpenSSL, SQLite, zlib, libffi, expat, bzip2, xz, mpdecimal... | lo que necesita la biblioteca estándar de Python | cada una la suya: `TCL`; `MIT-open-group`; OpenSSL, bajo la licencia Apache 2.0 (`Apache-2.0`); SQLite, en el dominio público; las demás, bajo licencias permisivas (`Zlib`, `MIT`, `bzip2-1.0.6`, `0BSD`, `BSD-2-Clause`...) |
 | [certifi](https://github.com/certifi/python-certifi) | los certificados raíz para las conexiones con Logeion, cuando no se encuentran los del sistema | Mozilla Public License 2.0 (`MPL-2.0`) |
+| PySide6 6.9 y shiboken6, con las bibliotecas de Qt 6.9 | las ventanas, como en la sección 3 | como en la sección 3 |
 | [windows-curses](https://github.com/zephyrproject-rtos/windows-curses) (solo Windows) | `curses` en Windows, como en la sección 1 | como en la sección 1 |
 | [Inno Setup](https://jrsoftware.org/isinfo.php) (solo Windows) | la herramienta que hace el instalador para Windows, y los programas de instalación y desinstalación que pone en él | Inno Setup License, una licencia permisiva propia (cualquier uso, conservando sus avisos de copyright) |
 
@@ -86,13 +88,13 @@ Python, así que no necesita herramientas de Debian.
 
 | Software | Para qué | Licencia |
 |---|---|---|
-| python3 y python3-tkinter (Fedora) | los necesita el RPM, como en la sección 1 | `Python-2.0.1`; Tcl/Tk: `TCL` |
+| python3 y python3-pyside6 (Fedora) | los necesita el RPM, como en la sección 1 | `Python-2.0.1`; PySide6 y Qt: `LGPL-3.0-only` |
 | [hicolor-icon-theme](https://gitlab.freedesktop.org/xdg/default-icon-theme) | lo necesita el RPM: las carpetas de los iconos | GNU GPL, versión 2 o posterior (`GPL-2.0-or-later`) |
 | [rpm-build](https://rpm.org) y rpm-sign | hacer el RPM y firmarlo | `GPL-2.0-or-later` |
 | [desktop-file-utils](https://www.freedesktop.org/wiki/Software/desktop-file-utils/) | instalar y comprobar las entradas del menú al hacer el RPM | `GPL-2.0-or-later` |
 | [GnuPG](https://gnupg.org) | la clave que firma el RPM | GNU GPL, versión 3 o posterior (`GPL-3.0-or-later`), con partes bajo la LGPL y otras licencias libres |
 | [copr-cli](https://github.com/fedora-copr/copr) | enviar el RPM a compilar en Copr, de Fedora | `GPL-2.0-or-later` |
-| python3 y python3-tk (Debian, Ubuntu) | los necesita el .deb, como en la sección 1 | `Python-2.0.1`; Tcl/Tk: `TCL` |
+| python3 y python3-pyside6.qtwidgets (Debian, Ubuntu) | los necesita el .deb, como en la sección 1 | `Python-2.0.1`; PySide6 y Qt: `LGPL-3.0-only` |
 | hicolor-icon-theme (Debian, Ubuntu) | lo recomienda el .deb: las carpetas de los iconos | `GPL-2.0-or-later` |
 | GnuPG | la firma aparte del .deb, con la misma clave | `GPL-3.0-or-later` |
 

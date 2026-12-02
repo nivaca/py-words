@@ -51,7 +51,7 @@ def styled_segments(line: str) -> list[tuple[str, tuple[int, ...], str | None]]:
     """Split a line with ANSI SGR codes and OSC 8 hyperlinks into (text,
     active codes, link URL or None) runs, e.g. '\\033[1;36mLatin\\033[0m x'
     -> [('Latin', (1, 36), None), (' x', (), None)].  Front ends map the
-    codes to their own attributes (curses, Tk tags)."""
+    codes to their own attributes (curses, Qt formats)."""
     out: list[tuple[str, tuple[int, ...], str | None]] = []
     active: list[int] = []
     url: str | None = None

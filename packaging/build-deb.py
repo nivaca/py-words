@@ -59,7 +59,7 @@ Version: {{version}}
 Architecture: all
 Maintainer: {MAINTAINER}
 Installed-Size: {{size}}
-Depends: python3 (>= 3.13), python3-tk
+Depends: python3 (>= 3.13), python3-pyside6.qtwidgets
 Recommends: hicolor-icon-theme
 Section: text
 Priority: optional

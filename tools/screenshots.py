@@ -13,11 +13,9 @@ en pantallas de alta resolución).  Cada programa corre con ajustes propios,
 en una carpeta temporal, para no tocar los ajustes ni el historial del
 usuario:
 
-* la ventana (words_gui.py) en modo oscuro, como en el README; solo se
-  captura su propia ventana, con import de ImageMagick, nunca la pantalla.
-  Si Xvfb está instalado, la ventana se abre allí, fuera de la vista y con
-  espacio para cualquier escala; si no, en la pantalla, y la escala se
-  reduce cuando la ventana no cabría;
+* la ventana (words_gui.py) en modo oscuro, como en el README, abierta
+  fuera de la vista (la plataforma "offscreen" de Qt, a la escala pedida)
+  y tomada por Qt mismo: nunca se toma la pantalla;
 * la página web (words_web.py) desde su servidor, en modo claro, tomada
   por Chrome sin ventana (--headless --screenshot);
 * la línea de comandos (words.py, interactiva) y la terminal en pantalla
@@ -25,9 +23,8 @@ usuario:
   que muestra, con sus colores, se escribe como una página web con aspecto
   de terminal, y Chrome la toma como la otra.
 
-Requiere Linux con una pantalla X (basta XWayland) o Xvfb, ImageMagick,
-tmux y Google Chrome (o Chromium); el programa mismo no necesita ninguno
-de ellos.
+Requiere Linux con PySide6, ImageMagick, tmux y Google Chrome (o
+Chromium); el programa mismo no necesita más que PySide6.
 """
 
 import argparse
@@ -41,7 +38,6 @@ import subprocess
 import sys
 import tempfile
 import time
-import tkinter as tk
 import urllib.parse
 import urllib.request
 
@@ -103,137 +99,64 @@ def environment(folder: str) -> dict:
 # ---------------------------------------------------------------------------
 #  La ventana
 
-class Display:
-    """Where the window is opened: an Xvfb of its own if there is one (out
-    of sight, as large as needed), the screen if not."""
-
-    def __init__(self, scale: float):
-        self.server = None
-        self.name = os.environ.get('DISPLAY', '')
-        if shutil.which('Xvfb'):
-            width, height = WINDOW
-            size = f'{math.ceil(width * scale) + 200}x' \
-                   f'{math.ceil(height * scale) + 400}x24'
-            read, write = os.pipe()
-            self.server = subprocess.Popen(
-                ['Xvfb', '-displayfd', str(write), '-screen', '0', size,
-                 '-nolisten', 'tcp'], pass_fds=(write,),
-                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            os.close(write)
-            with os.fdopen(read) as f:
-                number = f.readline().strip()
-            if not number:
-                raise SystemExit('Xvfb did not start')
-            self.name = f':{number}'
-
-    def close(self):
-        if self.server:
-            self.server.terminate()
-            self.server.wait()
-
-
-def gui(lang: str, word: str, out: str, scale: float, display: Display):
-    """The window, in a process of its own (with its settings)."""
+def gui(lang: str, word: str, out: str, scale: float):
+    """The window, in a process of its own (with its settings), out of
+    sight."""
     folder = settings_folder(lang, dark=True)
     env = environment(folder)
-    env['DISPLAY'] = display.name
-    env.pop('WAYLAND_DISPLAY', None)
-    scale = fit(scale, display.name)
-    #  (las letras de Tk las dibuja Xft, que no sigue la escala de Tk sino
-    #  el dpi de fontconfig: este, solo para esta ventana)
-    env['FONTCONFIG_FILE'] = os.path.join(folder, 'fonts.conf')
-    with open(env['FONTCONFIG_FILE'], 'w', encoding='utf-8') as f:
-        f.write(f'''<?xml version="1.0"?>
-<!DOCTYPE fontconfig SYSTEM "fonts.dtd">
-<fontconfig>
-  <include ignore_missing="yes">/etc/fonts/fonts.conf</include>
-  <match target="pattern">
-    <edit name="dpi" mode="assign"><double>{96 * scale}</double></edit>
-  </match>
-</fontconfig>
-''')
+    env['QT_QPA_PLATFORM'] = 'offscreen'
+    env['QT_SCALE_FACTOR'] = f'{scale:g}'
+    #  (sin los PySide6 de pip en ~/.local, que pueden tapar los del sistema)
+    env['PYTHONNOUSERSITE'] = '1'
     subprocess.run([sys.executable, os.path.abspath(__file__), '--child-gui',
-                    word, out, str(scale)], env=env, check=True)
+                    word, out], env=env, check=True)
     shutil.rmtree(folder, ignore_errors=True)
 
 
-def gui_child(word: str, out: str, scale: str):
+def gui_child(word: str, out: str):
     sys.path.insert(0, ROOT)
     import interface
-    import words_gui
     interface.use_configured()
-    root = tk.Tk(className=words_gui.WM_CLASS)
-    #  (the fonts are given in points, so they grow with Tk's scaling; the
-    #  window too, with its size)
-    width, height = WINDOW
-    scale = float(scale)
-    root.tk.call('tk', 'scaling', 96 / 72 * scale)
-    words_gui.set_icon(root)
-    app = words_gui.App(root, DATA)
-    root.geometry(f'{round(width * scale)}x{round(height * scale)}')
+    import words_gui
+    from gui_theme import application
+    from PySide6.QtWidgets import QApplication
+    app = application(sys.argv[:1])
+    words_gui.translate_qt(interface.code())
+    window = words_gui.App(DATA)
+    window.resize(*WINDOW)
+    window.show()
 
     def wait(ready, seconds=60):
         end = time.time() + seconds
         while time.time() < end:
-            root.update()
+            app.processEvents()
             if ready():
                 return
             time.sleep(0.03)
         raise SystemExit('the window did not get ready')
-    wait(lambda: app.session is not None and
-         str(app.button['state']) == 'normal')
-    app.entry.insert(0, word)
-    app.lookup()
-    wait(lambda: str(app.button['state']) == 'normal' and
-         app.text.get('1.0', '2.0').strip() == word)
-    app.entry.selection_clear()
-    app.root.focus_set()
+    wait(lambda: window.session is not None and not window.busy)
+    window.look_up(word)
+    wait(lambda: not window.busy and
+         window.results.plain_text().split('\n', 1)[0].strip() == word)
+    window.results.setFocus()
     for _ in range(20):                 # (all drawn)
-        root.update()
+        app.processEvents()
         time.sleep(0.03)
-    #  La barra de menús es una ventana aparte (Tk la mantiene fuera de la
-    #  ventana, e import no la toma con ella): se toman las dos y se pone
-    #  una sobre la otra.  Solo las ventanas del programa, nunca la
-    #  pantalla.
-    clones = [str(w) for w in root.tk.call('winfo', 'children', '.')
-              if str(w).startswith('.#')]      # (the menu bar on screen)
-    menu_bar = root.tk.call('winfo', 'id', clones[0]) if clones else None
-    if menu_bar:
-        top = out + '.menu.png'
-        capture(menu_bar, top)
-        capture(root.winfo_id(), out + '.window.png')
-        subprocess.run([magick(), top, out + '.window.png', '-append', out],
-                       check=True)
-        os.remove(top)
-        os.remove(out + '.window.png')
-    else:
-        capture(root.winfo_id(), out)
-    root.destroy()
-
-
-def fit(scale: float, display: str) -> float:
-    """SCALE, or a smaller one if the window would not fit on the screen
-    of DISPLAY (with the menu bar, and the panel of the desktop)."""
-    width, height = WINDOW
-    root = tk.Tk(screenName=display)
-    room = min((root.winfo_screenwidth() - 20) / width,
-               (root.winfo_screenheight() - 120) / height)
-    root.destroy()
-    if scale > room:
-        say(f'  (the screen is too small for --scale {scale:g}: using '
-            f'{room:.2f}; Xvfb gives room for any scale)')
-        return room
-    return scale
+    #  (sin la palabra seleccionada en el cuadro de búsqueda)
+    line = window.entry.lineEdit()
+    line.deselect()
+    line.setCursorPosition(len(line.text()))
+    app.processEvents()
+    #  (with the menu bar: it is part of the window in Qt)
+    if not window.grab().save(out):
+        raise SystemExit(f'could not write {out}')
+    window.close()
+    QApplication.processEvents()
 
 
 def magick() -> str:
     """ImageMagick's command for putting images together."""
     return 'magick' if shutil.which('magick') else 'convert'
-
-
-def capture(window_id, out: str):
-    """The window WINDOW_ID (only it) as an image."""
-    subprocess.run(['import', '-window', str(window_id), out], check=True)
 
 
 # ---------------------------------------------------------------------------
@@ -266,7 +189,7 @@ def shoot(url: str, size: tuple[int, int], out: str, scale: float,
         timeout=120)
 
 
-def web(lang: str, word: str, out: str, scale: float, _display=None):
+def web(lang: str, word: str, out: str, scale: float):
     folder = settings_folder(lang, dark=False)
     port = free_port()
     server = subprocess.Popen(
@@ -339,7 +262,7 @@ def _quoted(arg: str) -> str:
     return "'" + arg.replace("'", "'\\''") + "'"
 
 
-def cli(lang: str, word: str, out: str, scale: float, _display=None):
+def cli(lang: str, word: str, out: str, scale: float):
     folder = settings_folder(lang, dark=False)
     columns, lines = TERMINAL['cli']
     term = Tmux(columns, lines, [sys.executable,
@@ -364,7 +287,7 @@ def cli(lang: str, word: str, out: str, scale: float, _display=None):
         shutil.rmtree(folder, ignore_errors=True)
 
 
-def tui(lang: str, word: str, out: str, scale: float, _display=None):
+def tui(lang: str, word: str, out: str, scale: float):
     folder = settings_folder(lang, dark=False)
     columns, lines = TERMINAL['tui']
     term = Tmux(columns, lines, [sys.executable,
@@ -497,7 +420,7 @@ def main(argv=None):
                         help='the word looked up (default: perspicio)')
     parser.add_argument('--scale', type=float, default=SCALE,
                         help='times the size on the screen (default: 2)')
-    parser.add_argument('--child-gui', nargs=3, help=argparse.SUPPRESS)
+    parser.add_argument('--child-gui', nargs=2, help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
     if args.child_gui:
         gui_child(*args.child_gui)
@@ -508,23 +431,14 @@ def main(argv=None):
             raise SystemExit(f'unknown program: {kind}')
         if kind in ('cli', 'tui') and not shutil.which('tmux'):
             raise SystemExit('tmux is needed for cli and tui')
-    if 'gui' in kinds and not (shutil.which('import') and (
-            os.environ.get('DISPLAY') or shutil.which('Xvfb'))):
-        raise SystemExit('the window needs ImageMagick (import) and an X '
-                         'display or Xvfb')
     if args.scale <= 0:
         raise SystemExit('the scale must be more than 0')
     os.makedirs(args.output, exist_ok=True)
-    display = Display(args.scale) if 'gui' in kinds else None
-    try:
-        for lang in args.langs.split(','):
-            for kind in kinds:
-                out = os.path.join(args.output, f'{kind}_{lang}.png')
-                say(f'{kind} ({lang}) -> {out}')
-                TAKE[kind](lang, args.word, out, args.scale, display)
-    finally:
-        if display:
-            display.close()
+    for lang in args.langs.split(','):
+        for kind in kinds:
+            out = os.path.join(args.output, f'{kind}_{lang}.png')
+            say(f'{kind} ({lang}) -> {out}')
+            TAKE[kind](lang, args.word, out, args.scale)
 
 
 if __name__ == '__main__':

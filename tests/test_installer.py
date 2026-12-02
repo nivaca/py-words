@@ -144,28 +144,6 @@ class Launcher(unittest.TestCase):
         launcher.certificates(env)
         self.assertEqual(env, {'SSL_CERT_FILE': '/x'})
 
-    def test_tcl_and_tk(self):
-        if launcher.WINDOWS:
-            self.skipTest('not on Windows')
-        with tempfile.TemporaryDirectory() as tmp:
-            for d, f in (('tcl8.6', 'init.tcl'), ('tcl9.0', 'init.tcl'),
-                         ('tk8.6', 'tk.tcl'), ('tk9.0', 'other')):
-                os.makedirs(os.path.join(tmp, 'lib', d))
-                open(os.path.join(tmp, 'lib', d, f), 'w').close()
-            old = sys.base_prefix
-            sys.base_prefix = tmp
-            try:
-                env = {}
-                launcher.tcl_tk(env)
-                kept = {'TCL_LIBRARY': 'mine'}
-                launcher.tcl_tk(kept)
-            finally:
-                sys.base_prefix = old
-        self.assertEqual(env, {
-            'TCL_LIBRARY': os.path.join(tmp, 'lib', 'tcl9.0'),
-            'TK_LIBRARY': os.path.join(tmp, 'lib', 'tk8.6')})
-        self.assertEqual(kept['TCL_LIBRARY'], 'mine')
-
 
 @unittest.skipIf(sys.platform == 'win32', 'the installer for Linux needs sh')
 class LinuxInstaller(unittest.TestCase):

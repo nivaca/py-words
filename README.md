@@ -59,8 +59,8 @@ and in a web browser (`words_web.py`):
 These twelve pictures (four programs, three languages: the Latin ones
 are in [README_la.md](README_la.md)) are made by `python3
 tools/screenshots.py`, which runs each program out of sight and writes
-them to `docs/img/`.  It needs Linux with a graphical session,
-ImageMagick, tmux and Chrome; `--help` lists the options.
+them to `docs/img/`.  It needs Linux with PySide6, ImageMagick, tmux and
+Chrome; `--help` lists the options.
 
 Installation
 ------------
@@ -68,17 +68,19 @@ Installation
 ### What is needed
 
 The installers (see "Installers" below), the AppImage and the packages
-need nothing else: the first two bring their own Python, and the packages
-install what they need.  To run the program from its folder, you need
-only Python 3.13 or later: the program uses just the standard library of
-Python, nothing more.  The windows (the dictionary and the editor) need
-Tk, which comes with Python on Windows, and with the installers of
-[python.org](https://www.python.org/downloads/) on macOS.  On Linux, and
-with Homebrew's Python on macOS, it may be a separate package:
+need nothing else: the first two bring their own Python and Qt, and the
+packages install what they need.  To run the program from its folder, you
+need Python 3.13 or later: the command line, the full-screen terminal
+version and the web page use only the standard library of Python.  The
+windows (the dictionary and the editor) need also PySide6, that is, Qt
+for Python:
 
-    $ sudo dnf install python3-tkinter         # Fedora
-    $ sudo apt install python3-tk              # Debian, Ubuntu
-    $ brew install python-tk                   # macOS with Homebrew
+    $ sudo dnf install python3-pyside6               # Fedora
+    $ sudo apt install python3-pyside6.qtwidgets     # Debian, Ubuntu
+    $ python3 -m pip install PySide6-Essentials      # elsewhere (Windows, macOS)
+
+Without it, the windows say what is missing and stop; the other programs
+work as before.
 
 To see which Python you have, run `python3 --version`.  The Python that
 comes with macOS can be too old; in that case, install a more recent one
@@ -104,8 +106,8 @@ to build or to install, and you can run it from where it is:
 ### Installers (Windows, macOS, Linux)
 
 The simplest way to install the program is with the installer for your
-system.  It brings its own Python 3.13 (with Tk), so nothing else is
-needed.
+system.  It brings its own Python 3.13 and Qt (PySide6), so nothing
+else is needed.
 
 | System                                | File                                       |
 |---------------------------------------|--------------------------------------------|
@@ -158,7 +160,7 @@ too.  The installer is not signed, so SmartScreen may warn about it:
 choose "More info" and then "Run anyway".  It can also be run without
 questions:
 
-    > py-words-v.3.36-windows-x64-setup.exe /VERYSILENT /CURRENTUSER /TASKS="terminal,path"
+    > py-words-v.3.37-windows-x64-setup.exe /VERYSILENT /CURRENTUSER /TASKS="terminal,path"
 
 **macOS.**  Open the `.pkg`.  It puts `py-words.app` (the window) in
 Applications and, unless you leave them out under "Customize",
@@ -175,7 +177,7 @@ Control-click the package in Finder and choose "Open").  To remove it:
 
 **Linux.**  The `.run` file is a shell script with the program inside:
 
-    $ sh py-words-v.3.36-linux-x86_64.run
+    $ sh py-words-v.3.37-linux-x86_64.run
 
 Run as a normal user, it installs for you alone, in
 `~/.local/share/py-words`, with the command in `~/.local/bin`; run with
@@ -193,15 +195,16 @@ the language of the environment.
 ### An AppImage (Linux)
 
 On Linux there is also an AppImage, a single file that brings its own
-Python (with Tk), so that nothing else is needed.  Download
+Python and Qt (PySide6), so that nothing else is needed; it runs on
+systems with glibc 2.28 or later (from 2018 on).  Download
 `py-words-v.VERSION-x86_64.AppImage` from the
 [Releases](https://github.com/nivaca/py-words/releases) on GitHub, make it
 executable and run it:
 
-    $ chmod +x py-words-v.3.36-x86_64.AppImage
-    $ ./py-words-v.3.36-x86_64.AppImage                # the window
-    $ ./py-words-v.3.36-x86_64.AppImage cli amicus     # the command line
-    $ ./py-words-v.3.36-x86_64.AppImage help           # the other programs
+    $ chmod +x py-words-v.3.37-x86_64.AppImage
+    $ ./py-words-v.3.37-x86_64.AppImage                # the window
+    $ ./py-words-v.3.37-x86_64.AppImage cli amicus     # the command line
+    $ ./py-words-v.3.37-x86_64.AppImage help           # the other programs
 
 The first argument chooses the program: `gui` (the default), `cli`, `tui`,
 `web`, `edit`, `edit-gui`, `check` or `convert`; the arguments after it go
@@ -217,7 +220,7 @@ AppImageLauncher or Gear Lever add it to the menu.
 ### An RPM package (Fedora)
 
 On Fedora (and other systems with RPM packages) the program can be
-installed as a package, which uses the system's Python and Tk and adds the
+installed as a package, which uses the system's Python and PySide6 and adds the
 four menu entries and the icon.  The simplest way is from
 [Copr](https://copr.fedorainfracloud.org/coprs/nivaca/py-words/), so that
 `dnf upgrade` brings each new version:
@@ -231,7 +234,7 @@ Or download `py-words-VERSION-1.fc45.noarch.rpm` and
 package is signed; import its key once) and install it:
 
     $ sudo rpm --import RPM-GPG-KEY-py-words
-    $ sudo dnf install ./py-words-3.36-1.fc45.noarch.rpm
+    $ sudo dnf install ./py-words-3.37-1.fc45.noarch.rpm
 
 It runs on any Fedora with Python 3.13 or later, whatever the `fc`
 number in its name.  Or build it from the program's folder (a git
@@ -270,20 +273,20 @@ C029 6282 8A87 315E E750 A4F9 6998 9DA6`); a copy is in
 ### A .deb package (Debian, Ubuntu)
 
 On Debian, Ubuntu and the systems derived from them there is also a
-package, which, like the RPM, uses the system's Python and Tk and adds the
+package, which, like the RPM, uses the system's Python and PySide6 and adds the
 four menu entries and the icon.  Download `py-words_VERSION-1_all.deb`
 from the [Releases](https://github.com/nivaca/py-words/releases) on
 GitHub and install it:
 
-    $ sudo apt install ./py-words_3.36-1_all.deb
+    $ sudo apt install ./py-words_3.37-1_all.deb
 
 It needs Python 3.13 or later (Debian 13, Ubuntu 25.04 or later); `apt`
-installs `python3-tk` with it.  The signature is apart:
+installs `python3-pyside6.qtwidgets` with it.  The signature is apart:
 `py-words_VERSION-1_all.deb.asc` is an OpenPGP signature made with the
 same key as the RPM, which is checked like this:
 
     $ gpg --import RPM-GPG-KEY-py-words
-    $ gpg --verify py-words_3.36-1_all.deb.asc py-words_3.36-1_all.deb
+    $ gpg --verify py-words_3.37-1_all.deb.asc py-words_3.37-1_all.deb
 
 Or add, once, the APT repository of my programs
 ([github.com/nivaca/apt](https://github.com/nivaca/apt)), signed with the
@@ -336,7 +339,7 @@ import the key once, and then check the signature of the file, or its
 sum:
 
     $ gpg --import RPM-GPG-KEY-py-words
-    $ gpg --verify py-words-v.3.36.zip.asc py-words-v.3.36.zip
+    $ gpg --verify py-words-v.3.37.zip.asc py-words-v.3.37.zip
     $ gpg --verify SHA256SUMS.asc SHA256SUMS && sha256sum -c --ignore-missing SHA256SUMS
 
 The RPM carries its signature inside as well: after `sudo rpm --import
@@ -416,7 +419,7 @@ distribute it:
 
     $ python3 tools/bundle-zip.py [-o FOLDER] [--tests]
 
-This writes `build/release/py-words-v.3.36.zip` (with the version of the program;
+This writes `build/release/py-words-v.3.37.zip` (with the version of the program;
 `-o` gives another folder), with the program inside a folder of the same
 name.  It contains the programs, the data, the icons and the documents,
 and a file `COMMIT` with the commit it was made from, which "About" shows.
@@ -431,11 +434,12 @@ On Linux, the AppImage (see "An AppImage") is made with
     $ python3 tools/bundle-appimage.py [-o FOLDER] [--python APPIMAGE]
           [--python-version VERSION] [--appimagetool APPIMAGE]
 
-It writes `build/release/py-words-v.3.36-x86_64.AppImage` (`-o` gives another
+It writes `build/release/py-words-v.3.37-x86_64.AppImage` (`-o` gives another
 folder), with the same files as the zip (but not `words_install.py`), a
-Python of its own and the menu entry and icons.  The Python (Python 3.13
-with Tk, from [python-appimage](https://github.com/niess/python-appimage))
-and [appimagetool](https://github.com/AppImage/appimagetool) are
+Python of its own with PySide6, and the menu entry and icons.  The Python
+(Python 3.13, from [python-appimage](https://github.com/niess/python-appimage)),
+the wheels of PySide6 (the same as in the installers) and
+[appimagetool](https://github.com/AppImage/appimagetool) are
 downloaded the first time and kept in `~/.cache/py-words-build`;
 `--python` and `--appimagetool` give others instead.  The workflow
 `.github/workflows/appimage.yml` makes it on GitHub, and adds it to the
@@ -448,22 +452,25 @@ The installers (see "Installers") are made with
           [--stage-only]
 
 It writes, for this system unless `--system` and `--arch` say otherwise,
-`build/installers/py-words-v.3.36-linux-x86_64.run` or its Windows or
+`build/installers/py-words-v.3.37-linux-x86_64.run` or its Windows or
 macOS counterpart (`-o` gives another folder; in `build/installers/`,
 the installers of
 older versions for the same system are removed).  Each one has the files
 of the zip (but not `words_install.py`), a Python of its own and
 `packaging/installer/launcher.py`, which is the `py-words` command.  The
-Python is Python 3.13 with Tk, from
+Python is Python 3.13, from
 [python-build-standalone](https://github.com/astral-sh/python-build-standalone),
 of a fixed version whose checksums are in the script; tests, IDLE, pip
 and the files for building extensions are left out.  It also gets
 [certifi](https://pypi.org/project/certifi/) (the certificates for
 Logeion, beside the system's: these may be missing where that Python
-looks for them, and Windows lacks some roots until it fetches them) and, for Windows, [windows-curses](https://pypi.org/project/windows-curses/).
+looks for them, and Windows lacks some roots until it fetches them), PySide6 for the windows
+(version 6.9, whose wheels run on more systems than the newest: glibc
+2.28 on Linux, macOS 12; without Designer and the other tools of Qt) and,
+for Windows, [windows-curses](https://pypi.org/project/windows-curses/).
 All of them are downloaded the first time, checked, and kept in
 `~/.cache/py-words-build`; `--python` gives another Python, and
-`--no-extras` leaves out the other two.
+`--no-extras` leaves out the others.
 
 The installer for Linux (`packaging/installer/install.sh` followed by a
 tar.gz) can be made on any system.  The one for Windows needs
@@ -1607,9 +1614,9 @@ How it works
 | `helptext.py` | the help of the settings (`?` in the `#` and `!` dialogues)    |
 | `version.py`  | the name, version and credits, and the Python needed          |
 | `history.py`  | the history of the searches                                   |
-| `gui_fonts.py`| the fonts of the windows: zoom, the "Font…" dialogue          |
+| `gui_fonts.py`| the fonts of the windows (Qt): zoom, the "Font…" dialogue     |
 | `gui_results.py` | the results in the window: styles, links, explanations, find |
-| `gui_theme.py`| the light or dark look of the windows                         |
+| `gui_theme.py`| the light or dark look of the windows, the icon, the questions |
 | `gui_settings.py` | the window's "Settings…" dialogue                         |
 | `words.py`    | the command line, interactive mode and setting dialogues      |
 | `tui.py`      | what the two full-screen terminal programs share              |
@@ -1723,17 +1730,21 @@ forms of every kind (`50_forms`), the developer modes
 After a deliberate change in the output, remake the expected files with
 `UPDATE_GOLDEN=1` and review them with `git diff`.
 
-The tests of the windows run on a virtual display of their own, as
-`tools/screenshots.py` does, if Xvfb is installed (`sudo dnf install
-xorg-x11-server-Xvfb`, or `xvfb` on Debian and Ubuntu): nothing shows on
-the screen, and the scaling and fonts of the desktop do not change the
-results.  Without Xvfb they use the screen, or are skipped if there is
-none; `PY_WORDS_TEST_DISPLAY=screen` uses the screen anyway, to watch
-them.
+The tests of the windows run out of sight, as `tools/screenshots.py`
+does: Qt draws them on its "offscreen" platform, so nothing shows on the
+screen, and the scaling and fonts of the desktop do not change the
+results.  Without PySide6 they are skipped;
+`PY_WORDS_TEST_DISPLAY=screen` uses the screen instead, to watch them.
 
 Version
 -------
 
+- 3.37:
+  - The windows (the dictionary and its editor) are made with Qt, through
+    PySide6, instead of Tk: the same windows, settings and keys, with a
+    neater look (rounded fields, the main button in the colour of the web
+    page, a dark mode that changes every window at once). The RPM and the
+    .deb require PySide6; the AppImage and the installers bring it.
 - 3.36:
   - The installers for Windows and macOS are no longer published: they
     are made on that system from the source, with
@@ -2505,5 +2516,5 @@ available to anyone who wishes to use them, for whatever purpose.
 
 The other free software that py-words uses, with the licence of each
 one, is listed in [docs/LICENCES.md](docs/LICENCES.md): Python and its
-standard library, Tcl/Tk and ncurses, what the AppImage and the RPM
+standard library, Qt and PySide6, ncurses, what the AppImage and the RPM
 carry or need, and the tools used to make, test and publish py-words.

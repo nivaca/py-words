@@ -4,11 +4,12 @@ python3 tools/bundle-appimage.py
 
 El AppImage es build/release/py-words-v.VERSION-x86_64.AppImage (la
 versión de version.py; build/release se crea en la carpeta del programa si
-hace falta, y --output da otra carpeta).  Lleva un Python propio, con Tk (un Python
-reubicable del proyecto python-appimage,
-https://github.com/niess/python-appimage), y el programa tal como
-bundle-zip.py lo pone en el zip, así que corre en cualquier Linux de los
-últimos diez años, más o menos, sin instalar nada.
+hace falta, y --output da otra carpeta).  Lleva un Python propio (un Python reubicable
+del proyecto python-appimage, https://github.com/niess/python-appimage),
+PySide6 para las ventanas (las mismas ruedas fijas que los instaladores,
+véase bundle-installer.py) y el programa tal como bundle-zip.py lo pone
+en el zip, así que corre sin instalar nada en cualquier Linux con glibc
+2.28 o posterior (el mínimo de esas ruedas: de 2018 en adelante).
 
 Abre la ventana (words_gui.py); un primer argumento elige otro de los
 programas:
@@ -125,14 +126,7 @@ export APPDIR="${APPDIR:-$ROOT}"
 PROGRAM="$APPDIR/opt/py-words"
 SELF="${ARGV0:-$0}"
 
-#  The Tcl/Tk, terminal descriptions and certificates of the Python of the
-#  AppImage
-for d in "$APPDIR"/usr/share/tcltk/tcl8* "$APPDIR"/usr/share/tcltk/tcl9*; do
-    [ -d "$d" ] && export TCL_LIBRARY="$d"
-done
-for d in "$APPDIR"/usr/share/tcltk/tk8* "$APPDIR"/usr/share/tcltk/tk9*; do
-    [ -d "$d" ] && export TK_LIBRARY="$d" TKPATH="$d"
-done
+#  The terminal descriptions and certificates of the Python of the AppImage
 [ -d "$APPDIR/usr/share/terminfo" ] && \
     export TERMINFO_DIRS="${TERMINFO_DIRS:+$TERMINFO_DIRS:}$APPDIR/usr/share/terminfo:/usr/share/terminfo:/lib/terminfo:/etc/terminfo"
 for f in "$APPDIR"/opt/python*/lib/python*/site-packages/certifi/cacert.pem; do
@@ -176,7 +170,7 @@ exec "$APPDIR/%(python)s" "$PROGRAM/$script" "$@"
 
 
 def name() -> str:
-    """The name of the AppImage: py-words-v.3.36-x86_64.AppImage."""
+    """The name of the AppImage: py-words-v.3.37-x86_64.AppImage."""
     return f'py-words-v.{VERSION}-{ARCH}.AppImage'
 
 
@@ -184,6 +178,16 @@ def bundle_zip():
     """The module bundle-zip.py, whose list of files is used."""
     spec = importlib.util.spec_from_file_location(
         'bundle_zip', os.path.join(ROOT, 'tools', 'bundle-zip.py'))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def bundle_installer():
+    """The module bundle-installer.py, whose PySide6 wheels are used."""
+    spec = importlib.util.spec_from_file_location(
+        'bundle_installer', os.path.join(ROOT, 'tools',
+                                         'bundle-installer.py'))
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -258,14 +262,20 @@ def make_appdir(appdir: str, commit: str | None):
     if not pythons:
         raise OSError(tr('there is no Python in {path}', path=appdir))
     python = os.path.relpath(pythons[0], appdir)
-    #  Fuera lo que lo hace el AppImage de Python
+    #  Fuera lo que lo hace el AppImage de Python (y su Tcl/Tk, que ya no
+    #  usan las ventanas)
     for pattern in ('AppRun', '*.desktop', '*.png', '*.svg', '.DirIcon',
-                    'usr/share/applications', 'usr/share/metainfo'):
+                    'usr/share/applications', 'usr/share/metainfo',
+                    'usr/share/tcltk'):
         for path in glob.glob(os.path.join(appdir, pattern)):
             if os.path.isdir(path) and not os.path.islink(path):
                 shutil.rmtree(path)
             else:
                 os.remove(path)
+    #  PySide6, en el site-packages de ese Python
+    installer = bundle_installer()
+    installer.add_wheels(os.path.dirname(os.path.dirname(pythons[0])),
+                         'linux', list(installer.PYSIDE_WHEELS['linux', ARCH]))
     #  El programa
     program = os.path.join(appdir, 'opt', APP_ID)
     for f in files():

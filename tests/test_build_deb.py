@@ -94,7 +94,7 @@ class Package(unittest.TestCase):
         self.assertIn("\nVersion: %s-1\n" % VERSION, text)
         self.assertIn("\nArchitecture: all\n", text)
         self.assertRegex(text, r"\nDepends: python3 \(>= 3\.13\), "
-                               r"python3-tk\n")
+                               r"python3-pyside6\.qtwidgets\n")
         self.assertRegex(text, r"\nInstalled-Size: \d+\n")
         # Las líneas de la descripción larga empiezan con un espacio
         description = text.split("\nDescription: ", 1)[1]

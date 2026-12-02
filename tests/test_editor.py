@@ -491,96 +491,97 @@ class TerminalEditorTests(WithData):
         self.assertNotIn('blogg', self.read())
 
 
-@unittest.skipUnless(isolate.display(), 'needs a display')
+def qt_app():
+    """The application of Qt for the windows, made once (off screen)."""
+    import interface
+    interface.use('en')
+    from gui_theme import application
+    return application()
+
+
+@unittest.skipUnless(isolate.display(), 'needs PySide6')
 class WindowEditorTests(WithData):
 
-    def test_find_change_add_save(self):
+    def setUp(self):
+        super().setUp()
+        qt_app()
+
+    def window(self, **kw):
         from words_edit_gui import EditorWindow
+        w = EditorWindow(self.dir, **kw)
+        self.addCleanup(w.deleteLater)
+        return w
+
+    def find(self, w, query):
+        w.query.setText(query)
+        w.find()
+
+    def test_find_change_add_save(self):
         saved = []
-        w = EditorWindow(None, self.dir, on_save=lambda: saved.append(1))
-        try:
-            w.query.insert(0, 'amicorum')
-            w.find()
-            self.assertTrue(w.listbox.get(0).startswith('amicus, amici'))
-            w.vars['meaning'].set('friend (corrected);')
-            w.apply()
-            w.new()
-            for key, value in (('stem0', 'blogg'), ('stem1', 'blogg'),
-                               ('decl', '2 1'), ('gender', 'M'),
-                               ('meaning', 'blog;')):
-                w.vars[key].set(value)
-            w.vars['decl'].set('2')
-            self.assertIn('declension', w.problems.cget('text'))
-            self.assertTrue(w.apply_button.instate(['disabled']))
-            w.vars['decl'].set('2 1')
-            w.apply()
-            w.word.insert(0, 'bloggorum')
-            w.try_word()
-            self.assertIn('GEN.PL', w.output.get('1.0', 'end'))
-            w.save()
-        finally:
-            w.win.destroy()
+        w = self.window(on_save=lambda: saved.append(1))
+        self.find(w, 'amicorum')
+        self.assertTrue(w.listbox.item(0).text().startswith('amicus, amici'))
+        w.vars['meaning'].set('friend (corrected);')
+        w.apply()
+        w.new()
+        for key, value in (('stem0', 'blogg'), ('stem1', 'blogg'),
+                           ('decl', '2 1'), ('gender', 'M'),
+                           ('meaning', 'blog;')):
+            w.vars[key].set(value)
+        w.vars['decl'].set('2')
+        self.assertIn('declension', w.problems.text())
+        self.assertFalse(w.apply_button.isEnabled())
+        w.vars['decl'].set('2 1')
+        w.apply()
+        w.word.setText('bloggorum')
+        w.try_word()
+        self.assertIn('GEN.PL', w.output.toPlainText())
+        w.save()
         text = self.read()
         self.assertIn('friend (corrected);', text)
         self.assertIn('<stem>blogg</stem>', text)
         self.assertEqual(saved, [1])
 
     def test_a_changed_entry_is_listed_once(self):
-        from words_edit_gui import EditorWindow
-        w = EditorWindow(None, self.dir)
-        try:
-            w.query.insert(0, 'amicorum')
-            w.find()
-            n = w.listbox.size()
-            w.vars['meaning'].set('friend (once);')
-            w.apply()
-            self.assertEqual(w.listbox.size(), n)
-            self.assertIn('friend (once);', w.listbox.get(0))
-            self.assertEqual(w.apply_button.cget('text'), 'Apply changes')
-            w.new()
-            self.assertEqual(w.apply_button.cget('text'),
-                             'Add to the dictionary')
-        finally:
-            w.win.destroy()
+        w = self.window()
+        self.find(w, 'amicorum')
+        n = w.listbox.count()
+        w.vars['meaning'].set('friend (once);')
+        w.apply()
+        self.assertEqual(w.listbox.count(), n)
+        self.assertIn('friend (once);', w.listbox.item(0).text())
+        self.assertEqual(w.apply_button.text(), 'Apply changes')
+        w.new()
+        self.assertEqual(w.apply_button.text(), 'Add to the dictionary')
 
     def test_save_applies_the_entry_shown(self):
         """Changing an entry and saving without "Apply changes" keeps the
         change."""
-        from words_edit_gui import EditorWindow
-        w = EditorWindow(None, self.dir)
-        try:
-            w.query.insert(0, 'amicorum')
-            w.find()
-            w.vars['meaning'].set('friend (saved directly);')
-            self.assertTrue(w.pending())
-            w.save()
-            self.assertFalse(w.pending())
-            self.assertFalse(w.editor.dirty)
-        finally:
-            w.win.destroy()
+        w = self.window()
+        self.find(w, 'amicorum')
+        w.vars['meaning'].set('friend (saved directly);')
+        self.assertTrue(w.pending())
+        w.save()
+        self.assertFalse(w.pending())
+        self.assertFalse(w.editor.dirty)
         self.assertIn('<meaning>friend (saved directly);</meaning>',
                       self.read())
 
     def test_leaving_an_entry_asks(self):
-        import words_edit_gui
-        from words_edit_gui import EditorWindow
+        from unittest import mock
         answers, asked = [], []
 
-        def ask(title, message, **kw):
+        def ask(parent, title, message, **kw):
             asked.append(message)
             return answers.pop(0)
-        old = words_edit_gui.messagebox.askyesnocancel
-        words_edit_gui.messagebox.askyesnocancel = ask
-        w = EditorWindow(None, self.dir)
-        try:
-            w.query.insert(0, 'amicorum')
-            w.find()
+        w = self.window()
+        with mock.patch('words_edit_gui.ask', ask):
+            self.find(w, 'amicorum')
             amicus = w.current
             w.vars['meaning'].set('friend (kept);')
             # otra entrada, cancelada: el formulario queda como está
             answers.append(None)
-            w.listbox.selection_clear(0, 'end')
-            w.listbox.selection_set(1)
+            w.listbox.setCurrentRow(1)
             w.select()
             self.assertIs(w.current, amicus)
             self.assertEqual(w.vars['meaning'].get(), 'friend (kept);')
@@ -601,12 +602,9 @@ class WindowEditorTests(WithData):
             # an untouched form asks nothing
             w.new()
             self.assertEqual(len(asked), 3)
-        finally:
-            words_edit_gui.messagebox.askyesnocancel = old
-            w.win.destroy()
 
 
-@unittest.skipUnless(isolate.display(), 'needs a display')
+@unittest.skipUnless(isolate.display(), 'needs PySide6')
 class WindowTranslationTests(TranslationTests):
     """The window editor with the meanings in Spanish too."""
 
@@ -615,23 +613,22 @@ class WindowTranslationTests(TranslationTests):
         test_terminal = None
 
     def test_window(self):
+        qt_app()
         from words_edit_gui import EditorWindow
-        w = EditorWindow(None, self.dir, language='es')
-        try:
-            self.assertEqual(w.language_box.get(), 'Spanish')
-            w.query.insert(0, 'amigo')
-            w.find()
-            self.assertEqual(w.current.uid, self.amicus.uid)
-            self.assertEqual(w.vars['translation'].get(), 'amigo, aliado;')
-            w.vars['translation'].set('amigo (en la ventana);')
-            w.save()
-            self.assertIn('amigo (en la ventana);', self.es_text())
-            w.language_box.set('English')
-            w.choose_language()
-            self.assertNotIn('translation', w.vars)
-            self.assertFalse(w.editor.translating)
-        finally:
-            w.win.destroy()
+        w = EditorWindow(self.dir, language='es')
+        self.addCleanup(w.deleteLater)
+        self.assertEqual(w.language_box.currentText(), 'Spanish')
+        w.query.setText('amigo')
+        w.find()
+        self.assertEqual(w.current.uid, self.amicus.uid)
+        self.assertEqual(w.vars['translation'].get(), 'amigo, aliado;')
+        w.vars['translation'].set('amigo (en la ventana);')
+        w.save()
+        self.assertIn('amigo (en la ventana);', self.es_text())
+        w.language_box.setCurrentText('English')
+        w.choose_language()
+        self.assertNotIn('translation', w.vars)
+        self.assertFalse(w.editor.translating)
 
 
 if __name__ == '__main__':

@@ -77,7 +77,7 @@ def program_texts() -> set[str]:
               words_tui.HELP_NOTE, words_edit.HELP_TEXT]
     texts += words_web.USAGE.split('\n\n')
     texts += ARGPARSE
-    texts += [version.CREDITS_TEXT, version.AUTHOR]
+    texts += [version.CREDITS_TEXT, version.AUTHOR, version.PYSIDE_MISSING]
     return {interface.key_of(t) for t in texts if t.strip()}
 
 
@@ -240,79 +240,64 @@ class KeptTests(unittest.TestCase):
         self.assertEqual(self.kept(), 'es')
         self.assertEqual(self.meanings(), 'es')
 
-    @unittest.skipUnless(isolate.display(), 'needs a display')
-    def test_window(self):
-        import tkinter as tk
+    def window(self):
+        """The window, with the program's data, once ready."""
         import words_gui
-        root = tk.Tk()
-        try:
-            app = words_gui.App(root, os.path.join(ROOT, 'data'))
-            for _ in range(600):
-                if app.session is not None:
-                    break
-                root.update()
-                time.sleep(0.05)
-            app.change_setting('interface', 'es')
-            from version import VERSION
-            self.assertEqual(root.title(),
-                             f'py-words {VERSION}: Un diccionario de latín')
-            self.assertTrue(app.text.get('1.0', 'end').startswith(
-                'Escriba una palabra'))     # (the welcome, in Spanish)
-            self.assertEqual(app.session.language.code, 'es')
-            self.assertEqual(app.language.get(), 'español')
-        finally:
-            root.destroy()
+        from gui_theme import application
+        self.qt = application()
+        app = words_gui.App(os.path.join(ROOT, 'data'))
+
+        def close():
+            app.close()
+            app.deleteLater()
+            self.qt.processEvents()
+        self.addCleanup(close)
+        end = time.time() + 60
+        while app.session is None or app.busy:
+            self.qt.processEvents()
+            if time.time() > end:
+                self.fail('timed out')
+            time.sleep(0.01)
+        return app
+
+    @unittest.skipUnless(isolate.display(), 'needs PySide6')
+    def test_window(self):
+        app = self.window()
+        app.change_setting('interface', 'es')
+        from version import VERSION
+        self.assertEqual(app.windowTitle(),
+                         f'py-words {VERSION}: Un diccionario de latín')
+        self.assertTrue(app.results.plain_text().startswith(
+            'Escriba una palabra'))     # (the welcome, in Spanish)
+        self.assertEqual(app.session.language.code, 'es')
+        self.assertEqual(app.language.currentText(), 'español')
         self.assertEqual(self.kept(), 'es')
 
-    @unittest.skipUnless(isolate.display(), 'needs a display')
+    @unittest.skipUnless(isolate.display(), 'needs PySide6')
     def test_window_back_and_forth(self):
-        """The language changes every time it is chosen in the settings,
-        without errors from the parts of the window built before; and a
-        language whose file is wrong is not used, and the window says
-        so."""
-        import tkinter as tk
+        """The language changes every time it is chosen in the settings;
+        and a language whose file is wrong is not used, and the window
+        says so."""
         from unittest import mock
-        import words_gui
-        root = tk.Tk()
-        errors = []
-        root.report_callback_exception = \
-            lambda kind, value, tb: errors.append(repr(value))
-        try:
-            app = words_gui.App(root, os.path.join(ROOT, 'data'))
-            for _ in range(600):
-                if app.session is not None:
-                    break
-                root.update()
-                time.sleep(0.05)
-            for code, button in (('es', 'Buscar'), ('en', 'Look up'),
-                                 ('es', 'Buscar')):
-                app.settings_dialog()
-                root.update()
-                box = app.settings_window.interface_box
-                box.set(interface.names()[code])
-                box.event_generate('<<ComboboxSelected>>')
-                root.update()
-                self.assertEqual(app.button.cget('text'), button)
-                self.assertEqual(app.saved.interface, code)
-                root.event_generate('<<ThemeChanged>>')
-                root.update()
-            self.assertEqual(errors, [])
-            app.change_setting('interface', 'en')
-            root.update()
-            with mock.patch.object(interface, 'read', side_effect=
-                                   interface.InterfaceError('es.xml: bad')):
-                app.settings_window.interface_box.set('Español')
-                app.settings_window.interface_box.event_generate(
-                    '<<ComboboxSelected>>')
-                root.update()
-            self.assertEqual(app.button.cget('text'), 'Look up')
-            self.assertEqual(app.saved.interface, 'en')
-            self.assertIn('es.xml: bad', app.status.cget('text'))
-            self.assertEqual(app.settings_window.interface_box.get(),
-                             'English')
-            self.assertEqual(errors, [])
-        finally:
-            root.destroy()
+        app = self.window()
+        for code, button in (('es', 'Buscar'), ('en', 'Look up'),
+                             ('es', 'Buscar')):
+            app.settings_dialog()
+            box = app.settings_window.interface_box
+            box.textActivated.emit(interface.names()[code])
+            self.assertEqual(app.button.text(), button)
+            self.assertEqual(app.saved.interface, code)
+        app.change_setting('interface', 'en')
+        app.settings_dialog()
+        with mock.patch.object(interface, 'read', side_effect=
+                               interface.InterfaceError('es.xml: bad')):
+            app.settings_window.interface_box.textActivated.emit('Español')
+        self.assertEqual(app.button.text(), 'Look up')
+        self.assertEqual(app.saved.interface, 'en')
+        self.assertIn('es.xml: bad', app.status.text())
+        self.assertEqual(app.settings_window.interface_box.currentText(),
+                         'English')
+        app.settings_window.close()
 
 
 if __name__ == '__main__':

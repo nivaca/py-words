@@ -12,7 +12,7 @@ de sus instaladores, lo que el programa necesita de ese Python:
     CARPETA/python/bin/python3 check.py CARPETA [--no-network]
 
 (en Windows, CARPETA\\python\\python.exe).  Prepara el entorno como
-launcher.py y prueba Tcl (sin pantalla: no abre ninguna ventana), curses,
+launcher.py y prueba Qt (sin pantalla: no abre ninguna ventana), curses,
 certifi y, salvo con --no-network, una conexión HTTPS y una búsqueda en
 Logeion, con el código del programa.  Lo usa
 .github/workflows/installers.yml tras instalar cada uno.
@@ -31,7 +31,6 @@ def main(argv: list[str]) -> int:
     sys.path.insert(0, root)
     import launcher
     env = dict(os.environ)
-    launcher.tcl_tk(env)
     launcher.certificates(env)
     os.environ.update(env)
     failed = 0
@@ -47,7 +46,17 @@ def main(argv: list[str]) -> int:
             print(f'ok      {what}: {result}')
 
     check('Python', lambda: f'{sys.version.split()[0]} in {sys.base_prefix}')
-    check('Tcl', lambda: __import__('tkinter').Tcl().eval('info patchlevel'))
+    def qt():
+        #  (una aplicación de Qt sin pantalla: carga sus bibliotecas y la
+        #  plataforma, y dibuja un widget fuera de la vista)
+        os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
+        from PySide6 import __version__
+        from PySide6.QtWidgets import QApplication, QLabel
+        app = QApplication.instance() or QApplication([])
+        label = QLabel('amicus')
+        label.grab()
+        return f'PySide6 {__version__} ({app.platformName()})'
+    check('Qt', qt)
     check('curses', lambda: __import__('curses').__name__)
     check('certifi', lambda: __import__('certifi').where())
     def program():

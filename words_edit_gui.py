@@ -1,39 +1,44 @@
 #!/usr/bin/env python3
 """Una ventana para editar el diccionario: python3 words_edit_gui.py
 
-Se busca una entrada (por una forma latina como "amicorum", una raíz o
-una palabra de su significado), se corrige, se añade una nueva (desde
-cero o como copia de la mostrada) o se borra.  La vista previa muestra
-cómo mostrará WORDS la entrada y los problemas que tenga; "Probar" ("Try")
-muestra qué hace WORDS con una palabra usando el diccionario tal como se
-editó.  Un cambio cuenta una vez aplicado ("Aplicar cambios", "Apply
-changes"); "Guardar" ("Save") aplica la entrada mostrada y escribe el
-archivo, y al dejar una entrada con cambios sin aplicar se pregunta qué
-hacer con ellos.  Nada se escribe hasta "Guardar"; el primer guardado
-conserva el archivo original como dictionary.xml.bak (y el de cada idioma
-de los significados, también con .bak).
+Está hecha con PySide6 (Qt), como la del diccionario.  Se busca una
+entrada (por una forma latina como "amicorum", una raíz o una palabra de
+su significado), se corrige, se añade una nueva (desde cero o como copia
+de la mostrada) o se borra.  La vista previa muestra cómo mostrará WORDS
+la entrada y los problemas que tenga; "Probar" ("Try") muestra qué hace
+WORDS con una palabra usando el diccionario tal como se editó.  Un cambio
+cuenta una vez aplicado ("Aplicar cambios"); "Guardar" ("Save") aplica la
+entrada mostrada y escribe el archivo, y al dejar una entrada con cambios
+sin aplicar se pregunta qué hacer con ellos.  Nada se escribe hasta
+"Guardar"; el primer guardado conserva el archivo original como
+dictionary.xml.bak (y el de cada idioma de los significados).
 
 "Significados en" ("Meanings in") elige un idioma de los significados
 además del inglés: el formulario tiene entonces también el significado en
 ese idioma, que "Guardar" escribe en su archivo de languages/.
 """
 
-from version import check_python
+from version import check_pyside, check_python
 check_python()          # (antes de los módulos que lo necesitan)
+check_pyside()          # (y la biblioteca de las ventanas)
 
 import os
-import tkinter as tk
-from tkinter import messagebox, ttk
+import sys
+
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import (QComboBox, QFormLayout, QHBoxLayout, QLabel,
+                               QLineEdit, QListWidget, QMainWindow,
+                               QPlainTextEdit, QPushButton, QSplitter,
+                               QVBoxLayout, QWidget)
 
 import interface
-from interface import tr
-from settings import Settings, ensure_config
-from lexicon import default_datadir
 from editor import Editor, Editing, Fields, FIELD_LABELS, POS_CHOICES
 from editor import read_only, read_only_message
-from gui_fonts import Fonts, scaled, start_tk
-from gui_theme import Theme
-from lexicon import DICTIONARY
+from interface import tr
+from lexicon import DICTIONARY, default_datadir
+from gui_fonts import Fonts
+from gui_theme import Theme, application, ask, error
+from settings import Settings, ensure_config
 from version import NAME, VERSION
 from xmldata import DataError
 
@@ -48,166 +53,210 @@ def _value(shown):
     return shown.split(SEP)[0].strip()
 
 
-class EditorWindow:
-    def __init__(self, master, datadir, on_save=None, language='en'):
+class Field:
+    """One box of the form: a line, or a list to choose from (which may
+    also be typed in)."""
+
+    def __init__(self, widget):
+        self.widget = widget
+
+    def get(self) -> str:
+        w = self.widget
+        return w.currentText() if isinstance(w, QComboBox) else w.text()
+
+    def set(self, value: str):
+        w = self.widget
+        if isinstance(w, QComboBox):
+            i = w.findText(value)
+            if i >= 0:
+                w.setCurrentIndex(i)
+            elif w.isEditable():
+                w.setEditText(value)
+            else:
+                #  (un valor que la lista no tiene: lo de antes de que el
+                #  menú lo ofreciera)
+                w.addItem(value)
+                w.setCurrentIndex(w.count() - 1)
+        else:
+            w.setText(value)
+
+
+class EditorWindow(QMainWindow):
+    def __init__(self, datadir, on_save=None, language='en'):
         """LANGUAGE: the language of the meanings edited besides
         English."""
+        super().__init__()
         self.editor = Editor(datadir, language)
         self.editing = Editing(self.editor)
         self.on_save = on_save
         self.fields = Fields()
-        self.win = win = tk.Toplevel(master) if master else start_tk()
-        win.title(tr('{name} {version}: dictionary editor', name=NAME,
-                     version=VERSION))
-        win.geometry(scaled(win, '1080x720'))
-        self.fonts = Fonts.of(win)
-        Theme.of(win)                   # (claro u oscuro, como se guardó)
-        win.protocol('WM_DELETE_WINDOW', self.close)
+        self.vars: dict[str, Field] = {}
+        self.fonts = Fonts.of()
+        Theme.of()                      # (claro u oscuro, como se guardó)
+        self.setWindowTitle(tr('{name} {version}: dictionary editor',
+                               name=NAME, version=VERSION))
+        self.resize(1120, 740)
+        central = QWidget()
+        layout = QVBoxLayout(central)
+        layout.setContentsMargins(14, 12, 14, 10)
+        layout.setSpacing(10)
 
-        top = ttk.Frame(win, padding=(8, 8, 8, 4))
-        top.pack(fill='x')
-        ttk.Label(top, text=tr('Find:')).pack(side='left')
-        self.query = ttk.Entry(top, font=self.fonts.entry)
-        self.query.pack(side='left', fill='x', expand=True, padx=6)
-        self.query.bind('<Return>', lambda e: self.find())
-        ttk.Button(top, text=tr('Find'), command=self.find).pack(
-            side='left')
-        ttk.Label(top, text='  ' + tr('a Latin form, a stem or a word of '
-                                      'the meanings'),
-                  style='Muted.TLabel').pack(side='left')
+        #  arriba, la búsqueda y el idioma de los significados
+        top = QHBoxLayout()
+        top.addWidget(QLabel(tr('Find:')))
+        self.query = QLineEdit()
+        self.query.setFont(self.fonts.entry)
+        self.query.setPlaceholderText(tr('a Latin form, a stem or a word of '
+                                         'the meanings'))
+        self.query.setClearButtonEnabled(True)
+        self.query.returnPressed.connect(self.find)
+        top.addWidget(self.query, 1)
+        find = QPushButton(tr('Find'))
+        find.setObjectName('accent')
+        find.clicked.connect(self.find)
+        top.addWidget(find)
+        top.addSpacing(16)
+        top.addWidget(QLabel(tr('Meanings in:')))
         self.language_codes = {tr(name): code for code, name in
                                self.editor.language_names.items()}
-        self.language_box = ttk.Combobox(
-            top, state='readonly', width=10,
-            values=list(self.language_codes))
-        self.language_box.set(tr(self.editor.language_name))
-        self.language_box.bind('<<ComboboxSelected>>',
-                               lambda e: self.choose_language())
-        self.language_box.pack(side='right')
-        ttk.Label(top, text=tr('Meanings in:')).pack(side='right',
-                                                     padx=(12, 4))
+        self.language_box = QComboBox()
+        self.language_box.addItems(list(self.language_codes))
+        self.language_box.setCurrentText(tr(self.editor.language_name))
+        self.language_box.textActivated.connect(
+            lambda _: self.choose_language())
+        top.addWidget(self.language_box)
+        layout.addLayout(top)
 
-        panes = ttk.PanedWindow(win, orient='horizontal')
-        panes.pack(fill='both', expand=True, padx=8)
+        panes = QSplitter(Qt.Horizontal)
+        panes.setChildrenCollapsible(False)
+        left = QWidget()
+        column = QVBoxLayout(left)
+        column.setContentsMargins(0, 0, 0, 0)
+        self.listbox = QListWidget()
+        self.listbox.currentRowChanged.connect(lambda _: self.select())
+        column.addWidget(self.listbox, 1)
+        buttons = QHBoxLayout()
+        for text, action in ((tr('New'), self.new),
+                             (tr('New like this'), self.copy),
+                             (tr('Delete'), self.delete)):
+            button = QPushButton(text)
+            button.clicked.connect(lambda _=False, a=action: a())
+            buttons.addWidget(button)
+        buttons.addStretch()
+        column.addLayout(buttons)
+        panes.addWidget(left)
 
-        left = ttk.Frame(panes)
-        listframe = ttk.Frame(left)
-        listframe.pack(side='top', fill='both', expand=True)
-        self.listbox = tk.Listbox(listframe, width=48, activestyle='dotbox',
-                                  exportselection=False)
-        scroll = ttk.Scrollbar(listframe, command=self.listbox.yview)
-        self.listbox.config(yscrollcommand=scroll.set)
-        scroll.pack(side='right', fill='y')
-        self.listbox.pack(side='left', fill='both', expand=True)
-        self.listbox.bind('<<ListboxSelect>>', lambda e: self.select())
-        buttons = ttk.Frame(left, padding=(0, 6))
-        buttons.pack(fill='x')
-        ttk.Button(buttons, text=tr('New'), command=self.new).pack(
-            side='left')
-        ttk.Button(buttons, text=tr('New like this'),
-                   command=self.copy).pack(side='left', padx=4)
-        ttk.Button(buttons, text=tr('Delete'),
-                   command=self.delete).pack(side='left')
-        panes.add(left, weight=1)
+        right = QWidget()
+        side = QVBoxLayout(right)
+        side.setContentsMargins(12, 0, 0, 0)
+        self.form_box = QWidget()
+        self.form = QFormLayout(self.form_box)
+        self.form.setContentsMargins(0, 0, 0, 0)
+        self.form.setLabelAlignment(Qt.AlignRight | Qt.AlignVCenter)
+        #  (las listas, todas del ancho del formulario)
+        self.form.setFieldGrowthPolicy(QFormLayout.AllNonFixedFieldsGrow)
+        side.addWidget(self.form_box)
+        self.preview = QLabel()
+        self.preview.setFont(self.fonts.bold)
+        self.preview.setWordWrap(True)
+        self.preview.setTextInteractionFlags(Qt.TextSelectableByMouse)
+        side.addSpacing(6)
+        side.addWidget(self.preview)
+        self.problems = QLabel()
+        self.problems.setObjectName('error')
+        self.problems.setWordWrap(True)
+        side.addWidget(self.problems)
+        actions = QHBoxLayout()
+        self.apply_button = QPushButton(tr('Apply changes'))
+        self.apply_button.setObjectName('accent')
+        self.apply_button.clicked.connect(self.apply)
+        revert = QPushButton(tr('Revert'))
+        revert.clicked.connect(self.revert)
+        actions.addWidget(self.apply_button)
+        actions.addWidget(revert)
+        actions.addStretch()
+        side.addLayout(actions)
 
-        right = ttk.Frame(panes, padding=(10, 0, 0, 0))
-        panes.add(right, weight=2)
-        self.form = ttk.Frame(right)
-        self.form.pack(fill='x')
-        self.preview = ttk.Label(right, font=self.fonts.bold,
-                                 wraplength=620, justify='left')
-        self.preview.pack(fill='x', pady=(10, 0))
-        self.problems = ttk.Label(right, style='Error.TLabel',
-                                  wraplength=620, justify='left')
-        self.problems.pack(fill='x')
-        actions = ttk.Frame(right, padding=(0, 8))
-        actions.pack(fill='x')
-        self.apply_button = ttk.Button(actions, text=tr('Apply changes'),
-                                       command=self.apply)
-        self.apply_button.pack(side='left')
-        ttk.Button(actions, text=tr('Revert'),
-                   command=self.revert).pack(side='left', padx=4)
+        trybox = QHBoxLayout()
+        trybox.addWidget(QLabel(tr('Try a word:')))
+        self.word = QLineEdit()
+        self.word.returnPressed.connect(self.try_word)
+        trybox.addWidget(self.word, 1)
+        tried = QPushButton(tr('Try'))
+        tried.clicked.connect(self.try_word)
+        trybox.addWidget(tried)
+        side.addSpacing(6)
+        side.addLayout(trybox)
+        self.output = QPlainTextEdit()
+        self.output.setReadOnly(True)
+        self.output.setFont(self.fonts.text)
+        side.addWidget(self.output, 1)
+        panes.addWidget(right)
+        panes.setStretchFactor(0, 1)
+        panes.setStretchFactor(1, 2)
+        panes.setSizes([380, 740])
+        layout.addWidget(panes, 1)
 
-        trybox = ttk.Frame(right)
-        trybox.pack(fill='x', pady=(8, 0))
-        ttk.Label(trybox, text=tr('Try a word:')).pack(side='left')
-        self.word = ttk.Entry(trybox)
-        self.word.pack(side='left', fill='x', expand=True, padx=6)
-        self.word.bind('<Return>', lambda e: self.try_word())
-        ttk.Button(trybox, text=tr('Try'), command=self.try_word).pack(
-            side='left')
-        self.output = tk.Text(right, height=10, wrap='word',
-                              font=self.fonts.text, state='disabled')
-        self.output.pack(fill='both', expand=True, pady=(4, 0))
+        bottom = QHBoxLayout()
+        self.status = QLabel()
+        bottom.addWidget(self.status, 1)
+        fonts = QPushButton(tr('Font…'))
+        fonts.clicked.connect(lambda: self.fonts.dialog(self))
+        save = QPushButton(tr('Save'))
+        save.clicked.connect(self.save)
+        close = QPushButton(tr('Close'))
+        close.clicked.connect(self.close)
+        for button in (fonts, save, close):
+            bottom.addWidget(button)
+        layout.addLayout(bottom)
+        self.setCentralWidget(central)
+        for action in self.fonts.actions(self):
+            self.addAction(action)
+        self.fonts.changed.connect(self.refont)
+        Theme.of().changed.connect(self.refont)
 
-        bottom = ttk.Frame(win, padding=(8, 4, 8, 8))
-        bottom.pack(fill='x')
-        self.status = ttk.Label(bottom)
-        self.status.pack(side='left')
-        ttk.Button(bottom, text=tr('Close'), command=self.close).pack(
-            side='right')
-        ttk.Button(bottom, text=tr('Save'), command=self.save).pack(
-            side='right', padx=4)
-        ttk.Button(bottom, text=tr('Font…'),
-                   command=lambda: self.fonts.dialog(win)).pack(
-                       side='right', padx=(0, 12))
-
-        self.vars = {}
         self.new()
         self.update_status()
-        self.query.focus_set()
+        self.query.setFocus()
 
-    # El formulario -----------------------------------------------------------
+    def refont(self):
+        self.query.setFont(self.fonts.entry)
+        self.preview.setFont(self.fonts.bold)
+        self.output.setFont(self.fonts.text)
+
+    # El formulario ---------------------------------------------------------
 
     def build_form(self):
         """(Re)builds the fields for the current part of speech."""
-        for w in self.form.winfo_children():
-            w.destroy()
+        while self.form.rowCount():
+            self.form.removeRow(0)
         self.vars = {}
         f = self.fields
-        row = 0
-
-        def label(text):
-            ttk.Label(self.form, text=text).grid(row=row, column=0,
-                                                 sticky='w', pady=2)
-
-        label(tr('part of speech'))
-        pos = ttk.Combobox(self.form, state='readonly', width=44,
-                           values=[_show(v, tr(d)) for v, d in POS_CHOICES])
-        pos.set(_show(f.pos, tr(dict(POS_CHOICES)[f.pos])))
-        pos.bind('<<ComboboxSelected>>',
-                 lambda e: self.change_pos(_value(pos.get())))
-        pos.grid(row=row, column=1, sticky='w')
-        row += 1
+        pos = QComboBox()
+        pos.addItems([_show(v, tr(d)) for v, d in POS_CHOICES])
+        pos.setCurrentText(_show(f.pos, tr(dict(POS_CHOICES)[f.pos])))
+        pos.textActivated.connect(lambda text: self.change_pos(_value(text)))
+        self.form.addRow(tr('part of speech'), pos)
         for i, text in enumerate(f.stem_labels()):
-            label(tr(text))
-            var = tk.StringVar(value=f.stems[i])
-            ttk.Entry(self.form, textvariable=var, width=24).grid(
-                row=row, column=1, sticky='w')
-            var.trace_add('write', lambda *a: self.changed())
-            self.vars[f'stem{i}'] = var
-            row += 1
+            self.add(f'stem{i}', tr(text), self.line(f.stems[i], 16))
         for name in f.names():
-            label(tr(FIELD_LABELS.get(name, name)))
             options = self.editor.options(name, f.pos)
-            var = tk.StringVar()
             current = f.attrs.get(name, 'X' if name in (
                 'age', 'area', 'geo', 'freq', 'source') else '')
             if options:
                 shown = dict(options)
-                var.set(_show(current, shown.get(current, '')))
-                state = 'normal' if name in ('decl', 'conj') else 'readonly'
-                widget = ttk.Combobox(self.form, textvariable=var,
-                                      state=state, width=44,
-                                      values=[_show(v, d)
-                                              for v, d in options])
+                box = QComboBox()
+                box.addItems([_show(v, d) for v, d in options])
+                #  (la declinación y la conjugación también se escriben)
+                box.setEditable(name in ('decl', 'conj'))
+                field = Field(box)
+                field.set(_show(current, shown.get(current, '')))
+                box.currentTextChanged.connect(lambda _: self.changed())
+                self.vars[name] = field
+                self.form.addRow(tr(FIELD_LABELS.get(name, name)), box)
             else:
-                var.set(current)
-                widget = ttk.Entry(self.form, textvariable=var, width=12)
-            widget.grid(row=row, column=1, sticky='w')
-            var.trace_add('write', lambda *a: self.changed())
-            self.vars[name] = var
-            row += 1
+                self.add(name, tr(FIELD_LABELS.get(name, name)),
+                         self.line(current, 10))
         meanings = [('meaning', tr('meaning'), f.meaning)]
         if f.translation is not None:       # (y en el idioma elegido)
             meanings = [('meaning', tr('meaning in English'), f.meaning),
@@ -216,15 +265,22 @@ class EditorWindow:
                             language=tr(self.editor.language_name)),
                          f.translation)]
         for key, text, value in meanings:
-            label(text)
-            var = tk.StringVar(value=value)
-            ttk.Entry(self.form, textvariable=var, width=80).grid(
-                row=row, column=1, sticky='we')
-            var.trace_add('write', lambda *a: self.changed())
-            self.vars[key] = var
-            row += 1
-        self.form.columnconfigure(1, weight=1)
+            self.add(key, text, self.line(value))
         self.changed()
+
+    def line(self, value: str, width: int = 0) -> QLineEdit:
+        """A box of the form with VALUE (WIDTH characters wide, or as wide
+        as the form)."""
+        box = QLineEdit(value)
+        if width:
+            box.setFixedWidth(self.fontMetrics().horizontalAdvance('m') *
+                              width + 20)
+        box.textChanged.connect(lambda _: self.changed())
+        return box
+
+    def add(self, key: str, label: str, box: QLineEdit):
+        self.vars[key] = Field(box)
+        self.form.addRow(label, box)
 
     def read_form(self):
         f = self.fields
@@ -245,23 +301,23 @@ class EditorWindow:
         """Updates the preview and the problems."""
         if 'meaning' not in self.vars:
             return
-        self.apply_button.config(
-            text=tr('Add to the dictionary') if self.current is None
-            else tr('Apply changes'))
+        self.apply_button.setText(tr('Add to the dictionary')
+                                  if self.current is None
+                                  else tr('Apply changes'))
         self.read_form()
         try:
             entry = self.fields.entry()
         except DataError as e:
-            self.preview.config(text='')
-            self.problems.config(text='✖ ' + e.message)
-            self.apply_button.state(['disabled'])
+            self.preview.setText('')
+            self.problems.setText('✖ ' + e.message)
+            self.apply_button.setEnabled(False)
             return
-        self.preview.config(text=self.editor.describe(entry))
+        self.preview.setText(self.editor.describe(entry))
         warnings = self.editor.warnings(entry, self.fields.translation)
-        self.problems.config(text='\n'.join('⚠ ' + w for w in warnings))
-        self.apply_button.state(['!disabled'])
+        self.problems.setText('\n'.join('⚠ ' + w for w in warnings))
+        self.apply_button.setEnabled(True)
 
-    # Actions -----------------------------------------------------------------
+    # Las acciones ----------------------------------------------------------
 
     @property
     def current(self):
@@ -278,27 +334,31 @@ class EditorWindow:
         return self.fields
 
     def find(self):
-        self.editing.find(self.query.get())
-        self.listbox.delete(0, 'end')
+        self.editing.find(self.query.text())
+        self.listbox.blockSignals(True)
+        self.listbox.clear()
         for e in self.results:
-            self.listbox.insert('end', self.editor.summary(e, 80))
-        self.status.config(text=tr('{n} found', n=len(self.results))
-                           if self.results else tr('Nothing found'))
+            self.listbox.addItem(self.editor.summary(e, 80))
+        self.listbox.blockSignals(False)
+        self.status.setText(tr('{n} found', n=len(self.results))
+                            if self.results else tr('Nothing found'))
         if self.results:
-            self.listbox.selection_set(0)
+            self.listbox.setCurrentRow(0)
             self.select()
 
     def select(self):
-        sel = self.listbox.curselection()
-        if not sel or self.results[sel[0]] is self.current:
+        row = self.listbox.currentRow()
+        if row < 0 or row >= len(self.results) or \
+                self.results[row] is self.current:
             return
-        entry = self.results[sel[0]]
+        entry = self.results[row]
         if not self.leave():                # se queda en la entrada mostrada
             self.refresh_list()
             return
-        self.show(entry)
+        self.show_entry(entry)
+        self.refresh_list()             # (marcada en la lista)
 
-    def show(self, entry):
+    def show_entry(self, entry):
         self.fields = self.editor.fields(entry)
         self.build_form()
         self.showing(entry)
@@ -308,50 +368,56 @@ class EditorWindow:
         self.editing.start(entry, self.values())
         self.changed()                  # (the button says Add or Apply)
 
-    def new(self, ask=True):
-        """An empty form, for a new entry (ASK: what to do with changes
-        not applied)."""
-        if ask and not self.leave():
+    def new(self, ask_first=True):
+        """An empty form, for a new entry (ASK_FIRST: what to do with
+        changes not applied)."""
+        if ask_first and not self.leave():
             return
         self.fields = Fields('N', {'decl': '', 'gender': '', 'kind': 'X'},
                              translation=self.editor.translation(None))
-        self.listbox.selection_clear(0, 'end')
+        self.unselect()
         self.build_form()
         self.showing(None)
 
     def copy(self):
         """A new entry with the values of the one shown."""
         self.read_form()
-        self.listbox.selection_clear(0, 'end')
+        self.unselect()
         self.build_form()
         self.showing(None)
+
+    def unselect(self):
+        self.listbox.blockSignals(True)
+        self.listbox.setCurrentRow(-1)
+        self.listbox.clearSelection()
+        self.listbox.blockSignals(False)
 
     def choose_language(self):
         """Edits the meanings in the language chosen (after asking about
         the changes not applied)."""
-        code = self.language_codes.get(self.language_box.get())
+        code = self.language_codes.get(self.language_box.currentText())
         if code is None or code == self.editor.language:
             return
         if not self.leave():
-            self.language_box.set(tr(self.editor.language_name))
+            self.language_box.setCurrentText(tr(self.editor.language_name))
             return
         try:
             self.editor.set_language(code)
         except (LookupError, DataError) as e:
-            messagebox.showerror(NAME, str(e), parent=self.win)
-            self.language_box.set(tr(self.editor.language_name))
+            error(self, NAME, str(e))
+            self.language_box.setCurrentText(tr(self.editor.language_name))
             return
         if self.current is not None:
-            self.show(self.current)
+            self.show_entry(self.current)
         else:
-            self.new(ask=False)
+            self.new(ask_first=False)
         self.refresh_list()
 
     def revert(self):
         if self.current is not None:
-            self.show(self.current)
+            self.show_entry(self.current)
         else:
-            self.new(ask=False)
+            self.new(ask_first=False)
 
     def pending(self) -> bool:
         """Whether the form has changes that were not applied."""
@@ -363,15 +429,15 @@ class EditorWindow:
         if 'meaning' not in self.vars:
             return True
 
-        def ask(what):
-            return messagebox.askyesnocancel(
-                NAME, tr('Apply the changes to {what} first?', what=what) +
-                '\n\n' + tr('No leaves them out; Cancel stays on the '
-                             'entry.'), parent=self.win)
+        def question(what):
+            return ask(self, NAME, tr('Apply the changes to {what} first?',
+                                      what=what) + '\n\n' +
+                       tr('No leaves them out; Cancel stays on the entry.'),
+                       cancel=True)
         try:
-            return self.editing.leave(self.values(), ask)
+            return self.editing.leave(self.values(), question)
         except DataError as e:
-            messagebox.showerror(NAME, e.message, parent=self.win)
+            error(self, NAME, e.message)
             return False
         finally:
             self.refresh_list()
@@ -381,7 +447,7 @@ class EditorWindow:
         try:
             entry, done = self.editing.apply(self.values())
         except DataError as e:
-            messagebox.showerror(NAME, e.message, parent=self.win)
+            error(self, NAME, e.message)
             return False
         self.applied(entry, done)
         return True
@@ -394,46 +460,43 @@ class EditorWindow:
     def delete(self):
         if self.current is None:
             return
-        if not messagebox.askyesno(
-                NAME, tr('Delete this entry?') + '\n\n' +
-                self.editor.summary(self.current, 90), parent=self.win):
+        if not ask(self, NAME, tr('Delete this entry?') + '\n\n' +
+                   self.editor.summary(self.current, 90)):
             return
         self.editing.delete()
         self.refresh_list()
-        self.new(ask=False)
+        self.new(ask_first=False)
         self.update_status(tr('Deleted'))
 
     def refresh_list(self):
-        self.listbox.delete(0, 'end')
+        self.listbox.blockSignals(True)
+        self.listbox.clear()
         for e in self.results:
-            self.listbox.insert('end', self.editor.summary(e, 80))
+            self.listbox.addItem(self.editor.summary(e, 80))
         if self.current is not None:
             for i, e in enumerate(self.results):
                 if e is self.current:
-                    self.listbox.selection_set(i)
+                    self.listbox.setCurrentRow(i)
+        self.listbox.blockSignals(False)
 
     def try_word(self):
-        word = self.word.get().strip()
+        word = self.word.text().strip()
         if not word:
             return
         text = self.editor.try_word(word)
-        self.output.config(state='normal')
-        self.output.delete('1.0', 'end')
-        self.output.insert('1.0', text.strip() or tr('(nothing)'))
-        self.output.config(state='disabled')
+        self.output.setPlainText(text.strip() or tr('(nothing)'))
 
     def save(self):
         """Applies the entry shown, if it has changes, and saves."""
         try:
             applied = self.editing.save(self.values())
         except DataError as e:
-            messagebox.showerror(NAME, e.message, parent=self.win)
+            error(self, NAME, e.message)
             self.update_status(tr('Not saved: the entry shown has an '
                                   'error'))
             return
         except OSError as e:
-            messagebox.showerror(NAME, tr('Cannot save: {error}', error=e),
-                                 parent=self.win)
+            error(self, NAME, tr('Cannot save: {error}', error=e))
             return
         if applied:
             self.applied(*applied)
@@ -449,20 +512,23 @@ class EditorWindow:
     def update_status(self, message=''):
         unsaved = '  ' + tr('(unsaved changes)') if self.editor.dirty \
             else ''
-        self.status.config(text=message + unsaved)
+        self.status.setText(message + unsaved)
 
-    def close(self):
+    def closeEvent(self, event):
+        """Closing asks about the changes not applied, and those not
+        saved."""
         if not self.leave():
+            event.ignore()
             return
         if self.editor.dirty:
-            answer = messagebox.askyesnocancel(
-                NAME, tr('Save the changes to the dictionary?'),
-                parent=self.win)
+            answer = ask(self, NAME, tr('Save the changes to the '
+                                        'dictionary?'), cancel=True)
             if answer is None:
+                event.ignore()
                 return
             if answer:
                 self.save()
-        self.win.destroy()
+        event.accept()
 
 
 def main():
@@ -476,11 +542,13 @@ def main():
         raise SystemExit(read_only_message(datadir))
     settings = Settings()
     settings.load(datadir)
-    window = EditorWindow(None, datadir, language=settings.language)
-    interface.translate_tk(window.win)
-    window.win.mainloop()
+    app = application()
+    from words_gui import translate_qt
+    translate_qt(interface.code())
+    window = EditorWindow(datadir, language=settings.language)
+    window.show()
+    sys.exit(app.exec())
 
 
 if __name__ == '__main__':
     main()
-

@@ -1,0 +1,234 @@
+"""Pruebas de las ventanas (words_gui.py, words_edit_gui.py y sus
+módulos gui_*.py), hechas con Qt.  Corren sin pantalla (la plataforma
+"offscreen" de Qt), y se omiten si PySide6 no está instalado."""
+
+import os
+import sys
+import time
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(
+    __file__))))                        # el programa, desde cualquier carpeta
+import isolate  # noqa: E402,F401  (before anything that reads settings)
+
+os.environ['QT_QPA_PLATFORM'] = 'offscreen'
+try:
+    from PySide6.QtCore import QUrl
+    from PySide6.QtWidgets import QApplication
+    HAVE_QT = True
+except ImportError:
+    HAVE_QT = False
+
+from test_gui_settings import DATA  # noqa: E402
+
+#  Lo que muestra words.py para amicorum (una entrada, sus códigos, su
+#  significado y una forma con su análisis)
+SAMPLE = '\n'.join([
+    'amicorum',
+    '  amicus, amici  noun, 2nd declension, masculine  [XXXBO]',
+    '    friend, ally;',
+    '    amīc-ōrum      GEN.PL',
+    '  (a note)'])
+
+
+def app():
+    """The application of Qt, made once."""
+    import interface
+    interface.use('en')
+    from gui_theme import application
+    return application()
+
+
+def wait(ready, seconds=60):
+    """Lets Qt work until READY() is true."""
+    end = time.time() + seconds
+    while time.time() < end:
+        QApplication.processEvents()
+        if ready():
+            return
+        time.sleep(0.01)
+    raise AssertionError('timed out')
+
+
+@unittest.skipUnless(HAVE_QT, 'needs PySide6')
+class ResultsTests(unittest.TestCase):
+    """The results: styles, links, tooltips, the double click and the
+    find bar."""
+
+    def setUp(self):
+        app()
+        from gui_fonts import Fonts
+        from gui_results import Results
+        from gui_theme import Theme
+        self.looked_up = []
+        self.results = Results(
+            Fonts.of(), Theme.of(),
+            lambda query, to_latin: self.looked_up.append((query, to_latin)),
+            explain_codes=lambda codes: f'codes {codes}',
+            explain_analysis=lambda analysis: f'analysis {analysis}')
+        self.results.resize(800, 500)
+        self.results.show()
+
+    def tearDown(self):
+        self.results.deleteLater()
+
+    def test_text_links_and_tooltips(self):
+        r = self.results
+        r.show_text(SAMPLE)
+        self.assertEqual(r.plain_text(), SAMPLE)
+        self.assertEqual(r.anchors(), [('amicus', 'look:0')])
+        self.assertEqual(r.tooltip_at('[XXXBO]'), 'codes XXXBO')
+        self.assertEqual(r.tooltip_at('GEN.PL'), 'analysis GEN.PL')
+        r._follow(QUrl('look:0'))
+        self.assertEqual(self.looked_up, [('amicus', False)])
+
+    def test_double_click(self):
+        r = self.results
+        r.show_text(SAMPLE)
+        text = r.plain_text()
+        #  una forma, entera; una palabra de los significados, al latín
+        self.assertEqual(r.word_at(text.index('ōrum')), ('amīcōrum', False))
+        self.assertEqual(r.word_at(text.index('ally')), ('ally', True))
+        self.assertTrue(r.double_click(text.index('friend')))
+        self.assertEqual(self.looked_up, [('friend', True)])
+
+    def test_find(self):
+        r = self.results
+        r.show_text(SAMPLE)
+        r.show_find()
+        r.find_entry.setText('amic')
+        r._search()
+        self.assertEqual(len(r.matches), 3)
+        self.assertIn('3', r.find_count.text())
+        r.step(1)
+        self.assertEqual(r.match, 1)
+        r.hide_find()
+        self.assertEqual(r.matches, [])
+        self.assertEqual(r.text.extraSelections(), [])
+
+    def test_welcome_and_plain(self):
+        r = self.results
+        r.show_welcome('Welcome.', [('amo', 'amo', False),
+                                    ('love', 'love', True)])
+        self.assertIn('Welcome.', r.plain_text())
+        self.assertEqual([t for t, _ in r.anchors()], ['amo', 'love'])
+        r._follow(QUrl('look:1'))
+        self.assertEqual(self.looked_up, [('love', True)])
+        r.show_text(SAMPLE, styled=False)
+        self.assertEqual(r.anchors(), [])
+        self.assertEqual(r.plain_text(), SAMPLE)
+
+    def test_redrawn_with_the_look(self):
+        from gui_theme import Theme
+        r = self.results
+        r.show_text(SAMPLE)
+        theme = Theme.of()
+        before = theme.dark
+        try:
+            theme.set(not before)
+            self.assertEqual(r.plain_text(), SAMPLE)
+            self.assertEqual(r.anchors(), [('amicus', 'look:0')])
+        finally:
+            theme.set(before)
+
+
+@unittest.skipUnless(HAVE_QT, 'needs PySide6')
+class WindowTests(unittest.TestCase):
+    """The main window, with the test data."""
+
+    def setUp(self):
+        app()
+        import words_gui
+        self.window = words_gui.App(DATA)
+        self.window.show()
+        wait(lambda: self.window.session is not None and
+             not self.window.busy)
+
+    def tearDown(self):
+        import interface
+        self.window.close()
+        self.window.deleteLater()
+        QApplication.processEvents()
+        interface.use('en')
+
+    def look_up(self, query, to_latin=False):
+        w = self.window
+        w.look_up(query, to_latin)
+        wait(lambda: not w.busy and query in w.results.plain_text())
+
+    def test_look_up(self):
+        w = self.window
+        self.look_up('amicorum')
+        self.assertIn('amicus, amici', w.results.plain_text())
+        self.assertIn('amicorum', w.history.recent())
+        self.assertEqual(w.entry.currentText(), 'amicorum')
+        #  la forma de diccionario, un enlace a su búsqueda
+        self.assertIn(('amicus', 'look:0'), w.results.anchors())
+
+    def test_to_latin_and_vocabulary(self):
+        w = self.window
+        self.look_up('friend', to_latin=True)
+        self.assertTrue(w.to_latin.isChecked())
+        self.assertIn('amicus', w.results.plain_text())
+        w.set_direction(False)
+        w.entry.setEditText('amicus amicum amat')
+        w.vocabulary()
+        wait(lambda: not w.busy and 'Vocabulary' in
+             w.results.plain_text())
+        self.assertIn('amicus', w.results.plain_text())
+
+    def test_menus(self):
+        names = [a.text() for a in self.window.menuBar().actions()]
+        self.assertEqual(names, ['Dictionary', 'Edit', 'View', 'Help'])
+
+    def test_dark_mode_is_kept(self):
+        import config
+        from gui_theme import SECTION, Theme
+        w = self.window
+        before = Theme.of().dark
+        try:
+            w.choose_dark(not before)
+            self.assertEqual(config.section(SECTION).get('dark_mode'),
+                             not before)
+            self.assertEqual(w.dark_action.isChecked(), not before)
+        finally:
+            w.choose_dark(before)
+
+    def test_settings_dialog(self):
+        w = self.window
+        w.settings_dialog()
+        dialog = w.settings_window
+        before = w.setting('show_codes')
+        dialog.boxes['show_codes'].setChecked(not before)
+        self.assertEqual(w.setting('show_codes'), not before)
+        dialog.boxes['show_codes'].setChecked(before)
+        #  un ajuste que depende de otro, en gris sin él
+        from settings import DEPENDS
+        child, parent = next(iter(DEPENDS.items()))
+        self.assertEqual(dialog.boxes[child].isEnabled(),
+                         bool(w.setting(parent)))
+        dialog.close()
+
+    def test_interface_language(self):
+        w = self.window
+        w.change_setting('interface', 'es')
+        self.assertEqual(w.button.text(), 'Buscar')
+        self.assertEqual(w.interface_button.text(), 'ES')
+        self.assertEqual(w.menuBar().actions()[0].text(), 'Diccionario')
+        w.change_setting('interface', 'en')
+        self.assertEqual(w.button.text(), 'Look up')
+
+    def test_about_and_help(self):
+        w = self.window
+        w.about()
+        self.assertTrue(w.about_window.isVisible())
+        w.about_window.close()
+        w.help()
+        from PySide6.QtWidgets import QTextBrowser
+        self.assertIn('Latin', w.help_window.findChild(
+            QTextBrowser).toPlainText())
+        w.help_window.close()
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -8,6 +8,30 @@ Fedora está también en Copr, en `nivaca/py-words`. El repositorio
 empieza en la 2.13 (2026-10-22); las versiones anteriores se resumen al
 final, sin fechas, a partir de la lista "Versiones" del README.
 
+## 3.37 — 2026-12-02
+
+- **Las ventanas son de Qt.** La ventana del diccionario y la del editor
+  se hacen ahora con Qt, mediante PySide6, en lugar de Tk. Conservan sus
+  partes, menús, teclas y ajustes (compartidos con los otros programas,
+  como antes), con un aspecto más cuidado: campos redondeados, el botón
+  principal en el color de acento de la página web, casillas y botones de
+  opción en esos mismos colores, y un modo oscuro que cambia a la vez
+  todas las ventanas abiertas. En Windows y macOS el modo claro conserva
+  el estilo propio del sistema. Los resultados conservan sus estilos,
+  enlaces, explicaciones al pasar el ratón, doble clic y barra de
+  búsqueda.
+- PySide6 solo lo necesitan las ventanas: la línea de comandos, la
+  pantalla completa de la terminal y la página web siguen usando solo la
+  biblioteca estándar. Sin él, las ventanas dicen qué instalar y se
+  cierran. El RPM necesita `python3-pyside6`; el .deb,
+  `python3-pyside6.qtwidgets`; la AppImage y los instaladores traen
+  PySide6 6.9 (sus ruedas funcionan con glibc 2.28 y macOS 12, sistemas
+  más antiguos que los que piden las más nuevas), sin las herramientas
+  de desarrollo de Qt.
+- Las pruebas de las ventanas se ejecutan en la plataforma "offscreen" de
+  Qt, así que no necesitan pantalla; `tools/screenshots.py` toma la
+  ventana de la misma manera, sin el `import` de ImageMagick.
+
 ## 3.36 — 2026-12-01
 
 - Los instaladores para Windows y macOS ya no se publican con las

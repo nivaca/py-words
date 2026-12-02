@@ -30,6 +30,9 @@ jobs:
           python-version: '3.13'
       - name: Build the installer
         run: python3 tools/bundle-installer.py --system linux --arch x86_64
+      # (what Qt needs from the system, for check.py's window off screen)
+      - name: Libraries of Qt
+        run: sudo apt-get install -y libegl1 libgl1 libxkbcommon0 libfontconfig1
       - name: Install it, try it and remove it
         run: |
           run=$(ls build/installers/*-linux-x86_64.run)
