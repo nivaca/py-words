@@ -105,6 +105,10 @@ LOGO = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'icons',
 CONSENT_SRC = 'https://app.usercentrics.eu/browser-ui/latest/loader.js'
 CONSENT_ID = 'Lqn7YUJNI-tBas'
 CONSENT_HOSTS = 'https://*.usercentrics.eu'
+#  (its script loads its parts with new Function("return import(u)"),
+#  which needs 'unsafe-eval'; refused, it falls back on blob: modules that
+#  look for those parts on this server, and the banner never appears)
+CONSENT_SCRIPTS = "'unsafe-eval'"
 LOGO_LABEL = 'Universidad de los Andes · Facultad de Artes y Humanidades'
 LEGAL = ('Universidad de los Andes | Vigilada Mineducación. Reconocimiento '
          'como universidad: Decreto 1297 del 30 de mayo de 1964. '
@@ -588,12 +592,13 @@ class WebApp:
         if self.public:
             texts, script = PAGE_TEXTS | PUBLIC_TEXTS, \
                 SCRIPT_TEXTS | PUBLIC_SCRIPT_TEXTS
-        consent, hosts = '', ''
+        consent, hosts, scripts = '', '', ''
         if self.public:
             consent = (f'<script id="usercentrics-cmp" nonce="{nonce}"'
                        f' src="{CONSENT_SRC}"'
                        f' data-settings-id="{CONSENT_ID}" async></script>\n')
             hosts = ' ' + CONSENT_HOSTS
+            scripts = ' ' + CONSENT_SCRIPTS
         body = PAGE.substitute(
             {key: esc(tr(text)) for key, text in texts.items()},
             **{key: json.dumps(tr(text)) for key, text in script.items()},
@@ -641,7 +646,7 @@ class WebApp:
             ('Content-Security-Policy',
              f"default-src 'none'; img-src 'self'{hosts};"
              " style-src 'unsafe-inline';"
-             f" script-src 'nonce-{nonce}'{hosts};"
+             f" script-src 'nonce-{nonce}'{hosts}{scripts};"
              + (f" connect-src{hosts}; font-src{hosts}; frame-src{hosts};"
                 if hosts else '')
              + " form-action 'self';"

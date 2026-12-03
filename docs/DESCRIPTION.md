@@ -303,6 +303,16 @@ there.  I could not read Usercentrics' list of the servers it needs, so
 the banner was checked in a real browser before the release.  The local
 page keeps no cookies and needs no internet, and it shows no banner.
 
+That check was not enough.  After 3.38 the university wrote again that
+the banner did not show, and this time the console of the browser told
+why: Usercentrics loads the parts of its script with `new Function`,
+which a policy without `'unsafe-eval'` refuses; it then falls back on
+`blob:` modules, but these look for its files on my own server, and the
+banner never appears.  So the public page now allows `'unsafe-eval'`, the
+one exception in its policy (scripts still need the nonce or come from
+Usercentrics), and a headless Chrome showed the banner with no error in
+the console.
+
 7. A fuzzy search
 -----------------
 

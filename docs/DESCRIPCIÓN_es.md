@@ -62,7 +62,7 @@ En pantallas de alta resolución, las ventanas siguen la escala del escritorio, 
 
 En el equipo es una aplicación de escritorio, de terminal y de navegador, y no necesita internet, salvo para consultar Logeion. La versión web levanta su propio servidor, que por omisión solo atiende al mismo equipo; con `--host` se puede abrir a la red local, por ejemplo para usarla desde el teléfono. No tiene contraseñas ni permite editar el diccionario, y rechaza las peticiones que llegan con otro nombre de equipo y los formularios enviados desde otros sitios.
 
-En línea, en https://nivaca.pythonanywhere.com/, basta un navegador: las búsquedas las hace el servidor, y cada visitante guarda sus ajustes en las cookies de su navegador. Allí el diccionario no se puede editar. Desde la 3.33 la página pública muestra el aviso de consentimiento de cookies que pidió la Universidad de los Andes (Usercentrics), cuyo script viene de los servidores de Usercentrics; la política de seguridad de la página (Content-Security-Policy) los admite solo a ellos. La página local no guarda cookies ni sale a internet, y no lo lleva.
+En línea, en https://nivaca.pythonanywhere.com/, basta un navegador: las búsquedas las hace el servidor, y cada visitante guarda sus ajustes en las cookies de su navegador. Allí el diccionario no se puede editar. Desde la 3.33 la página pública muestra el aviso de consentimiento de cookies que pidió la Universidad de los Andes (Usercentrics), cuyo script viene de los servidores de Usercentrics; la política de seguridad de la página (Content-Security-Policy) los admite solo a ellos, y además `'unsafe-eval'`, sin el cual el aviso no aparece. La página local no guarda cookies ni sale a internet, y no lo lleva.
 
 ### Licencias
 

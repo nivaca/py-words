@@ -8,6 +8,14 @@ Fedora is also on Copr, in `nivaca/py-words`. The repository starts at
 2.13 (2026-10-22); the versions before it are summed up at the end,
 without dates, from the list "Version" of the README.
 
+## Unreleased
+
+- **The cookie banner of the public page appears again.** The script of
+  Usercentrics, which the university asked for, loads its parts with
+  `new Function`, and the Content-Security-Policy of the page refused it,
+  so the banner never showed. The public page now allows `'unsafe-eval'`
+  in `script-src` (only there: the local page has no banner).
+
 ## 3.38 — 2026-12-02
 
 - **The windows of Tk as a reserve.** When PySide6 is not installed, the

@@ -75,6 +75,7 @@ class WebTests(unittest.TestCase):
         _, headers, page = self.call()
         self.assertNotIn('usercentrics', page)
         self.assertNotIn('usercentrics', headers['Content-Security-Policy'])
+        self.assertNotIn('unsafe-eval', headers['Content-Security-Policy'])
 
     def test_dark_mode(self):
         """The box of the page: ticked, dark, if not, light (until it is
@@ -310,6 +311,9 @@ class PublicTests(unittest.TestCase):
         for directive in ('script-src', 'connect-src', 'img-src'):
             policy = csp.split(directive, 1)[1].split(';')[0]
             self.assertIn('https://*.usercentrics.eu', policy)
+        #  (its new Function: without it, no banner)
+        self.assertIn("'unsafe-eval'",
+                      csp.split('script-src', 1)[1].split(';')[0])
 
     def test_visitors_apart(self):
         """What a visitor changes is theirs only, and is not saved on the
