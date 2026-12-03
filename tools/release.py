@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Publica una versión de py-words en GitHub (con gh): la etiqueta vVERSION
-(la versión de version.py), firmada, con el zip, el AppImage, el instalador de Linux (.run), el .deb y el RPM firmado
+(la versión de version.py), firmada, con el zip, el AppImage, el Flatpak, el instalador de Linux (.run), el .deb y el RPM firmado
 adjuntos (el RPM se publica también en Copr), cada uno con su firma
 (ARCHIVO.asc), con SHA256SUMS y su firma, y con la clave pública que las
 comprueba todas.
@@ -10,7 +10,8 @@ packaging/build-rpm.sh), y cada firma se comprueba, con la clave pública
 que se publica, antes de publicar nada.
 
     python3 tools/release.py [--redo] [--notes TEXT | --notes-file FILE]
-                             [--no-build] [--no-appimage] [--no-installer]
+                             [--no-build] [--no-appimage] [--no-flatpak]
+                             [--no-installer]
                              [--no-deb]
                              [--no-rpm | --no-copr]
                              [--remote REMOTE] [--no-android]
@@ -22,9 +23,9 @@ En orden, y cada paso solo si hace falta:
    que gh y gpg estén instalados (salvo con --no-rpm, también
    rpmbuild y, salvo --no-copr, copr-cli), y que la clave de firma esté en
    el llavero de gpg del computador;
-2. hace el zip, el AppImage y el instalador de Linux en build/release/
-   (tools/bundle-zip.py, tools/bundle-appimage.py y
-   tools/bundle-installer.py --system linux), salvo con --no-build
+2. hace el zip, el AppImage, el Flatpak y el instalador de Linux en
+   build/release/ (tools/bundle-zip.py, tools/bundle-appimage.py,
+   tools/bundle-flatpak.py y tools/bundle-installer.py --system linux), salvo con --no-build
    (entonces usa los que hay en build/release/); también el .deb, con su
    firma aparte (.deb.asc), en build/release/ (packaging/build-deb.py
    --sign), y salvo con --no-rpm el RPM firmado en build/rpm/
@@ -114,6 +115,8 @@ SOURCE = os.path.join('build', 'zenodo', f'py-words-{VERSION}-source.tar.gz')
 #  clase: (archivo, patrón de los viejos)
 KEPT = ((ZIP, 'py-words-v.*.zip'), (SOURCE, 'py-words-*-source.tar.gz'))
 APPIMAGE = os.path.join(OUT, f'py-words-v.{VERSION}-x86_64.AppImage')
+#  El Flatpak, un solo archivo (tools/bundle-flatpak.py)
+FLATPAK = os.path.join(OUT, f'py-words-v.{VERSION}.flatpak')
 #  El instalador de Linux (tools/bundle-installer.py); los de Windows y
 #  macOS no se publican
 INSTALLER = os.path.join(OUT, f'py-words-v.{VERSION}-linux-x86_64.run')
@@ -237,6 +240,9 @@ class Release:
 
     def check(self):
         tools = ('git', 'gpg', 'gh')
+        #  (the Flatpak needs both, and the SDK of its manifest)
+        if FLATPAK in self.files and not self.args.no_build:
+            tools += ('flatpak', 'flatpak-builder')
         if self.args.rpm:
             tools += ('rpmbuild',) + (
                 () if self.args.no_copr else ('copr-cli',))
@@ -296,6 +302,10 @@ class Release:
         if APPIMAGE in self.files:
             self.plan('Make the AppImage', sys.executable,
                       os.path.join('tools', 'bundle-appimage.py'),
+                      '--output', OUT)
+        if FLATPAK in self.files:
+            self.plan('Make the Flatpak', sys.executable,
+                      os.path.join('tools', 'bundle-flatpak.py'),
                       '--output', OUT)
         if INSTALLER in self.files:
             self.plan('Make the installer for Linux', sys.executable,
@@ -422,6 +432,8 @@ class Release:
     def __call__(self):
         args = self.args
         self.files = [ZIP] + ([] if args.no_appimage else [APPIMAGE])
+        if not args.no_flatpak:
+            self.files.append(FLATPAK)
         if not args.no_installer:
             self.files.append(INSTALLER)
         args.rpm = not args.no_rpm      # (the signed RPM, unless --no-rpm)
@@ -489,8 +501,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(
         prog='tools/release.py',
         description=f'Publish {TAG} on GitHub, with the zip, '
-                    'the AppImage, the installer for Linux, the .deb and '
-                    'the RPM (also on Copr), all signed.')
+                    'the AppImage, the Flatpak, the installer for Linux, '
+                    'the .deb and the RPM (also on Copr), all signed.')
     parser.add_argument('--redo', action='store_true',
                         help=f'move {TAG} to HEAD if it is on another commit '
                              '(here and on the remote), and replace the '
@@ -501,11 +513,13 @@ def main(argv=None):
     notes.add_argument('--notes-file', metavar='FILE',
                        help='the notes of a new release, from FILE')
     parser.add_argument('--no-build', action='store_true',
-                        help='use the zip, the AppImage, the installer and '
-                             'the .deb in build/release/ (and the RPM in '
+                        help='use the zip, the AppImage, the Flatpak, the '
+                             'installer and the .deb in build/release/ (and the RPM in '
                              'build/rpm/), without making them again')
     parser.add_argument('--no-appimage', action='store_true',
                         help='without the AppImage')
+    parser.add_argument('--no-flatpak', action='store_true',
+                        help='without the Flatpak (tools/bundle-flatpak.py)')
     parser.add_argument('--no-installer', action='store_true',
                         help='without the installer for Linux '
                              '(tools/bundle-installer.py)')

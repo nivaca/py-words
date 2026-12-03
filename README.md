@@ -171,7 +171,7 @@ too.  The installer is not signed, so SmartScreen may warn about it:
 choose "More info" and then "Run anyway".  It can also be run without
 questions:
 
-    > py-words-v.3.39-windows-x64-setup.exe /VERYSILENT /CURRENTUSER /TASKS="terminal,path"
+    > py-words-v.3.40-windows-x64-setup.exe /VERYSILENT /CURRENTUSER /TASKS="terminal,path"
 
 **macOS.**  Open the `.pkg`.  It puts `py-words.app` (the window) in
 Applications and, unless you leave them out under "Customize",
@@ -188,7 +188,7 @@ Control-click the package in Finder and choose "Open").  To remove it:
 
 **Linux.**  The `.run` file is a shell script with the program inside:
 
-    $ sh py-words-v.3.39-linux-x86_64.run
+    $ sh py-words-v.3.40-linux-x86_64.run
 
 Run as a normal user, it installs for you alone, in
 `~/.local/share/py-words`, with the command in `~/.local/bin`; run with
@@ -212,10 +212,10 @@ systems with glibc 2.28 or later (from 2018 on).  Download
 [Releases](https://github.com/nivaca/py-words/releases) on GitHub, make it
 executable and run it:
 
-    $ chmod +x py-words-v.3.39-x86_64.AppImage
-    $ ./py-words-v.3.39-x86_64.AppImage                # the window
-    $ ./py-words-v.3.39-x86_64.AppImage cli amicus     # the command line
-    $ ./py-words-v.3.39-x86_64.AppImage help           # the other programs
+    $ chmod +x py-words-v.3.40-x86_64.AppImage
+    $ ./py-words-v.3.40-x86_64.AppImage                # the window
+    $ ./py-words-v.3.40-x86_64.AppImage cli amicus     # the command line
+    $ ./py-words-v.3.40-x86_64.AppImage help           # the other programs
 
 The first argument chooses the program: `gui` (the default), `cli`, `tui`,
 `web`, `edit`, `edit-gui`, `check` or `convert`; the arguments after it go
@@ -227,6 +227,27 @@ stop with a message.  To edit it, copy the `data` folder somewhere and
 give the copy as the data folder (in the settings, with `--datadir` or
 with `$PY_WORDS_DATADIR`).  `words_install.py` is not in it; tools such as
 AppImageLauncher or Gear Lever add it to the menu.
+
+### A Flatpak (Linux)
+
+There is also a Flatpak, a single file `py-words-v.VERSION.flatpak` in
+the [Releases](https://github.com/nivaca/py-words/releases) on GitHub.
+It runs on the Qt (PySide6) of Flathub's KDE runtime, which `flatpak`
+downloads the first time; it is not on Flathub itself.  Install it for
+your user and run it:
+
+    $ flatpak install --user py-words-v.3.40.flatpak
+    $ flatpak run io.github.nivaca.PyWords                # the window
+    $ flatpak run io.github.nivaca.PyWords cli amicus     # the command line
+    $ flatpak run io.github.nivaca.PyWords help           # the other programs
+
+The first argument chooses the program, as in the AppImage; the four
+menu entries are installed with it.  As in the AppImage, the dictionary
+cannot be edited there, and it has no Tk, so the windows are always of
+Qt.  Its settings are in `~/.var/app/io.github.nivaca.PyWords/config/py-words`,
+apart from those of the other forms of the program.  A newer file is
+installed over the older one in the same way; `flatpak uninstall
+io.github.nivaca.PyWords` removes it.
 
 ### An RPM package (Fedora)
 
@@ -245,7 +266,7 @@ Or download `py-words-VERSION-1.fc45.noarch.rpm` and
 package is signed; import its key once) and install it:
 
     $ sudo rpm --import RPM-GPG-KEY-py-words
-    $ sudo dnf install ./py-words-3.39-1.fc45.noarch.rpm
+    $ sudo dnf install ./py-words-3.40-1.fc45.noarch.rpm
 
 It runs on any Fedora with Python 3.13 or later, whatever the `fc`
 number in its name.  Or build it from the program's folder (a git
@@ -289,7 +310,7 @@ four menu entries and the icon.  Download `py-words_VERSION-1_all.deb`
 from the [Releases](https://github.com/nivaca/py-words/releases) on
 GitHub and install it:
 
-    $ sudo apt install ./py-words_3.39-1_all.deb
+    $ sudo apt install ./py-words_3.40-1_all.deb
 
 It needs Python 3.13 or later (Debian 13, Ubuntu 25.04 or later); `apt`
 installs `python3-pyside6.qtwidgets` with it.  The signature is apart:
@@ -297,7 +318,7 @@ installs `python3-pyside6.qtwidgets` with it.  The signature is apart:
 same key as the RPM, which is checked like this:
 
     $ gpg --import RPM-GPG-KEY-py-words
-    $ gpg --verify py-words_3.39-1_all.deb.asc py-words_3.39-1_all.deb
+    $ gpg --verify py-words_3.40-1_all.deb.asc py-words_3.40-1_all.deb
 
 Or add, once, the APT repository of my programs
 ([github.com/nivaca/apt](https://github.com/nivaca/apt)), signed with the
@@ -350,7 +371,7 @@ import the key once, and then check the signature of the file, or its
 sum:
 
     $ gpg --import RPM-GPG-KEY-py-words
-    $ gpg --verify py-words-v.3.39.zip.asc py-words-v.3.39.zip
+    $ gpg --verify py-words-v.3.40.zip.asc py-words-v.3.40.zip
     $ gpg --verify SHA256SUMS.asc SHA256SUMS && sha256sum -c --ignore-missing SHA256SUMS
 
 The RPM carries its signature inside as well: after `sudo rpm --import
@@ -430,7 +451,7 @@ distribute it:
 
     $ python3 tools/bundle-zip.py [-o FOLDER] [--tests]
 
-This writes `build/release/py-words-v.3.39.zip` (with the version of the program;
+This writes `build/release/py-words-v.3.40.zip` (with the version of the program;
 `-o` gives another folder), with the program inside a folder of the same
 name.  It contains the programs, the data, the icons and the documents,
 and a file `COMMIT` with the commit it was made from, which "About" shows.
@@ -445,7 +466,7 @@ On Linux, the AppImage (see "An AppImage") is made with
     $ python3 tools/bundle-appimage.py [-o FOLDER] [--python APPIMAGE]
           [--python-version VERSION] [--appimagetool APPIMAGE]
 
-It writes `build/release/py-words-v.3.39-x86_64.AppImage` (`-o` gives another
+It writes `build/release/py-words-v.3.40-x86_64.AppImage` (`-o` gives another
 folder), with the same files as the zip (but not `words_install.py`), a
 Python of its own with PySide6, and the menu entry and icons.  The Python
 (Python 3.13, from [python-appimage](https://github.com/niess/python-appimage)),
@@ -456,6 +477,17 @@ downloaded the first time and kept in `~/.cache/py-words-build`;
 `.github/workflows/appimage.yml` makes it on GitHub, and adds it to the
 release of each pushed tag.
 
+The Flatpak (see "A Flatpak") is made with
+
+    $ python3 tools/bundle-flatpak.py [-o FOLDER] [--install]
+
+It writes `build/release/py-words-v.3.40.flatpak` from the manifest
+`packaging/flatpak/io.github.nivaca.PyWords.yml`, with the files of the
+zip, on Qt's base for PySide6 (`io.qt.PySide.BaseApp`) and the KDE
+runtime of the same Qt.  It needs `flatpak-builder` and, once,
+`flatpak install --user flathub org.kde.Sdk//6.11
+io.qt.PySide.BaseApp//6.11`; it works in `build/flatpak/`.
+
 The installers (see "Installers") are made with
 
     $ python3 tools/bundle-installer.py [--system linux|windows|macos]
@@ -463,7 +495,7 @@ The installers (see "Installers") are made with
           [--stage-only]
 
 It writes, for this system unless `--system` and `--arch` say otherwise,
-`build/installers/py-words-v.3.39-linux-x86_64.run` or its Windows or
+`build/installers/py-words-v.3.40-linux-x86_64.run` or its Windows or
 macOS counterpart (`-o` gives another folder; in `build/installers/`,
 the installers of
 older versions for the same system are removed).  Each one has the files
@@ -1752,6 +1784,10 @@ results.  Without PySide6 they are skipped;
 Version
 -------
 
+- 3.40:
+  - A Flatpak again (`py-words-v.3.40.flatpak` in the releases), now on
+    Qt's base for PySide6 and the KDE runtime; `tools/bundle-flatpak.py`
+    makes it, and `tools/release.py` signs and publishes it.
 - 3.39:
   - The cookie banner of the public web page appears again: its script
     needs `'unsafe-eval'` in the page's Content-Security-Policy.

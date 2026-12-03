@@ -729,10 +729,25 @@ Settings of the window have "Windows made with", Qt or Tk, kept in
 page wrote that section whole, with `dark_mode` alone, and would have
 erased the choice; now they keep the other keys.
 
+In 3.40 the Flatpak came back.  I had dropped it in 3.17, when it was
+one more package to keep for few users; but it is the usual way to
+install programs on many Linux systems, and the Qt windows made it much
+simpler than before.  The old one built Tcl, Tk and `_tkinter` for the
+freedesktop runtime, which has no Tk.  The new one stands on Qt's own
+base for PySide6 apps on Flathub (`io.qt.PySide.BaseApp` 6.11) and on the
+KDE runtime of the same Qt, whose Python is 3.13; the only module it
+builds is py-words, copied as in the RPM.  So it has no Tk, and the
+setting of the windows says Tk is not there.  `tools/bundle-flatpak.py`
+writes it into `build/release/`, and `tools/release.py` signs and
+publishes it with the rest.  The first test on an X display failed
+before any window appeared: my session sets `QT_QPA_PLATFORM=wayland`,
+and Flatpak passes it into the sandbox; on a real desktop that is right,
+and without it Qt chose X11 by itself.
+
 Testing
 -------
 
-The program has unit tests and regression tests (`tests/`), 497 in total,
+The program has unit tests and regression tests (`tests/`), 503 in total,
 that run with Python 3.13 (the oldest it supports) and with the latest
 Python; `tools/test.py` runs them all at once, each class of tests in a
 process of its own, in about a minute and a half.  The regression tests

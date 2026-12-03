@@ -19,7 +19,7 @@ licencia, lo que vale es lo que digan sus propios archivos.
 
 Sin esto py-words no funciona, se use el zip, el RPM, el .deb o una copia del
 repositorio. py-words no lo incluye: viene con Python o con el sistema.
-(La AppImage y los instaladores sí lo incluyen; véanse las secciones 3 y 4.)
+(La AppImage, el Flatpak y los instaladores sí lo incluyen; véanse las secciones 3 a 5.)
 
 | Software | Para qué lo usa py-words | Licencia |
 |---|---|---|
@@ -58,7 +58,18 @@ siguiente.
 | [appimagetool](https://github.com/AppImage/appimagetool) y el [runtime de AppImage](https://github.com/AppImage/type2-runtime) | la herramienta que hace la AppImage, y el pequeño programa del comienzo que la monta y la ejecuta | licencia MIT (`MIT`) |
 
 
-4.  Dentro de los instaladores
+4.  Dentro del Flatpak
+----------------------
+
+El Flatpak (`tools/bundle-flatpak.py`) lleva py-words y lo que trae su
+base; el runtime se descarga aparte, de Flathub, con `flatpak`.
+
+| Software | Qué es en el Flatpak | Licencia |
+|---|---|---|
+| [io.qt.PySide.BaseApp](https://github.com/flathub/io.qt.PySide.BaseApp) 6.11, la base de Qt para aplicaciones de PySide6 en Flathub | sus archivos se copian en el Flatpak: PySide6 y shiboken6 6.11 (las ventanas, como en la sección 1) y algunos paquetes de Python que py-words no usa (numpy, PyOpenGL, distro); QtWebEngine se quita | PySide6 y shiboken6: `LGPL-3.0-only`; numpy: `BSD-3-Clause`; PyOpenGL: de tipo BSD; distro: `Apache-2.0`; el manifiesto de la base: licencia MIT |
+| [org.kde.Platform](https://develop.kde.org/docs/getting-started/building/flatpak/) 6.11, el runtime de KDE (no va en el archivo: lo descarga `flatpak`) | Qt 6.11 mismo, Python 3.13 y las bibliotecas del sistema bajo el Flatpak | cada una la suya: Qt `LGPL-3.0-only`; Python `Python-2.0.1`; lo demás del SDK de freedesktop bajo licencias libres |
+
+5.  Dentro de los instaladores
 ------------------------------
 
 Los instaladores para Windows, macOS y Linux (`tools/bundle-installer.py`)
@@ -80,7 +91,7 @@ paquete; el instalador para Linux es un script de shell y un tar.gz,
 hechos con la biblioteca estándar de Python.
 
 
-5.  El RPM y el .deb
+6.  El RPM y el .deb
 -------------------
 
 El RPM y el .deb instalan solo py-words; lo que necesitan lo ponen Fedora,
@@ -100,7 +111,7 @@ Python, así que no necesita herramientas de Debian.
 | GnuPG | la firma aparte del .deb, con la misma clave | `GPL-3.0-or-later` |
 
 
-6.  Herramientas con las que se hace py-words
+7.  Herramientas con las que se hace py-words
 --------------------------------------------
 
 Se usan solo para desarrollar, probar y publicar py-words; ninguna va en
@@ -109,6 +120,7 @@ lo que se distribuye.
 | Software | Para qué | Licencia |
 |---|---|---|
 | [uv](https://github.com/astral-sh/uv) (Astral) | el entorno del proyecto (`pyproject.toml`, `uv.lock`): `uv run` con Python 3.13 y PySide6 | licencia MIT o licencia Apache 2.0 (`MIT OR Apache-2.0`) |
+| [Flatpak](https://flatpak.org) y [flatpak-builder](https://github.com/flatpak/flatpak-builder) | construir el Flatpak y su paquete de un solo archivo | GNU LGPL, versión 2.1 o posterior (`LGPL-2.1-or-later`) |
 | [Xvfb](https://www.x.org) (X.Org) | una pantalla virtual para las pruebas de las ventanas y para las capturas | licencia MIT y GNU GPL, versión 2 (`MIT AND GPL-2.0-only`) |
 | [tmux](https://github.com/tmux/tmux) | ejecutar los programas de terminal fuera de la vista para las capturas | licencia ISC (`ISC`) |
 | [ImageMagick](https://imagemagick.org) | tomar, unir y recortar las capturas | licencia de ImageMagick (`ImageMagick`), basada en la Apache License 2.0 |

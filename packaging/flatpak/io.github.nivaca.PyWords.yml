@@ -1,0 +1,97 @@
+# The Flatpak of py-words.  tools/bundle-flatpak.py builds it from this
+# folder (the py-words source below is then the working tree, as the zip
+# has it) into dist/py-words-v.VERSION.flatpak, and with --flathub writes
+# the manifest for Flathub, from the release's tag.
+#
+# Las ventanas son de Qt: la base es la de PySide6 (io.qt.PySide.BaseApp),
+# sobre el runtime de KDE con la misma versión de Qt, y su Python 3.13.
+# No hay Tk aquí: el ajuste "Ventanas hechas con: Tk" dice que no está.
+
+app-id: io.github.nivaca.PyWords
+runtime: org.kde.Platform
+runtime-version: '6.11'
+sdk: org.kde.Sdk
+base: io.qt.PySide.BaseApp
+base-version: '6.11'
+command: py-words
+finish-args:
+  - --share=ipc
+  # (Qt usa Wayland si lo hay, y si no X11)
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  # "py-words web": the browser, outside, reaches the program's own web
+  # server on this computer; Logeion is on the internet
+  - --share=network
+cleanup-commands:
+  # (lo que la base trae y py-words no usa: QtWebEngine, las
+  # herramientas de pyside6 ...)
+  - BASEAPP_REMOVE_WEBENGINE=1 /app/cleanup-BaseApp.sh
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - /lib/*.a
+  - /share/man
+  - /man
+
+modules:
+  - name: py-words
+    buildsystem: simple
+    build-commands:
+      - |
+        set -e
+        id=io.github.nivaca.PyWords
+        dest=/app/share/py-words
+        # The program: the top-level modules and what they read (data/ and
+        # the icons), as in the RPM (packaging/py-words.spec)
+        install -d $dest/icons/linux/icons
+        for f in *.py; do
+            [ "$f" = words_install.py ] || install -pm 0644 "$f" $dest/
+        done
+        [ ! -f COMMIT ] || install -pm 0644 COMMIT $dest/
+        cp -pr data $dest/
+        install -pm 0644 icons/py-words.svg icons/uniandes.svg $dest/icons/
+        cp -pr icons/linux/icons/hicolor $dest/icons/linux/icons/
+        # (checked by hash: in a Flatpak every file has the same date)
+        python3 -m compileall -q --invalidation-mode checked-hash $dest
+        install -d /app/bin
+        # (here a copy of the data cannot be reached: the sandbox does not
+        # see the user's folders)
+        sed -e "s|@DATADIR@|$dest|" -e 's|@PYTHON@|/usr/bin/python3|' \
+            -e 's|copy it somewhere and give the copy with --datadir\.|use the zip or a clone of the program.|' \
+            packaging/py-words-launcher.in > /app/bin/py-words
+        grep -q 'use the zip or a clone' /app/bin/py-words
+        chmod 0755 /app/bin/py-words
+        # The menu entries and icons, named after the application: the
+        # window is the application's own entry
+        install -d /app/share/applications
+        for f in packaging/*.desktop; do
+            name=$(basename "$f" .desktop)
+            name=$id${name#py-words}
+            sed -e "s|^Icon=py-words$|Icon=$id|" \
+                -e 's|^Name=py-words (GUI)$|Name=py-words|' \
+                "$f" > /app/share/applications/$name.desktop
+            desktop-file-validate /app/share/applications/$name.desktop
+        done
+        for f in icons/linux/icons/hicolor/*/apps/py-words.*; do
+            size=$(basename "$(dirname "$(dirname "$f")")")
+            install -Dpm 0644 "$f" \
+                "/app/share/icons/hicolor/$size/apps/$id.${f##*.}"
+        done
+        install -Dpm 0644 packaging/flatpak/$id.metainfo.xml \
+            /app/share/metainfo/$id.metainfo.xml
+        install -Dpm 0644 LICENCE.txt /app/share/licenses/$id/LICENCE.txt
+    sources:
+      # (tools/bundle-flatpak.py puts here the files of the zip; built
+      # straight from this file, the working tree without what is not
+      # part of the program)
+      - type: dir
+        path: ../..
+        skip:
+          - .git
+          - .flatpak-builder
+          - build
+          - dist
+          - site
+          - local-only
+          - tests

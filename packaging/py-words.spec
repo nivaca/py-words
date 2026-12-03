@@ -10,7 +10,7 @@
 # Build with packaging/build-rpm.sh, which makes the source tarball.
 
 Name:           py-words
-Version:        3.39
+Version:        3.40
 Release:        1%{?dist}
 Summary:        Latin dictionary and parser (Latin-English and Latin-Spanish)
 
@@ -107,6 +107,10 @@ bash check-py-words cli --version | grep -q '%{version}'
 %{_datadir}/icons/hicolor/*/apps/py-words.*
 
 %changelog
+* Thu Dec 03 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 3.40-1
+- Version 3.40: a Flatpak again, on Qt's base for PySide6 (no change to the RPM
+  itself)
+
 * Thu Dec 03 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 3.39-1
 - Version 3.39: the cookie banner of the public web page appears again
   ('unsafe-eval' in its Content-Security-Policy)

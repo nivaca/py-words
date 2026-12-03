@@ -1,4 +1,4 @@
-\newcommand*{\version}{3.39}
+\newcommand*{\version}{3.40}
 
 \documentclass[12pt,
               article,
@@ -210,6 +210,8 @@ with these files:
   yourself, as section~\ref{sec:installers} says);
 \item \texttt{py-words-v.VERSION-x86\_64.AppImage}: the AppImage, for any
   Linux;
+\item \texttt{py-words-v.VERSION.flatpak}: the Flatpak, for any Linux with
+  \texttt{flatpak};
 \item \texttt{py-words-VERSION-1.fc45.noarch.rpm}: the Fedora package,
   signed, with the key that signs it, \texttt{RPM-GPG-KEY-py-words};
 \item \texttt{py-words\_VERSION-1\_all.deb}: the package for Debian and
@@ -350,10 +352,10 @@ The AppImage is a single file that brings its own Python, with Qt (glibc 2.28 or
 executable and run it:
 
 \begin{verbatim}
-$ chmod +x py-words-v.3.39-x86_64.AppImage
-$ ./py-words-v.3.39-x86_64.AppImage              (the window)
-$ ./py-words-v.3.39-x86_64.AppImage cli amicus   (the command line)
-$ ./py-words-v.3.39-x86_64.AppImage help         (the others)
+$ chmod +x py-words-v.3.40-x86_64.AppImage
+$ ./py-words-v.3.40-x86_64.AppImage              (the window)
+$ ./py-words-v.3.40-x86_64.AppImage cli amicus   (the command line)
+$ ./py-words-v.3.40-x86_64.AppImage help         (the others)
 \end{verbatim}
 
 \noindent\index{dictionary editors!read-only data}%
@@ -364,6 +366,25 @@ that program. The AppImage cannot be written to, so the dictionary cannot
 be edited in it (section~\ref{sec:editing} says how to do it anyway).
 Tools such as AppImageLauncher or Gear Lever add it to the menu of the
 system.
+
+\subsection{The Flatpak (Linux)}
+
+\index{flatpak@Flatpak}%
+The Flatpak runs on the Qt of Flathub's KDE runtime, which
+\texttt{flatpak} downloads the first time. Install it for your user and
+run it:
+
+\begin{verbatim}
+$ flatpak install --user py-words-v.3.40.flatpak
+$ flatpak run io.github.nivaca.PyWords              (the window)
+$ flatpak run io.github.nivaca.PyWords cli amicus   (the command line)
+\end{verbatim}
+
+\noindent
+The first argument chooses the program, as in the AppImage, and the menu
+entries come with it. The dictionary cannot be edited in it, and its
+windows are always of Qt (it has no Tk). Its settings are in
+\texttt{\textasciitilde/.var/app/io.github.nivaca.PyWords/config/py-words}.
 
 \subsection{Fedora}
 
@@ -404,7 +425,7 @@ system's Python and PySide6. It needs Python 3.13 or later (Debian 13, Ubuntu
 25.04 or later); \texttt{apt} installs \texttt{python3-pyside6.qtwidgets} with it:
 
 \begin{verbatim}
-$ sudo apt install ./py-words_3.39-1_all.deb
+$ sudo apt install ./py-words_3.40-1_all.deb
 \end{verbatim}
 
 \noindent

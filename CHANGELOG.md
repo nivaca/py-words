@@ -8,6 +8,19 @@ Fedora is also on Copr, in `nivaca/py-words`. The repository starts at
 2.13 (2026-10-22); the versions before it are summed up at the end,
 without dates, from the list "Version" of the README.
 
+## 3.40 — 2026-12-03
+
+- **A Flatpak again.** Each release has `py-words-v.VERSION.flatpak`,
+  installed with `flatpak install --user` and run as
+  `flatpak run io.github.nivaca.PyWords` (with `cli`, `tui`, `web` ... as
+  in the AppImage). The Flatpak of 3.15–3.16 built Tcl/Tk for the old
+  windows; this one rests on Qt's base for PySide6
+  (`io.qt.PySide.BaseApp` 6.11) and the KDE runtime of the same Qt, with
+  its Python 3.13. `tools/bundle-flatpak.py` makes it in `build/release/`
+  from `packaging/flatpak/`, and `tools/release.py` builds, signs and
+  publishes it with the rest (`--no-flatpak` leaves it out). It is not on
+  Flathub.
+
 ## 3.39 — 2026-12-03
 
 - **The cookie banner of the public page appears again.** The script of

@@ -1,4 +1,4 @@
-\newcommand*{\version}{3.39}
+\newcommand*{\version}{3.40}
 
 \documentclass[12pt,
               article,
@@ -214,6 +214,8 @@ fasciculis:
   ut sectio~\ref{sec:installers} dicit);
 \item \texttt{py-words-v.VERSIO-x86\_64.AppImage}: AppImage, pro
   quolibet Linux;
+\item \texttt{py-words-v.VERSIO.flatpak}: Flatpak, pro quolibet Linux
+  cum \texttt{flatpak};
 \item \texttt{py-words-VERSIO-1.fc45.noarch.rpm}: fasciculus Fedore,
   signatus, cum clave que ipsum signat, \texttt{RPM-GPG-KEY-py-words};
 \item \texttt{py-words\_VERSIO-1\_all.deb}: fasciculus pro Debian et
@@ -355,10 +357,10 @@ AppImage est unus fasciculus qui suum proprium Python fert, cum Qt (glibc 2.28 v
 exsecutabilis et aperitur:
 
 \begin{verbatim}
-$ chmod +x py-words-v.3.39-x86_64.AppImage
-$ ./py-words-v.3.39-x86_64.AppImage              (fenestra)
-$ ./py-words-v.3.39-x86_64.AppImage cli amicus   (in terminali)
-$ ./py-words-v.3.39-x86_64.AppImage help         (cetera)
+$ chmod +x py-words-v.3.40-x86_64.AppImage
+$ ./py-words-v.3.40-x86_64.AppImage              (fenestra)
+$ ./py-words-v.3.40-x86_64.AppImage cli amicus   (in terminali)
+$ ./py-words-v.3.40-x86_64.AppImage help         (cetera)
 \end{verbatim}
 
 \noindent\index{editores dictionarii!data que scribi non possunt}%
@@ -369,6 +371,24 @@ datur illi programmati. In AppImage scribi non potest, et ideo in ea
 dictionarium emendari non potest (capitulum~\ref{sec:editing} docet
 quomodo nichilominus fiat). Instrumenta ut AppImageLauncher vel Gear
 Lever eam addunt tabelle systematis.
+
+\subsection{De Flatpak (Linux)}
+
+\index{flatpak@Flatpak}%
+Flatpak currit per Qt ambitus KDE Flathub, quem \texttt{flatpak} prima
+vice accipit. Institue eum pro usore tuo et curre:
+
+\begin{verbatim}
+$ flatpak install --user py-words-v.3.40.flatpak
+$ flatpak run io.github.nivaca.PyWords              (fenestra)
+$ flatpak run io.github.nivaca.PyWords cli amicus   (in terminali)
+\end{verbatim}
+
+\noindent
+Primum argumentum programma eligit, ut in AppImage, et introitus menus
+cum eo veniunt. Dictionarium ibi mutari non potest, et fenestre eius
+semper per Qt fiunt (Tk non habet). Optiones eius sunt in
+\texttt{\textasciitilde/.var/app/io.github.nivaca.PyWords/config/py-words}.
 
 \subsection{Fedora}
 
@@ -407,7 +427,7 @@ et PySide6 systematis. Requirit Python 3.13 vel posteriorem (Debian 13, Ubuntu
 25.04 vel posteriores); \texttt{apt} simul instituit \texttt{python3-pyside6.qtwidgets}:
 
 \begin{verbatim}
-$ sudo apt install ./py-words_3.39-1_all.deb
+$ sudo apt install ./py-words_3.40-1_all.deb
 \end{verbatim}
 
 \noindent

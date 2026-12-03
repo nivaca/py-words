@@ -19,7 +19,7 @@ its own files say what holds.
 
 These are needed to run py-words, from the zip, the RPM, the .deb or a clone.
 py-words does not include them: they come with Python or with the system.
-(The AppImage and the installers do include them; see sections 3 and 4.)
+(The AppImage, the Flatpak and the installers do include them; see sections 3 to 5.)
 
 | Software | What py-words uses it for | Licence |
 |---|---|---|
@@ -57,7 +57,18 @@ The AppImage carries its own Python, so it holds copies of these.
 | [appimagetool](https://github.com/AppImage/appimagetool) and the [AppImage runtime](https://github.com/AppImage/type2-runtime) | the tool that makes the AppImage, and the small program at its start that mounts and runs it | MIT License (`MIT`) |
 
 
-4. Inside the installers
+4. Inside the Flatpak
+---------------------
+
+The Flatpak (`tools/bundle-flatpak.py`) holds py-words and what its base
+brings; the runtime is downloaded apart, from Flathub, by `flatpak`.
+
+| Software | What it is in the Flatpak | Licence |
+|---|---|---|
+| [io.qt.PySide.BaseApp](https://github.com/flathub/io.qt.PySide.BaseApp) 6.11, the base of Qt for PySide6 apps on Flathub | its files are copied into the Flatpak: PySide6 and shiboken6 6.11 (the windows, as in section 1), and some Python packages py-words does not use (numpy, PyOpenGL, distro); QtWebEngine is removed | PySide6 and shiboken6: `LGPL-3.0-only`; numpy: `BSD-3-Clause`; PyOpenGL: BSD-style; distro: `Apache-2.0`; the manifest of the base: MIT License |
+| [org.kde.Platform](https://develop.kde.org/docs/getting-started/building/flatpak/) 6.11, the KDE runtime (not in the file: `flatpak` downloads it) | Qt 6.11 itself, Python 3.13 and the libraries of the system under the Flatpak | each its own: Qt `LGPL-3.0-only`; Python `Python-2.0.1`; the rest of the freedesktop SDK under free licences |
+
+5. Inside the installers
 ------------------------
 
 The installers for Windows, macOS and Linux (`tools/bundle-installer.py`)
@@ -78,7 +89,7 @@ installer for Linux is a shell script and a tar.gz, made with Python's
 standard library.
 
 
-5. The RPM and the .deb
+6. The RPM and the .deb
 -----------------------
 
 The RPM and the .deb install only py-words; Fedora, Debian or Ubuntu
@@ -98,7 +109,7 @@ alone, so it needs no Debian tool.
 | GnuPG | the detached signature of the .deb, with the same key | `GPL-3.0-or-later` |
 
 
-6. Tools used to make py-words
+7. Tools used to make py-words
 ------------------------------
 
 These are used only to develop, test and publish py-words; none of them
@@ -107,6 +118,7 @@ is in what is distributed.
 | Software | What for | Licence |
 |---|---|---|
 | [uv](https://github.com/astral-sh/uv) (Astral) | the project's environment (`pyproject.toml`, `uv.lock`): `uv run` with Python 3.13 and PySide6 | MIT License or Apache License 2.0 (`MIT OR Apache-2.0`) |
+| [Flatpak](https://flatpak.org) and [flatpak-builder](https://github.com/flatpak/flatpak-builder) | building the Flatpak and its single-file bundle | GNU LGPL, version 2.1 or later (`LGPL-2.1-or-later`) |
 | [Xvfb](https://www.x.org) (X.Org) | a virtual display for the tests of the windows and for the screenshots | MIT License and GNU GPL, version 2 (`MIT AND GPL-2.0-only`) |
 | [tmux](https://github.com/tmux/tmux) | running the terminal programs out of sight for the screenshots | ISC License (`ISC`) |
 | [ImageMagick](https://imagemagick.org) | taking, joining and trimming the screenshots | ImageMagick License (`ImageMagick`), based on the Apache License 2.0 |
