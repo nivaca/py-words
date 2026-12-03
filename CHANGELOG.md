@@ -8,7 +8,7 @@ Fedora is also on Copr, in `nivaca/py-words`. The repository starts at
 2.13 (2026-10-22); the versions before it are summed up at the end,
 without dates, from the list "Version" of the README.
 
-## Unreleased
+## 3.39 — 2026-12-03
 
 - **The cookie banner of the public page appears again.** The script of
   Usercentrics, which the university asked for, loads its parts with

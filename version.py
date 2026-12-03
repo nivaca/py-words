@@ -16,7 +16,7 @@ NAME = 'py-words'
 #  "Version"/"Versiones", y Version: y %changelog de
 #  packaging/py-words.spec (rpmdev-bumpspec), y version en pyproject.toml
 #  (con "uv lock" después).
-VERSION = '3.38'
+VERSION = '3.39'
 URL = 'https://github.com/nivaca/py-words'
 
 HERE = os.path.dirname(os.path.abspath(__file__))

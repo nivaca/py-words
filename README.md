@@ -171,7 +171,7 @@ too.  The installer is not signed, so SmartScreen may warn about it:
 choose "More info" and then "Run anyway".  It can also be run without
 questions:
 
-    > py-words-v.3.38-windows-x64-setup.exe /VERYSILENT /CURRENTUSER /TASKS="terminal,path"
+    > py-words-v.3.39-windows-x64-setup.exe /VERYSILENT /CURRENTUSER /TASKS="terminal,path"
 
 **macOS.**  Open the `.pkg`.  It puts `py-words.app` (the window) in
 Applications and, unless you leave them out under "Customize",
@@ -188,7 +188,7 @@ Control-click the package in Finder and choose "Open").  To remove it:
 
 **Linux.**  The `.run` file is a shell script with the program inside:
 
-    $ sh py-words-v.3.38-linux-x86_64.run
+    $ sh py-words-v.3.39-linux-x86_64.run
 
 Run as a normal user, it installs for you alone, in
 `~/.local/share/py-words`, with the command in `~/.local/bin`; run with
@@ -212,10 +212,10 @@ systems with glibc 2.28 or later (from 2018 on).  Download
 [Releases](https://github.com/nivaca/py-words/releases) on GitHub, make it
 executable and run it:
 
-    $ chmod +x py-words-v.3.38-x86_64.AppImage
-    $ ./py-words-v.3.38-x86_64.AppImage                # the window
-    $ ./py-words-v.3.38-x86_64.AppImage cli amicus     # the command line
-    $ ./py-words-v.3.38-x86_64.AppImage help           # the other programs
+    $ chmod +x py-words-v.3.39-x86_64.AppImage
+    $ ./py-words-v.3.39-x86_64.AppImage                # the window
+    $ ./py-words-v.3.39-x86_64.AppImage cli amicus     # the command line
+    $ ./py-words-v.3.39-x86_64.AppImage help           # the other programs
 
 The first argument chooses the program: `gui` (the default), `cli`, `tui`,
 `web`, `edit`, `edit-gui`, `check` or `convert`; the arguments after it go
@@ -245,7 +245,7 @@ Or download `py-words-VERSION-1.fc45.noarch.rpm` and
 package is signed; import its key once) and install it:
 
     $ sudo rpm --import RPM-GPG-KEY-py-words
-    $ sudo dnf install ./py-words-3.38-1.fc45.noarch.rpm
+    $ sudo dnf install ./py-words-3.39-1.fc45.noarch.rpm
 
 It runs on any Fedora with Python 3.13 or later, whatever the `fc`
 number in its name.  Or build it from the program's folder (a git
@@ -289,7 +289,7 @@ four menu entries and the icon.  Download `py-words_VERSION-1_all.deb`
 from the [Releases](https://github.com/nivaca/py-words/releases) on
 GitHub and install it:
 
-    $ sudo apt install ./py-words_3.38-1_all.deb
+    $ sudo apt install ./py-words_3.39-1_all.deb
 
 It needs Python 3.13 or later (Debian 13, Ubuntu 25.04 or later); `apt`
 installs `python3-pyside6.qtwidgets` with it.  The signature is apart:
@@ -297,7 +297,7 @@ installs `python3-pyside6.qtwidgets` with it.  The signature is apart:
 same key as the RPM, which is checked like this:
 
     $ gpg --import RPM-GPG-KEY-py-words
-    $ gpg --verify py-words_3.38-1_all.deb.asc py-words_3.38-1_all.deb
+    $ gpg --verify py-words_3.39-1_all.deb.asc py-words_3.39-1_all.deb
 
 Or add, once, the APT repository of my programs
 ([github.com/nivaca/apt](https://github.com/nivaca/apt)), signed with the
@@ -350,7 +350,7 @@ import the key once, and then check the signature of the file, or its
 sum:
 
     $ gpg --import RPM-GPG-KEY-py-words
-    $ gpg --verify py-words-v.3.38.zip.asc py-words-v.3.38.zip
+    $ gpg --verify py-words-v.3.39.zip.asc py-words-v.3.39.zip
     $ gpg --verify SHA256SUMS.asc SHA256SUMS && sha256sum -c --ignore-missing SHA256SUMS
 
 The RPM carries its signature inside as well: after `sudo rpm --import
@@ -430,7 +430,7 @@ distribute it:
 
     $ python3 tools/bundle-zip.py [-o FOLDER] [--tests]
 
-This writes `build/release/py-words-v.3.38.zip` (with the version of the program;
+This writes `build/release/py-words-v.3.39.zip` (with the version of the program;
 `-o` gives another folder), with the program inside a folder of the same
 name.  It contains the programs, the data, the icons and the documents,
 and a file `COMMIT` with the commit it was made from, which "About" shows.
@@ -445,7 +445,7 @@ On Linux, the AppImage (see "An AppImage") is made with
     $ python3 tools/bundle-appimage.py [-o FOLDER] [--python APPIMAGE]
           [--python-version VERSION] [--appimagetool APPIMAGE]
 
-It writes `build/release/py-words-v.3.38-x86_64.AppImage` (`-o` gives another
+It writes `build/release/py-words-v.3.39-x86_64.AppImage` (`-o` gives another
 folder), with the same files as the zip (but not `words_install.py`), a
 Python of its own with PySide6, and the menu entry and icons.  The Python
 (Python 3.13, from [python-appimage](https://github.com/niess/python-appimage)),
@@ -463,7 +463,7 @@ The installers (see "Installers") are made with
           [--stage-only]
 
 It writes, for this system unless `--system` and `--arch` say otherwise,
-`build/installers/py-words-v.3.38-linux-x86_64.run` or its Windows or
+`build/installers/py-words-v.3.39-linux-x86_64.run` or its Windows or
 macOS counterpart (`-o` gives another folder; in `build/installers/`,
 the installers of
 older versions for the same system are removed).  Each one has the files
@@ -1752,6 +1752,9 @@ results.  Without PySide6 they are skipped;
 Version
 -------
 
+- 3.39:
+  - The cookie banner of the public web page appears again: its script
+    needs `'unsafe-eval'` in the page's Content-Security-Policy.
 - 3.38:
   - Without PySide6, the windows open in their older form, with Tk
     (`words_gui_tk.py`, `words_edit_gui_tk.py`).
