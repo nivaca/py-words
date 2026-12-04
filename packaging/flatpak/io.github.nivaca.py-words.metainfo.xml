@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- The application's description for software centres (AppStream), in
-     the Flatpak (packaging/flatpak/io.github.nivaca.PyWords.yml).  A new
+     the Flatpak (packaging/flatpak/io.github.nivaca.py-words.yml).  A new
      version adds its <release> at the top. -->
 <component type="desktop-application">
-  <id>io.github.nivaca.PyWords</id>
+  <id>io.github.nivaca.py-words</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
 
@@ -55,7 +55,7 @@
     </ul>
   </description>
 
-  <launchable type="desktop-id">io.github.nivaca.PyWords.desktop</launchable>
+  <launchable type="desktop-id">io.github.nivaca.py-words.desktop</launchable>
   <provides>
     <binary>py-words</binary>
   </provides>

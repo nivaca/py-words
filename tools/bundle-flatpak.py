@@ -2,7 +2,7 @@
 """Hace el Flatpak de py-words: python3 tools/bundle-flatpak.py
 [--output CARPETA] [--install] [--flathub CARPETA]
 
-Con el manifiesto packaging/flatpak/io.github.nivaca.PyWords.yml, y los
+Con el manifiesto packaging/flatpak/io.github.nivaca.py-words.yml, y los
 archivos del árbol de trabajo que lleva el zip (tools/bundle-zip.py, con
 COMMIT) más los de packaging/ que lee la construcción, escribe
 build/release/py-words-v.VERSIÓN.flatpak (--output da otra carpeta), un
@@ -36,7 +36,7 @@ from version import COMMIT_FILE, VERSION  # noqa: E402
 
 #  (el nombre del archivo, la aplicación y lo que la construcción lee)
 
-APP_ID = 'io.github.nivaca.PyWords'
+APP_ID = 'io.github.nivaca.py-words'
 MANIFEST = os.path.join(ROOT, 'packaging', 'flatpak', APP_ID + '.yml')
 METAINFO = os.path.join(ROOT, 'packaging', 'flatpak',
                         APP_ID + '.metainfo.xml')

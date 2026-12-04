@@ -237,17 +237,17 @@ downloads the first time; it is not on Flathub itself.  Install it for
 your user and run it:
 
     $ flatpak install --user py-words-v.3.40.flatpak
-    $ flatpak run io.github.nivaca.PyWords                # the window
-    $ flatpak run io.github.nivaca.PyWords cli amicus     # the command line
-    $ flatpak run io.github.nivaca.PyWords help           # the other programs
+    $ flatpak run io.github.nivaca.py-words                # the window
+    $ flatpak run io.github.nivaca.py-words cli amicus     # the command line
+    $ flatpak run io.github.nivaca.py-words help           # the other programs
 
 The first argument chooses the program, as in the AppImage; the four
 menu entries are installed with it.  As in the AppImage, the dictionary
 cannot be edited there, and it has no Tk, so the windows are always of
-Qt.  Its settings are in `~/.var/app/io.github.nivaca.PyWords/config/py-words`,
+Qt.  Its settings are in `~/.var/app/io.github.nivaca.py-words/config/py-words`,
 apart from those of the other forms of the program.  A newer file is
 installed over the older one in the same way; `flatpak uninstall
-io.github.nivaca.PyWords` removes it.
+io.github.nivaca.py-words` removes it.
 
 ### An RPM package (Fedora)
 
@@ -482,7 +482,7 @@ The Flatpak (see "A Flatpak") is made with
     $ python3 tools/bundle-flatpak.py [-o FOLDER] [--install]
 
 It writes `build/release/py-words-v.3.40.flatpak` from the manifest
-`packaging/flatpak/io.github.nivaca.PyWords.yml`, with the files of the
+`packaging/flatpak/io.github.nivaca.py-words.yml`, with the files of the
 zip, on Qt's base for PySide6 (`io.qt.PySide.BaseApp`) and the KDE
 runtime of the same Qt.  It needs `flatpak-builder` and, once,
 `flatpak install --user flathub org.kde.Sdk//6.11

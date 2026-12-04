@@ -1,13 +1,13 @@
 # The Flatpak of py-words.  tools/bundle-flatpak.py builds it from this
 # folder (the py-words source below is then the working tree, as the zip
-# has it) into dist/py-words-v.VERSION.flatpak, and with --flathub writes
-# the manifest for Flathub, from the release's tag.
+# has it) into build/release/py-words-v.VERSION.flatpak, and with
+# --flathub writes the manifest for Flathub, from the release's tag.
 #
 # Las ventanas son de Qt: la base es la de PySide6 (io.qt.PySide.BaseApp),
 # sobre el runtime de KDE con la misma versión de Qt, y su Python 3.13.
 # No hay Tk aquí: el ajuste "Ventanas hechas con: Tk" dice que no está.
 
-app-id: io.github.nivaca.PyWords
+app-id: io.github.nivaca.py-words
 runtime: org.kde.Platform
 runtime-version: '6.11'
 sdk: org.kde.Sdk
@@ -40,7 +40,7 @@ modules:
     build-commands:
       - |
         set -e
-        id=io.github.nivaca.PyWords
+        id=io.github.nivaca.py-words
         dest=/app/share/py-words
         # The program: the top-level modules and what they read (data/ and
         # the icons), as in the RPM (packaging/py-words.spec)

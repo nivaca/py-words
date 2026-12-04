@@ -235,16 +235,16 @@ per Qt (PySide6) ambitus KDE Flathub, quem `flatpak` prima vice
 accipit; in Flathub ipso non est.  Institue eum pro usore tuo et curre:
 
     $ flatpak install --user py-words-v.3.40.flatpak
-    $ flatpak run io.github.nivaca.PyWords                # fenestra
-    $ flatpak run io.github.nivaca.PyWords cli amicus     # linea mandatorum
-    $ flatpak run io.github.nivaca.PyWords help           # cetera programmata
+    $ flatpak run io.github.nivaca.py-words                # fenestra
+    $ flatpak run io.github.nivaca.py-words cli amicus     # linea mandatorum
+    $ flatpak run io.github.nivaca.py-words help           # cetera programmata
 
 Primum argumentum programma eligit, ut in AppImage; quattuor introitus
 menus cum eo instituuntur.  Ut in AppImage, dictionarium ibi mutari non
 potest, et Tk non habet, ita ut fenestre semper per Qt fiant.  Optiones
-eius sunt in `~/.var/app/io.github.nivaca.PyWords/config/py-words`, seorsum
+eius sunt in `~/.var/app/io.github.nivaca.py-words/config/py-words`, seorsum
 ab optionibus ceterarum formarum programmatis.  Fasciculus recentior super
-veterem eodem modo instituitur; `flatpak uninstall io.github.nivaca.PyWords`
+veterem eodem modo instituitur; `flatpak uninstall io.github.nivaca.py-words`
 eum tollit.
 
 ### De fasciculo RPM (Fedora)
@@ -480,7 +480,7 @@ Flatpak (vide "De Flatpak") fit per
     $ python3 tools/bundle-flatpak.py [-o CAPSULA] [--install]
 
 Scribit `build/release/py-words-v.3.40.flatpak` ex manifesto
-`packaging/flatpak/io.github.nivaca.PyWords.yml` et fasciculis zip,
+`packaging/flatpak/io.github.nivaca.py-words.yml` et fasciculis zip,
 super basim Qt pro PySide6 (`io.qt.PySide.BaseApp`) et ambitum KDE
 eiusdem Qt.  Requirit `flatpak-builder` et, semel, `flatpak install
 --user flathub org.kde.Sdk//6.11 io.qt.PySide.BaseApp//6.11`; laborat in
