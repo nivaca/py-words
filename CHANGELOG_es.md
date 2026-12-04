@@ -8,7 +8,7 @@ Fedora está también en Copr, en `nivaca/py-words`. El repositorio
 empieza en la 2.13 (2026-10-22); las versiones anteriores se resumen al
 final, sin fechas, a partir de la lista "Versiones" del README.
 
-## Sin publicar
+## 3.41 — 2026-12-04
 
 - **El Flatpak se llama ahora `io.github.nivaca.py-words`** (en la 3.40
   era `io.github.nivaca.PyWords`), como lo pide Flathub: la última parte

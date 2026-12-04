@@ -744,6 +744,15 @@ before any window appeared: my session sets `QT_QPA_PLATFORM=wayland`,
 and Flatpak passes it into the sandbox; on a real desktop that is right,
 and without it Qt chose X11 by itself.
 
+In 3.41 the Flatpak changed its name, so that it can go to Flathub.  It
+was `io.github.nivaca.PyWords`, but Flathub takes the last part of an ID
+of `io.github` as the name of the repository, as it is, and its checker
+(`flatpak-builder-lint`) looked for `github.com/nivaca/pywords`, which
+does not exist.  Now it is `io.github.nivaca.py-words`.  Flathub does
+not allow renaming an application after it is accepted, so it had to be
+done before.  For flatpak the Flatpak of 3.40 is another application,
+which has to be uninstalled by hand.
+
 Testing
 -------
 

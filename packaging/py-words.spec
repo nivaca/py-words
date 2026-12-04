@@ -10,7 +10,7 @@
 # Build with packaging/build-rpm.sh, which makes the source tarball.
 
 Name:           py-words
-Version:        3.40
+Version:        3.41
 Release:        1%{?dist}
 Summary:        Latin dictionary and parser (Latin-English and Latin-Spanish)
 
@@ -107,6 +107,10 @@ bash check-py-words cli --version | grep -q '%{version}'
 %{_datadir}/icons/hicolor/*/apps/py-words.*
 
 %changelog
+* Fri Dec 04 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 3.41-1
+- Version 3.41: the Flatpak's ID is io.github.nivaca.py-words, as Flathub asks
+  (no change to the RPM).
+
 * Thu Dec 03 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 3.40-1
 - Version 3.40: a Flatpak again, on Qt's base for PySide6 (no change to the RPM
   itself)

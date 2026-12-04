@@ -102,6 +102,11 @@
   </supports>
 
   <releases>
+    <release version="3.41" date="2026-12-04">
+      <description>
+        <p>The Flatpak's ID is io.github.nivaca.py-words, as Flathub asks.</p>
+      </description>
+    </release>
     <release version="3.40" date="2026-12-03">
       <description>
         <p>The program is a Flatpak again, now with the Qt windows.</p>
