@@ -8,7 +8,7 @@ Fedora está también en Copr, en `nivaca/py-words`. El repositorio
 empieza en la 2.13 (2026-10-22); las versiones anteriores se resumen al
 final, sin fechas, a partir de la lista "Versiones" del README.
 
-## Sin publicar
+## 3.43 — 2026-12-10
 
 - **En segundo plano, en la bandeja del sistema** (la ventana hecha con
   Qt).  Tres ajustes nuevos en "Ajustes…": "Seguir en segundo plano" deja

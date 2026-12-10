@@ -770,10 +770,37 @@ take for spaces.  Each article of Du Cange (`<dictScrap>`) became a
 paragraph too; its line breaks only wrap the text, and are still
 spaces.
 
+In 3.43 the window learnt to wait in the background, as the window of
+py-pdftools already did, with the same three settings.  Loading the
+dictionary takes a few seconds, and most searches are a single word
+looked up in passing; so, if the setting says so, closing the window
+only hides it, and py-words stays in the system tray with the dictionary
+loaded.  A new start of `words_gui.py` asks first, through a local socket
+(in the user's runtime folder, which only the user can reach), whether
+py-words is already there; if it is, it hands over its words and ends,
+and the window that was waiting shows them.  Then Quit had two meanings,
+and I kept both: Dictionary > Quit closes the window and leaves the
+program in the tray, unless a second setting says it ends everything;
+the tray's own Quit always ends it.  The third setting starts py-words at
+login, without a window, as each desktop does it: a file in
+`~/.config/autostart` on Linux, the key Run of the registry on Windows, a
+launch agent on macOS.  The Flatpak needed two more permissions for
+this, the tray of the desktop and that folder.  The windows made with Tk
+do not have it.
+
+The same version explains a failure of the web page on PythonAnywhere.
+There a search in Logeion always ended with "Tunnel connection failed:
+403 Forbidden".  The fault was not in py-words: the free accounts of
+PythonAnywhere reach the internet through a proxy that lets only a list
+of sites pass, and the address of Logeion's API is not on it.  The copy
+of the Universidad de los Andes, on its own server, reaches Logeion
+without trouble.  So the page now recognises this refusal and says where
+the same search can be made, with a link to that copy.
+
 Testing
 -------
 
-The program has unit tests and regression tests (`tests/`), 507 in total,
+The program has unit tests and regression tests (`tests/`), 521 in total,
 that run with Python 3.13 (the oldest it supports) and with the latest
 Python; `tools/test.py` runs them all at once, each class of tests in a
 process of its own, in about a minute and a half.  The regression tests
@@ -795,5 +822,7 @@ stand-in for its Python.  The signing of a release is tested with a key
 made in the test, and the order of the results with words whose most
 usual reading is known (suis, amor, Aeneas, rosarum), in context (cum
 before an ablative or a subjunctive), and the vocabulary and the stress
-with their own examples.  The program now has 54 files, around 21,500
-lines (the windows of Tk, kept as a reserve, are some 3,000 of them).
+with their own examples.  The background and its tray are tested with a
+second process that hands its words to the window, and the refusal of
+Logeion with a stand-in for it.  The program now has 56 files, around
+22,000 lines (the windows of Tk, kept as a reserve, are some 3,000 of them).
