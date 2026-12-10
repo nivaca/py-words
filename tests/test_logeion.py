@@ -55,15 +55,21 @@ class Client:
     """Logeion's pages, from PAGES (others are not found; armum's nearest
     headword is armus).  With DOWN, Logeion cannot be reached."""
 
-    def __init__(self, pages=None, down=False):
+    def __init__(self, pages=None, down=False, blocked=False):
         self.pages = PAGES if pages is None else pages
         self.down = down
+        #  (BLOCKED: el proxy de la red no deja llegar a Logeion)
+        self.blocked = blocked
         self.asked: list[str] = []
 
     def page(self, word):
         self.asked.append(word)
         if self.down:
             raise urllib.error.URLError('no network')
+        if self.blocked:
+            #  as http.client says it, behind PythonAnywhere's proxy
+            raise urllib.error.URLError(
+                OSError('Tunnel connection failed: 403 Forbidden'))
         if word in self.pages:
             return self.pages[word]
         raise api.NotFound(word, 'armus' if word == 'armum' else None)

@@ -22,6 +22,11 @@ without dates, from the list "Version" of the README.
   The Flatpak may now show the icon (`org.kde.StatusNotifierWatcher`) and
   write in `~/.config/autostart`.  New `gui_tray.py` and
   `gui_autostart.py`, and tests.
+- **Logeion on PythonAnywhere.**  The free accounts there may reach only
+  some sites, and Logeion is not one of them: its proxy refuses it
+  ("Tunnel connection failed: 403 Forbidden").  The web page now says so
+  and links to the same search at <https://py-words.uniandes.edu.co/>,
+  the copy of the Universidad de los Andes, which reaches Logeion.
 
 ## 3.42 — 2026-12-10
 

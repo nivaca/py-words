@@ -509,6 +509,26 @@ class LogeionTests(unittest.TestCase):
             self.app.logeion = logeion.Logeion(self.client)
         self.assertIn('Logeion could not be reached: no network', page)
         self.assertIn('NOM.PL', page)           # (the analysis, still)
+        #  (no es un proxy que lo prohíba: sin la nota)
+        self.assertNotIn('py-words.uniandes.edu.co', page)
+
+    def test_blocked(self):
+        """If the server's proxy refuses Logeion (PythonAnywhere), the page
+        says where Logeion's entries are, with the same search."""
+        import logeion
+        from test_logeion import Client
+        self.choose('source=logeion')
+        self.app.logeion = logeion.Logeion(Client(blocked=True))
+        try:
+            page = self.call(query='q=arma')[2]
+        finally:
+            self.app.logeion = logeion.Logeion(self.client)
+        self.assertIn('Tunnel connection failed: 403 Forbidden', page)
+        self.assertIn('is not allowed to reach Logeion', page)
+        self.assertIn('<a href="https://py-words.uniandes.edu.co/?q=arma">'
+                      'py-words.uniandes.edu.co</a>', page)
+        #  una sola nota, aunque sean varias las páginas
+        self.assertEqual(page.count('is not allowed to reach'), 1)
 
     def test_only_some_words(self):
         """Logeion is asked for the first LOGEION_WORDS words only."""

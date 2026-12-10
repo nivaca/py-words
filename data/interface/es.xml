@@ -3088,4 +3088,8 @@ Humanidades de la Universidad de los Andes, Bogotá, Colombia.</tr>
     <en>The window of Qt in the background: background = true to keep py-words running when the window is closed, with an icon in the system tray, and quit_ends_all = true for Dictionary &gt; Quit to end it too (else only the tray's Quit does).  Also changed in Settings… in the window.</en>
     <tr>La ventana de Qt en segundo plano: background = true para que py-words siga corriendo al cerrar la ventana, con un icono en la bandeja del sistema, y quit_ends_all = true para que Diccionario &gt; Salir también lo termine (si no, solo lo hace Salir en la bandeja).  También se cambia en Ajustes… de la ventana.</tr>
   </text>
+  <text>
+    <en>The server of this page is not allowed to reach Logeion.  Its entries are shown at {site} (with &quot;Search in&quot; Logeion), and in py-words for the desktop and for Android.</en>
+    <tr>El servidor de esta página no tiene permiso para llegar a Logeion.  Sus entradas se muestran en {site} (con &quot;Buscar en&quot; Logeion), y en py-words para el escritorio y para Android.</tr>
+  </text>
 </interface>

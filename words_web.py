@@ -138,6 +138,9 @@ TOKEN_LENGTH = 32
 #  se le pregunta (las demás solo se analizan), y cuántas de sus páginas
 #  se guardan en memoria (si son más, se sueltan todas)
 LOGEION_WORDS = 12
+#  The copy of the web page that may reach Logeion, for a server whose
+#  network does not let it (see logeion.blocked)
+LOGEION_ELSEWHERE = 'https://py-words.uniandes.edu.co/'
 LOGEION_PAGES = 2000
 #  (where __call__ leaves the words it asked Logeion for, for page())
 ASKED = 'py_words.logeion'
@@ -569,7 +572,8 @@ class WebApp:
                 elif source == logeion.LOGEION:
                     try:
                         results = self.logeion_results(
-                            self._asked(environ, query), dictionary)
+                            self._asked(environ, query), dictionary,
+                            query)
                     except Exception as e:
                         text = tr('(error: {error})', error=e)
                 else:
@@ -701,7 +705,8 @@ class WebApp:
         return self.logeion.fetch(words[:LOGEION_WORDS]) + \
             words[LOGEION_WORDS:]
 
-    def logeion_results(self, words: list, dictionary: str) -> str:
+    def logeion_results(self, words: list, dictionary: str,
+                        query: str = '') -> str:
         """The results of Logeion (see logeion.render) as HTML: each line
         a block that the browser wraps, its continuation two spaces further
         in; the analysis as this program's results, the entries with
@@ -728,7 +733,26 @@ class WebApp:
             head = ' k-word' if kind == logeion.HEAD else ''
             out.append(f'<span class="ln{head}" style="padding-left:{hang}ch;'
                        f'text-indent:-{hang}ch">{body}</span>')
+        if any(page.blocked for word in words for page in word.pages):
+            out.append(self.logeion_elsewhere(query))
         return ''.join(out)
+
+    @staticmethod
+    def logeion_elsewhere(query: str) -> str:
+        """Why Logeion is not reached from this server, and where it is:
+        the copy of LOGEION_ELSEWHERE (the same search), and the programs
+        for the desktop and for Android."""
+        url = LOGEION_ELSEWHERE + ('?' + urlencode({'q': query})
+                                   if query else '')
+        host = LOGEION_ELSEWHERE.split('//', 1)[1].rstrip('/')
+        #  (el texto, traducido, lleva el enlace en {site})
+        text = esc(tr('The server of this page is not allowed to reach '
+                      'Logeion.  Its entries are shown at {site} (with '
+                      '"Search in" Logeion), and in py-words for the '
+                      'desktop and for Android.',
+                      site='\0')).replace(
+            '\0', f'<a href="{esc(url)}">{esc(host)}</a>')
+        return f'<p class="note">{text}</p>'
 
     @staticmethod
     def _styled(line: str) -> str:

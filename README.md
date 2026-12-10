@@ -795,6 +795,10 @@ The dictionary is also online, with nothing to install, at
 <https://nivaca.pythonanywhere.com/>: the page of `words_web.py`, on a
 public server (see below), where each visitor has their own settings and
 earlier searches.
+There, Logeion cannot be reached (the free accounts of PythonAnywhere
+reach only some sites); the page says so, with a link to the same search
+at <https://py-words.uniandes.edu.co/>, the copy of the Universidad de los
+Andes, where Logeion is reached.
 
 The whole program can also run on a public web server (the searches are
 made by the server, and there is nothing to download).  Its WSGI

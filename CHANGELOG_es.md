@@ -23,6 +23,12 @@ final, sin fechas, a partir de la lista "Versiones" del README.
   icono (`org.kde.StatusNotifierWatcher`) y escribir en
   `~/.config/autostart`.  Nuevos `gui_tray.py` y `gui_autostart.py`, y
   pruebas.
+- **Logeion en PythonAnywhere.**  Las cuentas gratuitas de allí solo
+  pueden llegar a algunos sitios, y Logeion no es uno de ellos: su proxy
+  lo rechaza ("Tunnel connection failed: 403 Forbidden").  La página web
+  ahora lo dice y enlaza la misma búsqueda en
+  <https://py-words.uniandes.edu.co/>, la copia de la Universidad de los
+  Andes, que sí llega a Logeion.
 
 ## 3.42 — 2026-12-10
 

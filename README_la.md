@@ -793,6 +793,10 @@ Dictionarium est etiam in interreti, nichil instituendo, ad
 <https://nivaca.pythonanywhere.com/>: pagina ipsius `words_web.py`, in
 servitro publico (vide infra), ubi quilibet visitator habet optiones et
 inquisitiones priores suas proprias.
+Ibi Logeion attingi non potest (rationes gratuite PythonAnywhere quosdam
+tantum situs attingunt); pagina id dicit, cum nexu ad eandem inquisitionem
+in <https://py-words.uniandes.edu.co/>, exemplar Universitatis de los
+Andes, ubi Logeion attingitur.
 
 Totum programma potest etiam currere in servitro interretiali publico
 (inquisitiones fiunt a servitro, et nichil est ex interreti trahendum).

@@ -3086,4 +3086,8 @@ Artium et Humanitatum Universitatis de los Andes, Bogotá, Columbia.</tr>
     <en>The window of Qt in the background: background = true to keep py-words running when the window is closed, with an icon in the system tray, and quit_ends_all = true for Dictionary &gt; Quit to end it too (else only the tray's Quit does).  Also changed in Settings… in the window.</en>
     <tr>Fenestra Qt in recessu: background = true ut py-words currere pergat clausa fenestra, cum icone in alveolo systematis, et quit_ends_all = true ut Dictionarium &gt; Exi eum quoque finiat (aliter solum Exi alveoli).  Etiam mutatur in Optiones… fenestre.</tr>
   </text>
+  <text>
+    <en>The server of this page is not allowed to reach Logeion.  Its entries are shown at {site} (with &quot;Search in&quot; Logeion), and in py-words for the desktop and for Android.</en>
+    <tr>Servitori huius pagine non licet Logeion attingere.  Lemmata eius ostenduntur in {site} (cum &quot;Quere in&quot; Logeion), et in py-words pro computatro et pro Android.</tr>
+  </text>
 </interface>

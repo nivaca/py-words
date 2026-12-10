@@ -166,6 +166,9 @@ class Page:
     lemma: str
     entry: Entry | None = None
     problem: str = ''
+    #  (Logeion no se alcanzó porque el proxy de la red lo prohíbe, como
+    #  en PythonAnywhere: véase blocked())
+    blocked: bool = False
 
 
 @dataclass
@@ -293,7 +296,15 @@ def not_found(e: api.NotFound) -> str:
 
 def unreachable(name: str, e: BaseException) -> Page:
     return Page(name, problem=tr('Logeion could not be reached: {error}',
-                                 error=reason(e)))
+                                 error=reason(e)), blocked=blocked(e))
+
+
+def blocked(e: BaseException) -> bool:
+    """Whether the proxy of the network refused to connect to Logeion
+    (a server that may reach only some sites, as PythonAnywhere's free
+    accounts)."""
+    #  http.client lo dice así: "Tunnel connection failed: 403 Forbidden"
+    return 'Tunnel connection failed' in reason(e)
 
 
 def reason(e: BaseException) -> str:

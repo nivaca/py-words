@@ -815,6 +815,10 @@ El diccionario también está en línea, sin nada que instalar, en
 <https://nivaca.pythonanywhere.com/>: la página de `words_web.py`, en un
 servidor para todos (véase más abajo), donde cada visitante tiene sus
 propios ajustes y búsquedas anteriores.
+Allí no se llega a Logeion (las cuentas gratuitas de PythonAnywhere solo
+llegan a algunos sitios); la página lo dice, con un enlace a la misma
+búsqueda en <https://py-words.uniandes.edu.co/>, la copia de la
+Universidad de los Andes, donde sí se llega a Logeion.
 
 El programa entero puede también funcionar en un servidor web para
 todos (las búsquedas las hace el servidor, y no hay nada que
