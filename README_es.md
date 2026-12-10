@@ -646,6 +646,27 @@ aparecen cuando se piden: "Acerca de" en la ventana y al pie de la página web,
 F1 en `words_tui.py`, `~A` en la línea de comandos interactiva y
 `--version`.
 
+### En segundo plano, en la bandeja del sistema
+
+La ventana puede quedar lista, de modo que se abra al instante, sin cargar
+otra vez el diccionario.  En "Ajustes…", "Seguir en segundo plano" deja
+py-words corriendo al cerrar la ventana, con su icono en la bandeja del
+sistema (donde el escritorio la tiene).  Un clic en el icono vuelve a
+mostrar la ventana, y lo mismo hace arrancar otra vez `words_gui.py`: el
+nuevo arranque le pasa sus palabras (`words_gui.py amicus`) al programa
+que corre y termina enseguida.  El menú del icono tiene "Abrir la ventana"
+y "Salir de py-words".  Con "Diccionario > Salir también termina el
+programa en segundo plano", Ctrl+Q lo termina también; si no, Ctrl+Q solo
+cierra la ventana.  "Empezar con la sesión, en la bandeja del sistema"
+arranca py-words sin ventana al iniciar la sesión (un archivo en
+`~/.config/autostart` en Linux, la clave Run del registro en Windows, un
+agente de launchd en macOS), para que también la primera búsqueda sea
+rápida; activa el primer ajuste, y desactivar ese lo desactiva a él.  Los
+dos primeros se guardan en `[window]` de `config.toml` (`background` y
+`quit_ends_all`).  `words_gui.py --background` arranca en la bandeja, sin
+ventana, y `--no-tray` abre esta vez una ventana propia, aparte del
+programa en segundo plano.  Solo la ventana hecha con Qt tiene esto.
+
 ### El vocabulario de un texto
 
 En lugar del análisis de cada palabra, py-words puede listar el
@@ -1708,6 +1729,8 @@ Cómo funciona
 | `gui_results.py` | los resultados en la ventana: estilos, enlaces, explicaciones, búsqueda |
 | `gui_theme.py`| el aspecto claro u oscuro de las ventanas, el icono, las preguntas |
 | `gui_settings.py` | el diálogo "Ajustes…" de la ventana                       |
+| `gui_tray.py` | la ventana en segundo plano, con su icono en la bandeja      |
+| `gui_autostart.py` | arrancar en la bandeja al iniciar la sesión            |
 | `tk_*.py`, `words_*_tk.py` | las ventanas antiguas, con Tk, cuando falta PySide6 |
 | `words.py`    | la línea de comandos, el modo interactivo y los diálogos de ajustes |
 | `tui.py`      | lo que comparten los dos programas de pantalla completa para la terminal |

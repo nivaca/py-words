@@ -630,6 +630,26 @@ Grates (auctores, fontes et translatio Hispanica) ostenduntur solum quando
 eas petis: "De programmate" in fenestra et in pede pagine interretialis, F1 in
 `words_tui.py`, `~A` in linea mandatorum interactiva, et `--version`.
 
+### In recessu, in alveolo systematis
+
+Fenestra parata manere potest, ut statim aperiatur, dictionario non iterum
+onerato.  In "Optiones…", "In recessu currere perge" py-words currentem
+relinquit cum fenestra clauditur, icone eius in alveolo systematis (ubi
+desktop eum habet).  Ictus in iconem fenestram iterum ostendit, et idem
+facit `words_gui.py` iterum incepto: novum initium verba sua
+(`words_gui.py amicus`) programmati currenti tradit et statim finitur.
+Menu iconis habet "Fenestram aperi" et "Exi e py-words".  Cum
+"Dictionarium > Exi programma in recessu quoque finit", Ctrl+Q id quoque
+finit; aliter Ctrl+Q fenestram tantum claudit.  "Cum sessione incipe, in
+alveolo systematis" py-words sine fenestra incipit cum sessio inchoatur
+(fasciculus in `~/.config/autostart` in Linux, clavis Run registri in
+Windows, agens launchd in macOS), ut prima quoque inquisitio celeris sit;
+optionem primam accendit, et illa exstincta haec quoque exstinguitur.
+Due prime servantur in `[window]` fasciculi `config.toml` (`background`
+et `quit_ends_all`).  `words_gui.py --background` in alveolo incipit,
+sine fenestra, et `--no-tray` hac vice fenestram propriam aperit, extra
+programma in recessu.  Sola fenestra per Qt facta hoc habet.
+
 ### De vocabulario textus
 
 Pro analysi cuiusque verbi, py-words vocabularium textus enumerare potest,
@@ -1662,6 +1682,8 @@ Quomodo operetur
 | `gui_results.py` | inventa in fenestra: stili, nexus, expositiones, inquisitio |
 | `gui_theme.py`| aspectus clarus vel obscurus fenestrarum, icon, interrogationes |
 | `gui_settings.py` | dialogus "Optiones…" fenestre                             |
+| `gui_tray.py` | fenestra in recessu, cum icone in alveolo                    |
+| `gui_autostart.py` | initium in alveolo cum sessione                        |
 | `tk_*.py`, `words_*_tk.py` | fenestre antiquiores, per Tk, cum PySide6 deest |
 | `words.py`    | linea mandatorum, modus interactivus et dialogi optionum      |
 | `tui.py`      | que duo programmata terminalia in tota area visuali communia habent |

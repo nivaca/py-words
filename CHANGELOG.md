@@ -8,6 +8,21 @@ Fedora is also on Copr, in `nivaca/py-words`. The repository starts at
 2.13 (2026-10-22); the versions before it are summed up at the end,
 without dates, from the list "Version" of the README.
 
+## Unreleased
+
+- **In the background, in the system tray** (the window made with Qt).
+  Three new settings in "Settings…": "Keep running in the background"
+  leaves py-words running when the window is closed, with its icon in the
+  system tray, and the window opens again at once, also when
+  `words_gui.py` is started again (the new start hands its words to the
+  program that runs); "Dictionary > Quit also ends the program in the
+  background (and its tray icon)"; and "Start at login, in the system
+  tray".  The first two are kept in `[window]` of `config.toml`.  New
+  options `--background` (in the tray, without a window) and `--no-tray`.
+  The Flatpak may now show the icon (`org.kde.StatusNotifierWatcher`) and
+  write in `~/.config/autostart`.  New `gui_tray.py` and
+  `gui_autostart.py`, and tests.
+
 ## 3.42 — 2026-12-10
 
 - **Logeion's entries are easier to read.** The line breaks of an entry

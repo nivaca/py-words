@@ -3044,4 +3044,48 @@ Humanidades de la Universidad de los Andes, Bogotá, Colombia.</tr>
     <en>What the windows of the dictionary and of the editor are made with: Qt (PySide6), the usual, or Tk, the older and plainer windows, which need nothing but Python.  The change applies when the program starts again.</en>
     <tr>Con qué se hacen las ventanas del diccionario y del editor: Qt (PySide6), lo habitual, o Tk, las ventanas antiguas y más sencillas, que no necesitan más que Python.  El cambio se aplica cuando el programa vuelve a arrancar.</tr>
   </text>
+  <text>
+    <en>py-words (in the background)</en>
+    <tr>py-words (en segundo plano)</tr>
+  </text>
+  <text>
+    <en>Open the window</en>
+    <tr>Abrir la ventana</tr>
+  </text>
+  <text>
+    <en>Quit py-words</en>
+    <tr>Salir de py-words</tr>
+  </text>
+  <text>
+    <en>Keep running in the background, to open the window at once</en>
+    <tr>Seguir en segundo plano, para abrir la ventana al instante</tr>
+  </text>
+  <text>
+    <en>Dictionary &gt; Quit also ends the program in the background (and its tray icon)</en>
+    <tr>Diccionario &gt; Salir también termina el programa en segundo plano (y su icono en la bandeja)</tr>
+  </text>
+  <text>
+    <en>Start at login, in the system tray: the first search opens at once too</en>
+    <tr>Empezar con la sesión, en la bandeja del sistema: la primera búsqueda también se abre al instante</tr>
+  </text>
+  <text>
+    <en>py-words could not start in the background.</en>
+    <tr>py-words no pudo arrancar en segundo plano.</tr>
+  </text>
+  <text>
+    <en>When the window is closed, py-words goes on running, with the dictionary loaded and an icon in the system tray (where the desktop has one), and opens the window again at once, also when it is started again.  A click on the icon shows the window; its menu has Quit, which ends the program.</en>
+    <tr>Al cerrar la ventana, py-words sigue corriendo, con el diccionario cargado y un icono en la bandeja del sistema (donde el escritorio la tiene), y vuelve a abrir la ventana al instante, también cuando se lo arranca otra vez.  Un clic en el icono muestra la ventana; su menú tiene Salir, que termina el programa.</tr>
+  </text>
+  <text>
+    <en>Unchecked, Dictionary &gt; Quit (Ctrl+Q) only closes the window, and py-words goes on waiting in the tray; the tray's Quit ends it.</en>
+    <tr>Sin marcar, Diccionario &gt; Salir (Ctrl+Q) solo cierra la ventana, y py-words sigue esperando en la bandeja; Salir, en la bandeja, lo termina.</tr>
+  </text>
+  <text>
+    <en>py-words starts when you log in, without a window, and waits in the background (so this needs the setting above, which is turned on with it).</en>
+    <tr>py-words arranca cuando se inicia la sesión, sin ventana, y espera en segundo plano (así que necesita el ajuste de arriba, que se activa con este).</tr>
+  </text>
+  <text>
+    <en>The window of Qt in the background: background = true to keep py-words running when the window is closed, with an icon in the system tray, and quit_ends_all = true for Dictionary &gt; Quit to end it too (else only the tray's Quit does).  Also changed in Settings… in the window.</en>
+    <tr>La ventana de Qt en segundo plano: background = true para que py-words siga corriendo al cerrar la ventana, con un icono en la bandeja del sistema, y quit_ends_all = true para que Diccionario &gt; Salir también lo termine (si no, solo lo hace Salir en la bandeja).  También se cambia en Ajustes… de la ventana.</tr>
+  </text>
 </interface>

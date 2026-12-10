@@ -1199,6 +1199,22 @@ in \texttt{[appearance]} of \texttt{config.toml} (\texttt{windows = "qt"} or
 \texttt{"tk"}), serves the window and the editor, and applies from the next
 start; the dialogue offers to start again at once.
 
+\index{background}\index{system tray}%
+Three more boxes keep the window ready in the background, so that it opens
+at once. \menu{Keep running in the background} leaves py-words running
+when the window is closed, with its icon in the system tray; a click on the
+icon shows the window, and so does starting \texttt{words\_gui.py} again,
+which hands its words to the program that runs. The icon's menu has
+\menu{Open the window} and \menu{Quit py-words}. With \menu{Dictionary\then
+Quit also ends the program in the background}, \key{Ctrl+Q} ends it too;
+otherwise it only closes the window. \menu{Start at login, in the system
+tray} starts py-words without a window when you log in, and needs the
+first box, which it turns on. The first two are kept in \texttt{[window]}
+of \texttt{config.toml} (\texttt{background} and \texttt{quit\_ends\_all}).
+\texttt{words\_gui.py -{}-background} starts in the tray, without a window;
+\texttt{-{}-no-tray} opens a window of its own this time. Only the windows
+made with Qt have this.
+
 \index{parameters!what the results show}%
 \begin{longtable}{@{}>{\raggedright}p{0.36\textwidth}p{0.58\textwidth}@{}}
 \toprule

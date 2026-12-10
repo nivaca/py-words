@@ -48,9 +48,12 @@ class SettingsDialog(QDialog):
     it (the window applies and saves it)."""
 
     def __init__(self, parent, get, change, name='py-words',
-                 clear_history=None, fonts=None):
+                 clear_history=None, fonts=None, background=None):
         """CLEAR_HISTORY, if given, forgets the earlier searches; FONTS,
-        if given, opens the fonts dialogue (FONTS(parent))."""
+        if given, opens the fonts dialogue (FONTS(parent)); BACKGROUND, if
+        given, keeps the program running in the background, or not
+        (BACKGROUND(on), which says whether it could), and the settings
+        of the background are shown."""
         super().__init__(parent)
         self.get, self.change, self.name = get, change, name
         self.boxes: dict[str, QCheckBox] = {}
@@ -70,6 +73,9 @@ class SettingsDialog(QDialog):
 
         layout.addLayout(self.interface_row(fonts))
         layout.addLayout(self.windows_row())
+        #  el segundo plano y la bandeja, solo en la ventana de búsqueda
+        if background is not None:
+            layout.addLayout(self.background_rows(background))
         tabs = QTabWidget()
         layout.addWidget(tabs, 1)
         notes = (tr('Parameters (# in the command line).'),
@@ -185,6 +191,84 @@ class SettingsDialog(QDialog):
                    'start.  Start again now?',
                    windows=version.WINDOWS_NAMES[value])):
             version.restart()
+
+    def background_rows(self, apply) -> QVBoxLayout:
+        """Running in the background, with an icon in the tray, as in
+        py-pdftools: three boxes, in config.toml ([window]) and in effect
+        at once.  APPLY(on) starts or stops it."""
+        import gui_autostart
+        import gui_tray
+        column = QVBoxLayout()
+        column.setSpacing(2)
+        self.background_box = QCheckBox(tr(
+            'Keep running in the background, to open the window at once'))
+        self.background_box.setChecked(gui_tray.enabled())
+        self.quit_box = QCheckBox(tr(
+            'Dictionary > Quit also ends the program in the background '
+            '(and its tray icon)'))
+        self.quit_box.setChecked(gui_tray.quit_ends_all())
+        #  (solo tiene sentido en segundo plano)
+        self.quit_box.setEnabled(gui_tray.enabled())
+        self.login_box = QCheckBox(tr(
+            'Start at login, in the system tray: the first search opens at '
+            'once too'))
+        self.login_box.setChecked(gui_autostart.enabled())
+        for box, key in ((self.background_box, 'background'),
+                         (self.quit_box, 'quit_ends_all'),
+                         (self.login_box, 'login')):
+            column.addWidget(box)
+            self.explain(box, tr(HELP[key]))
+        self.background_box.toggled.connect(
+            lambda on: self.choose_background(on, apply))
+        self.quit_box.toggled.connect(self.choose_quit)
+        self.login_box.toggled.connect(self.choose_login)
+        return column
+
+    @staticmethod
+    def _undo(box: QCheckBox, on: bool):
+        """BOX back as it was (ON is what was asked), without signals."""
+        box.blockSignals(True)
+        box.setChecked(not on)
+        box.blockSignals(False)
+
+    def choose_background(self, on: bool, apply):
+        import gui_tray
+        try:
+            gui_tray.save(gui_tray.BACKGROUND, on)
+        except (OSError, config.ConfigError) as e:
+            error(self, self.name,
+                  tr('The settings were not saved: {error}', error=e))
+            self._undo(self.background_box, on)
+            return
+        if not apply(on):
+            error(self, self.name,
+                  tr('py-words could not start in the background.'))
+        self.quit_box.setEnabled(on)
+        #  empezar con la sesión es empezar en segundo plano: sin este, no
+        #  aquel
+        if not on and self.login_box.isChecked():
+            self.login_box.setChecked(False)
+
+    def choose_quit(self, on: bool):
+        import gui_tray
+        try:
+            gui_tray.save(gui_tray.QUIT_ENDS_ALL, on)
+        except (OSError, config.ConfigError) as e:
+            error(self, self.name,
+                  tr('The settings were not saved: {error}', error=e))
+            self._undo(self.quit_box, on)
+
+    def choose_login(self, on: bool):
+        import gui_autostart
+        #  (una casilla arrastra a la otra: con la sesión, en segundo plano)
+        if on and not self.background_box.isChecked():
+            self.background_box.setChecked(True)
+        try:
+            gui_autostart.enable(on)
+        except OSError as e:
+            error(self, self.name,
+                  tr('The settings were not saved: {error}', error=e))
+            self._undo(self.login_box, on)
 
     @staticmethod
     def scrolled() -> tuple[QScrollArea, QVBoxLayout]:

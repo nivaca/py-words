@@ -1,11 +1,18 @@
 #!/usr/bin/env python3
 """Una ventana para py-words: python3 words_gui.py [-e] [WORD ...]
+[--background | --no-tray]
 
 Está hecha con PySide6 (Qt).  Se escriben palabras latinas (o, en la otra
 dirección, una palabra en el idioma de los significados) y se pulsa
 Enter; los resultados son los que muestra la línea de comandos, con
 estilos y enlaces (véase gui_results.py).  Las palabras WORD dadas se
 buscan enseguida (con -e, hacia el latín).
+
+Si los ajustes lo piden, el programa sigue corriendo en segundo plano al
+cerrar la ventana, con un icono en la bandeja del sistema, y otro
+arranque le pasa su búsqueda (véase gui_tray.py).  --background arranca
+así, sin ventana (como al empezar la sesión); --no-tray, esta vez sin
+segundo plano.
 
 "Buscar en" ("Search in") elige dónde: Local (el diccionario de este
 programa) o Logeion (sus entradas para los lemas de las palabras, véase
@@ -37,6 +44,7 @@ from PySide6.QtWidgets import (QApplication, QButtonGroup, QCheckBox,
                                QToolButton, QVBoxLayout, QWidget)
 
 import guide
+import gui_tray
 import interface
 import logeion
 from config import ConfigError
@@ -265,7 +273,7 @@ class App(QMainWindow):
         dictionary.addAction(tr('Vocabulary of a file…'),
                              self.vocabulary_file)
         dictionary.addSeparator()
-        leave = dictionary.addAction(tr('Quit'), self.close)
+        leave = dictionary.addAction(tr('Quit'), self.quit_program)
         leave.setShortcut(QKeySequence.Quit if sys.platform == 'darwin'
                           else QKeySequence('Ctrl+Q'))
 
@@ -423,6 +431,10 @@ class App(QMainWindow):
             error(self, NAME, tr('Could not load the dictionary:') +
                   f'\n{failure}')
             self.close()
+            #  (también en segundo plano: sin diccionario no hay nada que
+            #  esperar)
+            if background_active():
+                end()
             return
         self.session = session
         #  los ajustes tal como se guardaron, que la ventana conserva para
@@ -604,8 +616,37 @@ class App(QMainWindow):
             return
         self.settings_window = SettingsDialog(
             self, self.setting, self.change_setting, NAME,
-            clear_history=self.clear_history, fonts=self.fonts.dialog)
+            clear_history=self.clear_history, fonts=self.fonts.dialog,
+            background=lambda on: background(self, on))
         self.settings_window.show()
+
+    # En segundo plano -----------------------------------------------------
+
+    def show_window(self, query: str = '', to_latin: bool | None = None):
+        """The window shown again (from the tray, or for another start of
+        the program), with QUERY looked up in it if given; TO_LATIN is its
+        direction (None: the one shown)."""
+        if self.isMinimized():
+            self.showNormal()
+        self.show()
+        self.raise_()
+        self.activateWindow()
+        if not query.strip():
+            return
+        direction = self.reverse if to_latin is None else to_latin
+        if self.session is None:
+            self.query = (query, direction)     # (when it is ready)
+        else:
+            self.look_up(query, direction)
+
+    def quit_program(self):
+        """Dictionary > Quit: the window closed; the program in the
+        background goes on, in the tray, unless the settings say that Quit
+        ends it too (the tray's own Quit always ends it)."""
+        if background_active() and not gui_tray.quit_ends_all():
+            self.close()
+        else:
+            end()
 
     def clear_history(self):
         self.history.clear()
@@ -866,10 +907,58 @@ def credits_html(text: str) -> str:
     return '<br>'.join(out)
 
 
-def main(argv: list[str] | None = None):
-    argv = sys.argv[1:] if argv is None else argv
+#  El programa en segundo plano, si lo está (véase gui_tray.py)
+_INSTANCE: gui_tray.Instance | None = None
+
+
+def background(window: App, on: bool) -> bool:
+    """Keeps running in the background (ON), with WINDOW shown again from
+    the tray or for another start, or not, from now on.  Whether it
+    could."""
+    global _INSTANCE
+    if on:
+        if _INSTANCE is None:
+            _INSTANCE = gui_tray.Instance(window.show_window, end)
+        return _INSTANCE.start()
+    if _INSTANCE is not None:
+        _INSTANCE.stop()
+    return True
+
+
+def background_active() -> bool:
+    """Whether the program runs in the background now."""
+    return _INSTANCE is not None and _INSTANCE.active
+
+
+def end():
+    """Ends the program, also if it runs in the background."""
+    if _INSTANCE is not None:
+        _INSTANCE.stop()
+    QApplication.instance().quit()
+
+
+def main(argv: list[str] | None = None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    #  --background: en la bandeja, sin ventana (al empezar la sesión);
+    #  --no-tray: esta vez sin segundo plano, y sin pasarle la búsqueda a
+    #  uno que ya corre (para probar una versión sin cerrar la otra)
+    hidden = '--background' in argv
+    no_tray = '--no-tray' in argv
+    if hidden and no_tray:
+        print('words_gui.py: --background and --no-tray cannot go '
+              'together', file=sys.stderr)
+        return 2
+    argv = [a for a in argv if a not in ('--background', '--no-tray')]
     to_latin = argv[:1] in (['-e'], ['--english'])
     query = ' '.join(argv[1:] if to_latin else argv)
+    #  Si el programa ya corre en segundo plano, él muestra su ventana (y
+    #  busca), y este arranque termina aquí, antes de hacer nada más (un
+    #  socket local no necesita la aplicación de Qt)
+    if hidden and gui_tray.running():
+        return 0
+    if not hidden and not no_tray and gui_tray.enabled() and \
+            gui_tray.send(query, to_latin):
+        return 0
     interface.use_configured()
     app = application()
     translate_qt(interface.code())
@@ -881,11 +970,22 @@ def main(argv: list[str] | None = None):
             None, tr('Choose the folder containing {file}',
                      file=DICTIONARY))
         if not datadir:
-            return
+            return 1
     window = App(datadir, query, to_latin)
-    window.show()
+    if hidden:
+        #  solo el icono de la bandeja; la ventana, oculta, carga el
+        #  diccionario mientras tanto
+        if not background(window, True):
+            print('words_gui.py: it could not start in the background',
+                  file=sys.stderr)
+            return 1
+    else:
+        window.show()
+        if gui_tray.enabled() and not no_tray:
+            background(window, True)
     app.exec()
+    return 0
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

@@ -3042,4 +3042,48 @@ Artium et Humanitatum Universitatis de los Andes, Bogotá, Columbia.</tr>
     <en>What the windows of the dictionary and of the editor are made with: Qt (PySide6), the usual, or Tk, the older and plainer windows, which need nothing but Python.  The change applies when the program starts again.</en>
     <tr>Quo fenestre dictionarii et editoris fiant: Qt (PySide6), usitatum, vel Tk, fenestre antiquiores et simpliciores, que nichil nisi Python requirunt.  Mutatio valet cum programma denuo incipit.</tr>
   </text>
+  <text>
+    <en>py-words (in the background)</en>
+    <tr>py-words (in recessu)</tr>
+  </text>
+  <text>
+    <en>Open the window</en>
+    <tr>Fenestram aperi</tr>
+  </text>
+  <text>
+    <en>Quit py-words</en>
+    <tr>Exi e py-words</tr>
+  </text>
+  <text>
+    <en>Keep running in the background, to open the window at once</en>
+    <tr>In recessu currere perge, ut fenestra statim aperiatur</tr>
+  </text>
+  <text>
+    <en>Dictionary &gt; Quit also ends the program in the background (and its tray icon)</en>
+    <tr>Dictionarium &gt; Exi programma in recessu quoque finit (et iconem eius in alveolo)</tr>
+  </text>
+  <text>
+    <en>Start at login, in the system tray: the first search opens at once too</en>
+    <tr>Cum sessione incipe, in alveolo systematis: prima quoque inquisitio statim aperitur</tr>
+  </text>
+  <text>
+    <en>py-words could not start in the background.</en>
+    <tr>py-words in recessu incipere non potuit.</tr>
+  </text>
+  <text>
+    <en>When the window is closed, py-words goes on running, with the dictionary loaded and an icon in the system tray (where the desktop has one), and opens the window again at once, also when it is started again.  A click on the icon shows the window; its menu has Quit, which ends the program.</en>
+    <tr>Clausa fenestra, py-words currere pergit, dictionario onerato et icone in alveolo systematis (ubi est), et fenestram statim iterum aperit, etiam cum iterum incipitur.  Ictus in iconem fenestram ostendit; menu eius habet Exi, quod programma finit.</tr>
+  </text>
+  <text>
+    <en>Unchecked, Dictionary &gt; Quit (Ctrl+Q) only closes the window, and py-words goes on waiting in the tray; the tray's Quit ends it.</en>
+    <tr>Non notatum, Dictionarium &gt; Exi (Ctrl+Q) fenestram tantum claudit, et py-words in alveolo exspectare pergit; Exi alveoli eum finit.</tr>
+  </text>
+  <text>
+    <en>py-words starts when you log in, without a window, and waits in the background (so this needs the setting above, which is turned on with it).</en>
+    <tr>py-words incipit cum sessio inchoatur, sine fenestra, et in recessu exspectat (ideo optionem superiorem requirit, que cum ea accenditur).</tr>
+  </text>
+  <text>
+    <en>The window of Qt in the background: background = true to keep py-words running when the window is closed, with an icon in the system tray, and quit_ends_all = true for Dictionary &gt; Quit to end it too (else only the tray's Quit does).  Also changed in Settings… in the window.</en>
+    <tr>Fenestra Qt in recessu: background = true ut py-words currere pergat clausa fenestra, cum icone in alveolo systematis, et quit_ends_all = true ut Dictionarium &gt; Exi eum quoque finiat (aliter solum Exi alveoli).  Etiam mutatur in Optiones… fenestre.</tr>
+  </text>
 </interface>

@@ -17,6 +17,9 @@ usuario.
                    diccionario de Logeion que se muestra (o "all"; el
                    DMLBS si no hay ninguno)
     [search]       to_latin: si la última búsqueda fue hacia el latín
+    [window]       background: si el programa sigue en segundo plano, en la
+                   bandeja, al cerrar la ventana; quit_ends_all: si
+                   Diccionario > Salir también lo termina (gui_tray.py)
 
 Cualquier ajuste puede omitirse, y entonces tiene su valor habitual.  El
 programa escribe el archivo cuando se guardan los ajustes (con todos los
@@ -35,7 +38,7 @@ from interface import N_, tr
 
 CONFIG_FILE = 'config.toml'
 SECTIONS = ('data', 'parameters', 'developer', 'fonts', 'appearance',
-            'logeion', 'search')
+            'logeion', 'search', 'window')
 
 
 class ConfigError(Exception):
@@ -179,6 +182,11 @@ INTRO = {
                  'to_latin = true (from the language of the meanings to '
                  'Latin) or false.  Kept when changed in the window, with F2 '
                  'in the terminal and with ~E and ~L in interactive mode.'),
+    'window': N_('The window of Qt in the background: background = true to '
+                 'keep py-words running when the window is closed, with an '
+                 'icon in the system tray, and quit_ends_all = true for '
+                 'Dictionary > Quit to end it too (else only the tray\'s '
+                 'Quit does).  Also changed in Settings… in the window.'),
 }
 FONTS = N_('text_family and text_size: the results (a fixed-width font); '
            'ui_family and ui_size: the rest of the windows.')

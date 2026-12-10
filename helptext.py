@@ -89,6 +89,22 @@ HELP = {
            'with: Qt (PySide6), the usual, or Tk, the older and plainer '
            'windows, which need nothing but Python.  The change applies '
            'when the program starts again.'),
+    # El segundo plano y la bandeja ([window] en config.toml; solo en la
+    # ventana de Qt)
+    'background':
+        N_('When the window is closed, py-words goes on running, with the '
+           'dictionary loaded and an icon in the system tray (where the '
+           'desktop has one), and opens the window again at once, also when '
+           'it is started again.  A click on the icon shows the window; its '
+           'menu has Quit, which ends the program.'),
+    'quit_ends_all':
+        N_('Unchecked, Dictionary > Quit (Ctrl+Q) only closes the window, '
+           'and py-words goes on waiting in the tray; the tray\'s Quit ends '
+           'it.'),
+    'login':
+        N_('py-words starts when you log in, without a window, and waits in '
+           'the background (so this needs the setting above, which is '
+           'turned on with it).'),
     'save':
         N_('Save these settings in the configuration file, config.toml (on '
            'Linux in ~/.config/py-words), to be used at the next start.  '

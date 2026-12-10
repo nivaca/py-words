@@ -1217,6 +1217,23 @@ Qt (PySide6), y las antiguas y más sencillas, hechas con Tk. La elección se
 guarda en \texttt{[appearance]} de \texttt{config.toml} (\texttt{windows =
 "qt"} o \texttt{"tk"}), vale para la ventana y el editor, y se aplica desde
 el próximo arranque; el diálogo ofrece volver a arrancar enseguida.
+
+\index{segundo plano}\index{bandeja del sistema}%
+Tres casillas más dejan la ventana lista en segundo plano, para que se abra
+al instante. \menu{Seguir en segundo plano} deja py-words corriendo al
+cerrar la ventana, con su icono en la bandeja del sistema; un clic en el
+icono muestra la ventana, y lo mismo hace arrancar otra vez
+\texttt{words\_gui.py}, que le pasa sus palabras al programa que corre. El
+menú del icono tiene \menu{Abrir la ventana} y \menu{Salir de py-words}.
+Con \menu{Diccionario\then Salir también termina el programa en segundo
+plano}, \key{Ctrl+Q} lo termina también; si no, solo cierra la ventana.
+\menu{Empezar con la sesión, en la bandeja del sistema} arranca py-words sin
+ventana al iniciar la sesión, y necesita la primera casilla, que activa.
+Las dos primeras se guardan en \texttt{[window]} de \texttt{config.toml}
+(\texttt{background} y \texttt{quit\_ends\_all}).
+\texttt{words\_gui.py -{}-background} arranca en la bandeja, sin ventana;
+\texttt{-{}-no-tray} abre esta vez una ventana propia. Solo las ventanas
+hechas con Qt tienen esto.
 Los ajustes conservan su nombre inglés, el mismo del archivo de
 configuración.
 

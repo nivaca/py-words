@@ -32,6 +32,9 @@ os.environ['PY_WORDS_CONFIG'] = CONFIG
 atexit.register(shutil.rmtree, CONFIG, ignore_errors=True)
 #  (y el historial de búsquedas también es el de las pruebas)
 os.environ['PY_WORDS_HISTORY'] = os.path.join(CONFIG, 'history')
+#  The socket of the program in the background (gui_tray.py): the tests'
+#  own, never that of a py-words that runs on this computer
+os.environ['PY_WORDS_SOCKET'] = os.path.join(CONFIG, 'py-words.socket')
 
 #  La pantalla del Xvfb: cabe la ventana más grande de las pruebas
 SCREEN = '1600x1200x24'

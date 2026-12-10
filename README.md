@@ -632,6 +632,26 @@ shown only when you ask for them: "About" in the window and at the foot
 of the web page, F1 in `words_tui.py`, `~A` in the interactive command
 line, and `--version`.
 
+### In the background, in the system tray
+
+The window can stay ready, so that it opens at once, without loading the
+dictionary again.  In "Settings…", "Keep running in the background"
+leaves py-words running when the window is closed, with its icon in the
+system tray (where the desktop has one).  A click on the icon shows the
+window again, and so does starting `words_gui.py` again: the new start
+hands its words (`words_gui.py amicus`) to the program that runs and ends
+at once.  The icon's menu has "Open the window" and "Quit py-words".
+"Dictionary > Quit also ends the program in the background" makes Ctrl+Q
+end it too; otherwise Ctrl+Q only closes the window.  "Start at login, in
+the system tray" starts py-words without a window when you log in (a
+file in `~/.config/autostart` on Linux, the key Run of the registry on
+Windows, a launch agent on macOS), so that the first search is quick
+too; it turns the first setting on, and turning that one off turns it off.
+The first two are kept in `[window]` of `config.toml` (`background` and
+`quit_ends_all`).  `words_gui.py --background` starts in the tray, without
+a window, and `--no-tray` starts a window of its own this time, apart from
+the program in the background.  Only the window made with Qt has this.
+
 ### The vocabulary of a text
 
 Instead of the analysis of each word, py-words can list the vocabulary of
@@ -1661,6 +1681,8 @@ How it works
 | `gui_results.py` | the results in the window: styles, links, explanations, find |
 | `gui_theme.py`| the light or dark look of the windows, the icon, the questions |
 | `gui_settings.py` | the window's "Settings…" dialogue                         |
+| `gui_tray.py` | the window in the background, with its icon in the tray     |
+| `gui_autostart.py` | starting in the tray at login                          |
 | `tk_*.py`, `words_*_tk.py` | the older windows, with Tk, used when PySide6 is missing |
 | `words.py`    | the command line, interactive mode and setting dialogues      |
 | `tui.py`      | what the two full-screen terminal programs share              |

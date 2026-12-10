@@ -23,6 +23,11 @@ finish-args:
   # "py-words web": the browser, outside, reaches the program's own web
   # server on this computer; Logeion is on the internet
   - --share=network
+  # el icono en la bandeja del sistema (en segundo plano: gui_tray.py)
+  - --talk-name=org.kde.StatusNotifierWatcher
+  # empezar con la sesión: el archivo .desktop de ~/.config/autostart
+  # (gui_autostart.py)
+  - --filesystem=xdg-config/autostart:create
 cleanup-commands:
   # (lo que la base trae y py-words no usa: QtWebEngine, las
   # herramientas de pyside6 ...)
