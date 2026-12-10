@@ -265,6 +265,69 @@ class RenderTests(unittest.TestCase):
             self.assertLessEqual(max(map(len, text.split('\n'))), width)
 
 
+#  Una entrada del DMLBS como la manda Logeion (dos sentidos; el primero
+#  con dos grupos de citas, separados por espacios de cuadratín)
+DMLBS_ENTRY = (
+    '<?xml version="1.0" encoding="utf-8"?>\n<entry xml:space="preserve">'
+    '<ls><lm><l>amicus</l>\n[<et>CL</et>]</lm></ls>\n'
+    '<s1 snum="1"><span class="label">1</span> <s2><def>friendly</def>.'
+    '</s2> <s2><span class="label">b</span> <def let="b">(of things) '
+    'congenial</def>.</s2>\n<q1><q2><qt><q>filia mox matrem</q> <ref>Aldh.'
+    '</ref></qt>; <qt><q>gaudet amica cohors</q> <ref>Bede</ref></qt></q2>'
+    '.  <span class="label">b</span> <q2 let="b"><qt><q>est '
+    'inimica mihi</q> <ref>Adel. QN 43</ref></qt></q2>.</q1>\n</s1> '
+    '<s1 snum="2"><span class="label">2</span> <s2><def>(sb. m.) friend'
+    '</def>.</s2>\n<q1><q2><qt><q>audite vos</q> <ref>DB</ref></qt></q2>'
+    '.</q1>\n</s1></entry>')
+#  Dos artículos de Du Cange: sus saltos de línea solo cortan el texto
+DUCANGE_ENTRY = (
+    '<entry rend="ducange">\n<dictScrap>REX, Imperator. Ut omnes pro Rege\n'
+    '            Deum orent.</dictScrap>\n<dictScrap><form>Reges</form>, '
+    'Filii regum dicti.</dictScrap></entry>')
+
+
+class LayoutTests(unittest.TestCase):
+    """Las líneas de las entradas de Logeion: los saltos que guarda el
+    DMLBS (xml:space="preserve"), sus sentidos y sus citas, y los artículos
+    de Du Cange."""
+
+    @staticmethod
+    def lines(html: str, style: bool = False) -> list[str]:
+        from logeion_dom import parse_html
+        from logeion_render import Renderer
+        r = Renderer(Style(style), 100)
+        r.block(parse_html(html), '')
+        return r.lines
+
+    def test_dmlbs(self):
+        self.assertEqual(self.lines(DMLBS_ENTRY), [
+            'amicus', '[CL]', '',
+            '1 friendly. b (of things) congenial.',
+            '  filia mox matrem Aldh.; gaudet amica cohors Bede.',
+            '  b est inimica mihi Adel. QN 43.', '',
+            '2 (sb. m.) friend.',
+            '  audite vos DB.', ''])
+
+    def test_dmlbs_styles(self):
+        #  las definiciones en negrita, las citas en cursiva
+        text = '\n'.join(self.lines(DMLBS_ENTRY, style=True))
+        self.assertIn('\033[1mfriendly\033[22m', text)
+        self.assertIn('\033[3mest inimica mihi\033[23m', text)
+
+    def test_breaks_only_when_kept(self):
+        #  sin xml:space="preserve", un salto de línea es un espacio
+        self.assertEqual(self.lines('<div>arma,\n  armorum</div>'),
+                         ['arma, armorum'])
+        self.assertEqual(self.lines(
+            '<div xml:space="preserve">arma,\n  armorum</div>'),
+            ['arma,', 'armorum'])
+
+    def test_ducange(self):
+        self.assertEqual(self.lines(DUCANGE_ENTRY), [
+            'REX, Imperator. Ut omnes pro Rege Deum orent.', '',
+            'Reges, Filii regum dicti.', ''])
+
+
 class DictionaryTests(unittest.TestCase):
     def setUp(self):
         self.words = logeion.Logeion(Client()).look_up(session(), 'arma')

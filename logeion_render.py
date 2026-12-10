@@ -104,14 +104,58 @@ def marked(payload: str, text: str) -> str:
 
 SKIP_TAGS = {"style", "script", "link", "meta", "figure", "img", "audio", "video",
              "source", "noscript", "math", "annotation", "head", "title"}
+#  Del XML del DMLBS: un sentido (<s1>), sus citas (<q1>) y cada grupo de
+#  ellas, por letra (<q2>); de Du Cange, cada artículo (<dictScrap>)
+DMLBS_SENSE, DMLBS_QUOTATIONS, DMLBS_GROUP = "s1", "q1", "q2"
+DUCANGE_ARTICLE = "dictscrap"
 BLOCK_TAGS = {"p", "div", "ul", "ol", "dl", "dd", "dt", "li", "table", "section",
-              "blockquote", "center", "pre", "h1", "h2", "h3", "h4", "h5", "h6", "hr"}
+              "blockquote", "center", "pre", "h1", "h2", "h3", "h4", "h5", "h6", "hr",
+              DMLBS_SENSE, DMLBS_QUOTATIONS, DMLBS_GROUP, DUCANGE_ARTICLE}
 BOLD_TAGS = {"b", "strong"}
 ITALIC_TAGS = {"i", "em"}
+#  The DMLBS's definitions (<def>) in bold, and its quotations (<q>) in
+#  italics, as Logeion shows them
+DMLBS_BOLD, DMLBS_ITALIC = "def", "q"
 
 
 def _style_of(n: Node) -> str:
     return n.attrs.get("style", "").replace(" ", "").lower()
+
+
+def _is_label(n) -> bool:
+    """Whether N is the number or letter of a sense of the DMLBS."""
+    return isinstance(n, Node) and n.tag == "span" and "label" in n.classes
+
+
+def quotation_groups(q1: Node) -> Node:
+    """The quotations of a sense of the DMLBS (Q1) made ready to show one
+    group (<q2>) to a line: the letter before a group (b, c...) goes into
+    it, at its start, and the stop between two groups into the first."""
+    #  (se arma de nuevo la lista de hijos de Q1)
+    out: list = []
+    pending: list = []          # una letra, y los espacios tras ella
+    for c in q1.children:
+        if isinstance(c, Node) and c.tag == DMLBS_GROUP:
+            for p in pending:
+                if isinstance(p, Node):
+                    p.parent = c
+            c.children[:0] = pending
+            pending = []
+            out.append(c)
+        elif _is_label(c):
+            pending.append(c)
+        elif isinstance(c, str) and pending:
+            pending.append(c)
+        elif isinstance(c, str) and out and isinstance(out[-1], Node) \
+                and out[-1].tag == DMLBS_GROUP and not c.strip().strip(".;,:"):
+            # solo puntuación entre dos grupos (y espacios, que en el DMLBS
+            # son de cuadratín, U+2003): al final del primero
+            out[-1].children.append(c.strip())
+        else:
+            out.append(c)
+    out.extend(pending)         # (una letra sin grupo, si la hubiera)
+    q1.children = out
+    return q1
 
 
 class Renderer:
@@ -138,19 +182,35 @@ class Renderer:
                    (self.is_block(c) or self.has_block(c)) for c in n.children)
 
     @staticmethod
-    def text_of(s: str) -> str:
+    def text_of(s: str, keep_breaks: bool = False) -> str:
         """A piece of text of the HTML: its line breaks are spaces (only <br>
-        breaks a line)."""
-        return s.replace("\r", " ").replace("\n", " ").replace("\t", " ")
+        breaks a line), unless KEEP_BREAKS (xml:space="preserve")."""
+        s = s.replace("\r\n", "\n").replace("\r", "\n").replace("\t", " ")
+        return s if keep_breaks else s.replace("\n", " ")
+
+    @staticmethod
+    def keeps_breaks(n: Node | None) -> bool:
+        """Whether the text in N keeps its line breaks: so when the nearest
+        element with xml:space (N, or one around it) says "preserve", as
+        the DMLBS does, whose line breaks put each sense and its
+        quotations apart."""
+        #  (sube por los padres hasta el primero que lo diga)
+        while n is not None:
+            space = n.attrs.get("xml:space")
+            if space:
+                return space == "preserve"
+            n = n.parent
+        return False
 
     def runs(self, n: Node, leave: Node | None = None) -> Iterator[tuple[str, str | Node]]:
         """The children of N (but LEAVE), as ("text", inline text) for each
         stretch of inline content and ("block", node) for each block between
         them."""
         buf: list[str] = []
+        keep = self.keeps_breaks(n)
         for c in n.children:
             if isinstance(c, str):
-                buf.append(self.text_of(c))
+                buf.append(self.text_of(c, keep))
             elif c is leave or self.skip(c):
                 continue
             elif c.tag == "br":
@@ -167,9 +227,10 @@ class Renderer:
 
     def inline(self, n: Node) -> str:
         parts = []
+        keep = self.keeps_breaks(n)
         for c in n.children:
             if isinstance(c, str):
-                parts.append(self.text_of(c))
+                parts.append(self.text_of(c, keep))
             elif self.skip(c):
                 continue
             elif c.tag == "br":
@@ -193,9 +254,9 @@ class Renderer:
     def codes(n: Node) -> set[str]:
         st = _style_of(n)
         out = set()
-        if n.tag in BOLD_TAGS or "font-weight:bold" in st:
+        if n.tag in BOLD_TAGS or n.tag == DMLBS_BOLD or "font-weight:bold" in st:
             out.add("1")
-        if n.tag in ITALIC_TAGS or "font-style:italic" in st:
+        if n.tag in ITALIC_TAGS or n.tag == DMLBS_ITALIC or "font-style:italic" in st:
             out.add("3")
         return out
 
@@ -315,6 +376,14 @@ class Renderer:
             self.blank()
         elif tag == "div" and "margin-left" in _style_of(n):
             self.block(n, indent + "  ", fmt)       # (Bailly's senses)
+        elif tag in (DMLBS_SENSE, DUCANGE_ARTICLE):
+            # un sentido del DMLBS, o un artículo de Du Cange: aparte
+            self.blank()
+            self.block(n, indent, fmt)
+            self.blank()
+        elif tag == DMLBS_QUOTATIONS:
+            # las citas, bajo su sentido, un grupo por línea
+            self.block(quotation_groups(n), indent + "  ", fmt)
         else:
             self.block(n, indent, fmt)
 
