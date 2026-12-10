@@ -10,7 +10,7 @@
 # Build with packaging/build-rpm.sh, which makes the source tarball.
 
 Name:           py-words
-Version:        3.41
+Version:        3.42
 Release:        1%{?dist}
 Summary:        Latin dictionary and parser (Latin-English and Latin-Spanish)
 
@@ -107,6 +107,10 @@ bash check-py-words cli --version | grep -q '%{version}'
 %{_datadir}/icons/hicolor/*/apps/py-words.*
 
 %changelog
+* Thu Dec 10 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 3.42-1
+- Version 3.42: the entries of Logeion are easier to read (the line breaks of
+  the DMLBS, its senses and quotations; the articles of Du Cange).
+
 * Fri Dec 04 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 3.41-1
 - Version 3.41: the Flatpak's ID is io.github.nivaca.py-words, as Flathub asks
   (no change to the RPM).

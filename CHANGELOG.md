@@ -8,12 +8,20 @@ Fedora is also on Copr, in `nivaca/py-words`. The repository starts at
 2.13 (2026-10-22); the versions before it are summed up at the end,
 without dates, from the list "Version" of the README.
 
-## Unreleased
+## 3.42 — 2026-12-10
 
-- The release script (`tools/release.py`) makes the tag with
-  nicolasvaughan@proton.me, the address of the signing key, as the
-  tagger's, so that GitHub shows the tag as verified; the commits keep
-  their own address.
+- **Logeion's entries are easier to read.** The line breaks of an entry
+  that keeps them (`xml:space="preserve"`, as the DMLBS does) are kept.
+  In the DMLBS each sense stands apart, its definitions in bold, with
+  its quotations below it, indented and in italics, one group (a, b,
+  c ...) to a line. Each article of Du Cange is a paragraph of its own.
+  So in the window, the terminal, the command line and the web page, and
+  in py-words for Android, which shows the web page.
+- The release script (`tools/release.py`) makes the tag with the main
+  address of the signing key as the tagger's, so that GitHub shows the
+  tag as verified; the commits keep their own address. The published
+  key (`packaging/RPM-GPG-KEY-py-words`) has that address first and
+  nicolasvaughan@proton.me second, so that the older tags still verify.
 
 ## 3.41 — 2026-12-04
 

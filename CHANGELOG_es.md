@@ -8,12 +8,21 @@ Fedora está también en Copr, en `nivaca/py-words`. El repositorio
 empieza en la 2.13 (2026-10-22); las versiones anteriores se resumen al
 final, sin fechas, a partir de la lista "Versiones" del README.
 
-## Sin publicar
+## 3.42 — 2026-12-10
 
-- El guion de publicación (`tools/release.py`) pone la etiqueta con
-  nicolasvaughan@proton.me, la dirección de la clave de firma, como la de
-  quien etiqueta, para que GitHub la muestre como verificada; los commits
-  conservan la suya.
+- **Las entradas de Logeion se leen mejor.** Se conservan los saltos de
+  línea de una entrada que los guarda (`xml:space="preserve"`, como el
+  DMLBS). En el DMLBS cada sentido va aparte, con sus definiciones en
+  negrita, y debajo sus citas, con sangría y en cursiva, un grupo (a, b,
+  c ...) por línea. Cada artículo de Du Cange es un párrafo propio. Así
+  en la ventana, la terminal, la línea de comandos y la página web, y en
+  py-words para Android, que muestra la página web.
+- El guion de publicación (`tools/release.py`) pone la etiqueta con la
+  dirección principal de la clave de firma como la de quien etiqueta,
+  para que GitHub la muestre como verificada; los commits conservan la
+  suya. La clave publicada (`packaging/RPM-GPG-KEY-py-words`) tiene esa
+  dirección primero y nicolasvaughan@proton.me después, para que las
+  etiquetas anteriores se sigan verificando.
 
 ## 3.41 — 2026-12-04
 

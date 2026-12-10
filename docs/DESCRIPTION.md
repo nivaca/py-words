@@ -753,10 +753,27 @@ not allow renaming an application after it is accepted, so it had to be
 done before.  For flatpak the Flatpak of 3.40 is another application,
 which has to be uninstalled by hand.
 
+In 3.42 I made the entries of Logeion easier to read.  The renderer
+took every line break of an entry as a space, and only `<br>` broke a
+line; but the DMLBS sends its entries as XML with
+`xml:space="preserve"`, and there the line breaks mean something: each
+sense begins on a line of its own, and its quotations on the next.
+Shown as one paragraph, an entry of the DMLBS was a wall of text in
+which the numbers of the senses were lost.  Now the breaks of an entry
+that keeps them are kept.  The senses (`<s1>`) also stand apart, their
+definitions in bold, and the quotations (`<q1>`) go below them, indented
+and in italics, one group to a line: the letter of a group (b, c ...)
+comes before it in the XML, and so does the full stop of the one before,
+and both had to be moved into their groups.  Those stops came with two
+em spaces (U+2003), which my first test of "only punctuation" did not
+take for spaces.  Each article of Du Cange (`<dictScrap>`) became a
+paragraph too; its line breaks only wrap the text, and are still
+spaces.
+
 Testing
 -------
 
-The program has unit tests and regression tests (`tests/`), 503 in total,
+The program has unit tests and regression tests (`tests/`), 507 in total,
 that run with Python 3.13 (the oldest it supports) and with the latest
 Python; `tools/test.py` runs them all at once, each class of tests in a
 process of its own, in about a minute and a half.  The regression tests
