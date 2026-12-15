@@ -204,6 +204,20 @@ class WindowTests(unittest.TestCase):
         #  la forma de diccionario, un enlace a su búsqueda
         self.assertIn(('amicus', 'look:0'), w.results.anchors())
 
+    def test_failed_reload(self):
+        """A reload that fails keeps the window, and the dictionary."""
+        from unittest import mock
+        w = self.window
+        before = w.session
+        with mock.patch('words_gui.error'), \
+                mock.patch('words_gui.Lexicon.load',
+                           side_effect=OSError('gone')):
+            w.reload()
+            wait(lambda: 'not loaded again' in w.status.text())
+        self.assertIs(w.session, before)
+        self.assertTrue(w.isVisible())
+        self.assertFalse(w.busy)
+
     def test_to_latin_and_vocabulary(self):
         w = self.window
         self.look_up('friend', to_latin=True)

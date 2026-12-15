@@ -431,6 +431,12 @@ class App(QMainWindow):
         if failure is not None:
             error(self, NAME, tr('Could not load the dictionary:') +
                   f'\n{failure}')
+            if self.session is not None:
+                #  al cargarlo de nuevo: se sigue con el que había
+                self.status.setText(tr('The dictionary was not loaded '
+                                       'again; the one before is kept.'))
+                self.set_busy(False)
+                return
             self.close()
             #  (también en segundo plano: sin diccionario no hay nada que
             #  esperar)

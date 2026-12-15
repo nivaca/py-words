@@ -451,6 +451,12 @@ class App:
         if error is not None:
             messagebox.showerror(NAME, tr('Could not load the dictionary:')
                                  + f'\n{error}')
+            if self.session is not None:
+                #  al cargarlo de nuevo: se sigue con el que había
+                self.status.config(text=tr('The dictionary was not loaded '
+                                           'again; the one before is kept.'))
+                self.set_busy(False)
+                return
             self.root.destroy()
             return
         self.session = session

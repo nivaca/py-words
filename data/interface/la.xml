@@ -942,6 +942,10 @@
     <tr>Elige capsulam que continet {file}</tr>
   </text>
   <text>
+    <en>The dictionary was not loaded again; the one before is kept.</en>
+    <tr>Dictionarium iterum non est oneratum; prius servatur.</tr>
+  </text>
+  <text>
     <en>Could not load the dictionary:</en>
     <tr>Dictionarium onerari non potuit:</tr>
   </text>

@@ -24,6 +24,9 @@ without dates, from the list "Version" of the README.
   too.
 - The dictionary editor (both windows) no longer closes when the save asked
   for on closing fails: it stays open, with the changes.
+- The window (Qt and Tk) no longer closes when loading the dictionary again
+  (after the editor saves, or a change of settings) fails: it keeps the
+  dictionary it had, and says so.
 
 ## 3.43 — 2026-12-10
 

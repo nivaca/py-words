@@ -216,6 +216,19 @@ class LogeionWindowTests(unittest.TestCase):
             self.root.after(25)
         self.fail('timed out')
 
+    def test_failed_reload(self):
+        """A reload that fails keeps the window, and the dictionary."""
+        from unittest import mock
+        app = self.app
+        before = app.session
+        with mock.patch('words_gui_tk.messagebox'), \
+                mock.patch('words_gui_tk.Lexicon.load',
+                           side_effect=OSError('gone')):
+            app.reload()
+            self.wait(lambda: 'not loaded again' in app.status.cget('text'))
+        self.assertIs(app.session, before)
+        self.assertTrue(self.root.winfo_exists())
+
     def choose(self, source):
         self.app.source.set(source)
         self.app.choose_source()

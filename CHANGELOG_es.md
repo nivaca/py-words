@@ -24,6 +24,9 @@ final, sin fechas, a partir de la lista "Versiones" del README.
   también esa dirección.
 - El editor del diccionario (las dos ventanas) ya no se cierra cuando falla
   el guardado que se pide al cerrar: sigue abierto, con los cambios.
+- La ventana (Qt y Tk) ya no se cierra cuando falla la nueva carga del
+  diccionario (tras guardar en el editor, o al cambiar los ajustes):
+  conserva el que tenía, y lo dice.
 
 ## 3.43 — 2026-12-10
 
