@@ -216,6 +216,19 @@ class LogeionWindowTests(unittest.TestCase):
             self.root.after(25)
         self.fail('timed out')
 
+    def test_back_and_forward(self):
+        app = self.app
+        for query in ('amicorum', 'arma'):
+            app.entry.delete(0, 'end')
+            app.entry.insert(0, query)
+            app.lookup()
+            self.wait(lambda: str(app.button['state']) != 'disabled')
+        app.go(-1)
+        self.assertEqual(app.entry.get(), 'amicorum')
+        self.assertEqual(app.shown[0].split('\n')[0], 'amicorum')
+        app.go(1)
+        self.assertEqual(app.entry.get(), 'arma')
+
     def test_progress_and_stop(self):
         from test_logeion import SlowClient
         app = self.app

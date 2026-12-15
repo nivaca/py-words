@@ -3118,4 +3118,12 @@ Artium et Humanitatum Universitatis de los Andes, Bogotá, Columbia.</tr>
     <en>Esc: stop</en>
     <tr>Esc: siste</tr>
   </text>
+  <text>
+    <en>Back</en>
+    <tr>Retro</tr>
+  </text>
+  <text>
+    <en>Forward</en>
+    <tr>Porro</tr>
+  </text>
 </interface>

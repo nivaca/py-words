@@ -58,6 +58,9 @@ final, sin fechas, a partir de la lista "Versiones" del README.
   estado ("Consultando Logeion… 2 de 5") y su botón Buscar se vuelve
   Detener, y en words_tui.py Esc detiene la búsqueda; los resultados de
   antes se quedan.
+- La ventana (Qt y Tk) tiene Ver > Atrás y Adelante (Alt+Izquierda,
+  Alt+Derecha y, en Qt, los botones laterales del ratón): los últimos 50
+  resultados mostrados, de nuevo, sin buscar.
 
 ## 3.43 — 2026-12-10
 

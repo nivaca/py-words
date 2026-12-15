@@ -204,6 +204,26 @@ class WindowTests(unittest.TestCase):
         #  la forma de diccionario, un enlace a su búsqueda
         self.assertIn(('amicus', 'look:0'), w.results.anchors())
 
+    def test_back_and_forward(self):
+        w = self.window
+        self.assertFalse(w.back_action.isEnabled())
+        self.look_up('amicorum')
+        self.look_up('arma')
+        self.assertTrue(w.back_action.isEnabled())
+        self.assertFalse(w.forward_action.isEnabled())
+        w.go(-1)
+        self.assertIn('amicus, amici', w.results.plain_text())
+        self.assertEqual(w.entry.currentText(), 'amicorum')
+        self.assertTrue(w.forward_action.isEnabled())
+        w.go(1)
+        self.assertIn('armum', w.results.plain_text())
+        #  (a new search forgets what was ahead)
+        w.go(-1)
+        self.look_up('rem')
+        self.assertFalse(w.forward_action.isEnabled())
+        self.assertEqual([v[0] for v in w.visited],
+                         ['amicorum', 'rem'])
+
     def test_size_kept(self):
         """The size at closing comes back at the next start."""
         import config

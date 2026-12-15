@@ -88,6 +88,10 @@ class App:
         self.lock = threading.Lock()
         #  (set while Logeion is asked: the button stops it)
         self.stopping: threading.Event | None = None
+        #  Back and Forward: the results shown (search, results, Logeion's
+        #  words), and which of them is shown now
+        self.visited: list[tuple] = []
+        self.place = -1
         root.geometry(scaled(root, '1000x620'))
         self.fonts = Fonts.of(root)
         self.theme = Theme.of(root)
@@ -260,6 +264,11 @@ class App:
                              command=lambda e=event: self.edit_event(e))
         bar.add_cascade(label=tr('Edit'), menu=edit)
         view = tk.Menu(bar, tearoff=False)
+        view.add_command(label=tr('Back'), accelerator='Alt+←',
+                         command=lambda: self.go(-1))
+        view.add_command(label=tr('Forward'), accelerator='Alt+→',
+                         command=lambda: self.go(1))
+        view.add_separator()
         view.add_command(label=tr('Find in results…'),
                          accelerator=f'{key}+F', command=self.find)
         view.add_separator()
@@ -286,6 +295,8 @@ class App:
         self.menu_bar = bar
         mod = 'Command' if sys.platform == 'darwin' else 'Control'
         root.bind('<F1>', lambda e: self.help())
+        root.bind('<Alt-Left>', lambda e: self.go(-1))
+        root.bind('<Alt-Right>', lambda e: self.go(1))
         root.bind('<F5>', lambda e: self.vocabulary())
         root.bind(f'<{mod}-f>', lambda e: self.find())
         root.bind(f'<{mod}-q>', lambda e: root.destroy())
@@ -716,10 +727,41 @@ class App:
         self.welcome = False
         self.shown, self.shown_words = None, words
         self.results.show_logeion(words, self.choices.dictionary)
+        self.visit()
         self.status.config(text=tr('Ready.'))
         self.set_busy(False)
         self.entry.select_range(0, 'end')
         self.entry.focus_set()
+
+    #  How many results Back can go to
+    VISITED = 50
+
+    def visit(self):
+        """Remembers the results just shown, for Back (what was ahead of
+        the place shown, for Forward, is forgotten)."""
+        here = (self.entry.get(), self.shown, self.shown_words)
+        del self.visited[self.place + 1:]
+        self.visited.append(here)
+        del self.visited[:-self.VISITED]
+        self.place = len(self.visited) - 1
+
+    def go(self, step: int):
+        """Back (-1) or Forward (1): the results shown before, again,
+        without searching."""
+        place = self.place + step
+        if str(self.button['state']) == 'disabled' or \
+                not 0 <= place < len(self.visited):
+            return
+        self.place = place
+        query, shown, words = self.visited[place]
+        self.welcome = False
+        self.entry.delete(0, 'end')
+        self.entry.insert(0, query)
+        if words is not None:
+            self.shown, self.shown_words = None, words
+            self.results.show_logeion(words, self.choices.dictionary)
+        else:
+            self.show_results(*shown)
 
     def show_welcome(self):
         """The welcome text, with examples to click."""
@@ -736,6 +778,7 @@ class App:
         self.welcome = False
         self.show_results(result.strip('\n') or tr('(no results)'),
                           to_latin)
+        self.visit()
         self.status.config(text=tr('Ready.'))
         self.set_busy(False)
         self.entry.select_range(0, 'end')

@@ -56,6 +56,9 @@ without dates, from the list "Version" of the README.
   words comes much sooner; the window counts them in its status line
   ("Asking Logeion… 2 of 5") and its Look up button becomes Stop, and in
   words_tui.py Esc stops the search; the results shown before stay.
+- The window (Qt and Tk) has View > Back and Forward (Alt+Left, Alt+Right,
+  and in Qt the mouse's side buttons): the last 50 results shown, again,
+  without searching.
 
 ## 3.43 — 2026-12-10
 

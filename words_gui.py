@@ -35,7 +35,7 @@ import sys
 import threading
 import webbrowser
 
-from PySide6.QtCore import QLibraryInfo, Qt, QTranslator
+from PySide6.QtCore import QEvent, QLibraryInfo, Qt, QTranslator
 from PySide6.QtGui import QActionGroup, QFont, QKeySequence
 from PySide6.QtWidgets import (QApplication, QButtonGroup, QCheckBox,
                                QComboBox, QDialog, QFileDialog, QHBoxLayout,
@@ -104,6 +104,10 @@ class App(QMainWindow):
         self.lock = threading.Lock()
         #  (set while Logeion is asked: the button stops it)
         self.stopping: threading.Event | None = None
+        #  Back and Forward: the results shown (search, results, Logeion's
+        #  words), and which of them is shown now
+        self.visited: list[tuple] = []
+        self.place = -1
         self.bridge = Bridge()
         self.fonts = Fonts.of()
         self.theme = Theme.of()
@@ -220,6 +224,7 @@ class App(QMainWindow):
 
         self.results = Results(self.fonts, self.theme, self.look_up,
                                self.explain_codes, self.explain_analysis)
+        self.results.text.viewport().installEventFilter(self)
         layout.addWidget(self.results, 1)
         self.text = self.results.text
         self.setCentralWidget(central)
@@ -294,6 +299,14 @@ class App(QMainWindow):
         edit.aboutToShow.connect(self.edit_states)
 
         view = bar.addMenu(tr('View'))
+        #  (Alt+Left and Alt+Right, and the mouse's side buttons)
+        self.back_action = view.addAction(tr('Back'), lambda: self.go(-1))
+        self.back_action.setShortcut(QKeySequence.Back)
+        self.forward_action = view.addAction(tr('Forward'),
+                                             lambda: self.go(1))
+        self.forward_action.setShortcut(QKeySequence.Forward)
+        self.go_states()
+        view.addSeparator()
         find = view.addAction(tr('Find in results…'), self.find)
         find.setShortcut(QKeySequence.Find)
         view.addSeparator()
@@ -815,6 +828,7 @@ class App(QMainWindow):
         self.welcome = False
         self.shown, self.shown_words = None, words
         self.results.show_logeion(words, self.choices.dictionary)
+        self.visit()
         self.done()
 
     def show_welcome(self):
@@ -832,7 +846,66 @@ class App(QMainWindow):
         self.welcome = False
         self.show_results(result.strip('\n') or tr('(no results)'),
                           to_latin)
+        self.visit()
         self.done()
+
+    # Atrás y Adelante ------------------------------------------------------
+
+    #  How many results Back can go to
+    VISITED = 50
+
+    def visit(self):
+        """Remembers the results just shown, for Back (what was ahead of
+        the place shown, for Forward, is forgotten)."""
+        here = (self.entry.currentText(), self.shown, self.shown_words)
+        del self.visited[self.place + 1:]
+        self.visited.append(here)
+        del self.visited[:-self.VISITED]
+        self.place = len(self.visited) - 1
+        self.go_states()
+
+    def go(self, step: int):
+        """Back (-1) or Forward (1): the results shown before, again,
+        without searching."""
+        place = self.place + step
+        if self.busy or not 0 <= place < len(self.visited):
+            return
+        self.place = place
+        query, shown, words = self.visited[place]
+        self.welcome = False
+        self.entry.setEditText(query)
+        if words is not None:
+            self.shown, self.shown_words = None, words
+            self.results.show_logeion(words, self.choices.dictionary)
+        else:
+            self.show_results(*shown)
+        self.go_states()
+
+    def go_states(self):
+        """Back and Forward, in grey where there is nothing."""
+        if hasattr(self, 'back_action'):
+            self.back_action.setEnabled(self.place > 0)
+            self.forward_action.setEnabled(
+                self.place < len(self.visited) - 1)
+
+    def eventFilter(self, watched, event):
+        #  los botones laterales del ratón, sobre los resultados
+        if event.type() == QEvent.Type.MouseButtonPress:
+            if event.button() == Qt.MouseButton.BackButton:
+                self.go(-1)
+                return True
+            if event.button() == Qt.MouseButton.ForwardButton:
+                self.go(1)
+                return True
+        return super().eventFilter(watched, event)
+
+    def mousePressEvent(self, event):
+        if event.button() == Qt.MouseButton.BackButton:
+            self.go(-1)
+        elif event.button() == Qt.MouseButton.ForwardButton:
+            self.go(1)
+        else:
+            super().mousePressEvent(event)
 
     def done(self):
         """After a search: ready for the next one, its text selected."""

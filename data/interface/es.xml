@@ -3120,4 +3120,12 @@ Humanidades de la Universidad de los Andes, Bogotá, Colombia.</tr>
     <en>Esc: stop</en>
     <tr>Esc: detener</tr>
   </text>
+  <text>
+    <en>Back</en>
+    <tr>Atrás</tr>
+  </text>
+  <text>
+    <en>Forward</en>
+    <tr>Adelante</tr>
+  </text>
 </interface>
