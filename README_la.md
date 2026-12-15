@@ -1227,6 +1227,7 @@ De fasciculis datorum
 | `special.xml`     | (ad libitum) secundum dictionarium, speciale |
 | `languages/`      | lingue significationum, unus fasciculus pro unaquaque |
 | `interface/`      | lingue interfaciei, unus fasciculus pro unaquaque (adhibentur que iuxta programma sunt) |
+| `news/`           | note "Versiones" cuiusque README (Auxilium > Quid novi…); `tools/news.py` eas transcribit |
 
 Unusquisque articulus fontem suum dat ut notam unius littere
 (`source="O"`), vel cum pluribus notis spatiis separatis, principali
@@ -1702,6 +1703,7 @@ Quomodo operetur
 | `choices.py`  | ubi quaeritur, dictionarium Logeion et directio               |
 | `commands.py` | mandata `~` loco verborum scripta                             |
 | `arguments.py` | quae fenestre accipiunt cum aperiuntur                      |
+| `news.py`     | Auxilium > Quid novi…: note versionum, ex `data/news/`      |
 | `gui_fonts.py`| typi litterarum fenestrarum (Qt): amplificatio, dialogus "Typi litterarum…" |
 | `gui_results.py` | inventa in fenestra: stili, nexus, expositiones, inquisitio |
 | `gui_theme.py`| aspectus clarus vel obscurus fenestrarum, icon, interrogationes |

@@ -15,7 +15,8 @@ NAME = 'py-words'
 #  README, el título de docs/DESCRIPCIÓN_es.md, las notas de
 #  "Version"/"Versiones", y Version: y %changelog de
 #  packaging/py-words.spec (rpmdev-bumpspec), y version en pyproject.toml
-#  (con "uv lock" después).
+#  (con "uv lock" después).  Escritas las notas, python3 tools/news.py
+#  las copia en data/news/ (Ayuda > Novedades).
 VERSION = '3.44'
 URL = 'https://github.com/nivaca/py-words'
 

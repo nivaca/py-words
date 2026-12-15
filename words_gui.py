@@ -49,6 +49,7 @@ import guide
 import gui_tray
 import interface
 import logeion
+import news
 from config import ConfigError
 from editor import read_only
 from history import History
@@ -100,6 +101,7 @@ class App(QMainWindow):
         self.saved = None               # (véase ready)
         self.settings_window = None
         self.help_window = None
+        self.news_window = None
         self.editor_window = None
         self.busy = False
         self.lock = threading.Lock()
@@ -345,6 +347,7 @@ class App(QMainWindow):
         helping = bar.addMenu(tr('Help'))
         guide_action = helping.addAction(tr('Help'), self.help)
         guide_action.setShortcut(QKeySequence('F1'))
+        helping.addAction(tr('What\'s new…'), self.whats_new)
         helping.addAction(tr('Web page'), lambda: webbrowser.open(URL))
         helping.addAction(tr('About'), self.about)
         #  Alt y una letra abren cada menú (subrayada), en cualquier idioma
@@ -1060,6 +1063,37 @@ class App(QMainWindow):
         buttons = QHBoxLayout()
         buttons.addStretch()
         close = QPushButton(tr('Close'))
+        close.clicked.connect(win.close)
+        buttons.addWidget(close)
+        layout.addLayout(buttons)
+        win.show()
+        text.setFocus()
+
+    def whats_new(self):
+        """A window with what each version brought (see news.py), in the
+        language of the interface, the newest first."""
+        if self.news_window is not None:
+            self.news_window.close()    # (otra vez: el idioma pudo cambiar)
+        win = self.news_window = QDialog(self)
+        win.setWindowTitle(tr('{name}: what\'s new', name=NAME))
+        win.resize(760, 620)           # (Qt lo escala)
+        layout = QVBoxLayout(win)
+        text = QTextBrowser()
+        text.setOpenExternalLinks(True)
+        mono = html.escape(self.fonts.text.family())
+        text.document().setDefaultStyleSheet(
+            'h3 { margin-top: 14px; margin-bottom: 4px; }'
+            'li { margin-bottom: 6px; }'
+            f'code {{ font-family: "{mono}"; }}')
+        text.document().setDocumentMargin(14)
+        notes = news.read()
+        text.setHtml(news.as_html(notes) if notes else html.escape(
+            tr('The notes of the versions could not be read.')))
+        layout.addWidget(text)
+        buttons = QHBoxLayout()
+        buttons.addStretch()
+        close = QPushButton(tr('Close'))
+        close.setDefault(True)
         close.clicked.connect(win.close)
         buttons.addWidget(close)
         layout.addLayout(buttons)

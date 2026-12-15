@@ -1225,6 +1225,7 @@ The data files
 | `special.xml`     | (optional) a second, special dictionary    |
 | `languages/`      | the languages of the meanings, one file each |
 | `interface/`      | the languages of the interface, one file each (those next to the program are used) |
+| `news/`           | the notes of "Version" of each README (Help > What's new…); `tools/news.py` copies them |
 
 Each entry gives its source as a one-letter code (`source="O"`), or with
 several codes separated by spaces, the main one first (`source="O M"`: the
@@ -1702,6 +1703,7 @@ How it works
 | `choices.py`  | where to search, Logeion's dictionary and the direction       |
 | `commands.py` | the `~` commands typed instead of words                       |
 | `arguments.py` | what the windows are given when they start                  |
+| `news.py`     | Help > What's new…: the notes of the versions, from `data/news/` |
 | `gui_fonts.py`| the fonts of the windows (Qt): zoom, the "Font…" dialogue     |
 | `gui_results.py` | the results in the window: styles, links, explanations, find |
 | `gui_theme.py`| the light or dark look of the windows, the icon, the questions |

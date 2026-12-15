@@ -1258,6 +1258,7 @@ Los archivos de datos
 | `special.xml`        | (opcional) un segundo diccionario, especial |
 | `languages/`         | los idiomas de los significados, un archivo por idioma |
 | `interface/`         | los idiomas de la interfaz, un archivo por idioma (se usan los que están junto al programa) |
+| `news/`              | las notas de "Versiones" de cada README (Ayuda > Novedades…); las copia `tools/news.py` |
 
 Cada entrada indica su fuente con un código de una letra (`source="O"`),
 o con varios separados por espacios, el principal primero
@@ -1750,6 +1751,7 @@ Cómo funciona
 | `choices.py`  | dónde se busca, el diccionario de Logeion y la dirección      |
 | `commands.py` | las órdenes `~` que se escriben en lugar de palabras          |
 | `arguments.py` | lo que reciben las ventanas al abrirse                      |
+| `news.py`     | Ayuda > Novedades…: las notas de las versiones, de `data/news/` |
 | `gui_fonts.py`| las fuentes de las ventanas (Qt): zoom, el diálogo "Fuente…"  |
 | `gui_results.py` | los resultados en la ventana: estilos, enlaces, explicaciones, búsqueda |
 | `gui_theme.py`| el aspecto claro u oscuro de las ventanas, el icono, las preguntas |

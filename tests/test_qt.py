@@ -390,6 +390,26 @@ class WindowTests(unittest.TestCase):
             QTextBrowser).toPlainText())
         w.help_window.close()
 
+    def test_whats_new(self):
+        from PySide6.QtWidgets import QTextBrowser
+        from version import VERSION
+        w = self.window
+        helping = w.menuBar().actions()[-1].menu()
+        self.assertIn("What's new…", [a.text() for a in helping.actions()])
+        w.whats_new()
+        text = w.news_window.findChild(QTextBrowser).toPlainText()
+        self.assertTrue(text.startswith(VERSION), text[:40])
+        w.news_window.close()
+        #  en el idioma de la interfaz
+        w.change_setting('interface', 'es')
+        try:
+            w.whats_new()
+            self.assertIn('Las órdenes con ~', w.news_window.findChild(
+                QTextBrowser).toPlainText())
+            w.news_window.close()
+        finally:
+            w.change_setting('interface', 'en')
+
 
 class UserPySideTests(unittest.TestCase):
     """A PySide6 of pip in ~/.local that makes Python abort: the windows

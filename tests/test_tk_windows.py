@@ -216,6 +216,15 @@ class LogeionWindowTests(unittest.TestCase):
             self.root.after(25)
         self.fail('timed out')
 
+    def test_whats_new(self):
+        from version import VERSION
+        self.app.whats_new()
+        text = self.app.news_window.winfo_children()[0].winfo_children()
+        body = next(t for t in text if t.winfo_class() == 'Text')
+        self.assertTrue(body.get('1.0', 'end').startswith(VERSION + '\n'))
+        self.assertNotIn('`', body.get('1.0', 'end'))
+        self.app.news_window.destroy()
+
     def test_keys_of_the_terminal(self):
         app = self.app
         before = app.reverse.get()

@@ -30,6 +30,7 @@ import guide
 import arguments
 import interface
 import logeion
+import news
 from config import ConfigError
 from editor import read_only
 from tk_fonts import Fonts, scaled, start_tk
@@ -86,6 +87,7 @@ class App:
         self.saved = None               # (see ready)
         self.settings_window = None
         self.help_window = None
+        self.news_window = None
         self.lock = threading.Lock()
         #  (set while Logeion is asked: the button stops it)
         self.stopping: threading.Event | None = None
@@ -306,6 +308,8 @@ class App:
         helping = tk.Menu(bar, tearoff=False)
         helping.add_command(label=tr('Help'), accelerator='F1',
                             command=self.help)
+        helping.add_command(label=tr('What\'s new…'),
+                            command=self.whats_new)
         helping.add_command(label=tr('Web page'),
                             command=lambda: webbrowser.open(URL))
         helping.add_command(label=tr('About'), command=self.about)
@@ -934,6 +938,41 @@ class App:
             text.insert('end', body + ('\n' if kind in ('li', 'h')
                                        else '\n\n'), kind)
             previous = kind
+        text.config(state='disabled')
+        buttons = ttk.Frame(win, padding=8)
+        buttons.pack(fill='x')
+        close = ttk.Button(buttons, text=tr('Close'), command=win.destroy)
+        close.pack(side='right')
+        win.bind('<Escape>', lambda e: win.destroy())
+        text.focus_set()
+
+    def whats_new(self):
+        """A window with what each version brought (see news.py), in the
+        language of the interface, the newest first."""
+        if self.news_window is not None and self.news_window.winfo_exists():
+            self.news_window.destroy()  # (otra vez: el idioma pudo cambiar)
+        win = self.news_window = tk.Toplevel(self.root)
+        win.title(tr('{name}: what\'s new', name=NAME))
+        win.geometry(scaled(win, '760x600'))
+        frame = ttk.Frame(win, padding=(8, 8, 8, 0))
+        frame.pack(fill='both', expand=True)
+        text = tk.Text(frame, wrap='word', padx=10, pady=8,
+                       font='TkDefaultFont', spacing1=2, spacing3=2)
+        bar = ttk.Scrollbar(frame, command=text.yview)
+        text.config(yscrollcommand=bar.set)
+        bar.pack(side='right', fill='y')
+        text.pack(side='left', fill='both', expand=True)
+        text.tag_config('h', font=self.fonts.bold, spacing1=12,
+                        spacing3=4)
+        text.tag_config('li', lmargin1=8, lmargin2=24)
+        notes = news.read()
+        for version, items in notes:
+            text.insert('end', version + '\n', 'h')
+            for item in items:
+                text.insert('end', '•  ' + news.plain(item) + '\n', 'li')
+        if not notes:
+            text.insert('end', tr('The notes of the versions could not be '
+                                  'read.'))
         text.config(state='disabled')
         buttons = ttk.Frame(win, padding=8)
         buttons.pack(fill='x')

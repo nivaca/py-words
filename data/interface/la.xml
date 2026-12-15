@@ -3178,4 +3178,16 @@ Artium et Humanitatum Universitatis de los Andes, Bogotá, Columbia.</tr>
     <en>The page was old, and nothing was changed: try again.</en>
     <tr>Pagina vetus erat, et nihil mutatum est: iterum tempta.</tr>
   </text>
+  <text>
+    <en>What's new…</en>
+    <tr>Quid novi…</tr>
+  </text>
+  <text>
+    <en>{name}: what's new</en>
+    <tr>{name}: quid novi</tr>
+  </text>
+  <text>
+    <en>The notes of the versions could not be read.</en>
+    <tr>Note versionum legi non potuerunt.</tr>
+  </text>
 </interface>

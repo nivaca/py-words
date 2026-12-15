@@ -3180,4 +3180,16 @@ Humanidades de la Universidad de los Andes, Bogotá, Colombia.</tr>
     <en>The page was old, and nothing was changed: try again.</en>
     <tr>La página era vieja, y no se cambió nada: inténtelo de nuevo.</tr>
   </text>
+  <text>
+    <en>What's new…</en>
+    <tr>Novedades…</tr>
+  </text>
+  <text>
+    <en>{name}: what's new</en>
+    <tr>{name}: novedades</tr>
+  </text>
+  <text>
+    <en>The notes of the versions could not be read.</en>
+    <tr>No se pudieron leer las notas de las versiones.</tr>
+  </text>
 </interface>
