@@ -863,10 +863,18 @@ headword in odd places ("[CL]" under "indicare", a comma alone on its
 line).  Since the senses and the quotations are already set apart by
 their own elements, those breaks are now spaces, as in a browser.
 
+In 3.45 the Help menu of the window got "What's new…", with the
+notes of each version, the newest first.  They come from the list
+"Version" of the README, the only notes that exist in the three
+languages of the interface; but the packages install only the modules
+and `data/`, not the READMEs.  So `tools/news.py` copies the three lists
+into `data/news/` after the notes of a version are written, and a test
+fails when a copy is behind its README.
+
 Testing
 -------
 
-The program has unit tests and regression tests (`tests/`), 557 in total,
+The program has unit tests and regression tests (`tests/`), 565 in total,
 that run with Python 3.13 (the oldest it supports) and with the latest
 Python; `tools/test.py` runs them all at once, each class of tests in a
 process of its own, in about two and a half minutes.  The regression tests
@@ -891,5 +899,5 @@ before an ablative or a subjunctive), and the vocabulary and the stress
 with their own examples.  The background and its tray are tested with a
 second process that hands its words to the window, and the refusal of
 Logeion with a stand-in for it, as are its references, its progress
-and its Stop.  The program now has 59 files, around
-23,300 lines (the windows of Tk, kept as a reserve, are some 3,000 of them).
+and its Stop.  The program now has 60 files, around
+23,400 lines (the windows of Tk, kept as a reserve, are some 3,000 of them).
