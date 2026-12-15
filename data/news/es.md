@@ -1,3 +1,6 @@
+- 3.45:
+  - La ventana (Qt y Tk) tiene Ayuda > Novedades…, con las notas de cada
+    versión, la más reciente primero, en el idioma de la interfaz.
 - 3.44:
   - Logeion: se piden cuatro páginas a la vez, con la cuenta en la barra
     de estado de la ventana, y una búsqueda se puede detener (Detener, o

@@ -10,7 +10,7 @@
 # Build with packaging/build-rpm.sh, which makes the source tarball.
 
 Name:           py-words
-Version:        3.44
+Version:        3.45
 Release:        1%{?dist}
 Summary:        Latin dictionary and parser (Latin-English and Latin-Spanish)
 
@@ -107,6 +107,10 @@ bash check-py-words cli --version | grep -q '%{version}'
 %{_datadir}/icons/hicolor/*/apps/py-words.*
 
 %changelog
+* Tue Dec 15 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 3.45-1
+- Version 3.45: Help > What's new in the window, with the notes of each
+  version in the language of the interface.
+
 * Tue Dec 15 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 3.44-1
 - Version 3.44: Logeion asked in parallel, with Stop, and the DMLBS's
   verbs in full; Back and Forward, more keys and menu letters in the

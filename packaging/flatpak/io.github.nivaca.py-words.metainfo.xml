@@ -102,6 +102,11 @@
   </supports>
 
   <releases>
+    <release version="3.45" date="2026-12-15">
+      <description>
+        <p>Help &gt; What's new shows the notes of each version, in the language of the interface.</p>
+      </description>
+    </release>
     <release version="3.44" date="2026-12-15">
       <description>
         <p>Logeion is asked four pages at a time and can be stopped; the DMLBS shows its verbs' entries in full; the window has Back and Forward, more keys and keeps its size; the web page is easier to use on phones.</p>

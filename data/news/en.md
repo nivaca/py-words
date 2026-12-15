@@ -1,3 +1,6 @@
+- 3.45:
+  - The window (Qt and Tk) has Help > What's new…, with the notes of each
+    version, the newest first, in the language of the interface.
 - 3.44:
   - Logeion: four pages are asked at once, with a count in the window's
     status line, and a search can be stopped (Stop, or Esc in the

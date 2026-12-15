@@ -1,3 +1,6 @@
+- 3.45:
+  - Fenestra (Qt et Tk) habet Auxilium > Quid novi…, cum notis cuiusque
+    versionis, novissima prima, in lingua interfaciei.
 - 3.44:
   - Logeion: quattuor pagine simul petuntur, numero in linea status
     fenestre ostenso, et inquisitio sisti potest (Siste, vel Esc in

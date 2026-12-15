@@ -8,7 +8,7 @@ Fedora is also on Copr, in `nivaca/py-words`. The repository starts at
 2.13 (2026-10-22); the versions before it are summed up at the end,
 without dates, from the list "Version" of the README.
 
-## Unreleased
+## 3.45 — 2026-12-15
 - The window (Qt and Tk) has Help > What's new…: the notes of each version,
   the newest first, in the language of the interface (news.py, from
   data/news/, which tools/news.py copies from the READMEs).
