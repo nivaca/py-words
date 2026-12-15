@@ -242,6 +242,57 @@ class BackgroundTests(unittest.TestCase):
         self.app.quit_program()
         self.assertFalse(words_gui.background_active())
 
+    def test_no_tray(self):
+        """With no tray, closing the window ends the program; a tray that
+        comes later is used; a start with no window and no tray ends."""
+        import gui_tray
+        import words_gui
+        from PySide6.QtWidgets import QSystemTrayIcon
+        tray = 'PySide6.QtWidgets.QSystemTrayIcon.isSystemTrayAvailable'
+        with mock.patch(tray, return_value=False):
+            self.assertTrue(words_gui.background(self.app, True))
+            instance = words_gui._INSTANCE
+            self.assertIsNone(instance.tray)
+            self.assertTrue(self.qt.quitOnLastWindowClosed())
+            self.assertIsNotNone(instance._waiting)
+        #  (the tray comes: the program can go on without its window)
+        with mock.patch(tray, return_value=True):
+            instance._check_tray()
+        self.assertIsInstance(instance.tray, QSystemTrayIcon)
+        self.assertIsNone(instance._waiting)
+        self.assertFalse(self.qt.quitOnLastWindowClosed())
+        words_gui.background(self.app, False)
+        #  no tray at all, and no window: it ends when the wait is over
+        ended = []
+        with mock.patch(tray, return_value=False):
+            other = gui_tray.Instance(lambda *a: None,
+                                      lambda: ended.append(1))
+            other._wait_for_tray()
+            self.app.hide()
+            other._deadline = 0
+            other._check_tray()
+        self.assertEqual(ended, [1])
+        self.assertIsNone(other._waiting)
+
+    def test_menu_follows_the_interface(self):
+        import interface
+        import words_gui
+        tray = 'PySide6.QtWidgets.QSystemTrayIcon.isSystemTrayAvailable'
+        with mock.patch(tray, return_value=True):
+            words_gui.background(self.app, True)
+        instance = words_gui._INSTANCE
+        texts = [a.text() for a in instance._menu.actions() if a.text()]
+        self.assertEqual(texts, ['Open the window', 'Quit py-words'])
+        try:
+            interface.use('es')
+            instance.retranslate()
+            texts = [a.text() for a in instance._menu.actions()
+                     if a.text()]
+            self.assertNotIn('Open the window', texts)
+            self.assertEqual(len(texts), 2)
+        finally:
+            interface.use('en')
+
     def test_settings(self):
         import gui_autostart
         import gui_tray

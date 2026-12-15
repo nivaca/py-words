@@ -1210,7 +1210,8 @@ at once. \menu{Keep running in the background} leaves py-words running
 when the window is closed, with its icon in the system tray; a click on the
 icon shows the window, and so does starting \texttt{words\_gui.py} again,
 which hands its words to the program that runs. The icon's menu has
-\menu{Open the window} and \menu{Quit py-words}. With \menu{Dictionary\then
+\menu{Open the window} and \menu{Quit py-words}. Without a tray (none
+within 30 seconds of the start), closing the window ends py-words. With \menu{Dictionary\then
 Quit also ends the program in the background}, \key{Ctrl+Q} ends it too;
 otherwise it only closes the window. \menu{Start at login, in the system
 tray} starts py-words without a window when you log in, and needs the

@@ -653,7 +653,9 @@ F1 en `words_tui.py`, `~A` en la línea de comandos interactiva y
 La ventana puede quedar lista, de modo que se abra al instante, sin cargar
 otra vez el diccionario.  En "Ajustes…", "Seguir en segundo plano" deja
 py-words corriendo al cerrar la ventana, con su icono en la bandeja del
-sistema (donde el escritorio la tiene).  Un clic en el icono vuelve a
+sistema (donde el escritorio la tiene).  Donde no la tiene
+(o aún no, 30 segundos después del arranque), cerrar la ventana termina
+py-words, como antes.  Un clic en el icono vuelve a
 mostrar la ventana, y lo mismo hace arrancar otra vez `words_gui.py`: el
 nuevo arranque le pasa sus palabras (`words_gui.py amicus`) al programa
 que corre y termina enseguida.  El menú del icono tiene "Abrir la ventana"

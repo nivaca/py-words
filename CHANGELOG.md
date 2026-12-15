@@ -31,6 +31,11 @@ without dates, from the list "Version" of the README.
   words_edit.py) no longer crash when a box (help, lists, questions) opens
   in a very small terminal, and their boxes follow the terminal when it is
   resized.
+- Background mode on a desktop with no system tray no longer leaves an
+  invisible program behind: it waits 30 seconds for a tray (at login it may
+  come later), and meanwhile closing the window ends py-words; a start with
+  --background and no tray at all ends. The tray's menu changes with the
+  language of the interface.
 
 ## 3.43 — 2026-12-10
 

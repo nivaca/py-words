@@ -397,6 +397,8 @@ class App(QMainWindow):
         busy = self.busy
         translate_qt(interface.code())
         self.build()
+        if _INSTANCE is not None:
+            _INSTANCE.retranslate()     # (el menú de la bandeja también)
         self.entry.setEditText(query)
         if self.welcome or (self.shown is None and self.shown_words is None):
             self.show_welcome()

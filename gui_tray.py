@@ -35,6 +35,10 @@ TIMEOUT_MS = 1500
 #  (la ruta de un socket de Unix no puede pasar de unos 108 bytes)
 MAX_PATH = 100
 SOCKET = 'py-words.socket'
+#  Al empezar la sesión, la bandeja puede llegar tarde: se la espera este
+#  tiempo (en segundos), mirando cada TRAY_CHECK_MS
+TRAY_WAIT = 30
+TRAY_CHECK_MS = 1000
 
 
 def flatpak() -> str:
@@ -124,6 +128,8 @@ class Instance(QObject):
         self.server: QLocalServer | None = None
         self.tray = None
         self._menu = None
+        self._waiting = None        # (the timer that waits for a tray)
+        self._deadline = 0.0
 
     def start(self) -> bool:
         """Listens for the searches of other starts, and shows the tray
@@ -140,13 +146,46 @@ class Instance(QObject):
             if not self.server.listen(server_name()):
                 self.server = None
                 return False
-        QApplication.instance().setQuitOnLastWindowClosed(False)
-        self._show_tray()
+        if not self._show_tray():
+            #  sin bandeja, nada que vuelva a abrir la ventana: cerrarla
+            #  termina el programa, mientras se espera una
+            QApplication.instance().setQuitOnLastWindowClosed(True)
+            self._wait_for_tray()
         return True
+
+    def _wait_for_tray(self):
+        """Looks for a tray every TRAY_CHECK_MS, for TRAY_WAIT seconds;
+        if none comes, a program with no window shown ends."""
+        import time
+        from PySide6.QtCore import QTimer
+        if self._waiting is None:
+            self._deadline = time.monotonic() + TRAY_WAIT
+            self._waiting = QTimer(self)
+            self._waiting.setInterval(TRAY_CHECK_MS)
+            self._waiting.timeout.connect(self._check_tray)
+            self._waiting.start()
+
+    def _check_tray(self):
+        import time
+        from PySide6.QtWidgets import QApplication
+        if self._show_tray():
+            self._stop_waiting()
+        elif time.monotonic() >= self._deadline:
+            self._stop_waiting()
+            #  (en segundo plano de verdad, sin ventana: nadie lo vería)
+            if not any(w.isVisible()
+                       for w in QApplication.instance().topLevelWidgets()):
+                self.quit()
+
+    def _stop_waiting(self):
+        if self._waiting is not None:
+            self._waiting.stop()
+            self._waiting = None
 
     def stop(self):
         """Back to a program that ends with its window."""
         from PySide6.QtWidgets import QApplication
+        self._stop_waiting()
         if self.server is not None:
             self.server.close()
             self.server = None
@@ -189,13 +228,31 @@ class Instance(QObject):
             self.show(query if isinstance(query, str) else '',
                       bool(message.get('to_latin')))
 
-    def _show_tray(self):
-        from PySide6.QtWidgets import QMenu, QSystemTrayIcon
+    def _show_tray(self) -> bool:
+        """Shows the tray icon, if the desktop has a tray (and then the
+        program goes on without its window).  Whether it is shown."""
+        from PySide6.QtWidgets import QApplication, QSystemTrayIcon
         from gui_theme import icon      # (el del programa)
-        if self.tray is not None or \
-                not QSystemTrayIcon.isSystemTrayAvailable():
-            return
+        if self.tray is not None:
+            return True
+        if not QSystemTrayIcon.isSystemTrayAvailable():
+            return False
         self.tray = QSystemTrayIcon(icon(), self)
+        self.retranslate()
+        #  un clic en el icono abre la ventana
+        self.tray.activated.connect(
+            lambda reason: self.show('', None)
+            if reason == QSystemTrayIcon.ActivationReason.Trigger else None)
+        self.tray.show()
+        QApplication.instance().setQuitOnLastWindowClosed(False)
+        return True
+
+    def retranslate(self):
+        """The tooltip and the menu of the icon, in the language of the
+        interface (again, when it changes)."""
+        from PySide6.QtWidgets import QMenu
+        if self.tray is None:
+            return
         self.tray.setToolTip(tr('py-words (in the background)'))
         menu = QMenu()
         menu.addAction(tr('Open the window'), lambda: self.show('', None))
@@ -203,8 +260,3 @@ class Instance(QObject):
         menu.addAction(tr('Quit py-words'), self.quit)
         self.tray.setContextMenu(menu)
         self._menu = menu           # (kept: the tray does not own it)
-        #  un clic en el icono abre la ventana
-        self.tray.activated.connect(
-            lambda reason: self.show('', None)
-            if reason == QSystemTrayIcon.ActivationReason.Trigger else None)
-        self.tray.show()

@@ -31,6 +31,11 @@ final, sin fechas, a partir de la lista "Versiones" del README.
   words_edit.py) ya no se caen cuando un recuadro (la ayuda, las listas, las
   preguntas) se abre en una terminal muy pequeña, y sus recuadros siguen a
   la terminal cuando cambia de tamaño.
+- El segundo plano en un escritorio sin bandeja del sistema ya no deja un
+  programa invisible: espera 30 segundos una bandeja (al iniciar la sesión
+  puede llegar después), y entretanto cerrar la ventana termina py-words; un
+  arranque con --background sin bandeja alguna termina. El menú de la
+  bandeja cambia con el idioma de la interfaz.
 
 ## 3.43 — 2026-12-10
 

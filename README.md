@@ -639,7 +639,9 @@ line, and `--version`.
 The window can stay ready, so that it opens at once, without loading the
 dictionary again.  In "Settings…", "Keep running in the background"
 leaves py-words running when the window is closed, with its icon in the
-system tray (where the desktop has one).  A click on the icon shows the
+system tray (where the desktop has one).  Where it has none
+(or not yet, 30 seconds after the start), closing the window ends
+py-words, as before.  A click on the icon shows the
 window again, and so does starting `words_gui.py` again: the new start
 hands its words (`words_gui.py amicus`) to the program that runs and ends
 at once.  The icon's menu has "Open the window" and "Quit py-words".

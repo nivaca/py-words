@@ -637,7 +637,8 @@ eas petis: "De programmate" in fenestra et in pede pagine interretialis, F1 in
 Fenestra parata manere potest, ut statim aperiatur, dictionario non iterum
 onerato.  In "Optiones…", "In recessu currere perge" py-words currentem
 relinquit cum fenestra clauditur, icone eius in alveolo systematis (ubi
-desktop eum habet).  Ictus in iconem fenestram iterum ostendit, et idem
+desktop eum habet).  Ubi nullum habet (vel nondum,
+30 secundis post initium), fenestra clausa py-words finitur, ut prius.  Ictus in iconem fenestram iterum ostendit, et idem
 facit `words_gui.py` iterum incepto: novum initium verba sua
 (`words_gui.py amicus`) programmati currenti tradit et statim finitur.
 Menu iconis habet "Fenestram aperi" et "Exi e py-words".  Cum
