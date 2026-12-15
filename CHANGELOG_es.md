@@ -36,6 +36,9 @@ final, sin fechas, a partir de la lista "Versiones" del README.
   puede llegar después), y entretanto cerrar la ventana termina py-words; un
   arranque con --background sin bandeja alguna termina. El menú de la
   bandeja cambia con el idioma de la interfaz.
+- words.py -f ARCHIVO (también con --vocabulary) con un archivo que no se
+  puede leer lo dice en una línea, antes de cargar el diccionario, y termina
+  con el estado 1, en lugar de una traza de Python.
 
 ## 3.43 — 2026-12-10
 

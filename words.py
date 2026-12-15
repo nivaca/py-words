@@ -696,6 +696,17 @@ def _main(argv: list[str] | None, meanings_only: bool):
                                     name=args.dictionary))
     interactive = not args.words and not args.file and \
         not args.vocabulary and sys.stdin.isatty()
+    #  el archivo de palabras se abre antes de cargar el diccionario: si no
+    #  está, se dice enseguida, en una línea
+    source = sys.stdin
+    if args.file not in (None, '-') and not (args.vocabulary and
+                                             args.words):
+        try:
+            source = open(args.file, encoding='utf-8', errors='replace')
+        except OSError as e:
+            sys.exit('words: ' + tr('cannot read {path}: {error}',
+                                    path=args.file,
+                                    error=e.strerror or e))
     lexicon = load(datadir)
 
     out = sys.stdout
@@ -736,8 +747,6 @@ def _main(argv: list[str] | None, meanings_only: bool):
             if args.words:
                 text = ' '.join(args.words)
             else:
-                source = sys.stdin if args.file in (None, '-') else \
-                    open(args.file, encoding='utf-8', errors='replace')
                 with source:
                     text = source.read()
             out.write(session.vocabulary(text) + '\n')
@@ -747,8 +756,6 @@ def _main(argv: list[str] | None, meanings_only: bool):
                 words = words[:1] + [args.pos]
             session.process(' '.join(words))
         else:
-            source = sys.stdin if args.file in (None, '-') else \
-                open(args.file, encoding='utf-8', errors='replace')
             with source, holding(session):
                 feed(session, source)
     except BrokenPipeError:

@@ -307,6 +307,15 @@ class CommandLineTests(InTempDir):
         self.assertIn('Associate Professor of Literature', out)
         self.assertIn('Universidad de los Andes, Bogotá, Colombia', out)
 
+    def test_missing_file(self):
+        """-f with a file that is not there: one line, and status 1."""
+        missing = os.path.join(self.tmp.name, 'none.txt')
+        for args in (('-f', missing), ('-V', '-f', missing)):
+            result = run(*args)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn(b'cannot read', result.stderr)
+            self.assertNotIn(b'Traceback', result.stderr)
+
     def test_bad_data_directory(self):
         result = run('--datadir', self.tmp.name, 'rem')
         self.assertEqual(result.returncode, 1)

@@ -36,6 +36,9 @@ without dates, from the list "Version" of the README.
   come later), and meanwhile closing the window ends py-words; a start with
   --background and no tray at all ends. The tray's menu changes with the
   language of the interface.
+- words.py -f FILE (also with --vocabulary) with a file that cannot be read
+  says so in one line, before loading the dictionary, and ends with status
+  1, instead of a Python traceback.
 
 ## 3.43 — 2026-12-10
 
