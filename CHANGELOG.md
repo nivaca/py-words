@@ -46,6 +46,9 @@ without dates, from the list "Version" of the README.
   search, the source, the settings...) comes back to the vocabulary, not to
   the plain results, and one made in the settings comes back to them, not to
   the top of the page.
+- Every program starts faster: the dictionary is read from its cache in
+  about 0.28 s instead of 0.41 s, with Python's garbage collector paused
+  while it loads.
 
 ## 3.43 — 2026-12-10
 

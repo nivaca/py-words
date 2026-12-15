@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import bisect
 import copy
+import gc
 import hashlib
 import os
 import pickle
@@ -445,7 +446,16 @@ class _Cache:
             with open(self.path(what), 'rb') as f:
                 if pickle.load(f) != self.stamp:
                     return None
-                return pickle.load(f)
+                #  millions of small objects: the collector, which would
+                #  look at them again and again, waits until the end
+                #  (about a quarter of the time)
+                on = gc.isenabled()
+                gc.disable()
+                try:
+                    return pickle.load(f)
+                finally:
+                    if on:
+                        gc.enable()
         except Exception:               # missing, unreadable or outdated
             return None
 

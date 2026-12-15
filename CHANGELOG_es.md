@@ -47,6 +47,9 @@ final, sin fechas, a partir de la lista "Versiones" del README.
   búsqueda aproximada, la fuente, los ajustes...) vuelve al vocabulario, no
   a los resultados de siempre, y uno hecho en los ajustes vuelve a ellos, no
   al principio de la página.
+- Todos los programas arrancan más rápido: el diccionario se lee de su caché
+  en unos 0,28 s en lugar de 0,41 s, con el recolector de basura de Python
+  en pausa mientras se carga.
 
 ## 3.43 — 2026-12-10
 
