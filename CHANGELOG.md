@@ -87,6 +87,10 @@ without dates, from the list "Version" of the README.
   shows their entries instead. The DMLBS files its verbs under the
   infinitive, so indicare showed only "See: indicare, See: indicere"; it now
   shows both entries.
+- Logeion: the DMLBS's headwords no longer break in odd places ("affaitare,
+  ~iare" with "[OF afaitier…]" and a lone comma on lines of their own,
+  "[CL]" under "indicare"): the line breaks of its XML are spaces, as in a
+  browser, and its senses and quotations are still set apart.
 
 ## 3.43 — 2026-12-10
 

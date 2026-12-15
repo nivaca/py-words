@@ -182,35 +182,22 @@ class Renderer:
                    (self.is_block(c) or self.has_block(c)) for c in n.children)
 
     @staticmethod
-    def text_of(s: str, keep_breaks: bool = False) -> str:
+    def text_of(s: str) -> str:
         """A piece of text of the HTML: its line breaks are spaces (only <br>
-        breaks a line), unless KEEP_BREAKS (xml:space="preserve")."""
+        breaks a line).  So also in the DMLBS, whose XML keeps its own
+        (xml:space="preserve"), inside the headword too ("indicare\n[CL]"):
+        its senses and quotations are set apart by their elements."""
         s = s.replace("\r\n", "\n").replace("\r", "\n").replace("\t", " ")
-        return s if keep_breaks else s.replace("\n", " ")
-
-    @staticmethod
-    def keeps_breaks(n: Node | None) -> bool:
-        """Whether the text in N keeps its line breaks: so when the nearest
-        element with xml:space (N, or one around it) says "preserve", as
-        the DMLBS does, whose line breaks put each sense and its
-        quotations apart."""
-        #  (sube por los padres hasta el primero que lo diga)
-        while n is not None:
-            space = n.attrs.get("xml:space")
-            if space:
-                return space == "preserve"
-            n = n.parent
-        return False
+        return s.replace("\n", " ")
 
     def runs(self, n: Node, leave: Node | None = None) -> Iterator[tuple[str, str | Node]]:
         """The children of N (but LEAVE), as ("text", inline text) for each
         stretch of inline content and ("block", node) for each block between
         them."""
         buf: list[str] = []
-        keep = self.keeps_breaks(n)
         for c in n.children:
             if isinstance(c, str):
-                buf.append(self.text_of(c, keep))
+                buf.append(self.text_of(c))
             elif c is leave or self.skip(c):
                 continue
             elif c.tag == "br":
@@ -227,10 +214,9 @@ class Renderer:
 
     def inline(self, n: Node) -> str:
         parts = []
-        keep = self.keeps_breaks(n)
         for c in n.children:
             if isinstance(c, str):
-                parts.append(self.text_of(c, keep))
+                parts.append(self.text_of(c))
             elif self.skip(c):
                 continue
             elif c.tag == "br":

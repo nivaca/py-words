@@ -92,6 +92,10 @@ final, sin fechas, a partir de la lista "Versiones" del README.
   páginas muestra en su lugar las entradas de esas páginas. El DMLBS pone
   sus verbos en el infinitivo, así que indicare mostraba solo "See:
   indicare, See: indicere"; ahora muestra las dos entradas.
+- Logeion: los lemas del DMLBS ya no se cortan en sitios raros ("affaitare,
+  ~iare" con "[OF afaitier…]" y una coma sola en líneas aparte, "[CL]" bajo
+  "indicare"): los saltos de línea de su XML son espacios, como en un
+  navegador, y sus sentidos y sus citas siguen apartados.
 
 ## 3.43 — 2026-12-10
 

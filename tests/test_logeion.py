@@ -353,9 +353,8 @@ DUCANGE_ENTRY = (
 
 
 class LayoutTests(unittest.TestCase):
-    """Las líneas de las entradas de Logeion: los saltos que guarda el
-    DMLBS (xml:space="preserve"), sus sentidos y sus citas, y los artículos
-    de Du Cange."""
+    """Las líneas de las entradas de Logeion: los saltos del XML del DMLBS
+    (espacios), sus sentidos y sus citas, y los artículos de Du Cange."""
 
     @staticmethod
     def lines(html: str, style: bool = False) -> list[str]:
@@ -367,7 +366,7 @@ class LayoutTests(unittest.TestCase):
 
     def test_dmlbs(self):
         self.assertEqual(self.lines(DMLBS_ENTRY), [
-            'amicus', '[CL]', '',
+            'amicus [CL]', '',
             '1 friendly. b (of things) congenial.',
             '  filia mox matrem Aldh.; gaudet amica cohors Bede.',
             '  b est inimica mihi Adel. QN 43.', '',
@@ -380,13 +379,14 @@ class LayoutTests(unittest.TestCase):
         self.assertIn('\033[1mfriendly\033[22m', text)
         self.assertIn('\033[3mest inimica mihi\033[23m', text)
 
-    def test_breaks_only_when_kept(self):
-        #  sin xml:space="preserve", un salto de línea es un espacio
+    def test_breaks_are_spaces(self):
+        #  un salto de línea es un espacio, también con xml:space="preserve"
+        #  (el DMLBS: "affaitare, ~iare\n[OF afaitier]\n, to train")
         self.assertEqual(self.lines('<div>arma,\n  armorum</div>'),
                          ['arma, armorum'])
         self.assertEqual(self.lines(
             '<div xml:space="preserve">arma,\n  armorum</div>'),
-            ['arma,', 'armorum'])
+            ['arma, armorum'])
 
     def test_ducange(self):
         self.assertEqual(self.lines(DUCANGE_ENTRY), [
