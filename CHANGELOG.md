@@ -68,6 +68,11 @@ without dates, from the list "Version" of the README.
   a word of the meanings looks it up instead of zooming, and the buttons,
   lists and boxes are larger to tap. With the keyboard, Tab reaches the
   codes and the analyses and shows what they mean.
+- Keyboard: the menus of the window (Qt and Tk) open with Alt and a letter,
+  underlined, chosen in each language so that none repeats; the dictionary
+  editor's windows have the keys of the terminal editor (F2 save, F3 apply,
+  F4 new, F5 new like this, F6 try) and Ctrl+S, Ctrl+N and Ctrl+F, shown on
+  the buttons' tooltips in Qt.
 
 ## 3.43 — 2026-12-10
 

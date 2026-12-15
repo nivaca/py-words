@@ -188,3 +188,20 @@ def translate_tk(root) -> None:
         root.tk.call('::msgcat::mclocale', _code)
     except Exception:               # (tkinter.TclError: no msgcat)
         pass
+
+
+def mnemonics(labels: list[str]) -> list[int]:
+    """For each of LABELS (the menus of a bar), the place of the letter
+    that Alt opens it with: the first one not taken by an earlier label
+    (-1, none)."""
+    taken: set[str] = set()
+    out = []
+    for label in labels:
+        place = -1
+        for i, c in enumerate(label):
+            if c.isalpha() and c.lower() not in taken:
+                place = i
+                taken.add(c.lower())
+                break
+        out.append(place)
+    return out

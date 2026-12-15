@@ -309,6 +309,11 @@ class App:
                             command=lambda: webbrowser.open(URL))
         helping.add_command(label=tr('About'), command=self.about)
         bar.add_cascade(label=tr('Help'), menu=helping)
+        #  Alt y una letra abren cada menú (subrayada), en cualquier idioma
+        last = bar.index('end')
+        labels = [bar.entrycget(i, 'label') for i in range(last + 1)]
+        for i, place in enumerate(interface.mnemonics(labels)):
+            bar.entryconfigure(i, underline=place)
         root.config(menu=bar)
         self.menu_bar = bar
         mod = 'Command' if sys.platform == 'darwin' else 'Control'

@@ -14,7 +14,7 @@ import isolate  # noqa: E402,F401  (before anything that reads settings)
 os.environ['QT_QPA_PLATFORM'] = 'offscreen'
 try:
     from PySide6.QtCore import QUrl
-    from PySide6.QtWidgets import QApplication, QMenu
+    from PySide6.QtWidgets import QApplication, QMenu, QPushButton
     HAVE_QT = True
 except ImportError:
     HAVE_QT = False
@@ -130,6 +130,41 @@ class ResultsTests(unittest.TestCase):
             self.assertEqual(r.anchors(), [('amicus', 'look:0')])
         finally:
             theme.set(before)
+
+
+@unittest.skipUnless(HAVE_QT, 'needs PySide6')
+class EditorKeysTests(unittest.TestCase):
+    """The editor has the keys of words_edit.py (F2 to F6)."""
+
+    def test_keys(self):
+        import tempfile
+        import shutil
+        import words_edit_gui
+        from test_editor import DATA_FILES, DATA as EDITOR_DATA
+        app()
+        with tempfile.TemporaryDirectory() as tmp:
+            for name in DATA_FILES:
+                shutil.copy(os.path.join(EDITOR_DATA, name), tmp)
+            w = words_edit_gui.EditorWindow(tmp)
+            try:
+                keys = {k.toString() for a in w.actions()
+                        for k in a.shortcuts()}
+                for key in ('F2', 'Ctrl+S', 'F3', 'F4', 'Ctrl+N', 'F5',
+                            'F6', 'Ctrl+F'):
+                    self.assertIn(key, keys)
+                saved = []
+                w.save = lambda: saved.append(1)
+                [save] = [a for a in w.actions()
+                          if 'F2' in [k.toString() for k in a.shortcuts()]]
+                #  (the action presses the button, whose slot was bound
+                #  before: it is pressed, and the button says its keys)
+                button = [b for b in w.findChildren(QPushButton)
+                          if b.toolTip() == 'F2  Ctrl+S']
+                self.assertEqual(len(button), 1)
+            finally:
+                w.editor.dirty = False
+                w.close()
+                w.deleteLater()
 
 
 @unittest.skipUnless(HAVE_QT, 'needs PySide6')
@@ -305,7 +340,7 @@ class WindowTests(unittest.TestCase):
 
     def test_menus(self):
         names = [a.text() for a in self.window.menuBar().actions()]
-        self.assertEqual(names, ['Dictionary', 'Edit', 'View', 'Help'])
+        self.assertEqual(names, ['&Dictionary', '&Edit', '&View', '&Help'])
 
     def test_dark_mode_is_kept(self):
         import config
@@ -340,7 +375,7 @@ class WindowTests(unittest.TestCase):
         w.change_setting('interface', 'es')
         self.assertEqual(w.button.text(), 'Buscar')
         self.assertEqual(w.interface_button.text(), 'ES')
-        self.assertEqual(w.menuBar().actions()[0].text(), 'Diccionario')
+        self.assertEqual(w.menuBar().actions()[0].text(), '&Diccionario')
         w.change_setting('interface', 'en')
         self.assertEqual(w.button.text(), 'Look up')
 

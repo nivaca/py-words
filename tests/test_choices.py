@@ -76,5 +76,14 @@ class ChoicesTests(unittest.TestCase):
         self.assertEqual(choices.save(), 'no source')
 
 
+
+class MnemonicTests(unittest.TestCase):
+    def test_each_its_own_letter(self):
+        import interface
+        self.assertEqual(interface.mnemonics(
+            ['Dictionarium', 'Emendatio', 'Aspectus', 'Auxilium']),
+            [0, 0, 0, 1])
+        self.assertEqual(interface.mnemonics(['ab', 'AB', '1']), [0, 1, -1])
+
 if __name__ == '__main__':
     unittest.main()

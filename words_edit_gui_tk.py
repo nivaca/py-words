@@ -66,6 +66,16 @@ class EditorWindow:
         self.fonts = Fonts.of(win)
         Theme.of(win)                   # (claro u oscuro, como se guardó)
         win.protocol('WM_DELETE_WINDOW', self.close)
+        #  las teclas de words_edit.py (F2 a F6), y las de siempre (un botón
+        #  en gris, el de aplicar, no hace nada)
+        for keys, action in ((('<F2>', '<Control-s>'), self.save),
+                             (('<F3>',), self.apply_if_ready),
+                             (('<F4>', '<Control-n>'), self.new),
+                             (('<F5>',), self.copy),
+                             (('<F6>',), self.try_word),
+                             (('<Control-f>',), self.to_query)):
+            for key in keys:
+                win.bind(key, lambda e, a=action: (a(), 'break')[1])
 
         top = ttk.Frame(win, padding=(8, 8, 8, 4))
         top.pack(fill='x')
@@ -455,6 +465,14 @@ class EditorWindow:
         unsaved = '  ' + tr('(unsaved changes)') if self.editor.dirty \
             else ''
         self.status.config(text=message + unsaved)
+
+    def apply_if_ready(self):
+        if self.apply_button.instate(['!disabled']):
+            self.apply()
+
+    def to_query(self):
+        self.query.focus_set()
+        self.query.select_range(0, 'end')
 
     def close(self):
         if not self.leave():

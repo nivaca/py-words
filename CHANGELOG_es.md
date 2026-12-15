@@ -71,6 +71,12 @@ final, sin fechas, a partir de la lista "Versiones" del README.
   ampliar la página, y los botones, las listas y las casillas son más
   grandes para tocarlos. Con el teclado, Tab llega a los códigos y los
   análisis y muestra qué significan.
+- Teclado: los menús de la ventana (Qt y Tk) se abren con Alt y una letra,
+  subrayada, elegida en cada idioma de modo que ninguna se repita; las
+  ventanas del editor del diccionario tienen las teclas del editor de la
+  terminal (F2 guardar, F3 aplicar, F4 nueva, F5 nueva como esta, F6 probar)
+  y Ctrl+S, Ctrl+N y Ctrl+F, que en Qt muestran los botones al pasar el
+  ratón.
 
 ## 3.43 — 2026-12-10
 

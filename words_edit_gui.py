@@ -31,6 +31,7 @@ import os
 import sys
 
 from PySide6.QtCore import Qt
+from PySide6.QtGui import QAction, QKeySequence
 from PySide6.QtWidgets import (QComboBox, QFormLayout, QHBoxLayout, QLabel,
                                QLineEdit, QListWidget, QMainWindow,
                                QPlainTextEdit, QPushButton, QSplitter,
@@ -141,10 +142,11 @@ class EditorWindow(QMainWindow):
         self.listbox.currentRowChanged.connect(lambda _: self.select())
         column.addWidget(self.listbox, 1)
         buttons = QHBoxLayout()
+        made = {}
         for text, action in ((tr('New'), self.new),
                              (tr('New like this'), self.copy),
                              (tr('Delete'), self.delete)):
-            button = QPushButton(text)
+            button = made[action] = QPushButton(text)
             button.clicked.connect(lambda _=False, a=action: a())
             buttons.addWidget(button)
         buttons.addStretch()
@@ -217,6 +219,22 @@ class EditorWindow(QMainWindow):
         self.setCentralWidget(central)
         for action in self.fonts.actions(self):
             self.addAction(action)
+        #  las teclas de words_edit.py (F2 a F6), y las de siempre; cada una
+        #  pulsa su botón (uno en gris no hace nada), que la dice al pasar
+        #  el ratón
+        for keys, button in ((('F2', 'Ctrl+S'), save),
+                             (('F3',), self.apply_button),
+                             (('F4', 'Ctrl+N'), made[self.new]),
+                             (('F5',), made[self.copy]),
+                             (('F6',), tried),
+                             (('Ctrl+F',), find)):
+            action = QAction(self)
+            action.setShortcuts([QKeySequence(k) for k in keys])
+            #  (Ctrl+F lleva al cuadro de búsqueda, sin buscar aún)
+            action.triggered.connect(self.to_query if button is find
+                                     else button.click)
+            self.addAction(action)
+            button.setToolTip('  '.join(keys))
         self.fonts.changed.connect(self.refont)
         Theme.of().changed.connect(self.refont)
 
@@ -520,6 +538,10 @@ class EditorWindow(QMainWindow):
         unsaved = '  ' + tr('(unsaved changes)') if self.editor.dirty \
             else ''
         self.status.setText(message + unsaved)
+
+    def to_query(self):
+        self.query.setFocus()
+        self.query.selectAll()
 
     def closeEvent(self, event):
         """Closing asks about the changes not applied, and those not

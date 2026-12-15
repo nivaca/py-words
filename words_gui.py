@@ -346,6 +346,14 @@ class App(QMainWindow):
         guide_action.setShortcut(QKeySequence('F1'))
         helping.addAction(tr('Web page'), lambda: webbrowser.open(URL))
         helping.addAction(tr('About'), self.about)
+        #  Alt y una letra abren cada menú (subrayada), en cualquier idioma
+        titles = bar.actions()
+        for action, place in zip(titles, interface.mnemonics(
+                [a.text() for a in titles])):
+            text = action.text().replace('&', '&&')
+            if place >= 0:
+                text = text[:place] + '&' + text[place:]
+            action.setText(text)
 
     def interface_menu(self) -> QMenu:
         """The languages of the interface, each in itself; choosing
