@@ -42,6 +42,10 @@ without dates, from the list "Version" of the README.
 - Web page: on a narrow screen (a phone, the Android app) a long line of py-
   words' results wraps two spaces further in than the line, as Logeion's
   entries do, instead of going back to the left edge.
+- Web page: a change made while the vocabulary is shown (the language, fuzzy
+  search, the source, the settings...) comes back to the vocabulary, not to
+  the plain results, and one made in the settings comes back to them, not to
+  the top of the page.
 
 ## 3.43 — 2026-12-10
 

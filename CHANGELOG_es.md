@@ -43,6 +43,10 @@ final, sin fechas, a partir de la lista "Versiones" del README.
   Android) una línea larga de los resultados de py-words continúa dos
   espacios más adentro que la línea, como las entradas de Logeion, en lugar
   de volver al borde izquierdo.
+- Página web: un cambio hecho mientras se ve el vocabulario (el idioma, la
+  búsqueda aproximada, la fuente, los ajustes...) vuelve al vocabulario, no
+  a los resultados de siempre, y uno hecho en los ajustes vuelve a ellos, no
+  al principio de la página.
 
 ## 3.43 — 2026-12-10
 

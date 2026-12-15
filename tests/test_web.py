@@ -71,6 +71,24 @@ class WebTests(unittest.TestCase):
                                body='token=no&q=friend')[0]
             self.assertEqual(status, '403 Forbidden', action)
 
+    def test_back_to_the_same_view(self):
+        """A form sent from the vocabulary comes back to it, and one from
+        the settings comes back to them (#settings)."""
+        page = self.call(query='q=arma+virumque&v=1')[2]
+        self.assertIn('name="v" value="1">', page.split('action="/fuzzy"')[1]
+                      .split('</form>')[0])
+        token = self.app._token()
+        fuzzy = self.app.saved.fuzzy_search
+        status, headers, _ = self.call(
+            '/fuzzy', method='POST',
+            body=f'token={token}&q=arma+virumque&lang=la&v=1'
+                 + ('&fuzzy=1' if fuzzy else ''))
+        self.assertEqual(headers['Location'], '/?q=arma+virumque&v=1')
+        status, headers, _ = self.call(
+            '/settings', method='POST',
+            body=f'token={token}&q=arma&lang=la&usual=1')
+        self.assertEqual(headers['Location'], '/?q=arma&s=1#settings')
+
     def test_hanging_indent(self):
         """Each line of the results is a block whose continuation hangs
         two spaces in (meanings: 4 + 2), so phones do not wrap to the

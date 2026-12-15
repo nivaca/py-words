@@ -537,11 +537,15 @@ class WebApp:
                                 *headers])
         return [text.encode()]
 
-    def state_fields(self, query: str, lang: str) -> str:
+    def state_fields(self, query: str, lang: str,
+                     vocabulary: bool = False) -> str:
         """The hidden fields that every form of the page sends back: the
         token (see _form), and the search shown (QUERY, and LANG, the
-        language it is in), so that the page comes back to it."""
-        fields = (('token', self._token()), ('q', query), ('lang', lang))
+        language it is in; VOCABULARY, if it is the vocabulary of QUERY),
+        so that the page comes back to it."""
+        fields = [('token', self._token()), ('q', query), ('lang', lang)]
+        if vocabulary:
+            fields.append(('v', '1'))
         return '\n'.join(f'<input type="hidden" name="{name}" '
                          f'value="{esc(value)}">' for name, value in fields)
 
@@ -552,9 +556,14 @@ class WebApp:
             self._keep('message', self.message)
             self.message = ''
         query = form.get('q', [''])[0]
-        start_response('303 See Other',
-                       [('Location', link(query, from_language(form),
-                                          **more))])
+        if query and form.get('v', [''])[0] == '1' and \
+                not from_language(form):
+            more.setdefault('v', '1')       # (the vocabulary, again)
+        location = link(query, from_language(form), **more)
+        if more.get('s'):
+            #  de vuelta a los ajustes, no al principio de la página
+            location += '#settings'
+        start_response('303 See Other', [('Location', location)])
         return [b'']
 
     def help_html(self) -> str:
@@ -640,8 +649,9 @@ class WebApp:
             footer=footer_html(), consent=consent,
             home=esc(HOME_PAGE), home_name=esc(HOME_PAGE.split('//')[1]),
             query=esc(query), nonce=nonce,
-            state=self.state_fields(query,
-                                    language.code if reverse else 'la'),
+            state=self.state_fields(
+                query, language.code if reverse else 'la',
+                bool(query and params.get('v')) and not reverse),
             la_checked='' if reverse else ' checked',
             en_checked=' checked' if reverse else '',
             #  (lo que Logeion no puede hacer, en gris)
