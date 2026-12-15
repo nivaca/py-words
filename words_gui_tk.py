@@ -39,7 +39,8 @@ from history import History
 from interface import N_, tr
 from lexicon import default_datadir
 from lexicon import Lexicon, DICTIONARY
-from session import Session, save_to_latin, saved_to_latin
+from choices import Choices
+from session import Session
 from settings import COMMAND_LINE, Settings, section_of
 from version import NAME, URL, VERSION, about
 
@@ -94,11 +95,12 @@ class App:
         self.languages: dict[str, str] = {}         # name -> code
         #  la dirección: la de las palabras dadas o, si no, la última elegida
         #  (se guarda cuando se elige con sus botones)
-        self.reverse = tk.BooleanVar(
-            value=to_latin if query.strip() else saved_to_latin())
+        #  (dónde se busca, el diccionario de Logeion y la dirección, que
+        #  las variables de los botones reflejan)
+        self.choices = Choices.saved(to_latin if query.strip() else None)
+        self.reverse = tk.BooleanVar(value=self.choices.to_latin)
         self.fuzzy = tk.BooleanVar(value=Settings().fuzzy_search)
-        self.source = tk.StringVar(value=logeion.saved_source())
-        self.dictionary = logeion.saved_dictionary()    # (its code)
+        self.source = tk.StringVar(value=self.choices.source)
         self.logeion = logeion.Logeion()    # (sus páginas, guardadas)
         self.shown_words = None         # (the results of Logeion shown)
         self.dark = tk.BooleanVar(value=self.theme.dark)
@@ -152,7 +154,8 @@ class App:
         self.dictionaries = ttk.Combobox(
             sources, values=names, state='readonly',
             width=max(map(len, names)))
-        self.dictionaries.set(logeion.dictionary_name(self.dictionary))
+        self.dictionaries.set(logeion.dictionary_name(
+            self.choices.dictionary))
         self.dictionaries.pack(side='left', padx=(10, 0))
         self.dictionaries.bind('<<ComboboxSelected>>',
                                lambda e: self.choose_dictionary())
@@ -397,7 +400,8 @@ class App:
         if self.welcome:
             self.show_welcome()
         elif self.shown_words is not None:
-            self.results.show_logeion(self.shown_words, self.dictionary)
+            self.results.show_logeion(self.shown_words,
+                                      self.choices.dictionary)
         elif self.shown is not None:
             self.show_results(*self.shown)
         else:
@@ -529,14 +533,14 @@ class App:
     def keep_direction(self):
         """Keeps the direction chosen with its buttons for the next
         start."""
-        error = save_to_latin(self.reverse.get())
+        error = self.choices.set_to_latin(self.reverse.get())
         if error:
             self.status.config(text=error)
 
     def choose_source(self):
         """The choice of "Search in": kept, and the words looked up again
         there."""
-        error = logeion.save_source(self.source.get())
+        error = self.choices.set_source(self.source.get())
         self.show_source()
         if error:
             self.status.config(text=error)
@@ -566,10 +570,9 @@ class App:
         self.dictionaries.selection_clear()
         names = {logeion.dictionary_name(c): c for c in logeion.DICTIONARIES}
         code = names.get(self.dictionaries.get(), logeion.ALL)
-        if code == self.dictionary:
+        if code == self.choices.dictionary:
             return
-        self.dictionary = code
-        error = logeion.save_dictionary(code)
+        error = self.choices.set_dictionary(code)
         if error:
             self.status.config(text=error)
         if self.shown_words is not None:
@@ -618,7 +621,7 @@ class App:
         if to_latin and self.source.get() == logeion.LOGEION:
             #  (un ejemplo hacia el latín, que solo hace este diccionario)
             self.source.set(logeion.LOCAL)
-            logeion.save_source(logeion.LOCAL)
+            self.choices.set_source(logeion.LOCAL)
             self.show_source()
         self.reverse.set(to_latin)
         self.entry.delete(0, 'end')
@@ -675,7 +678,7 @@ class App:
     def show_logeion(self, words):
         self.welcome = False
         self.shown, self.shown_words = None, words
-        self.results.show_logeion(words, self.dictionary)
+        self.results.show_logeion(words, self.choices.dictionary)
         self.status.config(text=tr('Ready.'))
         self.set_busy(False)
         self.entry.select_range(0, 'end')

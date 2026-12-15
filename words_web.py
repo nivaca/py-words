@@ -47,6 +47,7 @@ import logeion
 from logeion_api import entry_target
 from logeion_render import Style
 from logeion_text import styled_segments
+from choices import Choices
 from config import ConfigError
 from helptext import HELP
 from history import History
@@ -273,10 +274,8 @@ class WebApp:
         #  visitante sin cookies (según el archivo de configuración) y dónde
         #  busca el visitante de la solicitud (véase _visit)
         self.logeion = logeion.Logeion()
-        self.default_source = logeion.saved_source()
-        self.default_dictionary = logeion.saved_dictionary()
-        self.source = self.default_source
-        self.dictionary = self.default_dictionary
+        self.defaults_of_source = Choices.saved()
+        self.visitor = self._visitor_choices()
 
     def _mtime(self) -> float | None:
         try:
@@ -382,12 +381,8 @@ class WebApp:
             interface.use(wanted.interface)
         theme = jar.get(COOKIE + 'theme')
         self.theme = theme if theme in ('dark', 'light') else 'system'
-        source = jar.get(COOKIE + 'source')
-        self.source = source if source in logeion.SOURCES \
-            else self.default_source
-        code = jar.get(COOKIE + 'dictionary')
-        self.dictionary = code if code in logeion.DICTIONARIES \
-            else self.default_dictionary
+        self.visitor = self._visitor_choices(
+            jar.get(COOKIE + 'source'), jar.get(COOKIE + 'dictionary'))
         self.message = jar.get(COOKIE + 'message', '')[:1000]
         if self.message:
             self._keep('message', None)
@@ -396,9 +391,25 @@ class WebApp:
         """Where the words are looked up, and Logeion's dictionary: public,
         as the visitor of the request chose (see _visit); if not, as the
         configuration file says (shared with the other programs)."""
-        if self.public:
-            return self.source, self.dictionary
-        return logeion.saved_source(), logeion.saved_dictionary()
+        choices = self.visitor if self.public else Choices.saved()
+        return choices.source, choices.dictionary
+
+    def _visitor_choices(self, source: str | None = None,
+                         dictionary: str | None = None) -> Choices:
+        """A public visitor's choices: SOURCE and DICTIONARY, from the
+        cookies (or else those of the configuration file), kept in the
+        cookies when they change."""
+        default = self.defaults_of_source
+
+        def store(name: str, value) -> str:
+            #  (la dirección va en la dirección de la página, ?lang=)
+            if name in ('source', 'dictionary'):
+                self._keep(name, value)
+            return ''
+        return Choices(
+            source if source in logeion.SOURCES else default.source,
+            dictionary if dictionary in logeion.DICTIONARIES
+            else default.dictionary, store=store)
 
     def _ask_logeion(self, environ):
         """For a search in Logeion: its words analysed (as the visitor's
@@ -1053,16 +1064,12 @@ class WebApp:
     def _keep_source(self, values: dict[str, str]):
         """Keeps VALUES ('source', 'dictionary'): public, in the visitor's
         cookies; if not, in the configuration file."""
+        choices = self.visitor if self.public else Choices.saved()
         for name, value in values.items():
-            if self.public:
-                setattr(self, name, value)
-                self._keep(name, value)
-                continue
-            save = logeion.save_source if name == 'source' else \
-                logeion.save_dictionary
-            error = save(value)
-            if error:
-                self.message = error
+            problem = choices.set_source(value) if name == 'source' \
+                else choices.set_dictionary(value)
+            if problem:
+                self.message = problem
 
     def change(self, values: dict[str, bool | str]):
         """Changes settings, applies them, and keeps them in the

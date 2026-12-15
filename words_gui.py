@@ -56,7 +56,8 @@ from gui_fonts import Fonts
 from gui_results import Results
 from gui_settings import SettingsDialog
 from gui_theme import Bridge, Theme, application, error
-from session import Session, save_to_latin, saved_to_latin
+from choices import Choices
+from session import Session
 from settings import COMMAND_LINE, Settings, section_of
 from version import NAME, URL, VERSION, about
 
@@ -107,12 +108,11 @@ class App(QMainWindow):
         #  de comandos), en la lista del cuadro donde se escriben
         self.history = History()
         self.languages: dict[str, str] = {}         # name -> code
-        #  la dirección: la de las palabras dadas o, si no, la última
-        #  elegida (se guarda cuando se elige con sus botones)
-        self.reverse = to_latin if query.strip() else saved_to_latin()
         self.fuzzy = Settings().fuzzy_search
-        self.source = logeion.saved_source()
-        self.dictionary = logeion.saved_dictionary()    # (its code)
+        #  dónde se busca, el diccionario de Logeion y la dirección: los
+        #  últimos elegidos (la dirección, la de las palabras dadas, si las
+        #  hay); se guardan cuando se eligen con sus botones
+        self.choices = Choices.saved(to_latin if query.strip() else None)
         self.logeion = logeion.Logeion()    # (sus páginas, guardadas)
         self.shown_words = None         # (the results of Logeion shown)
         self.shown = None               # (los resultados, y su dirección)
@@ -170,7 +170,7 @@ class App(QMainWindow):
         self.source_buttons = {}
         for source in logeion.SOURCES:
             button = QRadioButton(tr(logeion.NAMES[source]))
-            button.setChecked(source == self.source)
+            button.setChecked(source == self.choices.source)
             self.source_group.addButton(button)
             self.source_buttons[source] = button
             button.toggled.connect(lambda on, s=source:
@@ -180,7 +180,7 @@ class App(QMainWindow):
         for code in logeion.DICTIONARIES:
             self.dictionaries.addItem(logeion.dictionary_name(code), code)
         self.dictionaries.setCurrentIndex(
-            max(0, self.dictionaries.findData(self.dictionary)))
+            max(0, self.dictionaries.findData(self.choices.dictionary)))
         self.dictionaries.activated.connect(lambda _: self.choose_dictionary())
         sources.addWidget(self.dictionaries)
         sources.addStretch()
@@ -197,7 +197,7 @@ class App(QMainWindow):
         for button, value in ((self.to_language, False),
                               (self.to_latin, True)):
             self.direction.addButton(button)
-            button.setChecked(self.reverse == value)
+            button.setChecked(self.choices.to_latin == value)
             button.toggled.connect(lambda on, v=value:
                                    on and self.choose_direction(v))
             options.addWidget(button)
@@ -401,7 +401,8 @@ class App(QMainWindow):
         if self.welcome or (self.shown is None and self.shown_words is None):
             self.show_welcome()
         elif self.shown_words is not None:
-            self.results.show_logeion(self.shown_words, self.dictionary)
+            self.results.show_logeion(self.shown_words,
+                                      self.choices.dictionary)
         else:
             self.show_results(*self.shown)
         self.status.setText(tr('Loading the dictionary…') if busy
@@ -528,13 +529,13 @@ class App(QMainWindow):
     def choose_direction(self, to_latin: bool):
         """Keeps the direction chosen with its buttons for the next
         start."""
-        self.reverse = to_latin
-        problem = save_to_latin(to_latin)
+        problem = self.choices.set_to_latin(to_latin)
         if problem:
             self.status.setText(problem)
 
     def set_direction(self, to_latin: bool):
-        self.reverse = to_latin
+        """The direction shown and used, but not kept (words given)."""
+        self.choices.to_latin = to_latin
         button = self.to_latin if to_latin else self.to_language
         button.blockSignals(True)
         button.setChecked(True)
@@ -543,8 +544,7 @@ class App(QMainWindow):
     def choose_source(self, source: str):
         """The choice of "Search in": kept, and the words looked up again
         there."""
-        self.source = source
-        problem = logeion.save_source(source)
+        problem = self.choices.set_source(source)
         self.show_source()
         if problem:
             self.status.setText(problem)
@@ -552,7 +552,10 @@ class App(QMainWindow):
             self.lookup()
 
     def set_source(self, source: str):
-        self.source = source
+        """SOURCE chosen and kept, and its button checked."""
+        problem = self.choices.set_source(source)
+        if problem:
+            self.status.setText(problem)
         button = self.source_buttons[source]
         button.blockSignals(True)
         button.setChecked(True)
@@ -562,7 +565,7 @@ class App(QMainWindow):
         """What Logeion cannot do (search to Latin, the meanings in a
         language, the fuzzy search), and the dictionary editor, greyed
         out while it is chosen."""
-        on = self.source == logeion.LOGEION
+        on = self.choices.logeion
         if on:
             self.set_direction(False)
         #  (el editor edita este diccionario, no el de Logeion)
@@ -576,10 +579,9 @@ class App(QMainWindow):
         """The dictionary of Logeion chosen: kept, and the results shown
         again with it (Logeion is not asked again)."""
         code = self.dictionaries.currentData() or logeion.ALL
-        if code == self.dictionary:
+        if code == self.choices.dictionary:
             return
-        self.dictionary = code
-        problem = logeion.save_dictionary(code)
+        problem = self.choices.set_dictionary(code)
         if problem:
             self.status.setText(problem)
         if self.shown_words is not None:
@@ -633,7 +635,8 @@ class App(QMainWindow):
         self.activateWindow()
         if not query.strip():
             return
-        direction = self.reverse if to_latin is None else to_latin
+        direction = self.choices.to_latin if to_latin is None \
+            else to_latin
         if self.session is None:
             self.query = (query, direction)     # (when it is ready)
         else:
@@ -661,10 +664,9 @@ class App(QMainWindow):
         direction given."""
         if self.session is None or self.busy:
             return
-        if to_latin and self.source == logeion.LOGEION:
+        if to_latin and self.choices.logeion:
             #  (un ejemplo hacia el latín, que solo hace este diccionario)
             self.set_source(logeion.LOCAL)
-            logeion.save_source(logeion.LOCAL)
             self.show_source()
         self.set_direction(to_latin)
         self.entry.setEditText(query)
@@ -692,11 +694,11 @@ class App(QMainWindow):
             return
         self.remember(line)
         self.set_busy(True)
-        if self.source == logeion.LOGEION:
+        if self.choices.logeion:
             self.lookup_logeion(line)
             return
         self.status.setText(tr('Looking up…'))
-        reverse = self.reverse
+        reverse = self.choices.to_latin
 
         def work():
             with self.lock:
@@ -729,7 +731,7 @@ class App(QMainWindow):
     def show_logeion(self, words):
         self.welcome = False
         self.shown, self.shown_words = None, words
-        self.results.show_logeion(words, self.dictionary)
+        self.results.show_logeion(words, self.choices.dictionary)
         self.done()
 
     def show_welcome(self):
@@ -796,7 +798,7 @@ class App(QMainWindow):
         """Opens the dictionary editor; after a save, the dictionary is
         loaded again.  (Not while Logeion is chosen: its menu item is
         greyed out then.)"""
-        if self.source == logeion.LOGEION or self.session is None:
+        if self.choices.logeion or self.session is None:
             return
         if self.editor_window is not None and self.editor_window.isVisible():
             self.editor_window.raise_()

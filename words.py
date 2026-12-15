@@ -83,7 +83,8 @@ from interface import tr
 from lexicon import Lexicon, default_datadir
 from settings import (Settings, DEPENDS, DEV_MODES, GROUPS,
                       is_command_character)
-from session import Session, save_to_latin, saved_to_latin
+from choices import Choices, config_store
+from session import Session
 from xmldata import DataError
 
 SCREEN_LINES = 20
@@ -429,7 +430,9 @@ def command(session: Session, line: str, ask: Ask, say) -> None:
     elif first == '~':
         say(session.set_language(line.lstrip()[1:2]))
         if word in ('~E', '~L'):        # (se guarda para el próximo inicio)
-            error = save_to_latin(session.reverse)
+            #  (solo la dirección: la fuente puede ser la de esta vez, de
+            #  --logeion o --local)
+            error = config_store('to_latin', session.reverse)
             if error:
                 say(error)
     elif first == s.start_file_character:
@@ -792,14 +795,12 @@ def restore(session: Session, out=None, interactive: bool = False,
     --logeion, --dictionary, -e), or else the ones last chosen, here or in
     the other programs (the direction only in INTERACTIVE mode: words
     given are Latin unless -e)."""
-    import logeion
-    on = not local and (logeion_on or bool(dictionary) or
-                        logeion.saved_source() == logeion.LOGEION)
+    saved = Choices.saved()
+    on = not local and (logeion_on or bool(dictionary) or saved.logeion)
     if on:
         session.logeion = LogeionLookup(session, out, dictionary)
         session.other_source = session.logeion
-    session.reverse = english or (interactive and not on and
-                                  saved_to_latin())
+    session.reverse = english or (interactive and not on and saved.to_latin)
 
 
 def use_logeion(session: Session, on: bool) -> None:
@@ -818,9 +819,11 @@ def keep_source(session: Session) -> str:
     start; returns '' or why they could not be kept."""
     import logeion
     on = session.other_source is not None
-    return logeion.save_source(logeion.LOGEION if on else logeion.LOCAL) \
-        or (on and logeion.save_dictionary(session.logeion.dictionary)) \
-        or save_to_latin(session.reverse)
+    #  (el diccionario de Logeion, el elegido aquí o, si no, el guardado)
+    dictionary = session.logeion.dictionary if session.logeion \
+        else logeion.saved_dictionary()
+    return Choices(logeion.LOGEION if on else logeion.LOCAL, dictionary,
+                   session.reverse).save()
 
 
 def switch_logeion(session: Session, on: bool | None = None,

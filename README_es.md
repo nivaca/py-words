@@ -1729,6 +1729,7 @@ Cómo funciona
 | `helptext.py` | la ayuda de los ajustes (`?` en los diálogos `#` y `!`)       |
 | `version.py`  | el nombre, la versión y los créditos, y el Python necesario   |
 | `history.py`  | el historial de búsquedas                                     |
+| `choices.py`  | dónde se busca, el diccionario de Logeion y la dirección      |
 | `gui_fonts.py`| las fuentes de las ventanas (Qt): zoom, el diálogo "Fuente…"  |
 | `gui_results.py` | los resultados en la ventana: estilos, enlaces, explicaciones, búsqueda |
 | `gui_theme.py`| el aspecto claro u oscuro de las ventanas, el icono, las preguntas |

@@ -1682,6 +1682,7 @@ Quomodo operetur
 | `helptext.py` | auxilium optionum (`?` in dialogis `#` et `!`)                 |
 | `version.py`  | nomen, versio et auctores, et Python requisitum               |
 | `history.py`  | historia inquisitionum                                        |
+| `choices.py`  | ubi quaeritur, dictionarium Logeion et directio               |
 | `gui_fonts.py`| typi litterarum fenestrarum (Qt): amplificatio, dialogus "Typi litterarum…" |
 | `gui_results.py` | inventa in fenestra: stili, nexus, expositiones, inquisitio |
 | `gui_theme.py`| aspectus clarus vel obscurus fenestrarum, icon, interrogationes |

@@ -1681,6 +1681,7 @@ How it works
 | `helptext.py` | the help of the settings (`?` in the `#` and `!` dialogues)    |
 | `version.py`  | the name, version and credits, and the Python needed          |
 | `history.py`  | the history of the searches                                   |
+| `choices.py`  | where to search, Logeion's dictionary and the direction       |
 | `gui_fonts.py`| the fonts of the windows (Qt): zoom, the "Font…" dialogue     |
 | `gui_results.py` | the results in the window: styles, links, explanations, find |
 | `gui_theme.py`| the light or dark look of the windows, the icon, the questions |

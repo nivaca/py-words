@@ -636,11 +636,11 @@ class WindowTests(unittest.TestCase):
 
     def test_selector(self):
         app = self.app
-        self.assertEqual(app.source, logeion.LOCAL)
+        self.assertEqual(app.choices.source, logeion.LOCAL)
         self.assertTrue(app.to_latin.isEnabled())
         app.set_direction(True)
         self.choose(logeion.LOGEION)
-        self.assertFalse(app.reverse)
+        self.assertFalse(app.choices.to_latin)
         for widget in (app.to_latin, app.fuzzy_box, app.language):
             self.assertFalse(widget.isEnabled())
         #  (el editor edita este diccionario, no el de Logeion)
@@ -712,11 +712,11 @@ class WindowTests(unittest.TestCase):
         self.assertTrue(saved_to_latin())
         other = words_gui.App(DATA)
         self.addCleanup(self.close, other)
-        self.assertTrue(other.reverse)
+        self.assertTrue(other.choices.to_latin)
         #  (words given to look up have their own direction, not kept)
         given = words_gui.App(DATA, 'amicus')
         self.addCleanup(self.close, given)
-        self.assertFalse(given.reverse)
+        self.assertFalse(given.choices.to_latin)
         self.app.to_language.click()
         self.assertFalse(saved_to_latin())
 

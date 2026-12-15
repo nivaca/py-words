@@ -35,7 +35,8 @@ from layout import kind_of
 from lexicon import DICTIONARY, Lexicon, default_datadir
 from logeion_render import Style
 from logeion_text import char_width, styled_segments
-from session import Session, save_to_latin, saved_to_latin
+from choices import Choices
+from session import Session
 from settings import (COMMAND_LINE, DEPENDS, DEV_MODES, MODES, Settings,
                       ensure_config, first_sentence, label, section_of)
 from tui import ENTER, Field, Screen, ctrl
@@ -159,10 +160,8 @@ class DictionaryTUI(Screen):
         self.message = self.session.notice
         #  dónde y cómo se buscan las palabras, según la última elección (que
         #  se guarda con cada cambio)
-        self.source = logeion.saved_source()
-        self.dictionary = logeion.saved_dictionary()    # (its code)
-        self.session.reverse = self.source == logeion.LOCAL and \
-            saved_to_latin()
+        self.choices = Choices.saved()
+        self.session.reverse = self.choices.to_latin
         self.logeion = logeion.Logeion()    # (sus páginas, guardadas)
         self.words = None               # (the results of Logeion shown)
         self.colour = False             # (run() dice si hay colores)
@@ -179,11 +178,12 @@ class DictionaryTUI(Screen):
         language = tr('{language} → Latin', language=name) \
             if session and session.reverse else \
             tr('Latin → {language}', language=name)
-        if getattr(self, 'source', None) == logeion.LOGEION:
+        choices = getattr(self, 'choices', None)
+        if choices is not None and choices.logeion:
             language = tr('Latin → Logeion') \
-                if self.dictionary == logeion.ALL else \
+                if choices.dictionary == logeion.ALL else \
                 tr('Latin → {dictionary}',
-                   dictionary=logeion.dictionary_name(self.dictionary))
+                   dictionary=logeion.dictionary_name(choices.dictionary))
         title = ' ' + tr('{name} {version}: A Latin Dictionary', name=NAME,
                          version=VERSION)
         #  a la derecha, el código del idioma de la interfaz (EN, ES, LA),
@@ -237,7 +237,8 @@ class DictionaryTUI(Screen):
         if self.words is not None:      # (ajustado como los de Logeion)
             if self.wrapped[0] != width:
                 self.wrapped = (width, [line for _, line in logeion.render(
-                    self.words, Style(True), width - 1, self.dictionary,
+                    self.words, Style(True), width - 1,
+                    self.choices.dictionary,
                     colour=self.colour)])
             return self.wrapped[1]
         colour = self.colour and not self.welcome and \
@@ -271,7 +272,7 @@ class DictionaryTUI(Screen):
         self.history.add(line)
         self.back = 0
         self.words = None
-        if self.source == logeion.LOGEION:
+        if self.choices.logeion:
             self.message = tr('Asking Logeion…')
             self.draw()
             try:
@@ -308,25 +309,23 @@ class DictionaryTUI(Screen):
 
     def choose_source(self):
         """F8: this dictionary, or Logeion (kept for next time)."""
-        self.source = logeion.LOCAL if self.source == logeion.LOGEION \
-            else logeion.LOGEION
-        if self.source == logeion.LOGEION:
-            self.session.reverse = False
-        self.message = logeion.save_source(self.source) or \
-            save_to_latin(self.session.reverse) or (
+        problem = self.choices.toggle_source()
+        self.session.reverse = self.choices.to_latin
+        self.message = problem or (
             tr('Searching in Logeion: the entries of its dictionaries for '
                'the lemmas of the words (it needs the internet).')
-            if self.source == logeion.LOGEION else
+            if self.choices.logeion else
             tr('Searching in this dictionary.'))
 
     def language(self):
-        if self.source == logeion.LOGEION:
+        if self.choices.logeion:
             self.message = tr('Logeion is searched in Latin only (F8: '
                               'this dictionary).')
             return
-        self.session.reverse = not self.session.reverse
+        problem = self.choices.set_to_latin(not self.session.reverse)
+        self.session.reverse = self.choices.to_latin
         name = tr(self.session.language.name)
-        self.message = save_to_latin(self.session.reverse) or (
+        self.message = problem or (
             tr('{language} to Latin: type a word in {language}.',
                language=name) if self.session.reverse else
             tr('Latin to {language}.', language=name))
@@ -334,7 +333,7 @@ class DictionaryTUI(Screen):
     def choose_meanings(self):
         """F5: the language of the meanings, or with Logeion its
         dictionary."""
-        if self.source == logeion.LOGEION:
+        if self.choices.logeion:
             self.choose_dictionary()
         else:
             self.choose_language()
@@ -343,18 +342,19 @@ class DictionaryTUI(Screen):
         """A list of the dictionaries of Logeion; Enter chooses one (kept
         for next time), and the results are shown again with it."""
         codes = list(logeion.DICTIONARIES)
-        lines = [f"{'*' if code == self.dictionary else ' '} "
+        lines = [f"{'*' if code == self.choices.dictionary else ' '} "
                  f"{logeion.dictionary_name(code)}" for code in codes]
         pos = self.popup(tr('Dictionary (Enter chooses)'), lines,
-                         choose=True, start=codes.index(self.dictionary))
-        if pos is None or codes[pos] == self.dictionary:
+                         choose=True,
+                         start=codes.index(self.choices.dictionary))
+        if pos is None or codes[pos] == self.choices.dictionary:
             return
-        self.dictionary = codes[pos]
+        problem = self.choices.set_dictionary(codes[pos])
         self.wrapped = (0, [])
         self.top = 0
-        self.message = logeion.save_dictionary(self.dictionary) or \
+        self.message = problem or \
             tr('Logeion: {dictionary}.',
-               dictionary=logeion.dictionary_name(self.dictionary))
+               dictionary=logeion.dictionary_name(self.choices.dictionary))
 
     def choose_language(self):
         """A list of the languages of the meanings; Enter chooses one."""
@@ -402,7 +402,7 @@ class DictionaryTUI(Screen):
             return
         lines = self.lines if self.words is None else \
             logeion.text(self.words,
-                         dictionary=self.dictionary).split('\n')
+                         dictionary=self.choices.dictionary).split('\n')
         self.message = tr('The results were copied.') \
             if clipboard.copy('\n'.join(lines) + '\n') else \
             tr('The results were copied, if the terminal lets programs '
@@ -429,7 +429,7 @@ class DictionaryTUI(Screen):
         read again after it."""
         import words_edit
         from editor import read_only, read_only_message
-        if self.source == logeion.LOGEION:
+        if self.choices.logeion:
             self.message = tr('The dictionary editor edits this dictionary, '
                               'not Logeion: F8 goes back to it.')
             return
