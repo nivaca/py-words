@@ -840,7 +840,7 @@ class WebApp:
                 self._codes[key] = guide.explain_codes(c.group(1),
                                                        self.datadir)
             title = esc(self._codes[key])
-            pieces.append(f'<abbr class="codes" title="{title}">'
+            pieces.append(f'<abbr class="codes" tabindex="0" title="{title}">'
                           f'{esc(c.group(0))}</abbr>')
             at = c.end()
         pieces.append(esc(rest[at:]))
@@ -860,7 +860,7 @@ class WebApp:
             else ''
         if not explained:
             return out + esc(rest)
-        return (out + f'<abbr class="an" title="{esc(explained)}">'
+        return (out + f'<abbr class="an" tabindex="0" title="{esc(explained)}">'
                 f'{esc(analysis)}</abbr>' + esc(rest[len(analysis):]))
 
     def welcome(self, language: str) -> str:
@@ -1253,6 +1253,18 @@ pre.results {
   border-radius: 6px; padding: .8rem 1rem; margin: .5rem 0 1rem;
 }
 pre.results a { text-decoration: none; }
+/* (a double tap looks a word up, and does not zoom) */
+pre.results { touch-action: manipulation; }
+pre.results abbr:focus-visible { outline: 2px solid var(--accent);
+  outline-offset: 1px; }
+/* With a finger: things to tap at least 44 px (2.75rem) high */
+@media (pointer: coarse) {
+  button, select, input[type=search] { min-height: 2.75rem; }
+  input[type=checkbox], input[type=radio] { width: 1.3rem;
+    height: 1.3rem; }
+  label { padding: .35rem 0; }
+  .lang-menu button { padding-top: .6rem; padding-bottom: .6rem; }
+}
 pre.results a:hover { text-decoration: underline; }
 pre.results .k-word strong { font-size: 1.12em; }
 pre.results .k-entry { font-weight: 600; }
@@ -1425,9 +1437,7 @@ for (const radio of document.querySelectorAll('input[name=lang]'))
 //  a box on a tap, for the phones
 const results = document.querySelector('pre.results');
 const tip = document.getElementById('tip');
-results.addEventListener('click', e => {
-  const abbr = e.target.closest('abbr[title]');
-  if (!abbr) { tip.hidden = true; return; }
+function showTip(abbr) {
   const box = abbr.getBoundingClientRect();
   tip.textContent = abbr.title;
   tip.hidden = false;
@@ -1435,7 +1445,22 @@ results.addEventListener('click', e => {
   const left = Math.min(box.left, innerWidth - tip.offsetWidth - 8);
   tip.style.left = (scrollX + Math.max(8, left)) + 'px';
   tip.style.top = (scrollY + box.bottom + 4) + 'px';
+}
+//  With a finger, one tap on a form looks it up (a double tap would zoom
+//  on some phones)
+const finger = matchMedia('(pointer: coarse)').matches;
+results.addEventListener('click', e => {
+  const form = finger && e.target.closest('[data-q]');
+  if (form) { lookUp(form.dataset.q, false); return; }
+  const abbr = e.target.closest('abbr[title]');
+  if (!abbr) { tip.hidden = true; return; }
+  showTip(abbr);
 });
+//  (with the keyboard: Tab to a code or an analysis shows its box)
+results.addEventListener('focusin', e => {
+  if (e.target.matches('abbr[title]')) showTip(e.target);
+});
+results.addEventListener('focusout', () => { tip.hidden = true; });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') tip.hidden = true;
 });
@@ -1449,12 +1474,15 @@ results.addEventListener('dblclick', e => {
   const toLatin = !form && !!line &&
     (line.classList.contains('k-meaning') ||
      (line.classList.contains('k-word') && !!results.dataset.toLatin));
+  lookUp(word, toLatin);
+});
+function lookUp(word, toLatin) {
   const search = document.querySelector('form.search');
   search.q.value = word;
   for (const radio of search.querySelectorAll('input[name=lang]'))
     radio.checked = (radio.value === 'la') !== toLatin;
   search.requestSubmit();
-});
+}
 document.getElementById('clear').addEventListener('submit', e => {
   if (!confirm($j_forget)) e.preventDefault();
 });

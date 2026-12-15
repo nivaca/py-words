@@ -642,6 +642,9 @@ explica qué significan.  Un doble clic en cualquier palabra la busca (una
 palabra de los significados se busca en latín), y antes de la primera
 búsqueda hay unos ejemplos para hacer clic.  Todo esto funciona también en
 la versión en línea.
+En el teléfono, tocar una forma (arm-a) una vez la busca, y un doble toque
+en una palabra de los significados no amplía la página; con el teclado,
+Tab llega a los códigos y los análisis y muestra su recuadro.
 
 Los créditos (los autores, las fuentes y la traducción al español) solo
 aparecen cuando se piden: "Acerca de" en la ventana y al pie de la página web,

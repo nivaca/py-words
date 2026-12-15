@@ -627,6 +627,9 @@ If you hover the mouse over the codes in brackets or over an analysis
 (GEN.PL), or tap them on a phone, a small box explains what they mean.  A
 double click on any word looks it up (a word of the meanings is looked up
 in Latin), and before the first search there are some examples to click.
+On a phone one tap on a form (arm-a) looks it up, and a double tap on a
+word of the meanings does not zoom; with the keyboard, Tab reaches the
+codes and the analyses and shows their box.
 All this also works in the online version.
 
 The credits (the authors, the sources and the Spanish translation) are

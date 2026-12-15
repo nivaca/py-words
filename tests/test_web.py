@@ -195,10 +195,10 @@ class WebTests(unittest.TestCase):
                       page)
         self.assertIn('<span class="k-entry">  <a href="/?q=armum">armum'
                       '</a>, armi', page)
-        self.assertIn('<abbr class="codes" title="X  age: in use '
+        self.assertIn('<abbr class="codes" tabindex="0" title="X  age: in use '
                       'throughout', page)
         self.assertIn('<span class="form" data-q="arma">arm-a</span>', page)
-        self.assertIn('<abbr class="an" title="NOM  nominative', page)
+        self.assertIn('<abbr class="an" tabindex="0" title="NOM  nominative', page)
         self.assertIn('<span class="k-meaning">', page)
         self.assertNotIn('data-to-latin', page)
         page = self.call(query='q=friend&lang=en')[2]

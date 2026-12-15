@@ -66,6 +66,11 @@ final, sin fechas, a partir de la lista "Versiones" del README.
   idioma de la interfaz, F7 copia todos los resultados, F8 este diccionario
   o Logeion, F9 borra el historial (nuevas entradas en los menús Diccionario
   y Editar). F5 sigue siendo allí el vocabulario.
+- Página web en el teléfono: tocar una forma (arm-a) una vez la busca, un
+  doble toque en una palabra de los significados la busca en lugar de
+  ampliar la página, y los botones, las listas y las casillas son más
+  grandes para tocarlos. Con el teclado, Tab llega a los códigos y los
+  análisis y muestra qué significan.
 
 ## 3.43 — 2026-12-10
 

@@ -627,6 +627,9 @@ explicat quid significent.  Duplex pressus in quolibet verbo illud querit
 (verbum significationum in Latino queritur), et ante primam inquisitionem
 sunt quedam exempla ad premendum.  Hec omnia etiam in versione que est in
 interreti operantur.
+In telephono forma (arm-a) semel tacta queritur, et duplex tactus in
+verbo significationum paginam non amplificat; cum claviatura, Tab ad
+notas et analyses pervenit et capsellam earum ostendit.
 
 Grates (auctores, fontes et translatio Hispanica) ostenduntur solum quando
 eas petis: "De programmate" in fenestra et in pede pagine interretialis, F1 in

@@ -64,6 +64,10 @@ without dates, from the list "Version" of the README.
   F6 the language of the interface, F7 copies all the results, F8 this
   dictionary or Logeion, F9 clears the history (new items in the Dictionary
   and Edit menus). F5 stays the vocabulary there.
+- Web page on phones: one tap on a form (arm-a) looks it up, a double tap on
+  a word of the meanings looks it up instead of zooming, and the buttons,
+  lists and boxes are larger to tap. With the keyboard, Tab reaches the
+  codes and the analyses and shows what they mean.
 
 ## 3.43 — 2026-12-10
 
