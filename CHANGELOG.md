@@ -78,6 +78,11 @@ without dates, from the list "Version" of the README.
   windows answer --help with their usage and refuse an unknown --option
   instead of looking it up (a search that starts with a hyphen, as -que, is
   still a search).
+- Web page: each page is made about ten times faster (0.9 ms instead of 9):
+  git is asked for the commit once, not on every page, and the names of the
+  interface languages are read again only when their files change. A form
+  sent from a page left open too long (after a restart of the server) goes
+  back to its search with a message, instead of a bare "403 Forbidden".
 
 ## 3.43 — 2026-12-10
 

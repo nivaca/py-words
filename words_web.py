@@ -339,10 +339,17 @@ class WebApp:
         if allowed == 'POST':
             #  un formulario solo vale si viene de esta página (su token):
             #  se comprueba aquí, una vez para todos
-            form = self._form(environ)
+            form, ours = self._form(environ)
             if form is None:
                 return self._plain(start_response, '403 Forbidden',
                                    tr('Reload the page and try again.'))
+            if not ours:
+                #  una página vieja (el servidor se reinició, o la cookie
+                #  caducó): nada cambia, y se vuelve a su búsqueda, que
+                #  dice por qué
+                self.message = tr('The page was old, and nothing was '
+                                  'changed: try again.')
+                return self._back(start_response, form)
             return handler(form, start_response)
         return handler(environ, start_response)
 
@@ -515,21 +522,20 @@ class WebApp:
             name = host.rsplit(':', 1)[0]
         return name.lower() in self.hosts
 
-    def _form(self, environ) -> dict[str, list[str]] | None:
-        """The fields of a form sent, if it came from this page."""
+    def _form(self, environ) -> tuple[dict[str, list[str]] | None, bool]:
+        """The fields of a form sent (None if it cannot be read), and
+        whether it came from this page (its token)."""
         try:
             size = int(environ.get('CONTENT_LENGTH') or 0)
         except ValueError:
-            return None
+            return None, False
         if not 0 <= size <= MAX_FORM:
-            return None
+            return None, False
         body = environ['wsgi.input'].read(size).decode('utf-8', 'replace')
         form = parse_qs(body, keep_blank_values=True)
         token = form.get('token', [''])[0]
-        if not secrets.compare_digest(token.encode(),
-                                      self._token().encode()):
-            return None
-        return form
+        return form, secrets.compare_digest(token.encode(),
+                                            self._token().encode())
 
     @staticmethod
     def _plain(start_response, status: str, text: str, headers=()):

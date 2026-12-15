@@ -82,6 +82,12 @@ final, sin fechas, a partir de la lista "Versiones" del README.
   esa vez; las ventanas responden a --help con su uso y rechazan una
   --opción desconocida en lugar de buscarla (una búsqueda que empieza con
   guion, como -que, sigue siendo una búsqueda).
+- Página web: cada página se hace unas diez veces más rápido (0,9 ms en
+  lugar de 9): a git se le pide el commit una vez, no en cada página, y los
+  nombres de los idiomas de la interfaz se leen de nuevo solo cuando cambian
+  sus archivos. Un formulario enviado desde una página abierta demasiado
+  tiempo (tras reiniciarse el servidor) vuelve a su búsqueda con un mensaje,
+  en lugar de un escueto "403 Forbidden".
 
 ## 3.43 — 2026-12-10
 

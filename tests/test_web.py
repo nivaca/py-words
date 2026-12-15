@@ -69,7 +69,13 @@ class WebTests(unittest.TestCase):
         for action in {action for action, _ in posts}:
             status = self.call(action, method='POST',
                                body='token=no&q=friend')[0]
-            self.assertEqual(status, '403 Forbidden', action)
+            self.assertEqual(status, '303 See Other', action)
+        #  (to the same search, which says why nothing changed)
+        status, headers, _ = self.call('/fuzzy', method='POST',
+                                       body='token=no&q=friend&lang=en')
+        self.assertEqual(headers['Location'], '/?q=friend&lang=en')
+        page = self.call(query='q=friend&lang=en')[2]
+        self.assertIn('The page was old', page)
 
     def test_back_to_the_same_view(self):
         """A form sent from the vocabulary comes back to it, and one from
@@ -149,7 +155,7 @@ class WebTests(unittest.TestCase):
                 self.assertIn(box + checked + '>', page)
             self.assertEqual(self.call('/appearance', method='POST',
                                        body='token=no&dark=1')[0],
-                             '403 Forbidden')
+                             '303 See Other')
         finally:
             config.update('appearance', {})
 
@@ -182,7 +188,7 @@ class WebTests(unittest.TestCase):
                       body=f'token={token}&fuzzy=1')
             self.assertTrue(self.app.session.settings.fuzzy_search)
             self.assertEqual(self.call('/fuzzy', method='POST',
-                                       body='token=no')[0], '403 Forbidden')
+                                       body='token=no')[0], '303 See Other')
         finally:
             self.app.change({name: getattr(words_web.Settings(), name)
                              for name in words_web.SHOWN + ('fuzzy_search',)})
@@ -240,7 +246,7 @@ class WebTests(unittest.TestCase):
 
     def test_form_needs_token(self):
         self.assertEqual(self.call('/settings', method='POST',
-                                   body='token=no')[0], '403 Forbidden')
+                                   body='token=no')[0], '303 See Other')
 
     def test_settings_change(self):
         token = self.app.token
@@ -290,7 +296,7 @@ class LanguageTests(unittest.TestCase):
         self.assertIn('ser; existir;', page)
         self.assertIn('Latin → Spanish', page)
         self.assertEqual(self.call('/language', method='POST',
-                                   body='language=en')[0], '403 Forbidden')
+                                   body='language=en')[0], '303 See Other')
 
 
 class PublicTests(unittest.TestCase):
@@ -438,9 +444,9 @@ class PublicTests(unittest.TestCase):
         self.call(jar)
         self.assertEqual(self.call({}, '/appearance', method='POST',
                                    body=f'token={jar["words_token"]}')[0],
-                         '403 Forbidden')
+                         '303 See Other')
         self.assertEqual(self.call(jar, '/appearance', method='POST',
-                                   body='token=no')[0], '403 Forbidden')
+                                   body='token=no')[0], '303 See Other')
 
 
 class LogeionTests(unittest.TestCase):
@@ -589,7 +595,7 @@ class LogeionTests(unittest.TestCase):
     def test_need_token(self):
         self.assertEqual(self.call('/source', method='POST',
                                    body='token=no&source=logeion')[0],
-                         '403 Forbidden')
+                         '303 See Other')
 
 
 class PublicLogeionTests(unittest.TestCase):

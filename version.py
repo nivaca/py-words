@@ -76,9 +76,20 @@ def commit(folder=HERE):
     return text if text and re.fullmatch('[0-9a-f]{40}', text) else None
 
 
+#  git's answer for each folder, kept while the program runs (the web
+#  page asks for it on every page; its code changes only with a restart)
+_GIT_COMMITS: dict = {}
+
+
 def _git_commit(folder):
     """HEAD of the git repository whose top is FOLDER (not of one that
-    only contains it), or None."""
+    only contains it), or None; asked once."""
+    if folder not in _GIT_COMMITS:
+        _GIT_COMMITS[folder] = _ask_git(folder)
+    return _GIT_COMMITS[folder]
+
+
+def _ask_git(folder):
     try:
         out = subprocess.run(
             ['git', '-C', folder, 'rev-parse', '--show-toplevel', 'HEAD'],

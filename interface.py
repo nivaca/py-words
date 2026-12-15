@@ -54,17 +54,33 @@ def files() -> dict[str, str]:
             if name.endswith('.xml')}
 
 
+#  The names read, and the files (and their dates) they were read from
+_NAMES: tuple = ((), {})
+
+
 def names() -> dict[str, str]:
     """{code: name} of the languages of the interface, each in itself
-    (English, Español ...)."""
+    (English, Español ...).  Read again only when the files change (the
+    web page asks on every page)."""
+    global _NAMES
+    found = files()
+    stamp = []
+    for path in found.values():
+        try:
+            stamp.append((path, os.stat(path).st_mtime_ns))
+        except OSError:
+            stamp.append((path, None))
+    if tuple(stamp) == _NAMES[0]:
+        return dict(_NAMES[1])
     out = {REFERENCE: 'English'}
-    for code, path in files().items():
+    for code, path in found.items():
         try:
             root = ET.parse(path).getroot()
         except (OSError, ET.ParseError):
             continue
         out[code] = root.get('native') or root.get('name') or code
-    return out
+    _NAMES = (tuple(stamp), out)
+    return dict(out)
 
 
 def read(path: str) -> dict[str, str]:
