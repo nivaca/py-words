@@ -27,6 +27,10 @@ without dates, from the list "Version" of the README.
 - The window (Qt and Tk) no longer closes when loading the dictionary again
   (after the editor saves, or a change of settings) fails: it keeps the
   dictionary it had, and says so.
+- The full-screen terminal programs (words_tui.py and the editor
+  words_edit.py) no longer crash when a box (help, lists, questions) opens
+  in a very small terminal, and their boxes follow the terminal when it is
+  resized.
 
 ## 3.43 — 2026-12-10
 

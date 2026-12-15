@@ -63,6 +63,17 @@ class TerminalDictionaryTests(unittest.TestCase):
         self.assertIn('GEN.PL', out)
         self.assertIn('more ↓', out)            # (si es largo, se desplaza)
 
+    def test_resize(self):
+        """A box follows the terminal's size, and one that no longer fits
+        is closed (no crash): the help at 3 x 6, then at 2 x 4."""
+        status, out = self.run_keys([
+            ('\x1bOP', 1), ((12, 40), 1), ('\x1b', 0.5),
+            ((3, 6), 1), ('\x1bOP', 1), ('\x1b', 0.5),
+            ((30, 100), 1), ('\x1bOP', 1), ((2, 4), 1),
+            ((30, 100), 1), (F10, 1)])
+        self.assertEqual(status, 0)
+        self.assertNotIn('Traceback', out)
+
     def test_colours(self):
         """The results in colour (the headword red: SGR 31), unless
         $NO_COLOR."""

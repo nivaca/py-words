@@ -16,6 +16,7 @@ import fcntl
 import os
 import pty
 import select
+import signal
 import struct
 import termios
 import time
@@ -32,7 +33,8 @@ def run(test, argv: list[str], keys, env: dict, size=(30, 100),
         ready: bytes | None = None, start: float = 60, quit: float = QUIT,
         name: str = 'the program') -> tuple[int, bytes]:
     """Runs ARGV with ENV in a terminal of SIZE (lines, columns), types
-    KEYS ((text, at most seconds), ...), and returns (its exit status,
+    KEYS ((text, at most seconds), ...; a
+    text that is (lines, columns) resizes the terminal), and returns (its exit status,
     what it wrote).  TEST fails if it does not quit within QUIT seconds
     of the last key."""
     pid, fd = pty.fork()
@@ -82,7 +84,13 @@ def run(test, argv: list[str], keys, env: dict, size=(30, 100),
         while read(QUIET):
             pass
     for key, wait in keys:
-        os.write(fd, key.encode() if isinstance(key, str) else key)
+        if isinstance(key, tuple):
+            #  (lines, columns): the terminal changes its size
+            fcntl.ioctl(fd, termios.TIOCSWINSZ,
+                        struct.pack('HHHH', *key, 0, 0))
+            os.kill(pid, signal.SIGWINCH)
+        else:
+            os.write(fd, key.encode() if isinstance(key, str) else key)
         settle(wait)
     end = time.time() + quit
     while True:

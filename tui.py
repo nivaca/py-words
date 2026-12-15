@@ -94,16 +94,45 @@ class Screen:
 
     # Small windows ---------------------------------------------------------
 
+    #  El recuadro más pequeño que se dibuja: el borde y una línea
+    MIN_BOX = (3, 6)
+
+    def box_size(self, title, lines):
+        """The height and width of the box for LINES (and where it goes),
+        on the screen as it is now; None if the screen is too small."""
+        h, w = self.scr.getmaxyx()
+        if h < self.MIN_BOX[0] or w < self.MIN_BOX[1]:
+            return None
+        want_w = max([len(title) + 6] + [len(s) + 4 for s in lines])
+        #  (un margen de dos alrededor, si cabe)
+        bw = max(min(w, self.MIN_BOX[1]), min(w - 4, want_w))
+        bh = max(min(h, self.MIN_BOX[0]), min(h - 4, len(lines) + 2))
+        return bh, bw, (h - bh) // 2, (w - bw) // 2
+
+    def redraw(self):
+        """Draws the screen behind a box again (after a resize)."""
+        draw = getattr(self, 'draw', None)
+        if draw is not None:
+            draw()
+
     def popup(self, title, lines, choose=False, start=0):
         """Shows LINES in a box; with CHOOSE, returns the index chosen
-        (None if cancelled).  Up/Down/PgUp/PgDn scroll, Esc closes."""
-        h, w = self.scr.getmaxyx()
-        bw = min(w - 4, max([len(title) + 6] + [len(s) + 4 for s in lines]))
-        bh = min(h - 4, len(lines) + 2)
-        win = curses.newwin(bh, bw, (h - bh) // 2, (w - bw) // 2)
-        win.keypad(True)
+        (None if cancelled).  Up/Down/PgUp/PgDn scroll, Esc closes.  The
+        box follows the size of the terminal; one too small to hold it
+        closes it (as if cancelled)."""
         pos, top = start, 0
+        size = win = None
         while True:
+            now = self.box_size(title, lines)
+            if now is None:
+                curses.beep()
+                return None
+            if now != size:
+                #  (otro tamaño: la ventana de curses se hace de nuevo)
+                size = now
+                bh, bw, y, x = size
+                win = curses.newwin(bh, bw, y, x)
+                win.keypad(True)
             rows = bh - 2
             if pos < top:
                 top = pos
@@ -111,15 +140,22 @@ class Screen:
                 top = pos - rows + 1
             win.erase()
             win.box()
-            win.addnstr(0, 2, f' {title} ', bw - 4)
+            try:
+                win.addnstr(0, 2, f' {title} ', max(0, bw - 4))
+            except curses.error:
+                pass
             for i, line in enumerate(lines[top:top + rows]):
                 attr = curses.A_REVERSE if choose and top + i == pos else 0
                 try:
-                    win.addnstr(1 + i, 2, line, bw - 4, attr)
+                    win.addnstr(1 + i, 2, line, max(0, bw - 4), attr)
                 except curses.error:
                     pass
             win.refresh()
             ch = win.get_wch()
+            if ch == curses.KEY_RESIZE:
+                #  lo de atrás, de nuevo, y el recuadro a la medida nueva
+                self.redraw()
+                continue
             if ch in ('\x1b', 27):
                 return None
             if ch in ('\n', '\r') or ch in ENTER:
@@ -146,14 +182,23 @@ class Screen:
 
     def ask(self, prompt):
         """A line of text from the user (None if cancelled)."""
-        h, w = self.scr.getmaxyx()
         field = Field('ask', prompt, '')
         while True:
-            self.put(h - 2, 0, (prompt + ' ' + field.value).ljust(w - 1),
+            #  (the size is read each time: the terminal may change)
+            h, w = self.scr.getmaxyx()
+            y = max(0, h - 2)
+            self.put(y, 0, (prompt + ' ' + field.value).ljust(max(0, w - 1)),
                      curses.A_BOLD)
-            self.scr.move(h - 2, min(len(prompt) + 1 + field.cursor, w - 1))
-            curses.curs_set(1)
+            try:
+                self.scr.move(y, max(0, min(len(prompt) + 1 + field.cursor,
+                                            w - 1)))
+                curses.curs_set(1)
+            except curses.error:
+                pass
             ch = self.scr.get_wch()
+            if ch == curses.KEY_RESIZE:
+                self.redraw()
+                continue
             if ch in ('\x1b', 27):
                 return None
             if ch in ('\n', '\r') or ch in ENTER:

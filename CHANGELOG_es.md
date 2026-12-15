@@ -27,6 +27,10 @@ final, sin fechas, a partir de la lista "Versiones" del README.
 - La ventana (Qt y Tk) ya no se cierra cuando falla la nueva carga del
   diccionario (tras guardar en el editor, o al cambiar los ajustes):
   conserva el que tenía, y lo dice.
+- Los programas de terminal a pantalla completa (words_tui.py y el editor
+  words_edit.py) ya no se caen cuando un recuadro (la ayuda, las listas, las
+  preguntas) se abre en una terminal muy pequeña, y sus recuadros siguen a
+  la terminal cuando cambia de tamaño.
 
 ## 3.43 — 2026-12-10
 
