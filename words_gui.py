@@ -43,6 +43,7 @@ from PySide6.QtWidgets import (QApplication, QButtonGroup, QCheckBox,
                                QRadioButton, QStatusBar, QTextBrowser,
                                QToolButton, QVBoxLayout, QWidget)
 
+import config
 import guide
 import gui_tray
 import interface
@@ -118,7 +119,7 @@ class App(QMainWindow):
         self.shown = None               # (los resultados, y su dirección)
         self.gloss_table: dict[str, str] = {}
         self.welcome = True             # (until the first search)
-        self.resize(1040, 680)
+        self.restore_size()
         self.build()
         self.show_welcome()
         self.status.setText(tr('Loading the dictionary…'))
@@ -629,6 +630,50 @@ class App(QMainWindow):
             clear_history=self.clear_history, fonts=self.fonts.dialog,
             background=lambda on: background(self, on))
         self.settings_window.show()
+
+    # El tamaño de la ventana ------------------------------------------------
+
+    #  The size at the first start, and the smallest one taken from
+    #  config.toml (logical pixels: Qt scales them on a HiDPI screen)
+    SIZE = (1040, 680)
+    MIN_SIZE = (320, 240)
+
+    def restore_size(self):
+        """The size the window had when it was last closed ([window] in
+        config.toml), or SIZE."""
+        kept = config.section(gui_tray.SECTION)
+        size = []
+        for key, usual, least in zip(('width', 'height'), self.SIZE,
+                                     self.MIN_SIZE):
+            value = kept.get(key)
+            #  (un valor raro, escrito a mano: el de siempre)
+            ok = isinstance(value, int) and not isinstance(value, bool) \
+                and least <= value <= 20000
+            size.append(value if ok else usual)
+        self.resize(*size)
+        if kept.get('maximized') is True:
+            self.setWindowState(self.windowState() |
+                                Qt.WindowState.WindowMaximized)
+
+    def keep_size(self):
+        """Keeps the size of the window for the next start (silently: if
+        config.toml cannot be written, it is not worth a message)."""
+        maximized = self.isMaximized()
+        #  (maximizada, se guarda el tamaño que tendrá al dejar de serlo)
+        size = self.normalGeometry().size() if maximized else self.size()
+        values = {'width': size.width(), 'height': size.height(),
+                  'maximized': maximized}
+        kept = config.section(gui_tray.SECTION)
+        if all(kept.get(k) == v for k, v in values.items()):
+            return
+        try:
+            config.update(gui_tray.SECTION, {**kept, **values})
+        except (OSError, ConfigError):
+            pass
+
+    def closeEvent(self, event):
+        self.keep_size()
+        super().closeEvent(event)
 
     # En segundo plano -----------------------------------------------------
 

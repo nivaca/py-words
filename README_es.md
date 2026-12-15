@@ -670,6 +670,8 @@ dos primeros se guardan en `[window]` de `config.toml` (`background` y
 `quit_ends_all`).  `words_gui.py --background` arranca en la bandeja, sin
 ventana, y `--no-tray` abre esta vez una ventana propia, aparte del
 programa en segundo plano.  Solo la ventana hecha con Qt tiene esto.
+La misma sección guarda el tamaño de la ventana al cerrarla la última vez
+(`width`, `height`, `maximized`), para el próximo arranque.
 
 ### El vocabulario de un texto
 

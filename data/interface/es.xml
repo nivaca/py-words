@@ -3093,8 +3093,8 @@ Humanidades de la Universidad de los Andes, Bogotá, Colombia.</tr>
     <tr>py-words arranca cuando se inicia la sesión, sin ventana, y espera en segundo plano (así que necesita el ajuste de arriba, que se activa con este).</tr>
   </text>
   <text>
-    <en>The window of Qt in the background: background = true to keep py-words running when the window is closed, with an icon in the system tray, and quit_ends_all = true for Dictionary &gt; Quit to end it too (else only the tray's Quit does).  Also changed in Settings… in the window.</en>
-    <tr>La ventana de Qt en segundo plano: background = true para que py-words siga corriendo al cerrar la ventana, con un icono en la bandeja del sistema, y quit_ends_all = true para que Diccionario &gt; Salir también lo termine (si no, solo lo hace Salir en la bandeja).  También se cambia en Ajustes… de la ventana.</tr>
+    <en>The window of Qt in the background: background = true to keep py-words running when the window is closed, with an icon in the system tray, and quit_ends_all = true for Dictionary &gt; Quit to end it too (else only the tray's Quit does).  Also changed in Settings… in the window.  width, height and maximized: its size at the last close.</en>
+    <tr>La ventana de Qt en segundo plano: background = true para que py-words siga corriendo al cerrar la ventana, con un icono en la bandeja del sistema, y quit_ends_all = true para que Diccionario &gt; Salir también lo termine (si no, solo lo hace Salir en la bandeja).  También se cambia en Ajustes… de la ventana.  width, height y maximized: su tamaño al cerrarla la última vez.</tr>
   </text>
   <text>
     <en>The server of this page is not allowed to reach Logeion.  Its entries are shown at {site} (with &quot;Search in&quot; Logeion), and in py-words for the desktop and for Android.</en>

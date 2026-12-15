@@ -49,6 +49,9 @@ without dates, from the list "Version" of the README.
 - Every program starts faster: the dictionary is read from its cache in
   about 0.28 s instead of 0.41 s, with Python's garbage collector paused
   while it loads.
+- The window (Qt) opens at the size it had when it was last closed,
+  maximized if it was (width, height and maximized in [window] of
+  config.toml).
 
 ## 3.43 — 2026-12-10
 

@@ -186,7 +186,8 @@ INTRO = {
                  'keep py-words running when the window is closed, with an '
                  'icon in the system tray, and quit_ends_all = true for '
                  'Dictionary > Quit to end it too (else only the tray\'s '
-                 'Quit does).  Also changed in Settings… in the window.'),
+                 'Quit does).  Also changed in Settings… in the window.  '
+                 'width, height and maximized: its size at the last close.'),
 }
 FONTS = N_('text_family and text_size: the results (a fixed-width font); '
            'ui_family and ui_size: the rest of the windows.')

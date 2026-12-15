@@ -50,6 +50,9 @@ final, sin fechas, a partir de la lista "Versiones" del README.
 - Todos los programas arrancan más rápido: el diccionario se lee de su caché
   en unos 0,28 s en lugar de 0,41 s, con el recolector de basura de Python
   en pausa mientras se carga.
+- La ventana (Qt) se abre con el tamaño que tenía al cerrarla la última vez,
+  maximizada si lo estaba (width, height y maximized en [window] de
+  config.toml).
 
 ## 3.43 — 2026-12-10
 

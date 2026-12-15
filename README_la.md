@@ -652,6 +652,8 @@ Due prime servantur in `[window]` fasciculi `config.toml` (`background`
 et `quit_ends_all`).  `words_gui.py --background` in alveolo incipit,
 sine fenestra, et `--no-tray` hac vice fenestram propriam aperit, extra
 programma in recessu.  Sola fenestra per Qt facta hoc habet.
+Eadem sectio magnitudinem fenestrae servat cum ultimo clausa est
+(`width`, `height`, `maximized`), ad initium proximum.
 
 ### De vocabulario textus
 

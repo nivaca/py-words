@@ -204,6 +204,33 @@ class WindowTests(unittest.TestCase):
         #  la forma de diccionario, un enlace a su búsqueda
         self.assertIn(('amicus', 'look:0'), w.results.anchors())
 
+    def test_size_kept(self):
+        """The size at closing comes back at the next start."""
+        import config
+        import words_gui
+        w = self.window
+        w.resize(700, 500)
+        w.close()
+        kept = config.section('window')
+        self.assertEqual((kept['width'], kept['height'], kept['maximized']),
+                         (700, 500, False))
+        other = words_gui.App(DATA)
+        try:
+            self.assertEqual((other.width(), other.height()), (700, 500))
+        finally:
+            other.close()
+            other.deleteLater()
+        #  (a value written by hand that makes no sense: the usual one)
+        config.update('window', {**kept, 'width': 5, 'height': 'big'})
+        other = words_gui.App(DATA)
+        try:
+            self.assertEqual((other.width(), other.height()),
+                             words_gui.App.SIZE)
+        finally:
+            config.update('window', {})
+            other.close()
+            other.deleteLater()
+
     def test_failed_reload(self):
         """A reload that fails keeps the window, and the dictionary."""
         from unittest import mock
