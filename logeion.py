@@ -232,24 +232,145 @@ def queries(session, line: str) -> list[Word]:
             for r in session.analyzer.analyze_line(line)]
 
 
+#  Cuántas páginas se piden a Logeion a la vez
+PARALLEL = 4
+
+
+class Cancelled(Exception):
+    """The search in Logeion was stopped (see Logeion.fetch)."""
+
+
 class Logeion:
     """Asks Logeion for pages, keeping them while the program runs."""
 
     def __init__(self, client: api.Client | None = None):
         self.client = client or api.Client()
 
-    def fetch(self, words: list[Word]) -> list[Word]:
+    @staticmethod
+    def names(words: list[Word]) -> list[str]:
+        """The pages that fetch asks for, in order, each once."""
+        out: dict[str, None] = {}
+        for word in words:
+            if word.word not in word.lemmas:
+                out[word.word] = None
+            for name in word.lemmas:
+                out[name] = None
+        return list(out)
+
+    def prefetch(self, names: list[str], progress=None,
+                 cancelled=None) -> dict:
+        """Asks for the pages of NAMES, PARALLEL at a time: for each
+        name, its page or the exception raised.  PROGRESS(done, total)
+        after each one; Cancelled if CANCELLED() turns true.  After a
+        network failure, the pages not asked for yet are not asked."""
+        import queue
+        import threading
+        found: dict = {}
+        if not names:
+            return found
+        offline = threading.Event()
+        stop = threading.Event()
+        todo: queue.Queue = queue.Queue()
+        came: queue.Queue = queue.Queue()
+        for name in names:
+            todo.put(name)
+
+        def one(name):
+            if offline.is_set():
+                return None                 # (not asked: see fetch)
+            try:
+                return self.client.page(name)
+            except api.NetworkError as e:
+                #  sin red, las demás tampoco llegarían
+                offline.set()
+                return e
+            except Exception as e:          # (kept: fetch decides)
+                return e
+
+        def worker():
+            while not stop.is_set():
+                try:
+                    name = todo.get_nowait()
+                except queue.Empty:
+                    return
+                came.put((name, one(name)))
+        #  hilos "daemon": uno que espera a Logeion no retiene al programa
+        #  que termina tras un Stop
+        for _ in range(min(PARALLEL, len(names))):
+            threading.Thread(target=worker, daemon=True).start()
+        try:
+            while len(found) < len(names):
+                try:
+                    #  (a short wait, so that a Stop is seen soon)
+                    name, got = came.get(timeout=0.2)
+                except queue.Empty:
+                    name = None
+                if cancelled is not None and cancelled():
+                    raise Cancelled()
+                if name is not None:
+                    found[name] = got
+                    if progress is not None:
+                        progress(len(found), len(names))
+        finally:
+            stop.set()
+        return found
+
+        import threading
+        offline = threading.Event()
+
+        def one(name):
+            if offline.is_set():
+                return None                 # (not asked: see fetch)
+            try:
+                return self.client.page(name)
+            except api.NetworkError as e:
+                #  sin red, las demás tampoco llegarían
+                offline.set()
+                return e
+            except Exception as e:          # (kept: fetch decides)
+                return e
+        pool = ThreadPoolExecutor(min(PARALLEL, len(names)))
+        try:
+            pending = {pool.submit(one, name): name for name in names}
+            while pending:
+                #  (a short wait, so that a Stop is seen soon)
+                done, _ = wait(pending, timeout=0.2,
+                               return_when=FIRST_COMPLETED)
+                if cancelled is not None and cancelled():
+                    raise Cancelled()
+                for future in done:
+                    name = pending.pop(future)
+                    found[name] = future.result()
+                if progress is not None:
+                    progress(len(found), len(names))
+        finally:
+            pool.shutdown(wait=False, cancel_futures=True)
+        return found
+
+    def fetch(self, words: list[Word], progress=None,
+              cancelled=None) -> list[Word]:
         """The pages of the lemmas of WORDS (filled in, and returned); first,
         that of the word as written, if it is a headword of Lewis and
         Short's (arma, whose lemma here is armum; not dixi or est, which
         other dictionaries have only to refer to dico and sum).  If Logeion
         cannot be reached, a page says why, and the rest are not asked
-        for."""
+        for.  The pages are asked for at once (see prefetch, and its
+        PROGRESS and CANCELLED)."""
+        found = self.prefetch(self.names(words), progress, cancelled)
+
+        def page_of(name):
+            #  la página ya pedida (o su error); si no se pidió, ahora
+            got = found.get(name)
+            if got is None:
+                return self.client.page(name)
+            if isinstance(got, Exception):
+                raise got
+            return got
         shown: set[str] = set()         # (dos lemas, una página: volo)
         for word in words:
             if word.word not in word.lemmas:
                 try:
-                    page = self.client.page(word.word)
+                    page = page_of(word.word)
                 except api.NotFound:
                     page = None
                 except api.NetworkError as e:
@@ -262,7 +383,7 @@ class Logeion:
                     self._add(word, word.word, page, shown)
             for name in word.lemmas:
                 try:
-                    page = self.client.page(name)
+                    page = page_of(name)
                 except api.NotFound as e:
                     word.pages.append(Page(name, problem=not_found(e)))
                     continue

@@ -216,6 +216,22 @@ class LogeionWindowTests(unittest.TestCase):
             self.root.after(25)
         self.fail('timed out')
 
+    def test_progress_and_stop(self):
+        from test_logeion import SlowClient
+        app = self.app
+        self.choose(logeion.LOGEION)
+        slow = SlowClient()
+        app.logeion = logeion.Logeion(slow)
+        app.entry.delete(0, 'end')
+        app.entry.insert(0, 'arma')
+        app.look_up_or_stop()
+        self.assertEqual(str(app.button.cget('text')), 'Stop')
+        app.look_up_or_stop()               # (Stop)
+        self.wait(lambda: app.stopping is None)
+        slow.gate.set()
+        self.assertEqual(app.status.cget('text'), 'Stopped.')
+        self.assertEqual(str(app.button.cget('text')), 'Look up')
+
     def test_failed_reload(self):
         """A reload that fails keeps the window, and the dictionary."""
         from unittest import mock

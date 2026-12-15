@@ -52,6 +52,10 @@ without dates, from the list "Version" of the README.
 - The window (Qt) opens at the size it had when it was last closed,
   maximized if it was (width, height and maximized in [window] of
   config.toml).
+- Logeion: its pages are asked for four at a time, so a line of several
+  words comes much sooner; the window counts them in its status line
+  ("Asking Logeion… 2 of 5") and its Look up button becomes Stop, and in
+  words_tui.py Esc stops the search; the results shown before stay.
 
 ## 3.43 — 2026-12-10
 

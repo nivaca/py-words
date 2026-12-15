@@ -53,6 +53,11 @@ final, sin fechas, a partir de la lista "Versiones" del README.
 - La ventana (Qt) se abre con el tamaño que tenía al cerrarla la última vez,
   maximizada si lo estaba (width, height y maximized en [window] de
   config.toml).
+- Logeion: sus páginas se piden de cuatro en cuatro, así que una línea de
+  varias palabras llega mucho antes; la ventana las cuenta en su línea de
+  estado ("Consultando Logeion… 2 de 5") y su botón Buscar se vuelve
+  Detener, y en words_tui.py Esc detiene la búsqueda; los resultados de
+  antes se quedan.
 
 ## 3.43 — 2026-12-10
 

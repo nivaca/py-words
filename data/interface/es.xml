@@ -3100,4 +3100,24 @@ Humanidades de la Universidad de los Andes, Bogotá, Colombia.</tr>
     <en>The server of this page is not allowed to reach Logeion.  Its entries are shown at {site} (with &quot;Search in&quot; Logeion), and in py-words for the desktop and for Android.</en>
     <tr>El servidor de esta página no tiene permiso para llegar a Logeion.  Sus entradas se muestran en {site} (con &quot;Buscar en&quot; Logeion), y en py-words para el escritorio y para Android.</tr>
   </text>
+  <text>
+    <en>Stop</en>
+    <tr>Detener</tr>
+  </text>
+  <text>
+    <en>Stopping…</en>
+    <tr>Deteniendo…</tr>
+  </text>
+  <text>
+    <en>Stopped.</en>
+    <tr>Detenido.</tr>
+  </text>
+  <text>
+    <en>Asking Logeion… {done} of {total}</en>
+    <tr>Consultando Logeion… {done} de {total}</tr>
+  </text>
+  <text>
+    <en>Esc: stop</en>
+    <tr>Esc: detener</tr>
+  </text>
 </interface>

@@ -717,6 +717,9 @@ retro (`to_latin` in `[search]`): programmata incipiunt sicut relicta
 sunt.  In linea mandatorum, `--logeion`, `--local` et `--dictionary` ea
 mutant pro una executione, non servando ea.  Requirit coniunctionem cum
 interreti.
+Paginae eius quaternae petuntur; dum adveniunt, fenestra eas in linea
+status numerat et bulla eius "Quere" fit "Siste", et in `words_tui.py`
+Esc inquisitionem sistit.
 
 Logeion formas flexas non analysat, unde verba hic primo analysantur, et a
 Logeion petuntur lemmata eorum: prima ex partibus principalibus cuiusque

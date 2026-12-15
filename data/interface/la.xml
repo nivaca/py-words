@@ -3098,4 +3098,24 @@ Artium et Humanitatum Universitatis de los Andes, Bogotá, Columbia.</tr>
     <en>The server of this page is not allowed to reach Logeion.  Its entries are shown at {site} (with &quot;Search in&quot; Logeion), and in py-words for the desktop and for Android.</en>
     <tr>Servitori huius pagine non licet Logeion attingere.  Lemmata eius ostenduntur in {site} (cum &quot;Quere in&quot; Logeion), et in py-words pro computatro et pro Android.</tr>
   </text>
+  <text>
+    <en>Stop</en>
+    <tr>Siste</tr>
+  </text>
+  <text>
+    <en>Stopping…</en>
+    <tr>Sistitur…</tr>
+  </text>
+  <text>
+    <en>Stopped.</en>
+    <tr>Sistitum est.</tr>
+  </text>
+  <text>
+    <en>Asking Logeion… {done} of {total}</en>
+    <tr>Logeion interrogatur… {done} ex {total}</tr>
+  </text>
+  <text>
+    <en>Esc: stop</en>
+    <tr>Esc: siste</tr>
+  </text>
 </interface>

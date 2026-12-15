@@ -86,6 +86,8 @@ class App:
         self.settings_window = None
         self.help_window = None
         self.lock = threading.Lock()
+        #  (set while Logeion is asked: the button stops it)
+        self.stopping: threading.Event | None = None
         root.geometry(scaled(root, '1000x620'))
         self.fonts = Fonts.of(root)
         self.theme = Theme.of(root)
@@ -130,7 +132,8 @@ class App:
         self.entry.bind('<Return>', lambda e: self.lookup())
         self.entry.bind('<<ComboboxSelected>>', lambda e: self.lookup())
         self.button = ttk.Button(top, text=tr('Look up'),
-                                 style='Accent.TButton', command=self.lookup)
+                                 style='Accent.TButton',
+                                 command=self.look_up_or_stop)
         self.button.pack(side='left', padx=(8, 0), fill='y')
 
         lang = ttk.Frame(root, padding=(12, 0, 12, 10))
@@ -664,22 +667,50 @@ class App:
             self.done.put((self.show, (result, reverse)))
         threading.Thread(target=work, daemon=True).start()
 
+    def look_up_or_stop(self):
+        """The button: Look up, or, while Logeion is asked, Stop."""
+        if self.stopping is not None:
+            self.stopping.set()
+            self.button.config(state='disabled')    # (hasta que pare)
+            self.status.config(text=tr('Stopping…'))
+        else:
+            self.lookup()
+
     def lookup_logeion(self, line: str):
         """Looks the words of LINE up in Logeion: their lemmas (from the
-        analysis here), and then the pages of these (from the internet)."""
+        analysis here), and then the pages of these (from the internet),
+        counted in the status line; the button stops it."""
         self.status.config(text=tr('Asking Logeion…'))
+        stopping = self.stopping = threading.Event()
+        self.button.config(text=tr('Stop'), state='normal')
+
+        def progress(done, total):
+            self.done.put((self.logeion_progress, (done, total)))
 
         def work():
             try:
                 with self.lock:
                     words = logeion.queries(self.session, line)
-                self.logeion.fetch(words)
+                self.logeion.fetch(words, progress, stopping.is_set)
+            except logeion.Cancelled:
+                self.done.put((self.stopped, ()))
+                return
             except Exception as e:          # show it, keep going
                 self.done.put((self.show, (tr('(error: {error})',
                                               error=e),)))
                 return
             self.done.put((self.show_logeion, (words,)))
         threading.Thread(target=work, daemon=True).start()
+
+    def logeion_progress(self, done: int, total: int):
+        if self.stopping is not None and not self.stopping.is_set():
+            self.status.config(text=tr('Asking Logeion… {done} of {total}',
+                                       done=done, total=total))
+
+    def stopped(self):
+        """Logeion stopped: the results shown before stay."""
+        self.set_busy(False)
+        self.status.config(text=tr('Stopped.'))
 
     def show_logeion(self, words):
         self.welcome = False
@@ -856,6 +887,10 @@ class App:
                   justify='left').pack(anchor='w')
 
     def set_busy(self, busy):
+        if not busy and self.stopping is not None:
+            #  (el botón vuelve a buscar)
+            self.stopping = None
+            self.button.config(text=tr('Look up'))
         self.button.config(state='disabled' if busy else 'normal')
         self.root.config(cursor='watch' if busy else '')
 

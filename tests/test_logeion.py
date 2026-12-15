@@ -75,6 +75,19 @@ class Client:
         raise api.NotFound(word, 'armus' if word == 'armum' else None)
 
 
+class SlowClient(Client):
+    """A Client whose pages come only when GATE is set (at most 10 s)."""
+
+    def __init__(self, *args, **kwargs):
+        import threading
+        super().__init__(*args, **kwargs)
+        self.gate = threading.Event()
+
+    def page(self, word):
+        self.gate.wait(10)
+        return super().page(word)
+
+
 def forget_choices(test: unittest.TestCase):
     """The source, dictionary and direction kept are forgotten after TEST
     (the tests share one configuration file)."""
@@ -190,8 +203,8 @@ class FetchTests(unittest.TestCase):
         client = Client()
         [word] = logeion.Logeion(client).look_up(session(), 'arma')
         #  arma es una entrada de Logeion: primero su página, luego las de
-        #  los lemas (armum no tiene)
-        self.assertEqual(client.asked, ['arma', 'armum', 'armo'])
+        #  los lemas (armum no tiene); pedidas a la vez, en cualquier orden
+        self.assertEqual(sorted(client.asked), ['arma', 'armo', 'armum'])
         self.assertEqual([p.lemma for p in word.pages],
                          ['arma', 'armum', 'armo'])
         self.assertEqual(word.pages[1].entry, None)
@@ -227,12 +240,28 @@ class FetchTests(unittest.TestCase):
 
     def test_no_network(self):
         client = Client(down=True)
-        words = logeion.Logeion(client).look_up(session(), 'arma amo')
-        self.assertEqual(client.asked, ['arma'])    # (and no more)
+        words = logeion.Logeion(client).look_up(session(),
+                                                  'arma amo virumque cano')
+        #  (the first ones go together; after the failure, no more)
+        names = logeion.Logeion.names(words)
+        self.assertGreater(len(names), logeion.PARALLEL)
+        self.assertLessEqual(set(client.asked),
+                             set(names[:logeion.PARALLEL]))
         self.assertEqual(len(words[0].pages), 1)
         self.assertEqual(words[0].pages[0].problem,
                          'Logeion could not be reached: no network')
         self.assertEqual(words[1].pages, [])
+
+
+    def test_progress_and_stop(self):
+        done = []
+        words = logeion.queries(session(), 'arma')
+        logeion.Logeion(Client()).fetch(
+            words, progress=lambda n, total: done.append((n, total)))
+        self.assertEqual(done[-1], (3, 3))
+        words = logeion.queries(session(), 'arma')
+        with self.assertRaises(logeion.Cancelled):
+            logeion.Logeion(Client()).fetch(words, cancelled=lambda: True)
 
 
 class RenderTests(unittest.TestCase):
@@ -633,6 +662,32 @@ class WindowTests(unittest.TestCase):
 
     def text(self):
         return self.app.results.plain_text()
+
+    def test_progress_and_stop(self):
+        """While Logeion is asked the button stops it, and the status
+        line counts the pages."""
+        app = self.app
+        self.choose(logeion.LOGEION)
+        slow = SlowClient()
+        app.logeion = logeion.Logeion(slow)
+        app.entry.setEditText('arma')
+        app.look_up_or_stop()
+        self.assertEqual(app.button.text(), 'Stop')
+        self.assertTrue(app.button.isEnabled())
+        app.look_up_or_stop()               # (Stop)
+        self.wait(lambda: not app.busy)
+        slow.gate.set()
+        self.assertEqual(app.status.text(), 'Stopped.')
+        self.assertEqual(app.button.text(), 'Look up')
+        #  y otra vez, hasta el final: 3 páginas
+        app.logeion = logeion.Logeion(Client())
+        seen = []
+        old = app.logeion_progress
+        app.logeion_progress = lambda d, t: (seen.append((d, t)), old(d, t))
+        app.look_up_or_stop()
+        self.wait(lambda: not app.busy)
+        self.assertEqual(seen[-1], (3, 3))
+        self.assertIn('arma', self.text())
 
     def test_selector(self):
         app = self.app

@@ -102,6 +102,8 @@ class App(QMainWindow):
         self.editor_window = None
         self.busy = False
         self.lock = threading.Lock()
+        #  (set while Logeion is asked: the button stops it)
+        self.stopping: threading.Event | None = None
         self.bridge = Bridge()
         self.fonts = Fonts.of()
         self.theme = Theme.of()
@@ -158,7 +160,7 @@ class App(QMainWindow):
         top.addWidget(self.entry, 1)
         self.button = QPushButton(tr('Look up'))
         self.button.setObjectName('accent')
-        self.button.clicked.connect(self.lookup)
+        self.button.clicked.connect(self.look_up_or_stop)
         top.addWidget(self.button)
         layout.addLayout(top)
 
@@ -763,23 +765,51 @@ class App(QMainWindow):
             self.bridge.later(self.show_found, result, reverse)
         self.bridge.run(work)
 
+    def look_up_or_stop(self):
+        """The button: Look up, or, while Logeion is asked, Stop."""
+        if self.stopping is not None:
+            self.stopping.set()
+            self.button.setEnabled(False)   # (hasta que pare)
+            self.status.setText(tr('Stopping…'))
+        else:
+            self.lookup()
+
     def lookup_logeion(self, line: str):
         """Looks the words of LINE up in Logeion: their lemmas (from the
-        analysis here), and then the pages of these (from the
-        internet)."""
+        analysis here), and then the pages of these (from the internet),
+        counted in the status line; the button stops it."""
         self.status.setText(tr('Asking Logeion…'))
+        stopping = self.stopping = threading.Event()
+        self.button.setText(tr('Stop'))
+        self.button.setEnabled(True)
+
+        def progress(done, total):
+            self.bridge.later(self.logeion_progress, done, total)
 
         def work():
             try:
                 with self.lock:
                     words = logeion.queries(self.session, line)
-                self.logeion.fetch(words)
+                self.logeion.fetch(words, progress, stopping.is_set)
+            except logeion.Cancelled:
+                self.bridge.later(self.stopped)
+                return
             except Exception as e:          # show it, keep going
                 self.bridge.later(self.show_found,
                                   tr('(error: {error})', error=e))
                 return
             self.bridge.later(self.show_logeion, words)
         self.bridge.run(work)
+
+    def logeion_progress(self, done: int, total: int):
+        if self.stopping is not None and not self.stopping.is_set():
+            self.status.setText(tr('Asking Logeion… {done} of {total}',
+                                   done=done, total=total))
+
+    def stopped(self):
+        """Logeion stopped: the results shown before stay."""
+        self.done()
+        self.status.setText(tr('Stopped.'))
 
     def show_logeion(self, words):
         self.welcome = False
@@ -806,6 +836,10 @@ class App(QMainWindow):
 
     def done(self):
         """After a search: ready for the next one, its text selected."""
+        if self.stopping is not None:
+            #  (el botón vuelve a buscar)
+            self.stopping = None
+            self.button.setText(tr('Look up'))
         self.status.setText(tr('Ready.'))
         self.set_busy(False)
         self.entry.lineEdit().selectAll()

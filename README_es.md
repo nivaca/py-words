@@ -736,6 +736,9 @@ dirección, del latín al inglés o al revés (`to_latin` en `[search]`): los
 programas empiezan como se dejaron.  En la línea de comandos, `--logeion`,
 `--local` y `--dictionary` los cambian para una ejecución, sin guardarlos.
 Necesita internet.
+Sus páginas se piden de cuatro en cuatro; mientras llegan, la ventana las
+cuenta en su línea de estado y su botón "Buscar" se vuelve "Detener", y en
+`words_tui.py` Esc detiene la búsqueda.
 
 Logeion no analiza las formas flexionadas, así que las palabras se
 analizan aquí primero, y a Logeion se le piden sus lemas: la primera de

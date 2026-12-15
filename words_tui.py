@@ -280,14 +280,22 @@ class DictionaryTUI(Screen):
             return
         self.history.add(line)
         self.back = 0
+        before = self.words
         self.words = None
         #  (~V TEXT is this dictionary's, also with Logeion chosen)
         if self.choices.logeion and command is None:
-            self.message = tr('Asking Logeion…')
+            self.message = tr('Asking Logeion…') + '  ' + tr('Esc: stop')
             self.draw()
             try:
-                self.words = self.logeion.look_up(self.session, line)
+                self.words = self.logeion.fetch(
+                    logeion.queries(self.session, line),
+                    self.logeion_progress, self.escape_pressed)
                 self.wrapped = (0, [])
+            except logeion.Cancelled:
+                #  (los resultados de antes se quedan)
+                self.words = before
+                self.message = tr('Stopped.')
+                return
             except Exception as e:      # show it, keep going
                 self.lines = [tr('(error: {error})', error=e)]
             self.welcome = False
@@ -304,6 +312,25 @@ class DictionaryTUI(Screen):
         self.top = 0
         self.message = ''
         self.query = Field('query', '', '')
+
+    def logeion_progress(self, done: int, total: int):
+        """How many of Logeion's pages came, in the message line."""
+        self.message = tr('Asking Logeion… {done} of {total}', done=done,
+                          total=total) + '  ' + tr('Esc: stop')
+        self.draw()
+
+    def escape_pressed(self) -> bool:
+        """Whether Esc was pressed (other keys are kept for later)."""
+        self.scr.nodelay(True)
+        try:
+            ch = self.scr.getch()
+        finally:
+            self.scr.nodelay(False)
+        if ch == 27:
+            return True
+        if ch != -1:
+            curses.ungetch(ch)
+        return False
 
     def tilde(self, command: commands.Command):
         """A ~ command typed in the search line: the same as its key

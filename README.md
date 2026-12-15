@@ -719,6 +719,9 @@ are Logeion's dictionary (see below) and the direction, Latin to English
 or back (`to_latin` in `[search]`): the programs start as they were left.
 On the command line, `--logeion`, `--local` and `--dictionary` change them
 for one run, without keeping them.  It needs an internet connection.
+Its pages are asked for four at a time; while they come, the window
+counts them in its status line and its "Look up" button becomes "Stop",
+and in `words_tui.py` Esc stops the search.
 
 Logeion does not analyse inflected forms, so the words are analysed here
 first, and Logeion is asked for their lemmas: the first of the principal

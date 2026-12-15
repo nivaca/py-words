@@ -63,6 +63,27 @@ class TerminalDictionaryTests(unittest.TestCase):
         self.assertIn('GEN.PL', out)
         self.assertIn('more ↓', out)            # (si es largo, se desplaza)
 
+    def test_stop_logeion(self):
+        """Esc stops a search in Logeion (here one that would take 30 s:
+        sitecustomize.py makes it so), and the program quits at once."""
+        site = os.path.join(self.tmp.name, 'site')
+        os.mkdir(site)
+        with open(os.path.join(site, 'sitecustomize.py'), 'w') as f:
+            f.write(f'import sys, time\nsys.path.insert(0, {ROOT!r})\n'
+                    'import logeion_api\n'
+                    'def slow(word):\n'
+                    '    time.sleep(30)\n'
+                    '    raise logeion_api.NotFound(word)\n'
+                    'logeion_api.fetch_page = slow\n')
+        start = time.time()
+        status, out = self.run_keys(
+            [('\x1b[19~', 1), ('arma\r', 1.5), ('\x1b', 2), (F10, 1)],
+            env={'PYTHONPATH': site})
+        self.assertEqual(status, 0)
+        self.assertIn('Esc: stop', out)
+        self.assertIn('Stopped.', out)
+        self.assertLess(time.time() - start, 25)
+
     def test_resize(self):
         """A box follows the terminal's size, and one that no longer fits
         is closed (no crash): the help at 3 x 6, then at 2 x 4."""
