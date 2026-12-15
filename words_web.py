@@ -699,7 +699,19 @@ class WebApp:
         if code not in self._glosses:
             self._glosses[code] = guide.gloss_table(self.session)
         table = self._glosses[code]
-        return '\n'.join(self._line(line, table) for line in text.split('\n'))
+        return ''.join(self._block(line, self._line(line, table))
+                       for line in text.split('\n'))
+
+    @staticmethod
+    def _block(line: str, body: str) -> str:
+        """LINE (as BODY) in a block that the browser wraps, its
+        continuation two spaces further in than the line (on a phone, the
+        meanings do not go back to the left edge)."""
+        if not line.strip():
+            return '<span class="ln"> </span>'
+        hang = len(line) - len(line.lstrip(' ')) + 2
+        return (f'<span class="ln" style="padding-left:{hang}ch;'
+                f'text-indent:-{hang}ch">{body}</span>')
 
     def _table(self) -> dict[str, str]:
         """The explanations of the analyses, in the language in use."""
@@ -750,17 +762,16 @@ class WebApp:
         out = []
         for kind, line in lines:
             if not line.strip():
-                out.append('<span class="ln"> </span>')
+                out.append(self._block(line, ''))
                 continue
             if kind == logeion.ANALYSIS:
                 body = self._line(line, table)
             else:
                 body = self._styled(line)
-            plain = len(line) - len(line.lstrip(' '))
-            hang = plain + 2
-            head = ' k-word' if kind == logeion.HEAD else ''
-            out.append(f'<span class="ln{head}" style="padding-left:{hang}ch;'
-                       f'text-indent:-{hang}ch">{body}</span>')
+            block = self._block(line, body)
+            if kind == logeion.HEAD:
+                block = block.replace('class="ln"', 'class="ln k-word"', 1)
+            out.append(block)
         if any(page.blocked for word in words for page in word.pages):
             out.append(self.logeion_elsewhere(query))
         return ''.join(out)
@@ -1241,7 +1252,7 @@ pre.results .k-form { color: var(--form); }
 pre.results abbr { text-decoration: none; cursor: help; }
 pre.results abbr.codes { color: var(--muted); font-weight: normal; }
 pre.results abbr.an { color: var(--analysis); }
-/* Logeion's entries: each line a block, wrapped by the browser */
+/* Each line of the results a block, wrapped by the browser */
 pre.results .ln { display: block; }
 pre.results .lg-b { font-weight: 600; }
 pre.results .k-word .lg-b { font-size: 1.12em; }

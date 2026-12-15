@@ -71,6 +71,14 @@ class WebTests(unittest.TestCase):
                                body='token=no&q=friend')[0]
             self.assertEqual(status, '403 Forbidden', action)
 
+    def test_hanging_indent(self):
+        """Each line of the results is a block whose continuation hangs
+        two spaces in (meanings: 4 + 2), so phones do not wrap to the
+        left edge."""
+        page = self.call(query='q=amicus')[2]
+        self.assertIn('<span class="ln" style="padding-left:6ch;'
+                      'text-indent:-6ch"><span class="k-meaning">', page)
+
     def test_vocabulary(self):
         """The button Vocabulary (v=1) shows the lemmas of the words."""
         page = self.call(query='q=arma+virumque+cano&v=1')[2]

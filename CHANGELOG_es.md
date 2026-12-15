@@ -39,6 +39,10 @@ final, sin fechas, a partir de la lista "Versiones" del README.
 - words.py -f ARCHIVO (también con --vocabulary) con un archivo que no se
   puede leer lo dice en una línea, antes de cargar el diccionario, y termina
   con el estado 1, en lugar de una traza de Python.
+- Página web: en una pantalla estrecha (un teléfono, la aplicación de
+  Android) una línea larga de los resultados de py-words continúa dos
+  espacios más adentro que la línea, como las entradas de Logeion, en lugar
+  de volver al borde izquierdo.
 
 ## 3.43 — 2026-12-10
 

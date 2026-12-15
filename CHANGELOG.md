@@ -39,6 +39,9 @@ without dates, from the list "Version" of the README.
 - words.py -f FILE (also with --vocabulary) with a file that cannot be read
   says so in one line, before loading the dictionary, and ends with status
   1, instead of a Python traceback.
+- Web page: on a narrow screen (a phone, the Android app) a long line of py-
+  words' results wraps two spaces further in than the line, as Logeion's
+  entries do, instead of going back to the left edge.
 
 ## 3.43 — 2026-12-10
 
