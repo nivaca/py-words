@@ -425,19 +425,20 @@ class EditorWindow:
         self.output.insert('1.0', text.strip() or tr('(nothing)'))
         self.output.config(state='disabled')
 
-    def save(self):
-        """Applies the entry shown, if it has changes, and saves."""
+    def save(self) -> bool:
+        """Applies the entry shown, if it has changes, and saves.  Whether
+        it was saved."""
         try:
             applied = self.editing.save(self.values())
         except DataError as e:
             messagebox.showerror(NAME, e.message, parent=self.win)
             self.update_status(tr('Not saved: the entry shown has an '
                                   'error'))
-            return
+            return False
         except OSError as e:
             messagebox.showerror(NAME, tr('Cannot save: {error}', error=e),
                                  parent=self.win)
-            return
+            return False
         if applied:
             self.applied(*applied)
         self.update_status(
@@ -448,6 +449,7 @@ class EditorWindow:
             tr('Saved {path}', path=self.editor.path))
         if self.on_save:
             self.on_save()
+        return True
 
     def update_status(self, message=''):
         unsaved = '  ' + tr('(unsaved changes)') if self.editor.dirty \
@@ -463,8 +465,9 @@ class EditorWindow:
                 parent=self.win)
             if answer is None:
                 return
-            if answer:
-                self.save()
+            if answer and not self.save():
+                #  (no se guardó: la ventana sigue abierta, con los cambios)
+                return
         self.win.destroy()
 
 

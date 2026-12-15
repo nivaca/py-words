@@ -77,6 +77,24 @@ class WindowEditorTests(test_editor.WithData):
         finally:
             w.win.destroy()
 
+    def test_failed_save_keeps_window(self):
+        """Closing when the save fails keeps the editor open."""
+        from unittest import mock
+        from words_edit_gui_tk import EditorWindow
+        w = EditorWindow(None, self.dir)
+        w.editor.dirty = True
+
+        def fail(values):
+            raise OSError('disk full')
+        w.editing.save = fail
+        with mock.patch('words_edit_gui_tk.messagebox') as box:
+            box.askyesnocancel.return_value = True
+            w.close()
+            self.assertTrue(w.win.winfo_exists())
+            box.askyesnocancel.return_value = False
+            w.close()
+        self.assertRaises(Exception, w.win.winfo_exists)
+
     def test_save_applies_the_entry_shown(self):
         """Changing an entry and saving without "Apply changes" keeps the
         change."""

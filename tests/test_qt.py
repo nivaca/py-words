@@ -133,6 +133,45 @@ class ResultsTests(unittest.TestCase):
 
 
 @unittest.skipUnless(HAVE_QT, 'needs PySide6')
+class EditorCloseTests(unittest.TestCase):
+    """Closing the editor when its save fails keeps it open."""
+
+    def test_failed_save_keeps_window(self):
+        import tempfile
+        import shutil
+        import words_edit_gui
+        from test_editor import DATA_FILES, DATA as EDITOR_DATA
+        app()
+        with tempfile.TemporaryDirectory() as tmp:
+            for name in DATA_FILES:
+                shutil.copy(os.path.join(EDITOR_DATA, name), tmp)
+            w = words_edit_gui.EditorWindow(tmp)
+            w.show()
+            w.editor.dirty = True
+
+            def fail(values):
+                raise OSError('disk full')
+            w.editing.save = fail
+            old_ask, old_error = words_edit_gui.ask, words_edit_gui.error
+            words_edit_gui.ask = lambda *a, **k: True       # "Save"
+            words_edit_gui.error = lambda *a, **k: None
+            try:
+                w.close()
+                QApplication.processEvents()
+                self.assertTrue(w.isVisible())
+                self.assertTrue(w.editor.dirty)
+                #  (sin guardar, "No": se cierra)
+                words_edit_gui.ask = lambda *a, **k: False
+                w.close()
+                QApplication.processEvents()
+                self.assertFalse(w.isVisible())
+            finally:
+                words_edit_gui.ask = old_ask
+                words_edit_gui.error = old_error
+                w.deleteLater()
+
+
+@unittest.skipUnless(HAVE_QT, 'needs PySide6')
 class WindowTests(unittest.TestCase):
     """The main window, with the test data."""
 

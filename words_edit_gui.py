@@ -491,18 +491,19 @@ class EditorWindow(QMainWindow):
         text = self.editor.try_word(word)
         self.output.setPlainText(text.strip() or tr('(nothing)'))
 
-    def save(self):
-        """Applies the entry shown, if it has changes, and saves."""
+    def save(self) -> bool:
+        """Applies the entry shown, if it has changes, and saves.  Whether
+        it was saved."""
         try:
             applied = self.editing.save(self.values())
         except DataError as e:
             error(self, NAME, e.message)
             self.update_status(tr('Not saved: the entry shown has an '
                                   'error'))
-            return
+            return False
         except OSError as e:
             error(self, NAME, tr('Cannot save: {error}', error=e))
-            return
+            return False
         if applied:
             self.applied(*applied)
         self.update_status(
@@ -513,6 +514,7 @@ class EditorWindow(QMainWindow):
             tr('Saved {path}', path=self.editor.path))
         if self.on_save:
             self.on_save()
+        return True
 
     def update_status(self, message=''):
         unsaved = '  ' + tr('(unsaved changes)') if self.editor.dirty \
@@ -531,8 +533,10 @@ class EditorWindow(QMainWindow):
             if answer is None:
                 event.ignore()
                 return
-            if answer:
-                self.save()
+            if answer and not self.save():
+                #  (no se guardó: la ventana sigue abierta, con los cambios)
+                event.ignore()
+                return
         event.accept()
 
 

@@ -22,6 +22,8 @@ without dates, from the list "Version" of the README.
   windows of Tk, the terminal, the command line and the web page:
   Logeion searches from Latin only, and choosing it keeps that direction
   too.
+- The dictionary editor (both windows) no longer closes when the save asked
+  for on closing fails: it stays open, with the changes.
 
 ## 3.43 — 2026-12-10
 
