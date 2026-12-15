@@ -51,6 +51,26 @@ class WebTests(unittest.TestCase):
                       page)
         self.assertIn('William Whitaker', page)
 
+    def test_forms(self):
+        """Every form of the page sends back the token and the search
+        shown; every one of them is refused without the token."""
+        import re
+        page = self.call(query='q=friend&lang=en')[2]
+        posts = re.findall(r'<form[^>]*method="post" action="([^"]+)"[^>]*>'
+                           r'(.*?)</form>', page, re.S)
+        self.assertGreaterEqual(len(posts), 8)
+        token = self.app._token()
+        for action, body in posts:
+            fields = dict(re.findall(
+                r'type="hidden" name="(token|q|lang)" value="([^"]*)"',
+                body))
+            self.assertEqual(fields, {'token': token, 'q': 'friend',
+                                      'lang': 'en'}, action)
+        for action in {action for action, _ in posts}:
+            status = self.call(action, method='POST',
+                               body='token=no&q=friend')[0]
+            self.assertEqual(status, '403 Forbidden', action)
+
     def test_vocabulary(self):
         """The button Vocabulary (v=1) shows the lemmas of the words."""
         page = self.call(query='q=arma+virumque+cano&v=1')[2]

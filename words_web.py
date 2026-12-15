@@ -336,6 +336,14 @@ class WebApp:
             return self._plain(start_response, '405 Method Not Allowed',
                                tr('Use {method}.', method=allowed),
                                [('Allow', allowed)])
+        if allowed == 'POST':
+            #  un formulario solo vale si viene de esta página (su token):
+            #  se comprueba aquí, una vez para todos
+            form = self._form(environ)
+            if form is None:
+                return self._plain(start_response, '403 Forbidden',
+                                   tr('Reload the page and try again.'))
+            return handler(form, start_response)
         return handler(environ, start_response)
 
     # Los visitantes (público) -----------------------------------------------
@@ -529,6 +537,14 @@ class WebApp:
                                 *headers])
         return [text.encode()]
 
+    def state_fields(self, query: str, lang: str) -> str:
+        """The hidden fields that every form of the page sends back: the
+        token (see _form), and the search shown (QUERY, and LANG, the
+        language it is in), so that the page comes back to it."""
+        fields = (('token', self._token()), ('q', query), ('lang', lang))
+        return '\n'.join(f'<input type="hidden" name="{name}" '
+                         f'value="{esc(value)}">' for name, value in fields)
+
     def _back(self, start_response, form: dict, **more):
         """Back to the search page (with the search the form came from;
         public, the message for it in a cookie)."""
@@ -623,7 +639,9 @@ class WebApp:
             name=esc(NAME), version=esc(VERSION), about=about_html(),
             footer=footer_html(), consent=consent,
             home=esc(HOME_PAGE), home_name=esc(HOME_PAGE.split('//')[1]),
-            query=esc(query), token=esc(self._token()), nonce=nonce,
+            query=esc(query), nonce=nonce,
+            state=self.state_fields(query,
+                                    language.code if reverse else 'la'),
             la_checked='' if reverse else ' checked',
             en_checked=' checked' if reverse else '',
             #  (lo que Logeion no puede hacer, en gris)
@@ -632,7 +650,6 @@ class WebApp:
             fuzzy_off=' disabled' if on else '',
             sources=self.source_options(source),
             dictionaries=self.dictionary_select(dictionary) if on else '',
-            lang=esc(language.code) if reverse else 'la',
             code=esc(language.code),
             to_language=esc(tr('Latin → {language}', language=name)),
             from_language=esc(tr('{language} → Latin', language=name)),
@@ -951,13 +968,9 @@ class WebApp:
 
     # Changes --------------------------------------------------------------
 
-    def settings(self, environ, start_response):
+    def settings(self, form, start_response):
         """The settings form: the boxes ticked are on, the others off
         (or all as usual)."""
-        form = self._form(environ)
-        if form is None:
-            return self._plain(start_response, '403 Forbidden',
-                               tr('Reload the page and try again.'))
         if form.get('usual'):
             usual = Settings()
             wanted = {name: getattr(usual, name) for name in SHOWN}
@@ -971,12 +984,8 @@ class WebApp:
                      if getattr(self.saved, name) != value})
         return self._back(start_response, form, s='1')
 
-    def choose_language(self, environ, start_response):
+    def choose_language(self, form, start_response):
         """The pull-down of the languages of the meanings."""
-        form = self._form(environ)
-        if form is None:
-            return self._plain(start_response, '403 Forbidden',
-                               tr('Reload the page and try again.'))
         code = form.get('language', [''])[0]
         if code in self.session.lexicon.language_names():
             self.change({'language': code})
@@ -986,13 +995,9 @@ class WebApp:
             form['lang'] = [self.session.language.code]
         return self._back(start_response, form)
 
-    def choose_interface(self, environ, start_response):
+    def choose_interface(self, form, start_response):
         """The pull-down of the languages of the interface (the meanings
         follow it, if the dictionary has the language)."""
-        form = self._form(environ)
-        if form is None:
-            return self._plain(start_response, '403 Forbidden',
-                               tr('Reload the page and try again.'))
         code = form.get('interface', [''])[0]
         if code in interface.names():
             interface.use(code)
@@ -1008,13 +1013,9 @@ class WebApp:
             return self._back(start_response, form)
         return self._back(start_response, form, s='1')
 
-    def choose_appearance(self, environ, start_response):
+    def choose_appearance(self, form, start_response):
         """The "Dark mode" box: ticked, the page is dark, if not, light
         (kept, like the windows' dark mode, in the configuration file)."""
-        form = self._form(environ)
-        if form is None:
-            return self._plain(start_response, '403 Forbidden',
-                               tr('Reload the page and try again.'))
         if self.public:
             self.theme = 'dark' if 'dark' in form else 'light'
             self._keep('theme', self.theme)
@@ -1028,27 +1029,19 @@ class WebApp:
                               error=e)
         return self._back(start_response, form)
 
-    def choose_fuzzy(self, environ, start_response):
+    def choose_fuzzy(self, form, start_response):
         """The "Fuzzy search" box (the setting fuzzy_search); the search
         is made again with it."""
-        form = self._form(environ)
-        if form is None:
-            return self._plain(start_response, '403 Forbidden',
-                               tr('Reload the page and try again.'))
         fuzzy = 'fuzzy' in form
         if fuzzy != self.saved.fuzzy_search:
             self.change({'fuzzy_search': fuzzy})
         return self._back(start_response, form)
 
-    def choose_source(self, environ, start_response):
+    def choose_source(self, form, start_response):
         """"Search in" and the list of Logeion's dictionaries beside it
         (kept in the configuration file, shared with the other programs;
         public, in the visitor's cookies).  Logeion searches in Latin
         only."""
-        form = self._form(environ)
-        if form is None:
-            return self._plain(start_response, '403 Forbidden',
-                               tr('Reload the page and try again.'))
         values = {}
         source = form.get('source', [''])[0]
         if source in logeion.SOURCES:
@@ -1093,11 +1086,7 @@ class WebApp:
                 self.message = tr('The settings were not saved: {error}',
                                   error=e)
 
-    def clear_history(self, environ, start_response):
-        form = self._form(environ)
-        if form is None:
-            return self._plain(start_response, '403 Forbidden',
-                               tr('Reload the page and try again.'))
+    def clear_history(self, form, start_response):
         if self.public:
             self._keep('history', None)
         else:
@@ -1318,25 +1307,19 @@ $from_language</label>
 </form>
 <div class="row">
 <form class="meanings" method="post" action="/language">
-<input type="hidden" name="token" value="$token">
-<input type="hidden" name="q" value="$query">
-<input type="hidden" name="lang" value="$lang">
+$state
 <label>$t_meanings_in
 <select name="language"$meanings_off>$languages</select></label>
 <noscript><button>$t_change</button></noscript>
 </form>
 <form class="meanings" id="fuzzy" method="post" action="/fuzzy">
-<input type="hidden" name="token" value="$token">
-<input type="hidden" name="q" value="$query">
-<input type="hidden" name="lang" value="$lang">
+$state
 <label><input type="checkbox" name="fuzzy" value="1"$fuzzy_checked$fuzzy_off>
 $t_fuzzy</label>
 <noscript><button>$t_change</button></noscript>
 </form>
 <form class="meanings" id="source" method="post" action="/source">
-<input type="hidden" name="token" value="$token">
-<input type="hidden" name="q" value="$query">
-<input type="hidden" name="lang" value="$lang">
+$state
 <label>$t_search_in <select name="source">$sources</select></label>
 $dictionaries
 <noscript><button>$t_change</button></noscript>
@@ -1344,17 +1327,13 @@ $dictionaries
 <details class="lang-menu" id="interface">
 <summary title="$t_interface" aria-label="$t_interface">$interface_code</summary>
 <form method="post" action="/interface">
-<input type="hidden" name="token" value="$token">
-<input type="hidden" name="q" value="$query">
-<input type="hidden" name="lang" value="$lang">
+$state
 <input type="hidden" name="switch" value="1">
 <ul>$interface_switch</ul>
 </form>
 </details>
 <form class="meanings" id="dark" method="post" action="/appearance">
-<input type="hidden" name="token" value="$token">
-<input type="hidden" name="q" value="$query">
-<input type="hidden" name="lang" value="$lang">
+$state
 <label title="$t_dark">
 <input type="checkbox" name="dark" value="1"$dark_checked><span
 class="mode" aria-hidden="true"></span><span class="unseen">$t_dark</span>
@@ -1368,23 +1347,18 @@ $message
 <details open><summary>$t_earlier</summary>
 $recent
 <form id="clear" method="post" action="/history/clear">
-<input type="hidden" name="token" value="$token">
-<input type="hidden" name="lang" value="$lang">
+$state
 <button>$t_clear</button>
 </form>
 </details>
 <details id="settings"$settings_open><summary>$t_settings</summary>
 <form class="meanings" method="post" action="/interface">
-<input type="hidden" name="token" value="$token">
-<input type="hidden" name="q" value="$query">
-<input type="hidden" name="lang" value="$lang">
+$state
 <label>$t_interface <select name="interface">$interfaces</select></label>
 <noscript><button>$t_change</button></noscript>
 </form>
 <form method="post" action="/settings">
-<input type="hidden" name="token" value="$token">
-<input type="hidden" name="q" value="$query">
-<input type="hidden" name="lang" value="$lang">
+$state
 $settings
 <div class="buttons">
 <noscript><button class="primary">$t_apply</button></noscript>
