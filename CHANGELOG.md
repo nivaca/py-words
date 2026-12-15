@@ -83,6 +83,10 @@ without dates, from the list "Version" of the README.
   interface languages are read again only when their files change. A form
   sent from a page left open too long (after a restart of the server) goes
   back to its search with a message, instead of a bare "403 Forbidden".
+- Logeion: a dictionary that on a lemma's page only refers to other pages
+  shows their entries instead. The DMLBS files its verbs under the
+  infinitive, so indicare showed only "See: indicare, See: indicere"; it now
+  shows both entries.
 
 ## 3.43 — 2026-12-10
 

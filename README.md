@@ -728,6 +728,9 @@ for one run, without keeping them.  It needs an internet connection.
 Its pages are asked for four at a time; while they come, the window
 counts them in its status line and its "Look up" button becomes "Stop",
 and in `words_tui.py` Esc stops the search.
+A dictionary that on a lemma's page only refers to other pages (the DMLBS
+files verbs under the infinitive: *indico* says only "See: indicare, See:
+indicere") shows the entries of those pages instead.
 
 Logeion does not analyse inflected forms, so the words are analysed here
 first, and Logeion is asked for their lemmas: the first of the principal

@@ -88,6 +88,10 @@ final, sin fechas, a partir de la lista "Versiones" del README.
   sus archivos. Un formulario enviado desde una página abierta demasiado
   tiempo (tras reiniciarse el servidor) vuelve a su búsqueda con un mensaje,
   en lugar de un escueto "403 Forbidden".
+- Logeion: un diccionario que en la página de un lema solo remite a otras
+  páginas muestra en su lugar las entradas de esas páginas. El DMLBS pone
+  sus verbos en el infinitivo, así que indicare mostraba solo "See:
+  indicare, See: indicere"; ahora muestra las dos entradas.
 
 ## 3.43 — 2026-12-10
 

@@ -744,6 +744,10 @@ Necesita internet.
 Sus páginas se piden de cuatro en cuatro; mientras llegan, la ventana las
 cuenta en su línea de estado y su botón "Buscar" se vuelve "Detener", y en
 `words_tui.py` Esc detiene la búsqueda.
+Un diccionario que en la página de un lema solo remite a otras páginas (el
+DMLBS pone los verbos en el infinitivo: *indico* dice solo "See:
+indicare, See: indicere") muestra en su lugar las entradas de esas
+páginas.
 
 Logeion no analiza las formas flexionadas, así que las palabras se
 analizan aquí primero, y a Logeion se le piden sus lemas: la primera de

@@ -29,6 +29,7 @@ logeion_render.py, logeion_dom.py, logeion_text.py) es el de py-logeion.
 
 from __future__ import annotations
 
+import re
 import textwrap
 from dataclasses import dataclass, field
 
@@ -39,7 +40,7 @@ from config import ConfigError
 from forms import describe_part, principal_parts
 from interface import N_, tr
 from logeion_entry import DICTIONARIES as NAMES_OF, DICTIONARY, Entry, \
-    Options, page_entry, slug
+    Options, Section, page_entry, slug
 from logeion_render import Style, render_entry
 from layout import kind_of
 from model import Pos, PronounKind
@@ -236,6 +237,23 @@ def queries(session, line: str) -> list[Word]:
 PARALLEL = 4
 
 
+#  Una sección que solo remite a otras páginas: "See: indicare<br>See:
+#  indicere" (el DMLBS pone los verbos en el infinitivo, y la página del
+#  lema, indico, solo remite a ellas)
+REFERENCE = re.compile(r'\s*See:\s*([^<>]+?)\s*(?:<br\s*/?>|$)', re.I)
+
+
+def references(html: str) -> list[str]:
+    """The pages a section HTML only refers to ([] if it has more)."""
+    found, end = [], 0
+    for m in REFERENCE.finditer(html):
+        if m.start() != end:
+            return []
+        found.append(m.group(1))
+        end = m.end()
+    return found if found and not html[end:].strip() else []
+
+
 class Cancelled(Exception):
     """The search in Logeion was stopped (see Logeion.fetch)."""
 
@@ -391,7 +409,47 @@ class Logeion:
                     word.pages.append(unreachable(name, e))
                     return words
                 self._add(word, name, page, shown)
+        self.follow(words, progress, cancelled)
         return words
+
+    def follow(self, words: list[Word], progress=None, cancelled=None):
+        """In place of a dictionary's section that only refers to other
+        pages (see references), the sections of that dictionary there:
+        indico's DMLBS, which is "See: indicare, See: indicere", becomes
+        the entries of indicare and indicere.  A page that cannot be had
+        leaves its reference as it was."""
+        wanted: list[str] = []
+        for word in words:
+            for page in word.pages:
+                for section in page.entry.dictionaries if page.entry else ():
+                    for name in references(section.html):
+                        if name not in wanted:
+                            wanted.append(name)
+        if not wanted:
+            return
+        found = self.prefetch(wanted, progress, cancelled)
+        for word in words:
+            for page in word.pages:
+                if page.entry is None:
+                    continue
+                sections = []
+                for section in page.entry.sections:
+                    names = references(section.html) \
+                        if section.kind == DICTIONARY else []
+                    if not names:
+                        sections.append(section)
+                        continue
+                    for name in names:
+                        got = found.get(name)
+                        there = [s for s in page_entry(got).dictionaries
+                                 if s.code == section.code and
+                                 not references(s.html)] \
+                            if isinstance(got, dict) else []
+                        #  (sin ella, queda la remisión)
+                        sections.extend(there or [Section(
+                            section.name, section.code, section.kind,
+                            f'See: {name}', section.aliases)])
+                page.entry.sections = sections
 
     @staticmethod
     def _add(word: Word, name: str, page: dict, shown: set[str]):

@@ -264,6 +264,37 @@ class FetchTests(unittest.TestCase):
             logeion.Logeion(Client()).fetch(words, cancelled=lambda: True)
 
 
+class ReferenceTests(unittest.TestCase):
+    def test_references_followed(self):
+        """A dictionary that only refers to other pages (DMLBS: "See:
+        indicare<br>See: indicere") shows their entries instead; one
+        that cannot be had stays a reference."""
+        def dmlbs(word, text):
+            p = page(word, f'{word} (L&S)')
+            p['detail']['dicos'].append({'dname': 'DMLBS', 'es': [text]})
+            return p
+        pages = {'indico': dmlbs('indico',
+                                 'See: indicare<br>See: indicere<br>'
+                                 'See: nusquam'),
+                 'indicare': dmlbs('indicare', 'to point to'),
+                 'indicere': dmlbs('indicere', 'to proclaim')}
+        words = [logeion.Word('indicat', ['indico'])]
+        logeion.Logeion(Client(pages)).fetch(words)
+        entry = words[0].pages[0].entry
+        self.assertEqual([s.html.strip() for s in entry.dictionaries
+                          if s.code == 'dmlbs'],
+                         ['to point to', 'to proclaim', 'See: nusquam'])
+        #  (the Lewis and Short of indico itself is still there, once)
+        self.assertEqual(len([s for s in entry.dictionaries
+                              if s.code == 'ls']), 1)
+
+    def test_what_is_a_reference(self):
+        self.assertEqual(logeion.references('See: a<br />See: b c'),
+                         ['a', 'b c'])
+        self.assertEqual(logeion.references('to see: a'), [])
+        self.assertEqual(logeion.references('See: a<br>and more'), [])
+
+
 class RenderTests(unittest.TestCase):
     def setUp(self):
         self.words = logeion.Logeion(Client()).look_up(session(), 'arma')

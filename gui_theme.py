@@ -345,7 +345,12 @@ class Bridge(QObject):
         self._call.connect(lambda f, args: f(*args), Qt.QueuedConnection)
 
     def later(self, function, *args):
-        self._call.emit(function, args)
+        try:
+            self._call.emit(function, args)
+        except RuntimeError:
+            #  la ventana se cerró mientras el hilo trabajaba: no hay a quién
+            #  dárselo
+            pass
 
     def run(self, work):
         """Runs WORK in a thread of its own."""

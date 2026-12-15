@@ -726,6 +726,9 @@ interreti.
 Paginae eius quaternae petuntur; dum adveniunt, fenestra eas in linea
 status numerat et bulla eius "Quere" fit "Siste", et in `words_tui.py`
 Esc inquisitionem sistit.
+Dictionarium quod in pagina lemmatis ad alias paginas tantum remittit
+(DMLBS verba sub infinitivo ponit: *indico* tantum dicit "See: indicare,
+See: indicere") earum paginarum articulos eius loco ostendit.
 
 Logeion formas flexas non analysat, unde verba hic primo analysantur, et a
 Logeion petuntur lemmata eorum: prima ex partibus principalibus cuiusque
