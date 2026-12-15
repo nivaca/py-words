@@ -216,6 +216,24 @@ class LogeionWindowTests(unittest.TestCase):
             self.root.after(25)
         self.fail('timed out')
 
+    def test_keys_of_the_terminal(self):
+        app = self.app
+        before = app.reverse.get()
+        app.other_direction()
+        self.assertEqual(app.choices.to_latin, not before)
+        app.other_direction()
+        app.other_source()
+        self.assertTrue(app.choices.logeion)
+        app.other_direction()               # (Latin only)
+        self.assertIn('Latin only', app.status.cget('text'))
+        app.source.set(logeion.LOCAL)
+        app.choices.set_source(logeion.LOCAL)
+        labels = [app.dictionary_menu.entrycget(i, 'accelerator')
+                  for i in range(app.dictionary_menu.index('end') + 1)
+                  if app.dictionary_menu.type(i) == 'command']
+        for key in ('F2', 'F3', 'F4', 'F5', 'F6', 'F8', 'F9'):
+            self.assertIn(key, labels)
+
     def test_back_and_forward(self):
         app = self.app
         for query in ('amicorum', 'arma'):

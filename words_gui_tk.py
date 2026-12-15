@@ -238,10 +238,25 @@ class App:
         #  AppImage, y mientras está elegido Logeion: véase show_source)
         dictionary.add_command(
             label=tr('Edit dictionary…'), command=self.edit_dictionary,
+            accelerator='F4',
             state='disabled' if read_only(self.datadir) else 'normal')
         self.dictionary_menu = dictionary
-        dictionary.add_command(label=tr('Settings…'),
+        dictionary.add_command(label=tr('Settings…'), accelerator='F3',
                                command=self.settings_dialog)
+        dictionary.add_separator()
+        #  las teclas, las de words_tui.py donde no chocan (F5 es aquí el
+        #  vocabulario)
+        dictionary.add_command(label=tr('Other direction'),
+                               accelerator='F2',
+                               command=self.other_direction)
+        dictionary.add_command(
+            label=tr('Search in this dictionary or in Logeion'),
+            accelerator='F8', command=self.other_source)
+        dictionary.add_command(label=tr('Language of the interface'),
+                               accelerator='F6',
+                               command=self.interface_menu)
+        dictionary.add_command(label=tr('Clear history'), accelerator='F9',
+                               command=self.forget_history)
         dictionary.add_separator()
         #  (el vocabulario de lo que hay en la caja de búsqueda, o de un
         #  archivo; véase vocabulary.py)
@@ -262,6 +277,9 @@ class App:
                                     (N_('Paste'), 'V', '<<Paste>>')):
             edit.add_command(label=tr(name), accelerator=f'{key}+{letter}',
                              command=lambda e=event: self.edit_event(e))
+        edit.add_separator()
+        edit.add_command(label=tr('Copy all the results'), accelerator='F7',
+                         command=self.copy_results)
         bar.add_cascade(label=tr('Edit'), menu=edit)
         view = tk.Menu(bar, tearoff=False)
         view.add_command(label=tr('Back'), accelerator='Alt+←',
@@ -295,6 +313,15 @@ class App:
         self.menu_bar = bar
         mod = 'Command' if sys.platform == 'darwin' else 'Control'
         root.bind('<F1>', lambda e: self.help())
+        #  (F4 por el menú: en gris, no hace nada)
+        root.bind('<F4>', lambda e: dictionary.invoke(0))
+        for name, action in (('F2', self.other_direction),
+                             ('F3', self.settings_dialog),
+                             ('F6', self.interface_menu),
+                             ('F7', self.copy_results),
+                             ('F8', self.other_source),
+                             ('F9', self.forget_history)):
+            root.bind(f'<{name}>', lambda e, a=action: a())
         root.bind('<Alt-Left>', lambda e: self.go(-1))
         root.bind('<Alt-Right>', lambda e: self.go(1))
         root.bind('<F5>', lambda e: self.vocabulary())
@@ -549,6 +576,33 @@ class App:
             self.settings_window.refresh()
         if self.entry.get().strip():
             self.lookup()
+
+    def other_direction(self):
+        """F2: the other direction (not with Logeion: Latin only)."""
+        if self.choices.logeion:
+            self.status.config(text=tr('Logeion is searched in Latin '
+                                       'only.'))
+            return
+        self.reverse.set(not self.reverse.get())
+        self.keep_direction()
+
+    def other_source(self):
+        """F8: this dictionary or Logeion, the one not chosen."""
+        self.source.set(logeion.LOCAL if self.choices.logeion
+                        else logeion.LOGEION)
+        self.choose_source()
+
+    def copy_results(self):
+        """F7: all the results, as text, in the clipboard."""
+        self.root.clipboard_clear()
+        self.root.clipboard_append(self.results.text.get('1.0', 'end-1c'))
+        self.status.config(text=tr('The results were copied.'))
+
+    def forget_history(self):
+        """F9: the history of the searches cleared, as in Settings."""
+        self.clear_history()
+        self.status.config(text=tr('The history of the searches is '
+                                   'cleared.'))
 
     def keep_direction(self):
         """Keeps the direction chosen with its buttons for the next

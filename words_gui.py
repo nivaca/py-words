@@ -271,7 +271,25 @@ class App(QMainWindow):
         #  elegido Logeion: véase show_source)
         self.edit_action = dictionary.addAction(tr('Edit dictionary…'),
                                                 self.edit_dictionary)
-        dictionary.addAction(tr('Settings…'), self.settings_dialog)
+        #  las teclas, las de words_tui.py donde no chocan (F5 es aquí el
+        #  vocabulario)
+        self.edit_action.setShortcut(QKeySequence('F4'))
+        settings = dictionary.addAction(tr('Settings…'),
+                                        self.settings_dialog)
+        settings.setShortcut(QKeySequence('F3'))
+        dictionary.addSeparator()
+        other = dictionary.addAction(tr('Other direction'),
+                                     self.other_direction)
+        other.setShortcut(QKeySequence('F2'))
+        source = dictionary.addAction(
+            tr('Search in this dictionary or in Logeion'), self.other_source)
+        source.setShortcut(QKeySequence('F8'))
+        languages = dictionary.addAction(tr('Language of the interface'),
+                                         lambda: self.interface_button.showMenu())
+        languages.setShortcut(QKeySequence('F6'))
+        forget = dictionary.addAction(tr('Clear history'),
+                                      self.forget_history)
+        forget.setShortcut(QKeySequence('F9'))
         dictionary.addSeparator()
         #  (el vocabulario de lo que hay en el cuadro de búsqueda, o de un
         #  archivo; véase vocabulary.py)
@@ -296,6 +314,10 @@ class App(QMainWindow):
             action.setShortcut(QKeySequence(key))
             action.setShortcutContext(Qt.WidgetShortcut)
             self.edit_actions[what] = action
+        edit.addSeparator()
+        copy_all = edit.addAction(tr('Copy all the results'),
+                                  self.copy_results)
+        copy_all.setShortcut(QKeySequence('F7'))
         edit.aboutToShow.connect(self.edit_states)
 
         view = bar.addMenu(tr('View'))
@@ -718,6 +740,28 @@ class App(QMainWindow):
             self.close()
         else:
             end()
+
+    def other_direction(self):
+        """F2: the other direction (not with Logeion: Latin only)."""
+        if self.choices.logeion:
+            self.status.setText(tr('Logeion is searched in Latin only.'))
+            return
+        (self.to_language if self.choices.to_latin else self.to_latin).click()
+
+    def other_source(self):
+        """F8: this dictionary or Logeion, the one not chosen."""
+        other = logeion.LOCAL if self.choices.logeion else logeion.LOGEION
+        self.source_buttons[other].click()
+
+    def copy_results(self):
+        """F7: all the results, as text, in the clipboard."""
+        QApplication.clipboard().setText(self.results.plain_text())
+        self.status.setText(tr('The results were copied.'))
+
+    def forget_history(self):
+        """F9: the history of the searches cleared, as in Settings."""
+        self.clear_history()
+        self.status.setText(tr('The history of the searches is cleared.'))
 
     def clear_history(self):
         self.history.clear()

@@ -3128,4 +3128,20 @@ Humanidades de la Universidad de los Andes, Bogotá, Colombia.</tr>
     <en>Forward</en>
     <tr>Adelante</tr>
   </text>
+  <text>
+    <en>Other direction</en>
+    <tr>La otra dirección</tr>
+  </text>
+  <text>
+    <en>Search in this dictionary or in Logeion</en>
+    <tr>Buscar en este diccionario o en Logeion</tr>
+  </text>
+  <text>
+    <en>Copy all the results</en>
+    <tr>Copiar todos los resultados</tr>
+  </text>
+  <text>
+    <en>Logeion is searched in Latin only.</en>
+    <tr>En Logeion solo se busca en latín.</tr>
+  </text>
 </interface>

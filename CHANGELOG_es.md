@@ -61,6 +61,11 @@ final, sin fechas, a partir de la lista "Versiones" del README.
 - La ventana (Qt y Tk) tiene Ver > Atrás y Adelante (Alt+Izquierda,
   Alt+Derecha y, en Qt, los botones laterales del ratón): los últimos 50
   resultados mostrados, de nuevo, sin buscar.
+- La ventana (Qt y Tk) tiene las teclas de words_tui.py donde no chocan: F2
+  la otra dirección, F3 los ajustes, F4 el editor del diccionario, F6 el
+  idioma de la interfaz, F7 copia todos los resultados, F8 este diccionario
+  o Logeion, F9 borra el historial (nuevas entradas en los menús Diccionario
+  y Editar). F5 sigue siendo allí el vocabulario.
 
 ## 3.43 — 2026-12-10
 

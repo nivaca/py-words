@@ -59,6 +59,11 @@ without dates, from the list "Version" of the README.
 - The window (Qt and Tk) has View > Back and Forward (Alt+Left, Alt+Right,
   and in Qt the mouse's side buttons): the last 50 results shown, again,
   without searching.
+- The window (Qt and Tk) has the keys of words_tui.py where they do not
+  clash: F2 the other direction, F3 the settings, F4 the dictionary editor,
+  F6 the language of the interface, F7 copies all the results, F8 this
+  dictionary or Logeion, F9 clears the history (new items in the Dictionary
+  and Edit menus). F5 stays the vocabulary there.
 
 ## 3.43 — 2026-12-10
 

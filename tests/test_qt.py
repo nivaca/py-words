@@ -14,7 +14,7 @@ import isolate  # noqa: E402,F401  (before anything that reads settings)
 os.environ['QT_QPA_PLATFORM'] = 'offscreen'
 try:
     from PySide6.QtCore import QUrl
-    from PySide6.QtWidgets import QApplication
+    from PySide6.QtWidgets import QApplication, QMenu
     HAVE_QT = True
 except ImportError:
     HAVE_QT = False
@@ -203,6 +203,32 @@ class WindowTests(unittest.TestCase):
         self.assertEqual(w.entry.currentText(), 'amicorum')
         #  la forma de diccionario, un enlace a su búsqueda
         self.assertIn(('amicus', 'look:0'), w.results.anchors())
+
+    def test_keys_of_the_terminal(self):
+        """F2, F7 and F8 do what they do in words_tui.py."""
+        from PySide6.QtGui import QKeySequence
+        w = self.window
+        keys = {a.shortcut().toString(): a.text()
+                for menu in w.menuBar().findChildren(QMenu)
+                for a in menu.actions()}
+        for key in ('F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F9'):
+            self.assertIn(key, keys)
+        self.assertNotIn(QKeySequence('F10').toString(), keys)
+        before = w.choices.to_latin
+        w.other_direction()
+        self.assertEqual(w.choices.to_latin, not before)
+        w.other_direction()
+        self.look_up('amicorum')
+        w.copy_results()
+        self.assertIn('amicus, amici',
+                      QApplication.clipboard().text())
+        w.other_source()
+        self.assertTrue(w.choices.logeion)
+        w.other_direction()                 # (Latin only)
+        self.assertIn('Latin only', w.status.text())
+        w.set_busy(False)
+        w.other_source()
+        self.assertFalse(w.choices.logeion)
 
     def test_back_and_forward(self):
         w = self.window

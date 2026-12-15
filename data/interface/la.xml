@@ -3126,4 +3126,20 @@ Artium et Humanitatum Universitatis de los Andes, Bogotá, Columbia.</tr>
     <en>Forward</en>
     <tr>Porro</tr>
   </text>
+  <text>
+    <en>Other direction</en>
+    <tr>Directio altera</tr>
+  </text>
+  <text>
+    <en>Search in this dictionary or in Logeion</en>
+    <tr>Querere in hoc dictionario vel in Logeion</tr>
+  </text>
+  <text>
+    <en>Copy all the results</en>
+    <tr>Omnia inventa transcribere</tr>
+  </text>
+  <text>
+    <en>Logeion is searched in Latin only.</en>
+    <tr>In Logeion solum Latine queritur.</tr>
+  </text>
 </interface>
