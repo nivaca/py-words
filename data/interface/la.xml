@@ -2018,7 +2018,9 @@ F7              copy all the results
 F8              search in this dictionary or in Logeion
 F9              clear the history of the searches
 F1              this help
-F10 / Ctrl-Q    quit</en>
+F10 / Ctrl-Q    quit
+~E ~L ~G ~D ~V  as in interactive mode: the direction, the source,
+                Logeion's dictionary, the vocabulary of a text</en>
     <tr>Scribe verbum vel lineam Latinam (vel, post F2, verbum lingue
 significationum) et preme Enter.
 
@@ -2035,7 +2037,9 @@ F7              omnia inventa transcribere
 F8              querere in hoc dictionario vel in Logeion
 F9              historiam inquisitionum delere
 F1              hoc auxilium
-F10 / Ctrl-Q    exire</tr>
+F10 / Ctrl-Q    exire
+~E ~L ~G ~D ~V  ut in modo interactivo: directio, fons,
+                dictionarium Logeion, vocabularium textus</tr>
   </text>
   <text>
     <en>The results are those of words.py (in colour, if the terminal has

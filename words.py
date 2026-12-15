@@ -72,6 +72,7 @@ from collections.abc import Callable
 
 from version import NAME, VERSION, about
 import colours
+import commands
 import config
 import guide
 import interface
@@ -415,26 +416,9 @@ def command(session: Session, line: str, ask: Ask, say) -> None:
     """Does what a line typed in interactive mode says."""
     s = session.settings
     first = line.lstrip()[0]
-    word = line.strip()[:2].upper()
-    if line.strip().upper() == '~A':
-        say(about())
-    elif line.strip().upper() == '~H':
-        say(help_text(session).rstrip('\n'))
-    elif word == '~G':
-        say(switch_logeion(session, keep=True))
-    elif word == '~D':
-        say(choose_dictionary(session, line.strip()[2:].strip(), ask,
-                              keep=True))
-    elif word == '~V':
-        session.process(line)
-    elif first == '~':
-        say(session.set_language(line.lstrip()[1:2]))
-        if word in ('~E', '~L'):        # (se guarda para el próximo inicio)
-            #  (solo la dirección: la fuente puede ser la de esta vez, de
-            #  --logeion o --local)
-            error = config_store('to_latin', session.reverse)
-            if error:
-                say(error)
+    command = commands.parse(line)
+    if command is not None:
+        tilde(session, command, line, ask, say, keep=True)
     elif first == s.start_file_character:
         run_file(session, line.lstrip()[1:].strip(), say)
     elif first == s.change_parameters_character:
@@ -513,25 +497,51 @@ def interactive_help(s: Settings, language: str = 'English') -> str:
            'being done.')])
 
 
+def tilde(session: Session, command: commands.Command, line: str,
+          ask: Ask, say, keep: bool = False) -> None:
+    """Does what a ~ COMMAND (of LINE) says.  With KEEP (interactive
+    mode), the source, the dictionary and the direction chosen are kept
+    for the next start; not those of a file."""
+    c = commands
+    if command.letter == c.ABOUT:
+        say(about())
+    elif command.letter == c.HELP:
+        say(help_text(session).rstrip('\n'))
+    elif command.letter == c.SOURCE:
+        say(switch_logeion(session, keep=keep))
+    elif command.letter == c.DICTIONARY:
+        say(choose_dictionary(session, command.argument, ask, keep=keep))
+    elif command.letter == c.VOCABULARY:
+        session.process(line)
+    else:
+        #  ~E y ~L; cualquier otra letra, el aviso de cómo se usan
+        say(session.set_language(command.typed))
+        if keep and command.letter in (c.TO_LATIN, c.FROM_LATIN):
+            #  (solo la dirección: la fuente puede ser la de esta vez, de
+            #  --logeion o --local)
+            error = config_store('to_latin', session.reverse)
+            if error:
+                say(error)
+
+
 def feed(session: Session, lines, say=None) -> None:
-    """Looks up LINES; a line ~E or ~L changes the language, ~G the source
-    and ~D DICT the dictionary of Logeion."""
+    """Looks up LINES; the ~ commands among them are done as in
+    interactive mode (~V TEXT, the vocabulary of TEXT), but nothing is
+    kept for the next start."""
     for line in lines:
         text = line.strip()
         if not text:
             continue
-        if text.startswith('~'):
-            if text[:2].upper() == '~G':
-                message = switch_logeion(session)
-            elif text[:2].upper() == '~D' and text[2:].strip():
-                message = choose_dictionary(session, text[2:].strip(),
-                                            input)
-            else:
-                message = session.set_language(text[1:2])
-            if say is not None:
-                say(message)
-        else:
+        command = commands.parse(text)
+        if command is None:
             session.process(line)
+        elif command.letter == commands.DICTIONARY and \
+                not command.argument:
+            #  (sin diccionario no se pregunta: un archivo no contesta)
+            continue
+        else:
+            tilde(session, command, text, input,
+                  say if say is not None else (lambda message: None))
 
 
 def run_file(session: Session, name: str, say) -> None:

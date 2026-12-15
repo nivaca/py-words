@@ -8,6 +8,21 @@ Fedora está también en Copr, en `nivaca/py-words`. El repositorio
 empieza en la 2.13 (2026-10-22); las versiones anteriores se resumen al
 final, sin fechas, a partir de la lista "Versiones" del README.
 
+## Sin publicar
+
+- **Las órdenes `~` funcionan dondequiera que se escriban.**  Un archivo
+  de palabras (`-f`, `@ARCHIVO`, o palabras por una tubería) hace ahora
+  `~V TEXTO` (el vocabulario del texto), `~H` y `~A`, que se tomaban por
+  una dirección; la terminal a pantalla completa (`words_tui.py`) hace
+  `~E`, `~L`, `~G`, `~D` y `~H` como sus teclas, en lugar de buscarlas como
+  latín, y allí `~V` da el vocabulario también con Logeion elegido.  Un
+  solo lector para todas (nuevo `commands.py`).
+- **Dónde se busca, el diccionario de Logeion y la dirección** se guardan
+  en un solo lugar (nuevo `choices.py`), con las mismas reglas en la
+  ventana, las ventanas de Tk, la terminal, la línea de comandos y la
+  página web: Logeion solo busca desde el latín, y elegirlo guarda
+  también esa dirección.
+
 ## 3.43 — 2026-12-10
 
 - **En segundo plano, en la bandeja del sistema** (la ventana hecha con

@@ -24,6 +24,7 @@ import textwrap
 
 import clipboard
 import colours
+import commands
 import guide
 import interface
 import logeion
@@ -85,6 +86,8 @@ USAGE = """\
     F9              clear the history of the searches
     F1              this help
     F10 / Ctrl-Q    quit
+    ~E ~L ~G ~D ~V  as in interactive mode: the direction, the source,
+                    Logeion's dictionary, the vocabulary of a text
 
 The results are those of words.py (in colour, if the terminal has
 colours and $NO_COLOR is not set), or with F8 the entries of Logeion
@@ -269,10 +272,17 @@ class DictionaryTUI(Screen):
         line = self.query.value.strip()
         if not line:
             return
+        command = commands.parse(line)
+        if command is not None and command.letter != commands.VOCABULARY:
+            #  (una orden ~, como en el modo interactivo: no es una búsqueda)
+            self.query = Field('query', '', '')
+            self.tilde(command)
+            return
         self.history.add(line)
         self.back = 0
         self.words = None
-        if self.choices.logeion:
+        #  (~V TEXT is this dictionary's, also with Logeion chosen)
+        if self.choices.logeion and command is None:
             self.message = tr('Asking Logeion…')
             self.draw()
             try:
@@ -294,6 +304,40 @@ class DictionaryTUI(Screen):
         self.top = 0
         self.message = ''
         self.query = Field('query', '', '')
+
+    def tilde(self, command: commands.Command):
+        """A ~ command typed in the search line: the same as its key
+        (~E and ~L, F2; ~G, F8; ~D, F5 with Logeion; ~H and ~A, F1)."""
+        c = commands
+        if command.letter in (c.TO_LATIN, c.FROM_LATIN):
+            if self.session.reverse != (command.letter == c.TO_LATIN):
+                self.language()
+            else:
+                #  (ya es esa: solo se dice cuál es)
+                self.message = self.session.set_language(command.letter)
+        elif command.letter == c.SOURCE:
+            self.choose_source()
+        elif command.letter == c.DICTIONARY:
+            code = logeion.dictionary_code(command.argument) \
+                if command.argument else None
+            if command.argument and code is None:
+                self.message = tr('There is no dictionary {name} in Logeion '
+                                  '(~D lists them).', name=command.argument)
+                return
+            #  ~D busca en Logeion, como en el modo interactivo
+            if not self.choices.logeion:
+                self.choose_source()
+            if code is None:
+                self.choose_dictionary()
+                return
+            self.message = self.choices.set_dictionary(code) or \
+                tr('Searching in Logeion: {dictionary}.',
+                   dictionary=logeion.dictionary_name(code))
+            self.wrapped = (0, [])
+        elif command.letter in (c.HELP, c.ABOUT):
+            self.help()
+        else:
+            self.message = self.session.set_language(command.typed)
 
     def recall(self, step: int):
         """An earlier (STEP 1) or later (-1) search into the search line."""

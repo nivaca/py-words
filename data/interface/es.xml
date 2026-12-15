@@ -2018,7 +2018,9 @@ F7              copy all the results
 F8              search in this dictionary or in Logeion
 F9              clear the history of the searches
 F1              this help
-F10 / Ctrl-Q    quit</en>
+F10 / Ctrl-Q    quit
+~E ~L ~G ~D ~V  as in interactive mode: the direction, the source,
+                Logeion's dictionary, the vocabulary of a text</en>
     <tr>Escriba una palabra o una línea en latín (o, tras F2, una palabra en el idioma de
 los significados) y pulse Intro.
 
@@ -2035,7 +2037,9 @@ F7              copiar todos los resultados
 F8              buscar en este diccionario o en Logeion
 F9              borrar el historial de búsquedas
 F1              esta ayuda
-F10 / Ctrl-Q    salir</tr>
+F10 / Ctrl-Q    salir
+~E ~L ~G ~D ~V  como en el modo interactivo: la dirección, la fuente,
+                el diccionario de Logeion, el vocabulario de un texto</tr>
   </text>
   <text>
     <en>The results are those of words.py (in colour, if the terminal has

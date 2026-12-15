@@ -15,6 +15,7 @@ from __future__ import annotations
 from collections import Counter
 from dataclasses import dataclass, field
 
+import commands
 import logeion
 from forms import principal_parts, describe_part
 from interface import tr
@@ -25,9 +26,6 @@ from tagger import is_mark
 
 #  Lo más largo que se muestra de un significado
 MEANING_LENGTH = 90
-#  La orden que pide el vocabulario en cualquier búsqueda (~V texto)
-COMMAND = '~V'
-
 
 @dataclass
 class Item:
@@ -126,8 +124,10 @@ def text(results: list[WordResult], render: Renderer) -> str:
 
 def is_command(line: str) -> bool:
     """Whether LINE asks for the vocabulary (~V followed by a text)."""
-    return line.lstrip()[:2].upper() == COMMAND
+    return commands.is_vocabulary(line)
 
 
 def without_command(line: str) -> str:
-    return line.lstrip()[2:].strip()
+    """The text of a line ~V TEXT."""
+    command = commands.parse(line)
+    return command.argument if command is not None else line.strip()

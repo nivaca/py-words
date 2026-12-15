@@ -608,7 +608,9 @@ F5 elige el idioma de los significados (con Logeion, su diccionario), F6
 el de la interfaz (su código, EN, ES o LA, está a la derecha de la línea
 de arriba), F7 copia
 todos los resultados, F8 busca en este diccionario o en Logeion (véase
-"Logeion"), F9 borra el historial, F1 muestra la ayuda y F10 sale.  Comparte los ajustes y el
+"Logeion"), F9 borra el historial, F1 muestra la ayuda y F10 sale.  Las órdenes `~` del modo interactivo
+valen también en su línea de búsqueda (`~E`, `~L`, `~G`, `~D`, `~V
+TEXTO`, `~H`).  Comparte los ajustes y el
 historial con `words.py` y la ventana.  (En Windows necesita el paquete
 windows-curses.)
 
@@ -1730,6 +1732,7 @@ Cómo funciona
 | `version.py`  | el nombre, la versión y los créditos, y el Python necesario   |
 | `history.py`  | el historial de búsquedas                                     |
 | `choices.py`  | dónde se busca, el diccionario de Logeion y la dirección      |
+| `commands.py` | las órdenes `~` que se escriben en lugar de palabras          |
 | `gui_fonts.py`| las fuentes de las ventanas (Qt): zoom, el diálogo "Fuente…"  |
 | `gui_results.py` | los resultados en la ventana: estilos, enlaces, explicaciones, búsqueda |
 | `gui_theme.py`| el aspecto claro u oscuro de las ventanas, el icono, las preguntas |
