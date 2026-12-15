@@ -9,7 +9,7 @@ wrote, in the Ada version maintained at
 both the code and the data have been redesigned, and it now includes a new
 English dictionary (Lewis and Short) and two new Spanish ones
 (Echave-Sustaeta and De Miguel).  Here I explain how it was made, in
-sixteen stages.
+seventeen stages.
 
 The dictionary has six sources: WORDS, by William Whitaker, the starting
 point of the program and of the entries; R. E. Latham's *Revised Medieval
@@ -797,13 +797,79 @@ of the Universidad de los Andes, on its own server, reaches Logeion
 without trouble.  So the page now recognises this refusal and says where
 the same search can be made, with a link to that copy.
 
+17. A review of the interface
+-----------------------------
+
+For 3.44 I went through the five ways of using py-words (the window, the
+windows of Tk, the terminal, the command line and the web page) looking
+for what worked in one of them and not in the others, and for what could
+go wrong without a word.  The first finding was that the same rules were
+written several times.  Where to search, the dictionary of Logeion and
+the direction of the search were decided by each interface on its own,
+and they did not always agree: Logeion searches only from Latin, but one
+interface could still ask it in English.  These rules went into one
+module, `choices.py`.  The commands that begin with a tilde (`~V` for the
+vocabulary, `~E` for English, and the others) had the same problem: the
+command line understood them when typed, but not in a file of words, and
+the terminal looked some of them up as Latin.  One reader of them,
+`commands.py`, now serves all.  On the web page, each form had written its
+hidden fields by hand; one function writes them now.
+
+Then came the failures that left the user with nothing.  The editor of
+the dictionary closed even when the save it asked for on closing had
+failed, and the changes were lost; now it stays open.  The window, when
+loading the dictionary again failed (after a save of the editor, or a
+change of settings), was left without one; now it keeps the old
+dictionary and says so.  In a very small terminal, a box of help or a
+question made the terminal programs crash.  The background mode of 3.43,
+on a desktop with no tray, left a program running that nobody could see
+or close; now it waits half a minute for a tray to appear (at login it
+can come late), and if none comes it ends.  A file of words that could
+not be read ended in a traceback of Python, after the few seconds of
+loading the dictionary; now it is checked before, in one line.
+
+Logeion was slow for a line of several words, one page after the other,
+and could not be stopped.  Now four pages are asked at once, the window
+counts them in its status line, its Look up button becomes Stop, and Esc
+stops the terminal.  Stopping needed some care: the threads that wait for
+Logeion are daemons, so the program can end at once, and the results
+shown before stay.  The window also got View > Back and Forward, the keys
+of the terminal where they do not clash with its own (F2 the other
+direction, F3 the settings, and so on), letters for its menus, different
+in each language so that none repeats, and its size kept from one session
+to the next.  The terminal took, as the command line, words to look up at
+start and the options `-e`, `--logeion` and `--local`; the windows read
+their options in one place, `arguments.py`, so `--help` gives their usage
+and an unknown option is refused, while `-que` is still a word to look up.
+
+On phones the web page was hard to use with a finger: a form needed a
+long press to be looked up, and the buttons were small.  Now one tap is
+enough, and the targets are bigger; long results wrap with a hanging
+indent, as Logeion's entries already did.  Each page is made ten times
+faster, because git was asked for the commit at every page.  A form sent
+from a page left open after a restart of the server gave a bare "403
+Forbidden"; now it goes back to its search with a message.  Every program
+also starts a little faster: Python's garbage collector is paused while
+the dictionary is read from its cache, and the reading went from 0.41 to
+0.28 seconds.
+
+Two problems with the DMLBS came at the end.  This dictionary files its
+verbs under the infinitive, so the page of the lemma `indico` has only
+"See: indicare, See: indicere", and that was all py-words showed.  Now a
+dictionary that on a page only refers to others is replaced by its
+entries on those pages, asked for in parallel.  And the line breaks of
+its XML, which I kept in 3.42 to set the senses apart, also cut the
+headword in odd places ("[CL]" under "indicare", a comma alone on its
+line).  Since the senses and the quotations are already set apart by
+their own elements, those breaks are now spaces, as in a browser.
+
 Testing
 -------
 
-The program has unit tests and regression tests (`tests/`), 521 in total,
+The program has unit tests and regression tests (`tests/`), 557 in total,
 that run with Python 3.13 (the oldest it supports) and with the latest
 Python; `tools/test.py` runs them all at once, each class of tests in a
-process of its own, in about a minute and a half.  The regression tests
+process of its own, in about two and a half minutes.  The regression tests
 run the inputs inherited from the Ada version and compare the output with
 expected files already reviewed.  The editors are tested by using them as
 a user does, in a terminal and in a window (the windows drawn by Qt
@@ -824,5 +890,6 @@ usual reading is known (suis, amor, Aeneas, rosarum), in context (cum
 before an ablative or a subjunctive), and the vocabulary and the stress
 with their own examples.  The background and its tray are tested with a
 second process that hands its words to the window, and the refusal of
-Logeion with a stand-in for it.  The program now has 56 files, around
-22,000 lines (the windows of Tk, kept as a reserve, are some 3,000 of them).
+Logeion with a stand-in for it, as are its references, its progress
+and its Stop.  The program now has 59 files, around
+23,300 lines (the windows of Tk, kept as a reserve, are some 3,000 of them).
