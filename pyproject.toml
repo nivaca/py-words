@@ -1,6 +1,6 @@
 [project]
 name = "py-words"
-version = "3.43"
+version = "3.44"
 description = "A Latin dictionary and parser: Latin-English-Latin and Latin-Spanish-Latin, with inflectional morphology"
 readme = "README.md"
 license = "GPL-3.0-or-later"

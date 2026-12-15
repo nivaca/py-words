@@ -10,7 +10,7 @@
 # Build with packaging/build-rpm.sh, which makes the source tarball.
 
 Name:           py-words
-Version:        3.43
+Version:        3.44
 Release:        1%{?dist}
 Summary:        Latin dictionary and parser (Latin-English and Latin-Spanish)
 
@@ -107,6 +107,11 @@ bash check-py-words cli --version | grep -q '%{version}'
 %{_datadir}/icons/hicolor/*/apps/py-words.*
 
 %changelog
+* Tue Dec 15 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 3.44-1
+- Version 3.44: Logeion asked in parallel, with Stop, and the DMLBS's
+  verbs in full; Back and Forward, more keys and menu letters in the
+  window; the web page easier on phones; failures no longer lose work.
+
 * Thu Dec 10 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 3.43-1
 - Version 3.43: the window can keep running in the background, with an icon
   in the system tray; the web page on PythonAnywhere says where Logeion is.

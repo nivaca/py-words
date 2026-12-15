@@ -102,6 +102,11 @@
   </supports>
 
   <releases>
+    <release version="3.44" date="2026-12-15">
+      <description>
+        <p>Logeion is asked four pages at a time and can be stopped; the DMLBS shows its verbs' entries in full; the window has Back and Forward, more keys and keeps its size; the web page is easier to use on phones.</p>
+      </description>
+    </release>
     <release version="3.43" date="2026-12-10">
       <description>
         <p>The window can keep running in the background, with an icon in the system tray, and can start at login.</p>
