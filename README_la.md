@@ -595,7 +595,10 @@ interfaciei (nota eius, EN, ES vel LA, est ad dexteram linee superioris),
 F7 omnia inventa transcribit, F8 querit in hoc dictionario vel
 in Logeion (vide "De Logeion"), F9 historiam delet, F1 auxilium ostendit,
 et F10 exit.  Mandata `~` modi interactivi in eius linea inquisitionis
-quoque valent (`~E`, `~L`, `~G`, `~D`, `~V TEXTUS`, `~H`).  Optiones
+quoque valent (`~E`, `~L`, `~G`, `~D`, `~V TEXTUS`, `~H`).  Sicut
+`words.py`, verba statim querenda accipit, `-e` ab Anglico in Latinum,
+et `--logeion` vel `--local`, omnia pro illa vice tantum
+(`words_tui.py --help`).  Optiones
 et historiam communes habet cum `words.py` et cum
 fenestra.  (In Windows requirit fasciculum windows-curses.)
 
@@ -1695,6 +1698,7 @@ Quomodo operetur
 | `history.py`  | historia inquisitionum                                        |
 | `choices.py`  | ubi quaeritur, dictionarium Logeion et directio               |
 | `commands.py` | mandata `~` loco verborum scripta                             |
+| `arguments.py` | quae fenestre accipiunt cum aperiuntur                      |
 | `gui_fonts.py`| typi litterarum fenestrarum (Qt): amplificatio, dialogus "Typi litterarum…" |
 | `gui_results.py` | inventa in fenestra: stili, nexus, expositiones, inquisitio |
 | `gui_theme.py`| aspectus clarus vel obscurus fenestrarum, icon, interrogationes |

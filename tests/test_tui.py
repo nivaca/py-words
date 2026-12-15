@@ -84,6 +84,33 @@ class TerminalDictionaryTests(unittest.TestCase):
         self.assertIn('Stopped.', out)
         self.assertLess(time.time() - start, 25)
 
+    def test_words_at_start(self):
+        """words_tui.py -e friend: looked up at once, to Latin, and the
+        direction is not kept; -e with --logeion is an error."""
+        import terminal
+        status, out = terminal.run(
+            self, [sys.executable, os.path.join(ROOT, 'words_tui.py'), '-e',
+                   'friend'], [(F10, 1)],
+            {'TERM': 'xterm', 'ESCDELAY': '25', 'NO_COLOR': '1',
+             'PY_WORDS_HISTORY': self.history,
+             'PY_WORDS_CONFIG': self.config},
+            ready=b'amicus', name='words_tui.py')
+        out = out.decode(errors='replace')
+        self.assertEqual(status, 0)
+        self.assertIn('amicus, amici', out)
+        #  (PY_WORDS_CONFIG is a folder: its config.toml)
+        kept = os.path.join(self.config, 'config.toml')
+        if os.path.exists(kept):
+            with open(kept, encoding='utf-8') as f:
+                self.assertNotIn('to_latin = true', f.read())
+        import subprocess
+        result = subprocess.run(
+            [sys.executable, os.path.join(ROOT, 'words_tui.py'), '-e',
+             '--logeion', 'friend'], capture_output=True, text=True,
+            env={**os.environ, 'PY_WORDS_CONFIG': self.config})
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('Latin only', result.stderr)
+
     def test_resize(self):
         """A box follows the terminal's size, and one that no longer fits
         is closed (no crash): the help at 3 x 6, then at 2 x 4."""

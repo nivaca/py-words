@@ -77,6 +77,11 @@ final, sin fechas, a partir de la lista "Versiones" del README.
   terminal (F2 guardar, F3 aplicar, F4 nueva, F5 nueva como esta, F6 probar)
   y Ctrl+S, Ctrl+N y Ctrl+F, que en Qt muestran los botones al pasar el
   ratón.
+- Opciones: words_tui.py acepta, como words.py, palabras para buscar
+  enseguida, -e (del inglés al latín) y --logeion o --local, todo solo para
+  esa vez; las ventanas responden a --help con su uso y rechazan una
+  --opción desconocida en lugar de buscarla (una búsqueda que empieza con
+  guion, como -que, sigue siendo una búsqueda).
 
 ## 3.43 — 2026-12-10
 

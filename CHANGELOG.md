@@ -73,6 +73,11 @@ without dates, from the list "Version" of the README.
   editor's windows have the keys of the terminal editor (F2 save, F3 apply,
   F4 new, F5 new like this, F6 try) and Ctrl+S, Ctrl+N and Ctrl+F, shown on
   the buttons' tooltips in Qt.
+- Options: words_tui.py takes, like words.py, words to look up at once, -e
+  (English to Latin) and --logeion or --local, all for that run only; the
+  windows answer --help with their usage and refuse an unknown --option
+  instead of looking it up (a search that starts with a hyphen, as -que, is
+  still a search).
 
 ## 3.43 — 2026-12-10
 

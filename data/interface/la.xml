@@ -3142,4 +3142,36 @@ Artium et Humanitatum Universitatis de los Andes, Bogotá, Columbia.</tr>
     <en>Logeion is searched in Latin only.</en>
     <tr>In Logeion solum Latine queritur.</tr>
   </text>
+  <text>
+    <en>unknown option: {option}</en>
+    <tr>optio ignota: {option}</tr>
+  </text>
+  <text>
+    <en>usage: {prog} [-e] [OPTION ...] [WORD ...]</en>
+    <tr>usus: {prog} [-e] [OPTIO ...] [VERBUM ...]</tr>
+  </text>
+  <text>
+    <en>the words to look up at the start</en>
+    <tr>verba querenda in initio</tr>
+  </text>
+  <text>
+    <en>look them up from the language of the meanings to Latin</en>
+    <tr>ea querere a lingua significationum in Latinum</tr>
+  </text>
+  <text>
+    <en>this help</en>
+    <tr>hoc auxilium</tr>
+  </text>
+  <text>
+    <en>start in the system tray, without a window</en>
+    <tr>incipere in alveolo systematis, sine fenestra</tr>
+  </text>
+  <text>
+    <en>this time, a window of its own, not in the background</en>
+    <tr>hac vice, fenestra propria, non in recessu</tr>
+  </text>
+  <text>
+    <en>Logeion (logeion.uchicago.edu), also if this dictionary was the source last chosen; this time only</en>
+    <tr>Logeion (logeion.uchicago.edu), etiam si hoc dictionarium fons ultimo electus erat; hac vice tantum</tr>
+  </text>
 </interface>

@@ -27,6 +27,7 @@ import tkinter as tk
 from tkinter import filedialog, font as tkfont, messagebox, ttk
 
 import guide
+import arguments
 import interface
 import logeion
 from config import ConfigError
@@ -1021,8 +1022,8 @@ def set_icon(root):
 
 def main(argv: list[str] | None = None):
     argv = sys.argv[1:] if argv is None else argv
-    to_latin = argv[:1] in (['-e'], ['--english'])
-    query = ' '.join(argv[1:] if to_latin else argv)
+    interface.use_configured()      # (la ayuda, en su idioma)
+    query, to_latin, _ = arguments.window(list(argv), 'words_gui_tk.py')
     if sys.platform == 'win32':
         #  Para que la barra de tareas muestre el icono de la ventana, no el
         #  de Python

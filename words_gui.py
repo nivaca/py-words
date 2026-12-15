@@ -43,6 +43,7 @@ from PySide6.QtWidgets import (QApplication, QButtonGroup, QCheckBox,
                                QRadioButton, QStatusBar, QTextBrowser,
                                QToolButton, QVBoxLayout, QWidget)
 
+import arguments
 import config
 import guide
 import gui_tray
@@ -1156,15 +1157,17 @@ def main(argv: list[str] | None = None) -> int:
     #  --background: en la bandeja, sin ventana (al empezar la sesión);
     #  --no-tray: esta vez sin segundo plano, y sin pasarle la búsqueda a
     #  uno que ya corre (para probar una versión sin cerrar la otra)
-    hidden = '--background' in argv
-    no_tray = '--no-tray' in argv
+    interface.use_configured()      # (la ayuda, en su idioma)
+    query, to_latin, given = arguments.window(argv, 'words_gui.py', {
+        '--background': tr('start in the system tray, without a window'),
+        '--no-tray': tr('this time, a window of its own, not in the '
+                        'background')})
+    hidden = '--background' in given
+    no_tray = '--no-tray' in given
     if hidden and no_tray:
         print('words_gui.py: --background and --no-tray cannot go '
               'together', file=sys.stderr)
         return 2
-    argv = [a for a in argv if a not in ('--background', '--no-tray')]
-    to_latin = argv[:1] in (['-e'], ['--english'])
-    query = ' '.join(argv[1:] if to_latin else argv)
     #  Si el programa ya corre en segundo plano, él muestra su ventana (y
     #  busca), y este arranque termina aquí, antes de hacer nada más (un
     #  socket local no necesita la aplicación de Qt)

@@ -3144,4 +3144,36 @@ Humanidades de la Universidad de los Andes, Bogotá, Colombia.</tr>
     <en>Logeion is searched in Latin only.</en>
     <tr>En Logeion solo se busca en latín.</tr>
   </text>
+  <text>
+    <en>unknown option: {option}</en>
+    <tr>opción desconocida: {option}</tr>
+  </text>
+  <text>
+    <en>usage: {prog} [-e] [OPTION ...] [WORD ...]</en>
+    <tr>uso: {prog} [-e] [OPCIÓN ...] [PALABRA ...]</tr>
+  </text>
+  <text>
+    <en>the words to look up at the start</en>
+    <tr>las palabras que se buscan al abrir</tr>
+  </text>
+  <text>
+    <en>look them up from the language of the meanings to Latin</en>
+    <tr>buscarlas desde el idioma de los significados al latín</tr>
+  </text>
+  <text>
+    <en>this help</en>
+    <tr>esta ayuda</tr>
+  </text>
+  <text>
+    <en>start in the system tray, without a window</en>
+    <tr>empezar en la bandeja del sistema, sin ventana</tr>
+  </text>
+  <text>
+    <en>this time, a window of its own, not in the background</en>
+    <tr>esta vez, una ventana propia, no en segundo plano</tr>
+  </text>
+  <text>
+    <en>Logeion (logeion.uchicago.edu), also if this dictionary was the source last chosen; this time only</en>
+    <tr>Logeion (logeion.uchicago.edu), aunque este diccionario haya sido la última fuente elegida; solo esta vez</tr>
+  </text>
 </interface>

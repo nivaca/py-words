@@ -596,7 +596,10 @@ that of the interface (its code, EN, ES or LA, is at the right of the
 top line), F7 copies all the results, F8 searches in this
 dictionary or in Logeion (see "Logeion"), F9 clears the history, F1 shows
 the help, and F10 quits.  The `~` commands of interactive mode work in
-its search line too (`~E`, `~L`, `~G`, `~D`, `~V TEXT`, `~H`).  It
+its search line too (`~E`, `~L`, `~G`, `~D`, `~V TEXT`, `~H`).  Like
+`words.py`, it takes words to look up at once, `-e` for English to
+Latin, and `--logeion` or `--local`, all for that run only
+(`words_tui.py --help`).  It
 shares the settings and the history with
 `words.py` and with the window.  (On Windows it needs the package
 windows-curses.)
@@ -1695,6 +1698,7 @@ How it works
 | `history.py`  | the history of the searches                                   |
 | `choices.py`  | where to search, Logeion's dictionary and the direction       |
 | `commands.py` | the `~` commands typed instead of words                       |
+| `arguments.py` | what the windows are given when they start                  |
 | `gui_fonts.py`| the fonts of the windows (Qt): zoom, the "Font…" dialogue     |
 | `gui_results.py` | the results in the window: styles, links, explanations, find |
 | `gui_theme.py`| the light or dark look of the windows, the icon, the questions |

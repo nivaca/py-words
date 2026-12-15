@@ -147,7 +147,7 @@ class DictionaryTUI(Screen):
         settings = Settings()
         settings.load(datadir)
         #  los ajustes tal como se guardaron (se conservan para la línea de
-        #  órdenes), y los que se usan aquí, sin pausa: los resultados se
+        #  comandos), y los que se usan aquí, sin pausa: los resultados se
         #  desplazan
         self.saved = settings.copy()
         settings.pause_in_screen_output = False
@@ -637,12 +637,25 @@ class DictionaryTUI(Screen):
         return True
 
 
-def run(screen, datadir):
+def run(screen, datadir, query='', to_latin=None, source=None):
+    """The program on SCREEN; QUERY looked up at the start, TO_LATIN and
+    SOURCE (if given) for this run only, not kept."""
     curses.raw()
     curses.use_default_colors()
     screen.keypad(True)
     tui = DictionaryTUI(screen, datadir)
     tui.colour = use_colours()
+    if source is not None:
+        tui.choices.source = source
+        if tui.choices.logeion:
+            tui.choices.to_latin = False
+    if to_latin is not None:
+        tui.choices.to_latin = to_latin
+    tui.session.reverse = tui.choices.to_latin
+    if query.strip():
+        tui.query = Field('query', '', query)
+        tui.query.cursor = len(query)
+        tui.lookup()
     while True:
         tui.draw()
         try:
@@ -667,7 +680,25 @@ def main(argv=None):
     parser.add_argument('--datadir', metavar=tr('DATADIR'),
                         help=tr('the folder with the data files (default: '
                                 'as for words.py)'))
+    #  como en words.py: para esta vez, sin guardarlas
+    parser.add_argument('words', nargs='*', metavar=tr('WORD'),
+                        help=tr('the words to look up at the start'))
+    parser.add_argument('-e', '--english', action='store_true',
+                        help=tr('look them up from the language of the '
+                                'meanings to Latin'))
+    where = parser.add_mutually_exclusive_group()
+    where.add_argument('--logeion', action='store_true',
+                       help=tr('Logeion (logeion.uchicago.edu), also if '
+                               'this dictionary was the source last '
+                               'chosen; this time only'))
+    where.add_argument('--local', action='store_true',
+                       help=tr('this dictionary, also if Logeion was the '
+                               'source last chosen; this time only'))
     args = parser.parse_args(argv)
+    if args.english and args.logeion:
+        parser.error(tr('Logeion is searched in Latin only.'))
+    source = logeion.LOGEION if args.logeion else \
+        logeion.LOCAL if args.local else None
     datadir = args.datadir or default_datadir()
     if not os.path.isfile(os.path.join(datadir, DICTIONARY)):
         sys.exit('words_tui.py: ' + tr('there is no {file} in {folder}',
@@ -678,7 +709,8 @@ def main(argv=None):
                                        'words.py)'))
     os.environ.setdefault('ESCDELAY', '25')
     try:
-        curses.wrapper(run, datadir)
+        curses.wrapper(run, datadir, ' '.join(args.words),
+                       True if args.english else None, source)
     except DataError as e:
         sys.exit(f'words_tui.py: {e}')
 

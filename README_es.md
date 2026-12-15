@@ -610,7 +610,9 @@ de arriba), F7 copia
 todos los resultados, F8 busca en este diccionario o en Logeion (véase
 "Logeion"), F9 borra el historial, F1 muestra la ayuda y F10 sale.  Las órdenes `~` del modo interactivo
 valen también en su línea de búsqueda (`~E`, `~L`, `~G`, `~D`, `~V
-TEXTO`, `~H`).  Comparte los ajustes y el
+TEXTO`, `~H`).  Como `words.py`, acepta palabras para buscar enseguida,
+`-e` para buscar del inglés al latín, y `--logeion` o `--local`, todo
+solo para esa vez (`words_tui.py --help`).  Comparte los ajustes y el
 historial con `words.py` y la ventana.  (En Windows necesita el paquete
 windows-curses.)
 
@@ -1743,6 +1745,7 @@ Cómo funciona
 | `history.py`  | el historial de búsquedas                                     |
 | `choices.py`  | dónde se busca, el diccionario de Logeion y la dirección      |
 | `commands.py` | las órdenes `~` que se escriben en lugar de palabras          |
+| `arguments.py` | lo que reciben las ventanas al abrirse                      |
 | `gui_fonts.py`| las fuentes de las ventanas (Qt): zoom, el diálogo "Fuente…"  |
 | `gui_results.py` | los resultados en la ventana: estilos, enlaces, explicaciones, búsqueda |
 | `gui_theme.py`| el aspecto claro u oscuro de las ventanas, el icono, las preguntas |

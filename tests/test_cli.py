@@ -307,6 +307,28 @@ class CommandLineTests(InTempDir):
         self.assertIn('Associate Professor of Literature', out)
         self.assertIn('Universidad de los Andes, Bogotá, Colombia', out)
 
+    def test_window_arguments(self):
+        """The windows: their words, -e, their options; -que is a word,
+        --help the usage, and an unknown --option an error."""
+        import contextlib
+        import arguments
+        self.assertEqual(arguments.window(['-e', 'friend', 'N'], 'w'),
+                         ('friend N', True, set()))
+        self.assertEqual(arguments.window(['-que', '--bg'], 'w',
+                                          {'--bg': 'x'}),
+                         ('-que', False, {'--bg'}))
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), self.assertRaises(SystemExit) \
+                as done:
+            arguments.window(['--help'], 'w', {'--bg': 'in the tray'})
+        self.assertEqual(done.exception.code, 0)
+        self.assertIn('--bg', out.getvalue())
+        with contextlib.redirect_stderr(err), self.assertRaises(SystemExit) \
+                as done:
+            arguments.window(['--nonsense'], 'w')
+        self.assertEqual(done.exception.code, 2)
+        self.assertIn('unknown option: --nonsense', err.getvalue())
+
     def test_missing_file(self):
         """-f with a file that is not there: one line, and status 1."""
         missing = os.path.join(self.tmp.name, 'none.txt')
