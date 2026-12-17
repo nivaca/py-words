@@ -66,6 +66,20 @@ def _xvfb():
         return
 
     def stop():
+        #  Desde Python 3.15.3, Tk cierra su conexión con X al final de
+        #  todo, después de atexit: detenido aquí, el Xvfb se iba antes y
+        #  Tk moría con "XIO: fatal IO error" (y la prueba fallaba).  Lo
+        #  detiene un vigilante aparte, cuando este proceso ya terminó.
+        try:
+            subprocess.Popen(
+                ['sh', '-c', f'while kill -0 {os.getpid()} 2>/dev/null; '
+                 f'do sleep 0.1; done; kill {server.pid}'],
+                start_new_session=True, stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            server.returncode = 0       # (que Popen no se queje al final)
+            return
+        except OSError:
+            pass
         server.terminate()
         try:
             server.wait(5)
