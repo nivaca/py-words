@@ -1,3 +1,8 @@
+- 3.46:
+  - AppImage aperitur in systematibus sine bibliothecis X11 quas Qt 6.5
+    et posteriores requirunt (Ubuntu 22.04 recens installatum caret
+    `libxcb-cursor` et septem aliis): eas secum fert, et unamquamque
+    adhibet solum si systema ea caret.
 - 3.45:
   - Fenestra (Qt et Tk) habet Auxilium > Quid novi…, cum notis cuiusque
     versionis, novissima prima, in lingua interfaciei.

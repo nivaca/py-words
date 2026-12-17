@@ -8,7 +8,7 @@ Fedora is also on Copr, in `nivaca/py-words`. The repository starts at
 2.13 (2026-10-22); the versions before it are summed up at the end,
 without dates, from the list "Version" of the README.
 
-## Unreleased
+## 3.46 — 2026-12-17
 - AppImage: the window opens on systems without the X11 libraries that Qt
   6.5 and later needs (a new Ubuntu 22.04 has no libxcb-cursor, libxcb-
   icccm, libxkbcommon-x11 and five others; the AppImage ended with "no Qt

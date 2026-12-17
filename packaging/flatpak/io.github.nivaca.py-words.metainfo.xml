@@ -102,6 +102,11 @@
   </supports>
 
   <releases>
+    <release version="3.46" date="2026-12-17">
+      <description>
+        <p>The AppImage opens on systems without the X11 libraries that Qt needs.</p>
+      </description>
+    </release>
     <release version="3.45" date="2026-12-15">
       <description>
         <p>Help &gt; What's new shows the notes of each version, in the language of the interface.</p>

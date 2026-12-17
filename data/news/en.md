@@ -1,3 +1,8 @@
+- 3.46:
+  - The AppImage opens on systems without the X11 libraries that Qt 6.5
+    and later needs (a new Ubuntu 22.04 lacks `libxcb-cursor` and seven
+    others): it carries them, and uses each one only when the system has
+    none.
 - 3.45:
   - The window (Qt and Tk) has Help > What's new…, with the notes of each
     version, the newest first, in the language of the interface.
