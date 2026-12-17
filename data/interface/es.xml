@@ -3192,4 +3192,12 @@ Humanidades de la Universidad de los Andes, Bogotá, Colombia.</tr>
     <en>The notes of the versions could not be read.</en>
     <tr>No se pudieron leer las notas de las versiones.</tr>
   </text>
+  <text>
+    <en>not a Debian package</en>
+    <tr>no es un paquete de Debian</tr>
+  </text>
+  <text>
+    <en>{path} does not have the expected SHA256 sum</en>
+    <tr>{path} no tiene la suma SHA256 esperada</tr>
+  </text>
 </interface>

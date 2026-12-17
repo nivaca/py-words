@@ -3190,4 +3190,12 @@ Artium et Humanitatum Universitatis de los Andes, Bogotá, Columbia.</tr>
     <en>The notes of the versions could not be read.</en>
     <tr>Note versionum legi non potuerunt.</tr>
   </text>
+  <text>
+    <en>not a Debian package</en>
+    <tr>non est fasciculus Debian</tr>
+  </text>
+  <text>
+    <en>{path} does not have the expected SHA256 sum</en>
+    <tr>{path} summam SHA256 expectatam non habet</tr>
+  </text>
 </interface>

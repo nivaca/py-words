@@ -77,6 +77,39 @@ APPIMAGETOOL = 'https://github.com/AppImage/appimagetool/releases/' \
 #  arranca.  Por eso el AppImage las lleva en el formato viejo, hechas a
 #  partir de las del sistema que lo construye (las que este no conoce
 #  quedan fuera).
+#  Las bibliotecas de X11 que Qt pide y que muchos sistemas no traen (véase
+#  packaging/appimage/x11_libs.py): de Debian 10, de glibc 2.28 como el resto del AppImage
+#  (libxcb-util.so.1 no está en Debian 10: viene de Debian 11, y solo pide
+#  símbolos viejos de glibc).  Cada paquete con su suma SHA256.
+DEBIAN = 'https://archive.debian.org/debian/'
+X11_DEBS = (
+    ('pool/main/x/xcb-util/libxcb-util0_0.3.8-3+b2_amd64.deb',
+     '175287e26cf38c72c8bbdb3fb1ce8bbea6bd8d5663b6c1cd24795df09da68f5d'),
+    ('pool/main/x/xcb-util/libxcb-util1_0.4.0-1+b1_amd64.deb',
+     '4c48af51fb2ac1be0490067e7450aeda27bf6c6c395165de02199eee4835336f'),
+    ('pool/main/x/xcb-util-renderutil/libxcb-render-util0_0.3.9-1+b1_amd64.deb',
+     'be4b38a63e65c84e2f1322f044d05a9baa677e0f3dc68b742a0a109a3ff40ae9'),
+    ('pool/main/x/xcb-util-image/libxcb-image0_0.4.0-1+b2_amd64.deb',
+     'ba84ffa64521f1cb49d672f8fb6d8761097239500b17cd7ce591c952f0529ec3'),
+    ('pool/main/x/xcb-util-cursor/libxcb-cursor0_0.1.1-4_amd64.deb',
+     'bab731cd0143303f77461dd0a03ad20807bd3d767d5d6af6a11ff99c3b7aeac3'),
+    ('pool/main/x/xcb-util-wm/libxcb-icccm4_0.4.1-1.1_amd64.deb',
+     'f323194cb04cd4e5ae064fafec39db6dcf8a431cbd65a0bc53fa6c359862d8ff'),
+    ('pool/main/x/xcb-util-keysyms/libxcb-keysyms1_0.4.0-1+b2_amd64.deb',
+     'aed1436db9a3e63b10d00c4ed16248b5c82b5dd2963a83a761f406af65eb4b49'),
+    ('pool/main/libx/libxcb/libxcb-xkb1_1.13.1-2_amd64.deb',
+     '9e5d709c0644ec44b4d73a7fcb48f87e3d0885fc1adaeb419dc6cc2394934754'),
+    #  (libxkbcommon con su x11: van juntas, de la misma versión)
+    ('pool/main/libx/libxkbcommon/libxkbcommon0_0.8.2-1_amd64.deb',
+     'a93729f1d325598ad9c6a7ffe00c464fbe276181a3a124855041c1e303175f0c'),
+    ('pool/main/libx/libxkbcommon/libxkbcommon-x11-0_0.8.2-1_amd64.deb',
+     'ba870cd0d5960ca62afa72e41b43ef24aec0f48f33f3f48e64dda6109e150f61'),
+)
+#  Su carpeta en el AppImage (AppRun la da en $PY_WORDS_X11_LIBS), y lo que
+#  las carga al arrancar Python, que va al final de su sitecustomize.py
+X11_FOLDER = 'opt/x11-libs'
+X11_HOOK = os.path.join(ROOT, 'packaging', 'appimage', 'x11_libs.py')
+
 TERMINALS = (
     'xterm', 'xterm-color', 'xterm-256color', 'xterm-direct', 'xterm-kitty',
     'screen', 'screen-256color', 'tmux', 'tmux-256color', 'linux', 'vt100',
@@ -134,6 +167,9 @@ for f in "$APPDIR"/opt/python*/lib/python*/site-packages/certifi/cacert.pem; do
 done
 #  (the AppImage cannot be written to)
 export PYTHONDONTWRITEBYTECODE=1
+#  The X11 libraries Qt needs, for systems without them (loaded by the
+#  end of the Python's sitecustomize.py)
+[ -d "$APPDIR/%(x11)s" ] && export PY_WORDS_X11_LIBS="$APPDIR/%(x11)s"
 
 usage() {
     echo "Usage: ${SELF##*/} [COMMAND] [ARGUMENTS ...]"
@@ -247,6 +283,75 @@ def python_appimage(version: str) -> str:
     return download(url, os.path.join(cache_dir(), url.rsplit('/', 1)[1]))
 
 
+def deb_files(deb: bytes) -> dict[str, bytes]:
+    """{path: contents} of the files and links (as 'link:TARGET') of
+    the data of the Debian package DEB."""
+    import io
+    import tarfile
+    if not deb.startswith(b'!<arch>\n'):
+        raise OSError(tr('not a Debian package'))
+    at, data = 8, None
+    #  (un archivo ar: cabeceras de 60 bytes, cada miembro par)
+    while at + 60 <= len(deb):
+        name = deb[at:at + 16].decode('ascii').strip().rstrip('/')
+        size = int(deb[at + 48:at + 58].decode('ascii').strip())
+        if name.startswith('data.tar'):
+            data = deb[at + 60:at + 60 + size]
+        at += 60 + size + (size % 2)
+    if data is None:
+        raise OSError(tr('not a Debian package'))
+    out = {}
+    with tarfile.open(fileobj=io.BytesIO(data)) as t:
+        for m in t.getmembers():
+            path = m.name.lstrip('./')
+            if m.issym():
+                out[path] = b'link:' + m.linkname.encode()
+            elif m.isfile():
+                out[path] = t.extractfile(m).read()
+    return out
+
+
+def x11_libs(folder: str):
+    """The libraries of X11_DEBS in FOLDER, each under its soname
+    (libxcb-cursor.so.0), and the copyright notice of each package in
+    FOLDER/copyright/; downloaded if need be and checked against their
+    sums."""
+    import hashlib
+    os.makedirs(folder, exist_ok=True)
+    for path, sha256 in X11_DEBS:
+        deb = download(DEBIAN + path,
+                       os.path.join(cache_dir(), path.rsplit('/', 1)[1]))
+        with open(deb, 'rb') as f:
+            data = f.read()
+        if hashlib.sha256(data).hexdigest() != sha256:
+            os.remove(deb)              # (que la próxima vez se baje otra vez)
+            raise OSError(tr('{path} does not have the expected SHA256 sum',
+                             path=deb))
+        files = deb_files(data)
+        #  su aviso de copyright y licencia, que debe ir con las copias
+        package = os.path.basename(path).split('_')[0]
+        notice = files.get(f'usr/share/doc/{package}/copyright')
+        if notice is not None and not notice.startswith(b'link:'):
+            os.makedirs(os.path.join(folder, 'copyright'), exist_ok=True)
+            with open(os.path.join(folder, 'copyright', package), 'wb') as f:
+                f.write(notice)
+        for name, contents in files.items():
+            #  el soname es un enlace (libxcb-cursor.so.0 ->
+            #  libxcb-cursor.so.0.0.0): se copia el archivo, con ese nombre
+            base = name.rsplit('/', 1)[-1]
+            if not re.fullmatch(r'lib[\w+-]+\.so\.\d+', base):
+                continue
+            target = contents
+            if target.startswith(b'link:'):
+                linked = os.path.join(os.path.dirname(name),
+                                      target[5:].decode())
+                target = files.get(os.path.normpath(linked))
+            if target is None:
+                continue
+            with open(os.path.join(folder, base), 'wb') as f:
+                f.write(target)
+
+
 def extract(appimage: str, folder: str) -> str:
     """Extracts APPIMAGE into FOLDER; returns its AppDir."""
     subprocess.run([os.path.abspath(appimage), '--appimage-extract'],
@@ -276,6 +381,17 @@ def make_appdir(appdir: str, commit: str | None):
     installer = bundle_installer()
     installer.add_wheels(os.path.dirname(os.path.dirname(pythons[0])),
                          'linux', list(installer.PYSIDE_WHEELS['linux', ARCH]))
+    #  Las bibliotecas de X11 que pueden faltar en el sistema, y quien las
+    #  carga: el sitecustomize.py de ese Python (el suyo, con lo nuestro al
+    #  final), que corre antes que nada del programa
+    x11_libs(os.path.join(appdir, *X11_FOLDER.split('/')))
+    site = glob.glob(os.path.join(os.path.dirname(os.path.dirname(
+        pythons[0])), 'lib', 'python3*', 'site-packages'))[0]
+    with open(X11_HOOK, encoding='utf-8') as f:
+        hook = f.read()
+    with open(os.path.join(site, 'sitecustomize.py'), 'a',
+              encoding='utf-8') as f:
+        f.write('\n\n' + hook)
     #  El programa
     program = os.path.join(appdir, 'opt', APP_ID)
     for f in files():
@@ -294,7 +410,8 @@ def make_appdir(appdir: str, commit: str | None):
                       for c, p in COMMANDS)
     apprun = os.path.join(appdir, 'AppRun')
     with open(apprun, 'w', encoding='utf-8', newline='\n') as f:
-        f.write(APPRUN % {'usage': usage, 'cases': cases, 'python': python})
+        f.write(APPRUN % {'usage': usage, 'cases': cases, 'python': python,
+                          'x11': X11_FOLDER})
     os.chmod(apprun, 0o755)
     with open(os.path.join(appdir, APP_ID + '.desktop'), 'w',
               encoding='utf-8', newline='\n') as f:

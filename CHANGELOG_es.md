@@ -8,6 +8,15 @@ Fedora está también en Copr, en `nivaca/py-words`. El repositorio
 empieza en la 2.13 (2026-10-22); las versiones anteriores se resumen al
 final, sin fechas, a partir de la lista "Versiones" del README.
 
+## Sin publicar
+- AppImage: la ventana se abre en sistemas sin las bibliotecas de X11 que Qt
+  6.5 y posteriores necesitan (un Ubuntu 22.04 recién instalado no tiene
+  libxcb-cursor, libxcb-icccm, libxkbcommon-x11 y otras cinco; la AppImage
+  terminaba con "no Qt platform plugin could be initialized"): las lleva, de
+  Debian 10 (glibc 2.28), y carga cada una solo si el sistema no la tiene
+  (packaging/appimage/x11_libs.py, al final del sitecustomize.py de su
+  Python), con sus avisos de copyright; docs/LICENCIAS_es.md las enumera.
+
 ## 3.45 — 2026-12-15
 - La ventana (Qt y Tk) tiene Ayuda > Novedades…: las notas de cada versión,
   la más reciente primero, en el idioma de la interfaz (news.py, desde
