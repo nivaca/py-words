@@ -179,11 +179,18 @@ ask() {
             "no es una terminal: dé --yes para seguir sin preguntar"
     fi
     printf '%s ' "$(say "$1 [Y/n]" "$2 [S/n]")"
-    read -r answer || return 1
+    # Sin la respuesta (la terminal se cerró, o no se pudo leer), se dice
+    # por qué se detiene, en vez de salir en silencio
+    if ! read -r answer; then
+        echo
+        die "could not read the answer; give --yes to go on without asking" \
+            "no se pudo leer la respuesta; dé --yes para seguir sin preguntar"
+    fi
     case $answer in
         ''|[yYsS]*) return 0 ;;
-        *) return 1 ;;
     esac
+    say "Nothing was done." "No se hizo nada."
+    return 1
 }
 
 # --- El contenido ---------------------------------------------------------
