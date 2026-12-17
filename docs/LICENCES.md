@@ -82,6 +82,7 @@ also carry their own Python, so they hold copies of these.
 | [certifi](https://github.com/certifi/python-certifi) | the root certificates for the connections to Logeion, when the system's are not found | Mozilla Public License 2.0 (`MPL-2.0`) |
 | PySide6 6.9 and shiboken6, with the Qt 6.9 libraries | the windows, as in section 3 | as in section 3 |
 | [windows-curses](https://github.com/zephyrproject-rtos/windows-curses) (Windows only) | `curses` on Windows, as in section 1 | as in section 1 |
+| the X11 libraries of section 3 (libxcb-cursor and the rest, libxkbcommon with libxkbcommon-x11), from Debian 10 (Linux x86_64 only) | in `x11-libs/` of the installation, with the copyright notice of each package; loaded only when the system lacks them, as in the AppImage | MIT License (`MIT`) and the X11 licence (`X11`); Debian's own packaging files are under the GNU GPL, version 2 or later |
 | [Inno Setup](https://jrsoftware.org/isinfo.php) (Windows only) | the tool that makes the installer for Windows, and the setup and uninstall programs it puts in it | Inno Setup License, a permissive licence of its own (any use, keeping its copyright notices) |
 
 `pkgbuild` and `productbuild`, which make the `.pkg` for macOS, are part

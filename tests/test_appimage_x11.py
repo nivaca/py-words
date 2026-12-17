@@ -131,5 +131,45 @@ class Hook(unittest.TestCase):
             self.assertEqual(self.hook._py_words_x11_libs(folder), [])
 
 
+
+class Installer(unittest.TestCase):
+    """The .run for Linux carries the same libraries and hook."""
+
+    def setUp(self):
+        self.bi = load(os.path.join(ROOT, 'tools', 'bundle-installer.py'),
+                       'bundle_installer_x11')
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+
+    def test_libraries_and_hook(self):
+        made = []
+
+        class Fake:                     # (nada se descarga)
+            X11_HOOK = HOOK
+
+            @staticmethod
+            def x11_libs(folder):
+                made.append(folder)
+        self.bi.appimage_tools = lambda: Fake
+        image = os.path.join(self.tmp.name, 'image')
+        python = os.path.join(image, 'python')
+        site = self.bi.site_packages(python, 'linux')
+        os.makedirs(site)
+        #  el sitecustomize.py que ya hubiera se conserva, antes del gancho
+        with open(os.path.join(site, 'sitecustomize.py'), 'w') as f:
+            f.write('OLD = 1\n')
+        self.bi.add_x11_libs(image, python, 'linux')
+        self.assertEqual(made, [os.path.join(image, 'x11-libs')])
+        with open(os.path.join(site, 'sitecustomize.py')) as f:
+            text = f.read()
+        self.assertTrue(text.startswith('OLD = 1\n'))
+        self.assertIn('def _py_words_x11_libs(', text)
+        compile(text, 'sitecustomize.py', 'exec')
+
+    def test_the_command_points_to_them(self):
+        self.assertIn('PY_WORDS_X11_LIBS="$root/x11-libs"',
+                      self.bi.POSIX_COMMAND)
+
+
 if __name__ == '__main__':
     unittest.main()

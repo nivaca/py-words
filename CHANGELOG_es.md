@@ -8,6 +8,15 @@ Fedora está también en Copr, en `nivaca/py-words`. El repositorio
 empieza en la 2.13 (2026-10-22); las versiones anteriores se resumen al
 final, sin fechas, a partir de la lista "Versiones" del README.
 
+## Sin publicar
+- Instalador para Linux (.run): la ventana se abre en sistemas sin las
+  bibliotecas de X11 que Qt necesita, como en la AppImage desde la 3.46 (en
+  un Ubuntu 22.04 recién instalado py-words terminaba con "no Qt platform
+  plugin could be initialized"): tools/bundle-installer.py pone las mismas
+  bibliotecas de Debian 10 en x11-libs/ y el mismo gancho en el
+  sitecustomize.py de su Python, y bin/py-words las señala (solo Linux
+  x86_64).
+
 ## 3.46 — 2026-12-17
 - AppImage: la ventana se abre en sistemas sin las bibliotecas de X11 que Qt
   6.5 y posteriores necesitan (un Ubuntu 22.04 recién instalado no tiene

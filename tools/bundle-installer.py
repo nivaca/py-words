@@ -211,6 +211,8 @@ while [ -L "$self" ]; do
     esac
 done
 root=$(cd -- "$(dirname -- "$self")/.." && pwd -P)
+# The X11 libraries that Qt needs, for systems without them
+[ -d "$root/x11-libs" ] && export PY_WORDS_X11_LIBS="$root/x11-libs"
 exec "$root/python/bin/python3" "$root/launcher.py" "$@"
 '''
 
@@ -453,11 +455,41 @@ def write(path: str, text: str, mode: int = 0o644, newline: str = '\n'):
     os.chmod(path, mode)
 
 
+def appimage_tools():
+    """tools/bundle-appimage.py, as a module."""
+    spec = importlib.util.spec_from_file_location(
+        'bundle_appimage', os.path.join(ROOT, 'tools', 'bundle-appimage.py'))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def add_x11_libs(image: str, python: str, system: str):
+    """The X11 libraries that Qt 6.5 and later needs and many systems
+    lack, as in the AppImage: in IMAGE/x11-libs, and the hook that loads
+    them (only when missing) at the end of the sitecustomize.py of
+    PYTHON."""
+    #  Las mismas bibliotecas de Debian 10 y el mismo gancho que la
+    #  AppImage: se toman de tools/bundle-appimage.py, sin copiarlos
+    appimage = appimage_tools()
+    appimage.x11_libs(os.path.join(image, 'x11-libs'))
+    with open(appimage.X11_HOOK, encoding='utf-8') as f:
+        hook = f.read()
+    path = os.path.join(site_packages(python, system), 'sitecustomize.py')
+    old = ''
+    if os.path.exists(path):            # (el Python podría traer uno)
+        with open(path, encoding='utf-8') as f:
+            old = f.read().rstrip('\n') + '\n\n\n'
+    write(path, old + hook)
+
+
 def make_image(image: str, system: str, tarball: str,
-               wheels: list[Wheel]) -> str:
+               wheels: list[Wheel], x11: bool = False) -> str:
     os.makedirs(image)
     python = unpack_python(tarball, image, system)
     add_wheels(python, system, wheels)
+    if x11:
+        add_x11_libs(image, python, system)
     add_program(image, bundle_zip().built_from())
     shutil.copy2(os.path.join(INSTALLER, 'launcher.py'),
                  os.path.join(image, 'launcher.py'))
@@ -747,20 +779,23 @@ def build(system: str, arch: str, output: str, python: str | None = None,
     tarball = python or python_tarball(system, arch)
     wheels = ([CERTIFI] + ([WINDOWS_CURSES] if system == 'windows' else [])
               + list(PYSIDE_WHEELS[system, arch]) if extras else [])
+    #  Las bibliotecas de X11 de Debian (amd64): solo en Linux x86_64, y
+    #  solo con Qt (sin los extras no hay Qt que las pida)
+    x11 = bool(extras) and (system, arch) == ('linux', 'x86_64')
     if stage_only:
         work = os.path.join(output, f'py-words-{system}-{arch}')
         if os.path.exists(work):
             shutil.rmtree(work)
         os.makedirs(work)
         image = make_image(os.path.join(work, 'image'), system, tarball,
-                           wheels)
+                           wheels, x11)
         if system == 'macos':
             stage_macos(image, work, arch)
             os.rmdir(image)
         return work
     with tempfile.TemporaryDirectory() as work:
         image = make_image(os.path.join(work, 'image'), system, tarball,
-                           wheels)
+                           wheels, x11)
         if system == 'linux':
             path = build_linux(image, work, output, arch)
         elif system == 'windows':

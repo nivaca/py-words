@@ -84,6 +84,7 @@ siguiente.
 | [certifi](https://github.com/certifi/python-certifi) | los certificados raíz para las conexiones con Logeion, cuando no se encuentran los del sistema | Mozilla Public License 2.0 (`MPL-2.0`) |
 | PySide6 6.9 y shiboken6, con las bibliotecas de Qt 6.9 | las ventanas, como en la sección 3 | como en la sección 3 |
 | [windows-curses](https://github.com/zephyrproject-rtos/windows-curses) (solo Windows) | `curses` en Windows, como en la sección 1 | como en la sección 1 |
+| las bibliotecas de X11 de la sección 3 (libxcb-cursor y las demás, libxkbcommon con libxkbcommon-x11), de Debian 10 (solo Linux x86_64) | en `x11-libs/` de la instalación, con el aviso de copyright de cada paquete; se cargan solo si el sistema no las tiene, como en la AppImage | licencia MIT (`MIT`) y licencia X11 (`X11`); los archivos de empaquetado de Debian, bajo la GPL de GNU, versión 2 o posterior |
 | [Inno Setup](https://jrsoftware.org/isinfo.php) (solo Windows) | la herramienta que hace el instalador para Windows, y los programas de instalación y desinstalación que pone en él | Inno Setup License, una licencia permisiva propia (cualquier uso, conservando sus avisos de copyright) |
 
 `pkgbuild` y `productbuild`, que hacen el `.pkg` para macOS, son parte de
