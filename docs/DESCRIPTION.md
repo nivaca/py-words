@@ -888,10 +888,19 @@ works only with the `libxkbcommon` of its own version, so the two come
 together, or both from the system.  The packages are pinned by their
 SHA256 sums, and their copyright notices go with them.
 
+The installer for Linux (the `.run`) had the same fault, since it uses
+the same wheels of Qt; 3.47 gives it the same libraries and the same
+hook, in the `sitecustomize.py` of its own Python.  Trying it, I found
+two smaller faults of the installer itself.  Its build said nothing for
+forty seconds, and it was easy to run the installer before it was
+written; now it names each step.  And when the answer to "Go on?" was
+not a yes, or could not be read, the script ended in silence, as if it
+had done nothing; now it says why it stops.
+
 Testing
 -------
 
-The program has unit tests and regression tests (`tests/`), 571 in total,
+The program has unit tests and regression tests (`tests/`), 573 in total,
 that run with Python 3.13 (the oldest it supports) and with the latest
 Python; `tools/test.py` runs them all at once, each class of tests in a
 process of its own, in about two and a half minutes.  The regression tests
