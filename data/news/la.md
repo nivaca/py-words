@@ -1,3 +1,8 @@
+- 3.47:
+  - Installator pro Linux (`.run`) fenestram aperit in systematibus sine
+    bibliothecis X11 quas Qt requirit, sicut AppImage ab editione 3.46.
+  - Eius constructio unumquemque gradum nominat, et installator dicit cur
+    desistat cum responsio ad eius interrogationem non est affirmativa.
 - 3.46:
   - AppImage aperitur in systematibus sine bibliothecis X11 quas Qt 6.5
     et posteriores requirunt (Ubuntu 22.04 recens installatum caret

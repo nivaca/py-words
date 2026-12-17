@@ -1,3 +1,8 @@
+- 3.47:
+  - El instalador para Linux (`.run`) abre la ventana en sistemas sin las
+    bibliotecas de X11 que Qt necesita, como la AppImage desde la 3.46.
+  - Su compilación nombra cada paso, y el instalador dice por qué se
+    detiene cuando la respuesta a su pregunta no es un sí.
 - 3.46:
   - La AppImage se abre en sistemas sin las bibliotecas de X11 que Qt 6.5
     y posteriores necesitan (un Ubuntu 22.04 recién instalado no tiene

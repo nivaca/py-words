@@ -1,3 +1,8 @@
+- 3.47:
+  - The installer for Linux (`.run`) opens the window on systems without
+    the X11 libraries that Qt needs, as the AppImage does since 3.46.
+  - Its build names each step, and the installer says why it stops when
+    the answer to its question is not a yes.
 - 3.46:
   - The AppImage opens on systems without the X11 libraries that Qt 6.5
     and later needs (a new Ubuntu 22.04 lacks `libxcb-cursor` and seven

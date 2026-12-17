@@ -10,7 +10,7 @@
 # Build with packaging/build-rpm.sh, which makes the source tarball.
 
 Name:           py-words
-Version:        3.46
+Version:        3.47
 Release:        1%{?dist}
 Summary:        Latin dictionary and parser (Latin-English and Latin-Spanish)
 
@@ -107,6 +107,10 @@ bash check-py-words cli --version | grep -q '%{version}'
 %{_datadir}/icons/hicolor/*/apps/py-words.*
 
 %changelog
+* Thu Dec 17 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 3.47-1
+- Version 3.47: the installer for Linux carries the X11 libraries that Qt
+  needs, and says why it stops when the answer is not a yes.
+
 * Thu Dec 17 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 3.46-1
 - Version 3.46: the AppImage carries the X11 libraries that Qt needs and
   many systems lack.

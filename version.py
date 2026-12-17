@@ -17,7 +17,7 @@ NAME = 'py-words'
 #  packaging/py-words.spec (rpmdev-bumpspec), y version en pyproject.toml
 #  (con "uv lock" después).  Escritas las notas, python3 tools/news.py
 #  las copia en data/news/ (Ayuda > Novedades).
-VERSION = '3.46'
+VERSION = '3.47'
 URL = 'https://github.com/nivaca/py-words'
 
 HERE = os.path.dirname(os.path.abspath(__file__))
