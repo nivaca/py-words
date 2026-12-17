@@ -871,10 +871,27 @@ and `data/`, not the READMEs.  So `tools/news.py` copies the three lists
 into `data/news/` after the notes of a version are written, and a test
 fails when a copy is behind its README.
 
+In 3.46 the AppImage learnt to open on a new Ubuntu.  I had sent it to
+the catalog of AppImages (appimage.github.io), whose test runs each one
+on the oldest Ubuntu still supported, without network; there it ended
+at once with "no Qt platform plugin could be initialized".  Since 6.5, the
+plugin of Qt for X11 needs `libxcb-cursor` and seven other small
+libraries that many systems do not install, and the AppImage counted on
+the system for them; Fedora has them all, so I never saw it.  In a
+container like the test's, the AppImage now carries them, from Debian 10
+(built for glibc 2.28, like the rest of it), and loads each one only when
+the system lacks it, from the `sitecustomize.py` of its Python, before Qt
+starts.  `LD_LIBRARY_PATH` would have been simpler, but it passes to the
+programs py-words opens, the browser among them, and would put these old
+copies before the system's.  The first attempt crashed: `libxkbcommon-x11`
+works only with the `libxkbcommon` of its own version, so the two come
+together, or both from the system.  The packages are pinned by their
+SHA256 sums, and their copyright notices go with them.
+
 Testing
 -------
 
-The program has unit tests and regression tests (`tests/`), 565 in total,
+The program has unit tests and regression tests (`tests/`), 571 in total,
 that run with Python 3.13 (the oldest it supports) and with the latest
 Python; `tools/test.py` runs them all at once, each class of tests in a
 process of its own, in about two and a half minutes.  The regression tests
