@@ -483,13 +483,25 @@ def add_x11_libs(image: str, python: str, system: str):
     write(path, old + hook)
 
 
+def step(text: str):
+    """Says what the build is doing (it takes a minute or more)."""
+    print(f'==> {text}', flush=True)
+
+
 def make_image(image: str, system: str, tarball: str,
                wheels: list[Wheel], x11: bool = False) -> str:
     os.makedirs(image)
+    #  Cada paso se anuncia: sin esto, un minuto sin nada en la terminal
+    step(f'Unpack Python {PYTHON_VERSION}')
     python = unpack_python(tarball, image, system)
+    if wheels:
+        step('Add the wheels (' + ', '.join(sorted(
+            {w.url.rsplit('/', 1)[-1].split('-')[0] for w in wheels})) + ')')
     add_wheels(python, system, wheels)
     if x11:
+        step('Add the X11 libraries that Qt needs')
         add_x11_libs(image, python, system)
+    step('Add the program')
     add_program(image, bundle_zip().built_from())
     shutil.copy2(os.path.join(INSTALLER, 'launcher.py'),
                  os.path.join(image, 'launcher.py'))
@@ -529,6 +541,7 @@ def payload(image: str, path: str):
 
 
 def build_linux(image: str, work: str, output: str, arch: str) -> str:
+    step('Pack the installer for Linux')
     data = os.path.join(work, 'payload.tar.gz')
     payload(image, data)
     with open(os.path.join(INSTALLER, 'install.sh'), encoding='utf-8') as f:
