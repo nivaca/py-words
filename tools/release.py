@@ -75,9 +75,9 @@ tools/bundle-installer.py (.github/workflows/installers.yml, que se corre
 solo a mano, los hace para comprobar que se siguen haciendo bien).
 
 Cuando la versión está hecha, aquí solo quedan, en dist/, el RPM (que
-packaging/build-rpm.sh copia allí y deja también en build/rpm/), el zip y
-el código fuente de la etiqueta (py-words-VERSIÓN-source.tar.gz, el del
-depósito para Zenodo), cada uno en lugar de los de versiones anteriores:
+packaging/build-rpm.sh copia allí y deja también en build/rpm/) y el zip,
+cada uno en lugar de los de versiones anteriores (el código fuente del
+depósito para Zenodo, con los mismos archivos que el zip, no se guarda):
 al final se borran build/release/ y build/zenodo/, porque las forjas y
 Zenodo ya tienen lo demás (el AppImage, el instalador de Linux, el .deb,
 SHA256SUMS y todas las firmas).
@@ -105,15 +105,15 @@ from version import VERSION  # noqa: E402
 
 TAG = f'v{VERSION}'
 # What is published is made in build/release/, not in dist/: dist/ keeps
-# only the RPM, the zip and the source of the tag, the newest of each
+# only the RPM and the zip, the newest of each
 OUT = os.path.join('build', 'release')
 ZIP = os.path.join(OUT, f'py-words-v.{VERSION}.zip')
-#  El código fuente de la etiqueta, que tools/zenodo.py collect deja en
-#  build/zenodo/ (siempre, también con --no-zenodo)
-SOURCE = os.path.join('build', 'zenodo', f'py-words-{VERSION}-source.tar.gz')
 #  Lo que se guarda en dist/ (además del RPM), la última versión de cada
 #  clase: (archivo, patrón de los viejos)
-KEPT = ((ZIP, 'py-words-v.*.zip'), (SOURCE, 'py-words-*-source.tar.gz'))
+KEPT = ((ZIP, 'py-words-v.*.zip'),)
+#  Lo que dist/ ya no guarda y se borra si queda: el código fuente del
+#  depósito (los mismos archivos que el zip)
+NOT_KEPT = ('py-words-*-source.tar.gz',)
 APPIMAGE = os.path.join(OUT, f'py-words-v.{VERSION}-x86_64.AppImage')
 #  El Flatpak, un solo archivo (tools/bundle-flatpak.py)
 FLATPAK = os.path.join(OUT, f'py-words-v.{VERSION}.flatpak')
@@ -466,11 +466,10 @@ class Release:
 
     def clean_up(self):
         """Once all is published: dist/ keeps the RPM (copied by
-        build-rpm.sh), the zip and the source of the tag, the newest of each;
-        the rest of build/release/ and build/zenodo/ is deleted, as it is on
-        GitHub and on Zenodo."""
-        self.plan('Keep the zip and the source in dist/, in place of older '
-                  'ones', sys.executable, os.path.join('tools', 'release.py'),
+        build-rpm.sh) and the zip, the newest of each; the rest of
+        build/release/ and build/zenodo/ is deleted, as it is on GitHub and
+        on Zenodo."""
+        self.plan('Keep the zip in dist/, in place of older ones', sys.executable, os.path.join('tools', 'release.py'),
                   '--keep-in-dist')
         self.plan('Delete what was published from build/ (only the RPM '
                   'stays there)', 'rm', '-rf', OUT,
@@ -556,9 +555,9 @@ def main(argv=None):
                         help='(the upload to Zenodo is made always now, unless '
                              '--no-zenodo: kept for older scripts)')
     parser.add_argument('--keep-in-dist', action='store_true',
-                        help='only copy the zip of build/release/ and the '
-                             'source of build/zenodo/ to dist/, in place of '
-                             'older ones (the release does it at the end)')
+                        help='only copy the zip of build/release/ to dist/, '
+                             'in place of older ones (the release does it at '
+                             'the end)')
     parser.add_argument('-n', '--dry-run', action='store_true',
                         help='only show the commands')
     parser.add_argument('-y', '--yes', action='store_true',
@@ -572,8 +571,9 @@ def main(argv=None):
 
 
 def keep_in_dist(root=ROOT):
-    """Copy the zip and the source of the tag to dist/, deleting their older
-    versions there; 0 if all went well, 1 if one of them is missing."""
+    """Copy the zip to dist/, deleting its older versions there and the
+    source tarballs dist/ no longer keeps; 0 if all went well, 1 if the zip
+    is missing."""
     #  Copias, no movimientos: la publicación los borra después de build/,
     #  con todo lo demás
     dist = os.path.join(root, 'dist')
@@ -589,6 +589,11 @@ def keep_in_dist(root=ROOT):
                 os.remove(old)
         shutil.copy2(source, os.path.join(dist, name))
         print(f'Kept {name} in dist/')
+    # Fuera los de clases que ya no se guardan
+    for pattern in NOT_KEPT:
+        for old in glob.glob(os.path.join(dist, pattern)):
+            os.remove(old)
+            print(f'Deleted {os.path.basename(old)} from dist/')
     return 0
 
 

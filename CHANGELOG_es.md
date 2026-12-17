@@ -8,6 +8,15 @@ Fedora está también en Copr, en `nivaca/py-words`. El repositorio
 empieza en la 2.13 (2026-10-22); las versiones anteriores se resumen al
 final, sin fechas, a partir de la lista "Versiones" del README.
 
+## Sin publicar
+
+- El depósito de Zenodo lleva el código de la etiqueta en un `.zip`
+  (`py-words-VERSIÓN-source.zip`, hecho con `git archive`, con los
+  manuales), con su firma, un `SHA256SUMS` firmado y la clave pública; antes
+  era un `.tar.gz`. `dist/` ya no guarda una copia: el ZIP de la versión,
+  que se guarda allí, tiene los mismos archivos. `tools/zenodo.py` sigue
+  aceptando un depósito con `.tar.gz`, como los borradores de antes.
+
 ## 3.47 — 2026-12-17
 - Instalador para Linux (.run): la ventana se abre en sistemas sin las
   bibliotecas de X11 que Qt necesita, como en la AppImage desde la 3.46 (en

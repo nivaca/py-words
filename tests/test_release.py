@@ -1,6 +1,7 @@
 """Pruebas de tools/release.py --keep-in-dist: al final de una publicación,
-dist/ guarda el zip y el código fuente de la etiqueta más nuevos, en lugar
-de los viejos, y deja lo demás que haya allí (el RPM) como estaba.
+dist/ guarda el zip más nuevo, en lugar de los viejos, borra el código
+fuente del depósito que quede de antes (.tar.gz) y deja lo demás que haya
+allí (el RPM) como estaba.
 
 No publican nada: llaman la función en una carpeta temporal.
 """
@@ -48,15 +49,17 @@ class KeepInDist(unittest.TestCase):
         self.assertEqual(
             sorted(os.listdir(self.dist)),
             sorted(['py-words-0.1-1.fc45.noarch.rpm',
-                    os.path.basename(release.ZIP),
-                    os.path.basename(release.SOURCE)]))
+                    os.path.basename(release.ZIP)]))
         with open(os.path.join(self.dist,
                                os.path.basename(release.ZIP))) as f:
             self.assertEqual(f.read(), 'new')
 
-    def test_a_missing_file_fails(self):
-        self.write(release.ZIP, 'new')
+    def test_a_missing_zip_fails(self):
         self.assertEqual(self.keep(), 1)
+
+    def test_only_the_zip_is_kept(self):
+        # El código fuente del depósito ya no va a dist/
+        self.assertEqual([made for made, _ in release.KEPT], [release.ZIP])
 
     def test_the_release_ends_with_it(self):
         """clean_up plans --keep-in-dist before it deletes build/."""

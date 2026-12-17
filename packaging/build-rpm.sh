@@ -146,8 +146,8 @@ if [ "$SIGN" = 1 ]; then
 fi
 
 # El RPM más nuevo va también a dist/, en lugar de los viejos. dist/ guarda,
-# además, solo el zip y el código fuente de la etiqueta, que tools/release.py
-# copia allí al final de una publicación; lo demás lo hace en build/release/
+# además, solo el zip, que tools/release.py copia allí al final de una
+# publicación; lo demás lo hace en build/release/
 # y lo borra cuando está publicado. El RPM se queda también en build/rpm/,
 # donde lo buscan las herramientas de publicación.
 mkdir -p "$DIR/dist"
