@@ -10,7 +10,9 @@ elegido, los resultados solo muestran las entradas que ese diccionario
 tiene: las suyas propias o las que tienen un significado tomado de él
 (Meanings.has), con su significado, que dice de cuál es, "(De Miguel)";
 las formas irregulares y los numerales, que no son de ningún diccionario,
-se quedan.  Una palabra de la que no queda nada lo dice (absent).  Si el
+se quedan.  Una palabra que ese diccionario no tiene muestra sus entradas
+de siempre: el Wiktionary dio solo 1503 palabras y Echave-Sustaeta 168
+significados, y un texto quedaría casi vacío.  Si el
 idioma de los significados cambia a uno que el elegido no tiene, se
 muestran todas, como siempre (effective), pero la elección se conserva.
 
@@ -140,15 +142,25 @@ class Meanings:
     def on(self) -> bool:
         return self.code != ALL
 
+    @staticmethod
+    def nobodys(entry: Entry) -> bool:
+        """Whether ENTRY is no dictionary's: of the special dictionary or
+        of the program itself (esse), like the irregular forms."""
+        return entry.dictionary != 'general' or entry.uid <= 0
+
     def has(self, entry: Entry, current: str = REFERENCE) -> bool:
-        """Whether the dictionary chosen has ENTRY, with the meanings in
-        CURRENT: its own, or one with a meaning taken from it."""
+        """Whether ENTRY is shown with the dictionary chosen and the
+        meanings in CURRENT: one of its own, one with a meaning taken
+        from it, or one of nobody's."""
+        return self.nobodys(entry) or self.owns(entry, current)
+
+    def owns(self, entry: Entry, current: str = REFERENCE) -> bool:
+        """Whether the dictionary chosen gave ENTRY, or a meaning of it in
+        CURRENT."""
         if effective(self.code, current) == ALL or gave(self.code, entry):
             return True
-        # las del diccionario especial y las del programa (esse), como las
-        # formas irregulares, no son de ningún diccionario
-        if entry.dictionary != 'general' or entry.uid <= 0:
-            return True
+        if self.nobodys(entry):
+            return False
         try:
             lang = self.languages(current)
         except Exception:               # (un idioma que no se lee)
@@ -157,11 +169,11 @@ class Meanings:
         return given is not None and given.name == SOURCE.get(self.code)
 
     def keep(self, result: WordResult, current: str = REFERENCE
-             ) -> WordResult:
+             ) -> WordResult | None:
         """RESULT with only the entries of the dictionary chosen, and the
         marks (affixes, tricks) of those that are left; the others as
-        they were.  RESULT itself is not changed (the analyzer keeps
-        it)."""
+        they were.  None if no entry of it is left (the word is shown as
+        usual).  RESULT itself is not changed (the analyzer keeps it)."""
         out, pending, group_kept, after_entry = [], [], False, False
         for reading in result.readings:
             if reading.origin in MARKS:
@@ -179,13 +191,12 @@ class Meanings:
                 out += pending
                 group_kept = True
             out.append(reading)
+        # solo formas irregulares, numerales o entradas de nadie: ninguna
+        # suya, así que la palabra se muestra como siempre
+        if not any(isinstance(r.source, Entry) and
+                   self.owns(r.source, current) for r in out):
+            return None
         return WordResult(result.word, out, result.notes, result.trimmed)
-
-    def absent(self, word: str) -> str:
-        """What is said of WORD when the dictionary has none of its
-        entries."""
-        return tr('{dictionary} has no entry for {word}.',
-                  dictionary=DICTIONARIES[self.code], word=word)
 
     def meaning(self, thing, current: str = REFERENCE) -> str | None:
         """THING's meaning in the dictionary chosen, in the language

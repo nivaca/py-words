@@ -121,8 +121,8 @@ WINDOW = (
        'Spanish De Miguel, Echave-Sustaeta and Wiktionary), or all of them, '
        'as usual.  With one chosen, the results show only its entries (its '
        'own words, and those with a meaning taken from it), with its '
-       'meaning and its name after it ("(De Miguel)"); a word it lacks says '
-       'so.  In the terminal it is chosen under the languages of F5; on the '
+       'meaning and its name after it ("(De Miguel)"); a word it lacks shows '
+       'its usual entries.  In the terminal it is chosen under the languages of F5; on the '
        'command line, with --meanings-from (ls, miguel …), and in '
        'interactive mode with ~M.'),
 )
@@ -159,8 +159,8 @@ WEB = (
        'Spanish De Miguel, Echave-Sustaeta and Wiktionary), or all of them, '
        'as usual.  With one chosen, the results show only its entries (its '
        'own words, and those with a meaning taken from it), with its '
-       'meaning and its name after it ("(De Miguel)"); a word it lacks says '
-       'so.'),
+       'meaning and its name after it ("(De Miguel)"); a word it lacks shows '
+       'its usual entries.'),
 )
 
 RESULTS = N_('This is what {name} shows for {word}:')

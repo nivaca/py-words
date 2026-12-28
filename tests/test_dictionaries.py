@@ -67,23 +67,31 @@ class MeaningsTests(unittest.TestCase):
                          results('bredum', 'all', 'es'))
 
     def test_only_its_entries(self):
-        # Lewis and Short has amicus, not the medieval bredum
-        self.assertIn('A friend, patron', results('amicus', 'ls'))
-        self.assertEqual(results('bredum', 'ls'),
-                         'bredum\n  Lewis and Short has no entry for '
-                         'bredum.\n')
-        # Echave-Sustaeta: hauri, sí; amicus, no
+        # quia: of its two entries, only that of Lewis and Short
+        quia = results('quia', 'ls')
+        self.assertIn('because; that; (Lewis and Short)', quia)
+        self.assertNotIn('medieval', quia)
+        self.assertIn('medieval', results('quia', 'all'))
         self.assertIn('(Echave-Sustaeta)', results('hausit', 'echave', 'es'))
-        self.assertIn('Echave-Sustaeta has no entry for amicus.',
-                      results('amicus', 'echave', 'es'))
+
+    def test_a_word_it_lacks_as_usual(self):
+        # Lewis and Short lacks the medieval bredum; Wiktionary, quia
+        self.assertEqual(results('bredum', 'ls'), results('bredum', 'all'))
+        self.assertEqual(results('quia', 'wiktionary'),
+                         results('quia', 'all'))
+        self.assertNotIn('has no entry', results('amicus', 'echave', 'es'))
 
     def test_irregular_forms_stay(self):
-        # sum (esse, of the program itself) is no dictionary's
-        self.assertIn('sum, esse, fui, futurus', results('est', 'wiktionary'))
+        # sum (esse, of the program itself) is no dictionary's: with WORDS,
+        # beside edo; with Wiktionary, which has neither, est as usual
+        est = results('est', 'words')
+        self.assertIn('sum, esse, fui, futurus', est)
+        self.assertIn('edo, esse', est)
+        self.assertEqual(results('est', 'wiktionary'), results('est', 'all'))
 
     def test_to_latin(self):
-        self.assertIn('Echave-Sustaeta has no entry for amigo.',
-                      results('amigo', 'echave', 'es', to_latin=True))
+        self.assertEqual(results('amigo', 'echave', 'es', to_latin=True),
+                         results('amigo', 'all', 'es', to_latin=True))
         self.assertIn('amicus', results('friend', 'ls', to_latin=True))
 
     def test_words(self):

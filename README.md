@@ -716,14 +716,16 @@ medieval word-list, Lewis and Short, De Miguel, Echave-Sustaeta and
 Wiktionary (see "Sources").  Usually the results show the entries of all
 of them.  They can show the entries of only one: its own words, and those
 whose meaning was taken from it, each with that meaning and the
-dictionary's name after it; a word it does not have says so.  The
-irregular forms and the numerals, which are no dictionary's, stay.
+dictionary's name after it.  A word it does not have at all shows its
+usual entries, since Wiktionary gave only 1,503 words and Echave-Sustaeta
+168 meanings, and a text would be left almost empty.  The irregular
+forms and the numerals, which are no dictionary's, stay.
 
 Each dictionary is offered in the language it wrote in: with the meanings
 in English, WORDS, Latham, Lewis and Short and Wiktionary; in Spanish, De
 Miguel, Echave-Sustaeta and Wiktionary.  With WORDS, *amicus* shows
 Whitaker's short "friend, ally, disciple; …" instead of the definition of
-Lewis and Short; with Lewis and Short, the medieval *bredum* is not found.
+Lewis and Short; with Lewis and Short, *quia* loses its medieval entry.
 The dictionary's entries are those it gave (in `dictionary.xml`) and those
 with a meaning taken from it in `data/languages/` (the `source` of a
 `<meaning>`); for WORDS, the 39,338 entries that came from it.  When the
@@ -741,13 +743,13 @@ choice is kept for the next start of any of the programs (`meanings_from`
 in the section `[search]` of the configuration file; on a public server,
 in each visitor's cookies), and `--meanings-from` changes it for one run:
 
-    $ python3 words.py --meanings-from ls -m bredum amicus
-    bredum
-      Lewis and Short has no entry for bredum.
+    $ python3 words.py --meanings-from ls -m quia
+    quia
+      quia  conjunction  [XXXAX]
+        because; that; (Lewis and Short)
 
-    amicus
-      amicus, amici  noun, 2nd declension, masculine  [XXXBO]
-        A friend, patron, protector, companion; … (Lewis and Short)
+(With all of them, a second *quia* follows: "that (in indirect
+statement) (bibl.)", medieval.)
 
 The search from English or Spanish to Latin shows only that dictionary's
 entries too.

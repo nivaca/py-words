@@ -15,8 +15,9 @@ without dates, from the list "Version" of the README.
   offered in its own language (with English meanings WORDS, Latham, Lewis
   and Short and Wiktionary; with Spanish De Miguel, Echave-Sustaeta and
   Wiktionary): its own words and those with a meaning taken from it, with
-  that meaning and its name after it; a word it lacks says so ("Lewis and
-  Short has no entry for bredum."), and the irregular forms stay. Chosen
+  that meaning and its name after it (with Lewis and Short, `quia` loses
+  its medieval entry); a word it lacks altogether shows its usual entries,
+  and the irregular forms stay. Chosen
   in the list beside "Search in" (which with Local shows these
   dictionaries, and with Logeion Logeion's), under the languages of F5 in
   `words_tui.py`, with the new `~M` in interactive mode and

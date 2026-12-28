@@ -731,14 +731,16 @@ medieval de Latham, Lewis y Short, De Miguel, Echave-Sustaeta y el
 Wiktionary (véase "Fuentes").  De ordinario los resultados muestran las
 entradas de todos.  Pueden mostrar solo las de uno: sus propias palabras
 y aquellas cuyo significado se tomó de él, cada una con ese significado y
-el nombre del diccionario detrás; una palabra que no tiene lo dice.  Las
-formas irregulares y los numerales, que no son de ningún diccionario, se
-quedan.
+el nombre del diccionario detrás.  Una palabra que no tiene en absoluto
+muestra sus entradas de siempre, pues el Wiktionary dio solo 1503
+palabras y Echave-Sustaeta 168 significados, y un texto quedaría casi
+vacío.  Las formas irregulares y los numerales, que no son de ningún
+diccionario, se quedan.
 
 Cada diccionario se ofrece en el idioma en que escribió: con los
 significados en inglés, WORDS, Latham, Lewis y Short y el Wiktionary; en
-español, De Miguel, Echave-Sustaeta y el Wiktionary.  Con De Miguel, el
-medieval *bredum* no se encuentra; con WORDS, *amicus* muestra el breve
+español, De Miguel, Echave-Sustaeta y el Wiktionary.  Con Lewis y Short,
+*quia* pierde su entrada medieval; con WORDS, *amicus* muestra el breve
 “friend, ally, disciple; …” de Whitaker en lugar de la definición de
 Lewis y Short.  Las entradas de un diccionario son las que dio (en
 `dictionary.xml`) y las que tienen un significado tomado de él en
@@ -758,15 +760,13 @@ cualquiera de los programas (`meanings_from` en la sección `[search]` del
 archivo de configuración; en un servidor público, en las cookies de cada
 visitante), y `--meanings-from` la cambia para una ejecución:
 
-    $ python3 words.py --language es --meanings-from miguel -m bredum amicus
-    bredum
-      De Miguel has no entry for bredum.
+    $ python3 words.py --meanings-from ls -m quia
+    quia
+      quia  conjunction  [XXXAX]
+        because; that; (Lewis and Short)
 
-    amicus
-      amicus, amici  sustantivo, 2.ª declinación, masculino  [XXXBO]
-        El amigo (en el sent. más general de la palabra); … (De Miguel)
-
-(El aviso sale en el idioma de la interfaz.)  La búsqueda del inglés o del
+(Con todos, sigue un segundo *quia*, medieval: “that (in indirect
+statement) (bibl.)”.)  La búsqueda del inglés o del
 español al latín muestra también solo las entradas de ese diccionario.
 
 ### Logeion

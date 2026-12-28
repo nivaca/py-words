@@ -797,17 +797,17 @@ class WindowTests(unittest.TestCase):
         entries (kept), and the words are looked up again."""
         import dictionaries
         app = self.app
-        app.look_up('bredum')
+        app.look_up('quia')
         self.wait(lambda: app.shown is not None and not app.busy)
-        absent = 'Lewis and Short has no entry for bredum.'
-        self.assertNotIn(absent, self.text())
+        medieval = 'indirect statement'
+        self.assertIn(medieval, self.text())
         # (only the dictionaries of English)
         names = [app.dictionaries.itemText(i)
                  for i in range(app.dictionaries.count())]
         self.assertNotIn('De Miguel', names)
         app.dictionaries.setCurrentText('Lewis and Short')
         app.choose_dictionary()
-        self.wait(lambda: absent in self.text() and not app.busy)
+        self.wait(lambda: medieval not in self.text() and not app.busy)
         self.assertEqual(dictionaries.saved(), 'ls')
 
     def test_direction_kept(self):

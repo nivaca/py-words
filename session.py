@@ -159,12 +159,9 @@ class Session:
             near = None
             spellings = []
             if chosen is not None and not result.unknown:
-                # solo las entradas del diccionario elegido
-                result = chosen.keep(result, self.language_code)
-                if result.unknown:
-                    out.append(f'{result.word}\n  '
-                               f'{chosen.absent(result.word)}\n')
-                    continue
+                # solo las entradas del diccionario elegido, si tiene alguna
+                # (si no, las de siempre)
+                result = chosen.keep(result, self.language_code) or result
             if result.unknown:
                 if self.settings.near_entries:
                     near = self.lexicon.neighbours(result.word)
@@ -174,9 +171,7 @@ class Session:
                 found = self.analyzer.analyze_word(
                     spelling, meanings_only=self.meanings_only)[0]
                 if chosen is not None:
-                    found = chosen.keep(found, self.language_code)
-                    if found.unknown:
-                        continue
+                    found = chosen.keep(found, self.language_code) or found
                 out.append(self.renderer().word(found))
         return '\n'.join(t for t in out if t)
 
@@ -213,15 +208,16 @@ class Session:
 
         def search(word):
             # solo las entradas del diccionario elegido
+            # (si no tiene ninguna, las de siempre)
             found = index.search(word, pos)
             if chosen is None:
                 return found
-            return [h for h in found
+            kept = [h for h in found
                     if chosen.has(h.entry, self.language_code)]
+            if any(chosen.owns(h.entry, self.language_code) for h in kept):
+                return kept
+            return found
         hits = search(words[0])
-        if chosen is not None and not hits and index.search(words[0], pos):
-            # las tiene, pero no ese diccionario
-            return f'{words[0]}\n  {chosen.absent(words[0])}\n'.rstrip('\n')
         near = []
         noise = {reverse.fold(w) for w in self.language.data.noise}
         if not hits and self.settings.fuzzy_search and \

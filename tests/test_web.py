@@ -548,8 +548,10 @@ class LogeionTests(unittest.TestCase):
         try:
             self.choose('meanings_from=ls')
             self.assertEqual(dictionaries.saved(), 'ls')
-            page = self.call(query='q=bredum')[2]
-            self.assertIn('Lewis and Short has no entry for bredum.', page)
+            page = self.call(query='q=quia')[2]
+            # (the medieval quia is not of Lewis and Short)
+            self.assertNotIn('indirect statement', page)
+            self.assertIn('because; that; (Lewis and Short)', page)
             self.assertIn('<option value="ls" selected>', page)
             # (un código que no existe se deja como estaba)
             self.choose('meanings_from=nonsense')
@@ -662,9 +664,9 @@ class PublicLogeionTests(unittest.TestCase):
         self.post(a, '/source', 'meanings_from=ls')
         self.assertEqual(a['words_meanings_from'], 'ls')
         self.assertEqual(dictionaries.saved(), 'all')
-        absent = 'Lewis and Short has no entry for bredum.'
-        self.assertIn(absent, self.call(a, query='q=bredum')[1])
-        self.assertNotIn(absent, self.call(b, query='q=bredum')[1])
+        medieval = 'indirect statement'
+        self.assertNotIn(medieval, self.call(a, query='q=quia')[1])
+        self.assertIn(medieval, self.call(b, query='q=quia')[1])
 
 
 if __name__ == '__main__':

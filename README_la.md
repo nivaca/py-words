@@ -714,14 +714,16 @@ mediei evi Latham, Lewis et Short, De Miguel, Echave-Sustaeta et
 Wiktionario (vide "Fontes").  Solent inventa articulos omnium ostendere.
 Possunt solos unius ostendere: verba eius propria, et ea quorum
 significatio ex eo sumpta est, quodque cum ea significatione et nomine
-dictionarii post eam; verbum quod non habet hoc dicit.  Forme irregulares
+dictionarii post eam.  Verbum quod omnino non habet articulos suos solitos
+ostendit, quia Wiktionarium solum 1.503 verba dedit et Echave-Sustaeta 168
+significationes, et textus fere vacuus relinqueretur.  Forme irregulares
 et numeri, qui nullius dictionarii sunt, manent.
 
 Quodque dictionarium offertur in lingua qua scripsit: significationibus
 Anglicis, WORDS, Latham, Lewis et Short et Wiktionarium; Hispanicis, De
 Miguel, Echave-Sustaeta et Wiktionarium.  Cum WORDS, *amicus* ostendit
 brevem Whitaker "friend, ally, disciple; …" pro definitione Lewis et
-Short; cum Lewis et Short, *bredum* mediei evi non invenitur.  Articuli
+Short; cum Lewis et Short, *quia* articulum suum mediei evi amittit.  Articuli
 dictionarii sunt quos dedit (in `dictionary.xml`) et ei quibus
 significatio ex eo sumpta est in `data/languages/` (`source` elementi
 `<meaning>`); pro WORDS, 39.338 articuli qui ex eo venerunt.  Si lingua
@@ -740,13 +742,13 @@ sectione `[search]` fasciculi configurationis; in servitore publico, in
 crustulis cuiusque visitatoris), et `--meanings-from` eam pro una
 exsecutione mutat:
 
-    $ python3 words.py --meanings-from ls -m bredum amicus
-    bredum
-      Lewis and Short has no entry for bredum.
+    $ python3 words.py --meanings-from ls -m quia
+    quia
+      quia  conjunction  [XXXAX]
+        because; that; (Lewis and Short)
 
-    amicus
-      amicus, amici  noun, 2nd declension, masculine  [XXXBO]
-        A friend, patron, protector, companion; … (Lewis and Short)
+(Cum omnibus, alterum *quia* sequitur, mediei evi: "that (in indirect
+statement) (bibl.)".)
 
 Inquisitio ab Anglico vel Hispanico in Latinum etiam solos articulos eius
 dictionarii ostendit.

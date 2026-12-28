@@ -15,9 +15,10 @@ final, sin fechas, a partir de la lista "Versiones" del README.
   cada uno ofrecido en su propio idioma (con los significados en inglés
   WORDS, Latham, Lewis y Short y el Wiktionary; en español De Miguel,
   Echave-Sustaeta y el Wiktionary): sus propias palabras y las que tienen
-  un significado tomado de él, con ese significado y su nombre detrás; una
-  palabra que no tiene lo dice (“Lewis and Short has no entry for
-  bredum.”), y las formas irregulares se quedan. Se elige en la lista
+  un significado tomado de él, con ese significado y su nombre detrás (con
+  Lewis y Short, `quia` pierde su entrada medieval); una palabra que no
+  tiene en absoluto muestra sus entradas de siempre, y las formas
+  irregulares se quedan. Se elige en la lista
   junto a “Buscar en” (que con Local muestra estos diccionarios, y con
   Logeion los de Logeion), bajo los idiomas de F5 en `words_tui.py`, con
   la nueva `~M` en el modo interactivo y con `--meanings-from` en la línea
