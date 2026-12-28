@@ -10,18 +10,20 @@ final, sin fechas, a partir de la lista "Versiones" del README.
 
 ## Sin publicar
 
-- **Los significados de un solo diccionario:** uno de los diccionarios
-  con que se hizo py-words (WORDS, Latham, Lewis y Short, De Miguel,
-  Echave-Sustaeta, el Wiktionary) puede ir primero; una entrada que tiene
-  un significado suyo muestra ese, en su propio idioma, con su nombre
-  detrás (“[es] El amigo … (De Miguel)” en los resultados en inglés), y
-  las demás el de siempre. Se elige en la lista junto a “Buscar en” (que
-  con Local muestra estos diccionarios, y con Logeion los de Logeion),
-  bajo los idiomas de F5 en `words_tui.py`, con la nueva `~M` en el modo
-  interactivo y con `--meanings-from` en la línea de comandos; se guarda
-  para el próximo arranque (`meanings_from` en `[search]`, o en las
-  cookies de un visitante). Módulo nuevo `dictionaries.py`,
-  `tests/test_dictionaries.py`.
+- **Las entradas de un solo diccionario:** los resultados pueden mostrar
+  solo las entradas de uno de los diccionarios con que se hizo py-words,
+  cada uno ofrecido en su propio idioma (con los significados en inglés
+  WORDS, Latham, Lewis y Short y el Wiktionary; en español De Miguel,
+  Echave-Sustaeta y el Wiktionary): sus propias palabras y las que tienen
+  un significado tomado de él, con ese significado y su nombre detrás; una
+  palabra que no tiene lo dice (“Lewis and Short has no entry for
+  bredum.”), y las formas irregulares se quedan. Se elige en la lista
+  junto a “Buscar en” (que con Local muestra estos diccionarios, y con
+  Logeion los de Logeion), bajo los idiomas de F5 en `words_tui.py`, con
+  la nueva `~M` en el modo interactivo y con `--meanings-from` en la línea
+  de comandos; se guarda para el próximo arranque (`meanings_from` en
+  `[search]`, o en las cookies de un visitante). Módulo nuevo
+  `dictionaries.py`, `tests/test_dictionaries.py`.
 - `tools/release.py --no-zenodo` le pasa `--no-zenodo` al script de
   py-words para Android, que en la 3.48 aún intentó subir a Zenodo el
   depósito de la app, y se detuvo allí, antes del repositorio de F-Droid.

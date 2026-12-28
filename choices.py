@@ -38,7 +38,7 @@ def config_store(name: str, value) -> str:
 class Choices:
     """SOURCE (logeion.LOCAL or LOGEION), DICTIONARY (the code of Logeion's
     dictionary shown), TO_LATIN (the direction) and MEANINGS_FROM (the
-    dictionary of py-words whose meanings go first), kept with STORE when
+    dictionary of py-words whose entries are shown), kept with STORE when
     they change."""
 
     def __init__(self, source: str = logeion.LOCAL,

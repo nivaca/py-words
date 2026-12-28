@@ -2016,7 +2016,7 @@ F2 / Ctrl-L     Latin to English (or the language of the meanings),
 F3 / Ctrl-O     settings: every parameter and developer mode
 F4 / Ctrl-E     edit the dictionary
 F5 / Ctrl-G     the language of the meanings, and the dictionary
-                whose meanings go first (with Logeion: its
+                whose entries are shown (with Logeion: its
                 dictionary, or all)
 F6              the language of the interface
 F7              copy all the results
@@ -2025,8 +2025,8 @@ F9              clear the history of the searches
 F1              this help
 F10 / Ctrl-Q    quit
 ~E ~L ~G ~D    as in interactive mode: the direction, the source,
-~M ~V           Logeion's dictionary, the dictionary whose meanings go
-                first, the vocabulary of a text</en>
+~M ~V           Logeion's dictionary, the dictionary whose entries
+                are shown, the vocabulary of a text</en>
     <tr>Scribe verbum vel lineam Latinam (vel, post F2, verbum lingue
 significationum) et preme Enter.
 
@@ -2037,7 +2037,7 @@ F2 / Ctrl-L     a Latino in Anglicum (vel in linguam significationum),
 F3 / Ctrl-O     optiones: omnia parametra et modi elaboratoris
 F4 / Ctrl-E     dictionarium emendare
 F5 / Ctrl-G     lingua significationum, et dictionarium cuius
-                significationes primo veniunt (cum Logeion: eius
+                articuli ostenduntur (cum Logeion: eius
                 dictionarium, vel omnia)
 F6              lingua interfaciei
 F7              omnia inventa transcribere
@@ -2047,7 +2047,7 @@ F1              hoc auxilium
 F10 / Ctrl-Q    exire
 ~E ~L ~G ~D    ut in modo interactivo: directio, fons,
 ~M ~V           dictionarium Logeion, dictionarium cuius
-                significationes primo veniunt, vocabularium textus</tr>
+                articuli ostenduntur, vocabularium textus</tr>
   </text>
   <text>
     <en>The results are those of words.py (in colour, if the terminal has
@@ -2797,8 +2797,8 @@ Artium et Humanitatum Universitatis de los Andes, Bogotá, Columbia.</tr>
     <tr>Ubi programmata verba querant: source = "local" (hoc dictionarium) vel "logeion" (articuli Logeion pro lemmatibus verborum, quod interrete requirit); et dictionary = "all" vel nota solius dictionarii Logeion quod ostenditur (dmlbs, ut solet; ls, gaffiot …; words.py --dictionaries ea enumerat).  Servantur cum mutantur per "Quere in" et indicem iuxta ipsum in fenestra et in pagina interretiali, per F8 et F5 in terminali, et per ~G et ~D in modo interlocutorio; --logeion, --local et --dictionary ea mutant pro una vice.</tr>
   </text>
   <text>
-    <en>The direction of the last search, for the next start: to_latin = true (from the language of the meanings to Latin) or false.  Kept when changed in the window, with F2 in the terminal and with ~E and ~L in interactive mode.  And meanings_from: the dictionary of py-words whose meanings go first ("all", the usual; words, latham, ls, miguel, echave or wiktionary), kept when chosen in the list beside "Search in", under the languages of F5 in the terminal and with ~M in interactive mode; --meanings-from changes it for one run.</en>
-    <tr>Directio ultime inquisitionis, pro proximo initio: to_latin = true (a lingua significationum in Latinum) vel false.  Servatur cum mutatur in fenestra, per F2 in terminali et per ~E et ~L in modo interlocutorio.  Et meanings_from: dictionarium py-words cuius significationes primo veniunt ("all", solitum; words, latham, ls, miguel, echave vel wiktionary), quod servatur cum eligitur in indice iuxta "Quere in", sub linguis F5 in terminali et per ~M in modo interlocutorio; --meanings-from id pro una exsecutione mutat.</tr>
+    <en>The direction of the last search, for the next start: to_latin = true (from the language of the meanings to Latin) or false.  Kept when changed in the window, with F2 in the terminal and with ~E and ~L in interactive mode.  And meanings_from: the dictionary of py-words whose entries are shown ("all", the usual; words, latham, ls, miguel, echave or wiktionary), kept when chosen in the list beside "Search in", under the languages of F5 in the terminal and with ~M in interactive mode; --meanings-from changes it for one run.</en>
+    <tr>Directio ultime inquisitionis, pro proximo initio: to_latin = true (a lingua significationum in Latinum) vel false.  Servatur cum mutatur in fenestra, per F2 in terminali et per ~E et ~L in modo interlocutorio.  Et meanings_from: dictionarium py-words cuius articuli ostenduntur ("all", solitum; words, latham, ls, miguel, echave vel wiktionary), quod servatur cum eligitur in indice iuxta "Quere in", sub linguis F5 in terminali et per ~M in modo interlocutorio; --meanings-from id pro una exsecutione mutat.</tr>
   </text>
   <text>
     <en>--local cannot go with --logeion or --dictionary</en>
@@ -3209,39 +3209,43 @@ Artium et Humanitatum Universitatis de los Andes, Bogotá, Columbia.</tr>
     <tr>{path} summam SHA256 expectatam non habet</tr>
   </text>
   <text>
-    <en>From: {dictionary}</en>
-    <tr>Ex: {dictionary}</tr>
+    <en>Dictionary: {dictionary}</en>
+    <tr>Dictionarium: {dictionary}</tr>
   </text>
   <text>
-    <en>Meanings from: {dictionary}.</en>
-    <tr>Significationes ex: {dictionary}.</tr>
+    <en>Dictionary: {dictionary}.</en>
+    <tr>Dictionarium: {dictionary}.</tr>
   </text>
   <text>
-    <en>The dictionary whose meanings go first, where it has one</en>
-    <tr>Dictionarium cuius significationes primo veniunt, ubi unam habet</tr>
+    <en>Only the entries of this dictionary</en>
+    <tr>Soli articuli huius dictionarii</tr>
   </text>
   <text>
     <en>There is no dictionary {name} in py-words (~M lists them).</en>
     <tr>Nullum dictionarium {name} est in py-words (~M ea enumerat).</tr>
   </text>
   <text>
-    <en>the dictionary whose meanings go first (ls, miguel … or all; ~M alone lists them)</en>
-    <tr>dictionarium cuius significationes primo veniunt (ls, miguel … vel all; ~M solum ea enumerat)</tr>
+    <en>only the entries of one dictionary (ls, miguel … or all; ~M alone lists them)</en>
+    <tr>soli articuli unius dictionarii (ls, miguel … vel all; ~M solum ea enumerat)</tr>
   </text>
   <text>
-    <en>the meanings of this dictionary of py-words first, where it has one: all, words, latham, ls, miguel, echave or wiktionary; this time only</en>
-    <tr>primo significationes huius dictionarii py-words, ubi unam habet: all, words, latham, ls, miguel, echave vel wiktionary; hac vice tantum</tr>
+    <en>only the entries of this dictionary of py-words, with its meanings: all, words, latham, ls (English), miguel, echave (Spanish) or wiktionary; this time only</en>
+    <tr>soli articuli huius dictionarii py-words, cum significationibus eius: all, words, latham, ls (Anglice), miguel, echave (Hispanice) vel wiktionary; hac vice tantum</tr>
   </text>
   <text>
     <en>there is no dictionary {name} in py-words (all, words, latham, ls, miguel, echave, wiktionary)</en>
     <tr>nullum dictionarium {name} est in py-words (all, words, latham, ls, miguel, echave, wiktionary)</tr>
   </text>
   <text>
-    <en>With Local chosen, the list beside "Search in" gives the dictionaries of py-words itself (WORDS, Latham, Lewis and Short, De Miguel, Echave-Sustaeta, Wiktionary), or all of them, as usual.  With one chosen, an entry that has a meaning of it shows that one instead of the usual, in its own language, with its name after it ("(De Miguel)"), and "[es]" or "[en]" before it when it is not in the language of the meanings; the other entries show their usual meaning.  In the terminal it is chosen under the languages of F5; on the command line, with --meanings-from (ls, miguel …), and in interactive mode with ~M.</en>
-    <tr>Cum Hic electum est, index iuxta "Quere in" dat dictionaria ipsius py-words (WORDS, Latham, Lewis et Short, De Miguel, Echave-Sustaeta, Wiktionarium), vel omnia, ut solet.  Cum unum electum est, articulus qui significationem eius habet eam pro solita ostendit, in lingua sua, cum nomine eius post eam ("(De Miguel)"), et "[es]" vel "[en]" ante eam cum non est in lingua significationum; ceteri articuli solitam ostendunt.  In terminali eligitur sub linguis F5; in linea mandatorum, per --meanings-from (ls, miguel …), et in modo interactivo per ~M.</tr>
+    <en>With Local chosen, the list beside "Search in" gives the dictionaries of py-words itself in the language of the meanings (in English WORDS, Latham, Lewis and Short and Wiktionary; in Spanish De Miguel, Echave-Sustaeta and Wiktionary), or all of them, as usual.  With one chosen, the results show only its entries (its own words, and those with a meaning taken from it), with its meaning and its name after it ("(De Miguel)"); a word it lacks says so.  In the terminal it is chosen under the languages of F5; on the command line, with --meanings-from (ls, miguel …), and in interactive mode with ~M.</en>
+    <tr>Cum Hic electum est, index iuxta "Quere in" dat dictionaria ipsius py-words in lingua significationum (Anglice WORDS, Latham, Lewis et Short et Wiktionarium; Hispanice De Miguel, Echave-Sustaeta et Wiktionarium), vel omnia, ut solet.  Cum unum electum est, inventa solos articulos eius ostendunt (verba eius propria, et ea quibus significatio ex eo sumpta est), cum significatione eius et nomine eius post eam ("(De Miguel)"); verbum quod non habet hoc dicit.  In terminali eligitur sub linguis F5; in linea mandatorum, per --meanings-from (ls, miguel …), et in modo interactivo per ~M.</tr>
   </text>
   <text>
-    <en>With py-words chosen, the list beside "Search in" gives the dictionaries of py-words itself (WORDS, Latham, Lewis and Short, De Miguel, Echave-Sustaeta, Wiktionary), or all of them, as usual.  With one chosen, an entry that has a meaning of it shows that one instead of the usual, in its own language, with its name after it ("(De Miguel)"), and "[es]" or "[en]" before it when it is not in the language of the meanings.</en>
-    <tr>Cum py-words electum est, index iuxta "Quere in" dat dictionaria ipsius py-words (WORDS, Latham, Lewis et Short, De Miguel, Echave-Sustaeta, Wiktionarium), vel omnia, ut solet.  Cum unum electum est, articulus qui significationem eius habet eam pro solita ostendit, in lingua sua, cum nomine eius post eam ("(De Miguel)"), et "[es]" vel "[en]" ante eam cum non est in lingua significationum.</tr>
+    <en>With py-words chosen, the list beside "Search in" gives the dictionaries of py-words itself in the language of the meanings (in English WORDS, Latham, Lewis and Short and Wiktionary; in Spanish De Miguel, Echave-Sustaeta and Wiktionary), or all of them, as usual.  With one chosen, the results show only its entries (its own words, and those with a meaning taken from it), with its meaning and its name after it ("(De Miguel)"); a word it lacks says so.</en>
+    <tr>Cum py-words electum est, index iuxta "Quere in" dat dictionaria ipsius py-words in lingua significationum (Anglice WORDS, Latham, Lewis et Short et Wiktionarium; Hispanice De Miguel, Echave-Sustaeta et Wiktionarium), vel omnia, ut solet.  Cum unum electum est, inventa solos articulos eius ostendunt (verba eius propria, et ea quibus significatio ex eo sumpta est), cum significatione eius et nomine eius post eam ("(De Miguel)"); verbum quod non habet hoc dicit.</tr>
+  </text>
+  <text>
+    <en>{dictionary} has no meanings in {language}.</en>
+    <tr>{dictionary} nullas significationes habet in {language}.</tr>
   </text>
 </interface>

@@ -64,7 +64,7 @@ class Renderer:
         the stems with their long vowels marked (Lexicon.long_stems).
         COUNTED: the entries matched with a lemma of Collatinus
         (Lexicon.uses), whose stems without marks have no long vowel.
-        MEANINGS: the dictionary whose meanings go first
+        MEANINGS: the dictionary of py-words chosen, whose meanings
         (dictionaries.Meanings), or None for the usual ones."""
         self.s = settings
         self.long_stems = long_stems or {}

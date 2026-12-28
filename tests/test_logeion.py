@@ -793,17 +793,22 @@ class WindowTests(unittest.TestCase):
         self.assertEqual(names()[:2], ['All dictionaries', 'WORDS'])
 
     def test_meanings_from(self):
-        """With py-words chosen, a dictionary of the list puts its meanings
-        first (kept), and the words are looked up again."""
+        """With py-words chosen, a dictionary of the list shows only its
+        entries (kept), and the words are looked up again."""
         import dictionaries
         app = self.app
-        app.look_up('amicus')
+        app.look_up('bredum')
         self.wait(lambda: app.shown is not None and not app.busy)
-        self.assertNotIn('[es] El amigo', self.text())
-        app.dictionaries.setCurrentText('De Miguel')
+        absent = 'Lewis and Short has no entry for bredum.'
+        self.assertNotIn(absent, self.text())
+        # (only the dictionaries of English)
+        names = [app.dictionaries.itemText(i)
+                 for i in range(app.dictionaries.count())]
+        self.assertNotIn('De Miguel', names)
+        app.dictionaries.setCurrentText('Lewis and Short')
         app.choose_dictionary()
-        self.wait(lambda: '[es] El amigo' in self.text() and not app.busy)
-        self.assertEqual(dictionaries.saved(), 'miguel')
+        self.wait(lambda: absent in self.text() and not app.busy)
+        self.assertEqual(dictionaries.saved(), 'ls')
 
     def test_direction_kept(self):
         import words_gui

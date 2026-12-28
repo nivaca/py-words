@@ -537,21 +537,23 @@ class LogeionTests(unittest.TestCase):
 
     def test_meanings_from(self):
         """With py-words chosen, the list beside "Search in" gives its own
-        dictionaries: the meanings of the one chosen go first (kept)."""
+        dictionaries of the language of the meanings: only the entries of
+        the one chosen are shown (kept)."""
         import dictionaries
         page = self.call(query='q=amicus')[2]
         self.assertIn('<select name="meanings_from"', page)
         self.assertIn('<option value="all" selected>All dictionaries'
                       '</option>', page)
+        self.assertNotIn('<option value="miguel"', page)   # (Spanish)
         try:
-            self.choose('meanings_from=miguel')
-            self.assertEqual(dictionaries.saved(), 'miguel')
-            page = self.call(query='q=amicus')[2]
-            self.assertIn('[es] El amigo', page)
-            self.assertIn('<option value="miguel" selected>', page)
+            self.choose('meanings_from=ls')
+            self.assertEqual(dictionaries.saved(), 'ls')
+            page = self.call(query='q=bredum')[2]
+            self.assertIn('Lewis and Short has no entry for bredum.', page)
+            self.assertIn('<option value="ls" selected>', page)
             # (un código que no existe se deja como estaba)
             self.choose('meanings_from=nonsense')
-            self.assertEqual(dictionaries.saved(), 'miguel')
+            self.assertEqual(dictionaries.saved(), 'ls')
         finally:
             dictionaries.save('all')
 
@@ -657,11 +659,12 @@ class PublicLogeionTests(unittest.TestCase):
         """The dictionary of the meanings, in each visitor's cookies."""
         import dictionaries
         a, b = {}, {}
-        self.post(a, '/source', 'meanings_from=miguel')
-        self.assertEqual(a['words_meanings_from'], 'miguel')
+        self.post(a, '/source', 'meanings_from=ls')
+        self.assertEqual(a['words_meanings_from'], 'ls')
         self.assertEqual(dictionaries.saved(), 'all')
-        self.assertIn('[es] El amigo', self.call(a, query='q=amicus')[1])
-        self.assertNotIn('[es] El amigo', self.call(b, query='q=amicus')[1])
+        absent = 'Lewis and Short has no entry for bredum.'
+        self.assertIn(absent, self.call(a, query='q=bredum')[1])
+        self.assertNotIn(absent, self.call(b, query='q=bredum')[1])
 
 
 if __name__ == '__main__':

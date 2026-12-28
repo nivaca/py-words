@@ -188,7 +188,7 @@ class App(QMainWindow):
                                    on and self.choose_source(s))
             sources.addWidget(button)
         #  los diccionarios de la fuente elegida: los de Logeion, o los de
-        #  py-words cuyos significados van primero (show_source la llena)
+        #  py-words cuyas entradas se muestran (show_source la llena)
         self.dictionaries = QComboBox()
         self.dictionaries_of = None
         self.dictionaries.activated.connect(lambda _: self.choose_dictionary())
@@ -581,6 +581,8 @@ class App(QMainWindow):
         self.fuzzy_box.blockSignals(True)
         self.fuzzy_box.setChecked(self.saved.fuzzy_search)
         self.fuzzy_box.blockSignals(False)
+        # (otro idioma, otros diccionarios en la lista)
+        self.fill_dictionaries()
         if self.settings_window is not None:
             self.settings_window.refresh()
         if self.entry.currentText().strip():
@@ -637,11 +639,12 @@ class App(QMainWindow):
 
     def fill_dictionaries(self):
         """The list beside "Search in": Logeion's dictionaries, or py-words'
-        own, with the one chosen."""
+        own in the language of the meanings, with the one chosen."""
         on = self.choices.logeion
-        if self.dictionaries_of == on:
+        language = self.session.language.code if self.session else 'en'
+        if self.dictionaries_of == (on, language):
             return
-        self.dictionaries_of = on
+        self.dictionaries_of = (on, language)
         self.dictionaries.blockSignals(True)
         self.dictionaries.clear()
         if on:
@@ -649,14 +652,16 @@ class App(QMainWindow):
                 self.dictionaries.addItem(logeion.dictionary_name(code), code)
             current = self.choices.dictionary
         else:
-            for code in dictionaries.DICTIONARIES:
+            for code in dictionaries.available(language):
                 self.dictionaries.addItem(dictionaries.name(code), code)
-            current = self.choices.meanings_from
+            # (uno de otro idioma: todos, mientras tanto)
+            current = dictionaries.effective(self.choices.meanings_from,
+                                             language)
         self.dictionaries.setCurrentIndex(
             max(0, self.dictionaries.findData(current)))
         self.dictionaries.setToolTip(
             tr("Logeion's dictionary") if on else
-            tr('The dictionary whose meanings go first, where it has one'))
+            tr('Only the entries of this dictionary'))
         self.dictionaries.blockSignals(False)
 
     def choose_dictionary(self):
@@ -665,7 +670,9 @@ class App(QMainWindow):
         py-words (kept, and the words looked up again)."""
         if not self.choices.logeion:
             code = self.dictionaries.currentData() or dictionaries.ALL
-            if code == self.choices.meanings_from:
+            if code == dictionaries.effective(
+                    self.choices.meanings_from,
+                    self.session.language.code if self.session else 'en'):
                 return
             problem = self.choices.set_meanings_from(code)
             if self.session is not None:

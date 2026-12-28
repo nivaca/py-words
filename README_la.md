@@ -707,44 +707,49 @@ optiones et editores dictionarii, claves, et ubi omnia serventur.  Est
 `docs/MANUAL_la.tex`, quem `latexmk` cum LuaLaTeX in `docs/` componit;
 imagines eius sunt ille que in `docs/img/` (vide "Imagines fenestrarum").
 
-### De significationibus unius dictionarii
+### De articulis unius dictionarii
 
 Dictionarium py-words ex pluribus factum est: WORDS, indice verborum
 mediei evi Latham, Lewis et Short, De Miguel, Echave-Sustaeta et
-Wiktionario (vide "Fontes").  Solet quisque articulus unam
-significationem ostendere, eam quam data ei dant in lingua electa.  Pro
-ea unum ex his dictionariis primo poni potest: tunc articulus qui
-significationem eius habet eam ostendit, in lingua sua, cum nomine eius
-post eam, et ceteri solitam ostendunt; nullus articulus omittitur.  Cum
-De Miguel, *amicus* ostendit "[es] El amigo (en el sent. más general de
-la palabra); … (De Miguel)" etiam in inventis Anglicis; cum WORDS, brevem
-Whitaker "friend, ally, disciple; …" pro definitione Lewis et Short.
-"[es]" vel "[en]" ante significationem dicit eam non esse in lingua
-significationum: De Miguel et Echave-Sustaeta Hispanice scripserunt,
-WORDS, Latham et Lewis et Short Anglice, Wiktionarium utraque lingua.
-Significationes propriae dictionarii sunt quas articulis suis dedit (in
-`dictionary.xml`) et que ex eo sumpte sunt in `data/languages/` (`source`
-elementi `<meaning>`); pro WORDS, prime significationes 39.338
-articulorum qui ex eo venerunt.
+Wiktionario (vide "Fontes").  Solent inventa articulos omnium ostendere.
+Possunt solos unius ostendere: verba eius propria, et ea quorum
+significatio ex eo sumpta est, quodque cum ea significatione et nomine
+dictionarii post eam; verbum quod non habet hoc dicit.  Forme irregulares
+et numeri, qui nullius dictionarii sunt, manent.
+
+Quodque dictionarium offertur in lingua qua scripsit: significationibus
+Anglicis, WORDS, Latham, Lewis et Short et Wiktionarium; Hispanicis, De
+Miguel, Echave-Sustaeta et Wiktionarium.  Cum WORDS, *amicus* ostendit
+brevem Whitaker "friend, ally, disciple; …" pro definitione Lewis et
+Short; cum Lewis et Short, *bredum* mediei evi non invenitur.  Articuli
+dictionarii sunt quos dedit (in `dictionary.xml`) et ei quibus
+significatio ex eo sumpta est in `data/languages/` (`source` elementi
+`<meaning>`); pro WORDS, 39.338 articuli qui ex eo venerunt.  Si lingua
+significationum mutatur in eam qua dictionarium electum non scripsit,
+inventa rursus omnes articulos ostendunt, et electio cum lingua sua
+redit.
 
 Ad eligendum: in fenestra et in pagina interretiali, index iuxta "Quere
 in", qui, Hic (py-words) electo, hec dictionaria dat, vel "Omnia
 dictionaria", solitum; in `words_tui.py`, sub linguis F5; in linea
-mandatorum interactiva, `~M` cum nota vel nomine (`~M miguel`, `~M
-"Lewis and Short"`), vel `~M` solum pro indice numerato.  Note sunt
-`all`, `words`, `latham`, `ls`, `miguel`, `echave` et `wiktionary`.
-Electio servatur pro proximo initio cuiuslibet programmatis
-(`meanings_from` in sectione `[search]` fasciculi configurationis; in
-servitore publico, in crustulis cuiusque visitatoris), et
-`--meanings-from` eam pro una exsecutione mutat:
+mandatorum interactiva, `~M` cum nota vel nomine (`~M ls`, `~M "De
+Miguel"`), vel `~M` solum pro indice numerato.  Note sunt `all`,
+`words`, `latham`, `ls`, `miguel`, `echave` et `wiktionary`.  Electio
+servatur pro proximo initio cuiuslibet programmatis (`meanings_from` in
+sectione `[search]` fasciculi configurationis; in servitore publico, in
+crustulis cuiusque visitatoris), et `--meanings-from` eam pro una
+exsecutione mutat:
 
-    $ python3 words.py --meanings-from miguel -m amicus
+    $ python3 words.py --meanings-from ls -m bredum amicus
+    bredum
+      Lewis and Short has no entry for bredum.
+
     amicus
       amicus, amici  noun, 2nd declension, masculine  [XXXBO]
-        [es] El amigo (en el sent. más general de la palabra); Amigo político; … (De Miguel)
+        A friend, patron, protector, companion; … (Lewis and Short)
 
-Solas significationes ostensas mutat: inquisitio ab Anglico vel
-Hispanico in Latinum adhuc in omnibus quaerit.
+Inquisitio ab Anglico vel Hispanico in Latinum etiam solos articulos eius
+dictionarii ostendit.
 
 ### De Logeion
 
@@ -957,7 +962,7 @@ sicut sunt, sine coloribus, quia dispositio eorum alia est.
     words.py --no-fuzzy ...           no near spellings when nothing is found
     words.py --language es ...        the meanings in another language
     words.py --languages              list the languages of the meanings
-    words.py --meanings-from ls ...   the meanings of one dictionary first
+    words.py --meanings-from ls ...   only the entries of one dictionary
     words.py --interface es ...       the interface in another language
     words.py --datadir DIR ...        the data files in DIR
     words.py --guide                  the help: how to read the results
@@ -975,8 +980,8 @@ istorum:
     ~E / ~L    English to Latin / Latin to English
     ~G         Logeion or this dictionary (see "Logeion")
     ~D [DICT]  Logeion's dictionary (alone: a list to choose from)
-    ~M [DICT]  the dictionary whose meanings go first (alone: a list to
-               choose from)
+    ~M [DICT]  only the entries of one dictionary (alone: a list to choose
+               from)
     ~V TEXT    the vocabulary of TEXT: its lemmas, the most frequent first
     @FILE      look up each line of FILE
     #          change the parameters

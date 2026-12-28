@@ -1,7 +1,7 @@
 """Las órdenes que empiezan por ~ y que se escriben en lugar de palabras:
 ~E y ~L (la dirección), ~G (este diccionario o Logeion), ~D (el
-diccionario de Logeion), ~M (el diccionario de py-words cuyos significados
-van primero), ~V (el vocabulario de un texto), ~H (la ayuda) y ~A (los
+diccionario de Logeion), ~M (el diccionario de py-words cuyas entradas se
+muestran), ~V (el vocabulario de un texto), ~H (la ayuda) y ~A (los
 créditos).
 
 Antes cada programa las leía a su manera: el modo interactivo, los

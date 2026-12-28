@@ -17,8 +17,8 @@ usuario.
                    diccionario de Logeion que se muestra (o "all"; el
                    DMLBS si no hay ninguno)
     [search]       to_latin: si la última búsqueda fue hacia el latín, y
-                   meanings_from: el diccionario de py-words cuyos
-                   significados van primero (o "all"; véase dictionaries.py)
+                   meanings_from: el diccionario de py-words cuyas
+                   entradas se muestran (o "all"; véase dictionaries.py)
     [window]       background: si el programa sigue en segundo plano, en la
                    bandeja, al cerrar la ventana; quit_ends_all: si
                    Diccionario > Salir también lo termina (gui_tray.py)
@@ -185,7 +185,7 @@ INTRO = {
                  'Latin) or false.  Kept when changed in the window, with F2 '
                  'in the terminal and with ~E and ~L in interactive mode.  '
                  'And meanings_from: the dictionary of py-words whose '
-                 'meanings go first ("all", the usual; words, latham, ls, '
+                 'entries are shown ("all", the usual; words, latham, ls, '
                  'miguel, echave or wiktionary), kept when chosen in the '
                  'list beside "Search in", under the languages of F5 in the '
                  'terminal and with ~M in interactive mode; --meanings-from '

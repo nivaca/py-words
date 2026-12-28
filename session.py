@@ -71,7 +71,7 @@ class Session:
         self.logeion = None
         #  si los resultados se colorean para una terminal (colours.py)
         self.colour = False
-        #  el diccionario cuyos significados van primero (dictionaries.py)
+        #  el diccionario cuyas entradas se muestran (dictionaries.py)
         self.meanings_from = dictionaries.ALL
         self.analyzer = Analyzer(lexicon, settings)
         self.settings_changed()
@@ -95,17 +95,25 @@ class Session:
             self.notice = tr('The meanings are in English: {error}.',
                              error=e)
 
+    @property
+    def language_code(self) -> str:
+        return self.language.code if self.language else REFERENCE
+
+    def meanings(self) -> dictionaries.Meanings | None:
+        """The dictionary chosen (meanings_from), if it is one and has
+        meanings in the language in use; None for all."""
+        if dictionaries.effective(self.meanings_from, self.language_code) \
+                == dictionaries.ALL:
+            return None
+        return dictionaries.Meanings(self.meanings_from,
+                                     self.lexicon.language)
+
     def renderer(self, cls: type = Renderer) -> Renderer:
         """A renderer of the results (CLS: Renderer or a subclass)."""
-        meanings = None
-        if self.meanings_from != dictionaries.ALL:
-            meanings = dictionaries.Meanings(
-                self.meanings_from, self.lexicon.language,
-                self.lexicon.language_names())
         return cls(self.settings, self.meanings_only,
                    self.lexicon.glosses, self.language,
                    self.lexicon.long_stems, self.lexicon.uses,
-                   meanings=meanings)
+                   meanings=self.meanings())
 
     # -----------------------------------------------------------------
 
@@ -146,17 +154,30 @@ class Session:
     def lookup_latin(self, line: str) -> str:
         az = self.analyzer
         out = []
+        chosen = self.meanings()
         for result in az.analyze_line(line, self.meanings_only):
             near = None
             spellings = []
+            if chosen is not None and not result.unknown:
+                # solo las entradas del diccionario elegido
+                result = chosen.keep(result, self.language_code)
+                if result.unknown:
+                    out.append(f'{result.word}\n  '
+                               f'{chosen.absent(result.word)}\n')
+                    continue
             if result.unknown:
                 if self.settings.near_entries:
                     near = self.lexicon.neighbours(result.word)
                 spellings = self._near_spellings(result.word)
             out.append(self.renderer().word(result, near, spellings))
             for spelling in spellings:
-                out.append(self.renderer().word(self.analyzer.analyze_word(
-                    spelling, meanings_only=self.meanings_only)[0]))
+                found = self.analyzer.analyze_word(
+                    spelling, meanings_only=self.meanings_only)[0]
+                if chosen is not None:
+                    found = chosen.keep(found, self.language_code)
+                    if found.unknown:
+                        continue
+                out.append(self.renderer().word(found))
         return '\n'.join(t for t in out if t)
 
     def vocabulary(self, text: str) -> str:
@@ -188,16 +209,28 @@ class Session:
         if len(words) > 1 and words[1].upper() in Pos.__members__:
             pos = Pos[words[1].upper()]
         index = self.lexicon.reverse(self.language.code)
-        hits = index.search(words[0], pos)
+        chosen = self.meanings()
+
+        def search(word):
+            # solo las entradas del diccionario elegido
+            found = index.search(word, pos)
+            if chosen is None:
+                return found
+            return [h for h in found
+                    if chosen.has(h.entry, self.language_code)]
+        hits = search(words[0])
+        if chosen is not None and not hits and index.search(words[0], pos):
+            # las tiene, pero no ese diccionario
+            return f'{words[0]}\n  {chosen.absent(words[0])}\n'.rstrip('\n')
         near = []
         noise = {reverse.fold(w) for w in self.language.data.noise}
         if not hits and self.settings.fuzzy_search and \
                 reverse.fold(words[0]) not in noise:
-            near = [self._spelled(w, index.search(w, pos))
-                    for w in index.near(words[0], pos)]
+            near = [self._spelled(w, found)
+                    for w in index.near(words[0], pos)
+                    if (found := search(w))]
         out = [self.renderer().reverse(words[0], hits, near)]
-        out += [self.renderer().reverse(w, index.search(w, pos))
-                for w in near]
+        out += [self.renderer().reverse(w, search(w)) for w in near]
         return '\n'.join(out)
 
     def _spelled(self, word: str, hits: list) -> str:

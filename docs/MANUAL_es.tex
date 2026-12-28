@@ -536,8 +536,8 @@ Debajo están las opciones de la búsqueda:
 \begin{description}
 \item[Buscar en] \menu{Local}, este diccionario, o \menu{Logeion}, los
   diccionarios de la Universidad de Chicago (sección~\ref{sec:logeion}),
-  con una lista al lado: con \menu{Local}, el diccionario cuyos
-  significados van primero (sección~\ref{sec:meanings-from}); con
+  con una lista al lado: con \menu{Local}, el diccionario cuyas
+  entradas se muestran (sección~\ref{sec:meanings-from}); con
   \menu{Logeion}, sus diccionarios;
 \item[la dirección] \menu{Latín\,$\rightarrow$\,español} o
   \menu{español\,$\rightarrow$\,latín} (con los significados en inglés,
@@ -986,22 +986,21 @@ Se elige con \menu{Significados en} en la ventana y en la página web, con
 comandos, para una sola ejecución. La búsqueda hacia el latín parte del
 idioma elegido.
 
-\subsection{Los significados de un solo diccionario}
+\subsection{Las entradas de un solo diccionario}
 \label{sec:meanings-from}
 
-\index{significados de un diccionario}\index{diccionarios de py-words}%
+\index{entradas de un diccionario}\index{diccionarios de py-words}%
 El diccionario se hizo con varios: WORDS, Latham, Lewis y Short, De
-Miguel, Echave-Sustaeta y el Wiktionary. Uno de ellos puede ir primero:
-entonces una entrada que tiene un significado suyo muestra ese en lugar
-del de siempre, en su propio idioma, con su nombre al final; las demás
-entradas muestran el de siempre, y ninguna queda fuera. Con De Miguel,
-\textit{amicus} muestra \enquote{[es] El amigo \ldots{} (De Miguel)}
-también en los resultados en inglés; con WORDS, el breve
-\enquote{friend, ally, disciple; \ldots} de Whitaker en lugar de la
-definición de Lewis y Short. \texttt{[es]} o \texttt{[en]} delante de un
-significado dice que no está en el idioma de los significados: De Miguel
-y Echave-Sustaeta escribieron en español, los demás en inglés, y el
-Wiktionary en los dos.
+Miguel, Echave-Sustaeta y el Wiktionary. Los resultados pueden mostrar
+solo las entradas de uno de ellos: sus propias palabras y aquellas cuyo
+significado se tomó de él, cada una con ese significado y su nombre al
+final; una palabra que no tiene lo dice (\enquote{De Miguel has no entry
+for bredum.}, en el idioma de la interfaz). Las formas irregulares y los
+numerales se quedan. Cada uno se ofrece en el idioma en que escribió: con
+los significados en inglés, WORDS, Latham, Lewis y Short y el Wiktionary;
+en español, De Miguel, Echave-Sustaeta y el Wiktionary. Con WORDS,
+\textit{amicus} muestra el breve \enquote{friend, ally, disciple; \ldots}
+de Whitaker en lugar de la definición de Lewis y Short.
 
 Se elige con la lista junto a \menu{Buscar en} en la ventana y en la
 página web (con \menu{Local} elegido), bajo los idiomas de \key{F5} en la
@@ -1010,8 +1009,9 @@ terminal, con \texttt{\tl M} en la línea de comandos interactiva
 \texttt{--meanings-from} y su código para una ejecución: \texttt{all} (lo
 de siempre), \texttt{words}, \texttt{latham}, \texttt{ls},
 \texttt{miguel}, \texttt{echave} o \texttt{wiktionary}. La elección se
-guarda para el próximo arranque. Solo cambia los significados que se
-muestran: la búsqueda hacia el latín sigue mirando en todos.
+guarda para el próximo arranque; con los significados en un idioma en que
+el diccionario elegido no escribió, se muestran todas las entradas, como
+siempre. La búsqueda hacia el latín también muestra solo sus entradas.
 
 \subsection{El idioma de la interfaz}
 
@@ -1152,7 +1152,7 @@ Línea & Qué hace\\
 \texttt{\tl E}, \texttt{\tl L} & del español (o el inglés) al latín; del latín\\
 \texttt{\tl G} & Logeion o este diccionario\\
 \texttt{\tl D [DIC]} & el diccionario de Logeion (solo: una lista para elegir)\\
-\texttt{\tl M [DIC]} & el diccionario cuyos significados van primero (solo: una lista para elegir)\\
+\texttt{\tl M [DIC]} & solo las entradas de un diccionario (solo: una lista para elegir)\\
 \texttt{\tl V TEXTO} & el vocabulario de TEXTO (sección~\ref{sec:vocabulary})\\
 \texttt{@ARCHIVO} & busca cada línea de ARCHIVO\\
 \texttt{\#} & cambia los parámetros (sección~\ref{sec:settings})\\
@@ -1204,7 +1204,7 @@ Tecla & Acción\\
 \key{F2}, \key{Ctrl+L} & del latín, o hacia el latín\\
 \key{F3}, \key{Ctrl+O} & los ajustes (\key{Espacio} cambia uno)\\
 \key{F4}, \key{Ctrl+E} & el editor del diccionario\\
-\key{F5}, \key{Ctrl+G} & el idioma de los significados, y el diccionario cuyos significados van primero (con Logeion, su diccionario)\\
+\key{F5}, \key{Ctrl+G} & el idioma de los significados, y el diccionario cuyas entradas se muestran (con Logeion, su diccionario)\\
 \key{F6} & el idioma de la interfaz\\
 \key{F7} & copia todos los resultados\\
 \key{F8} & este diccionario o Logeion\\

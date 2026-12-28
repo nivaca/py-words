@@ -406,7 +406,7 @@ class WebApp:
 
     def choices(self) -> tuple[str, str, str]:
         """Where the words are looked up, Logeion's dictionary and the
-        dictionary of py-words whose meanings go first: public, as the
+        dictionary of py-words whose entries are shown: public, as the
         visitor of the request chose (see _visit); if not, as the
         configuration file says (shared with the other programs)."""
         choices = self.visitor if self.public else Choices.saved()
@@ -674,7 +674,7 @@ class WebApp:
             fuzzy_off=' disabled' if on else '',
             sources=self.source_options(source),
             dictionaries=self.dictionary_select(dictionary) if on
-            else self.meanings_select(meanings_from),
+            else self.meanings_select(meanings_from, language.code),
             code=esc(language.code),
             to_language=esc(tr('Latin → {language}', language=name)),
             from_language=esc(tr('{language} → Latin', language=name)),
@@ -923,16 +923,17 @@ class WebApp:
                 f'{options}</select>')
 
     @staticmethod
-    def meanings_select(current: str) -> str:
-        """The pull-down of py-words' dictionaries: whose meanings go
-        first (all, or one)."""
+    def meanings_select(current: str, language: str) -> str:
+        """The pull-down of py-words' dictionaries in LANGUAGE: whose
+        meanings go first (all, or one)."""
+        # (uno de otro idioma: todos, mientras tanto)
+        current = dictionaries.effective(current, language)
         options = ''.join(
             f'<option value="{esc(code)}"'
             f'{" selected" if code == current else ""}>'
             f'{esc(dictionaries.name(code))}</option>'
-            for code in dictionaries.DICTIONARIES)
-        name = esc(tr('The dictionary whose meanings go first, where it '
-                      'has one'))
+            for code in dictionaries.available(language))
+        name = esc(tr('Only the entries of this dictionary'))
         return (f'<select name="meanings_from" aria-label="{name}" '
                 f'title="{name}">{options}</select>')
 
@@ -1089,7 +1090,7 @@ class WebApp:
 
     def choose_source(self, form, start_response):
         """"Search in" and the list of dictionaries beside it, Logeion's or
-        py-words' own (whose meanings go first): kept in the configuration
+        py-words' own (only its entries): kept in the configuration
         file, shared with the other programs; public, in the visitor's
         cookies.  Logeion searches in Latin only."""
         values = {}
@@ -1099,7 +1100,7 @@ class WebApp:
         code = form.get('dictionary', [''])[0]
         if code in logeion.DICTIONARIES:
             values['dictionary'] = code
-        # el diccionario de py-words cuyos significados van primero
+        # el diccionario de py-words cuyas entradas se muestran
         code = form.get('meanings_from', [''])[0]
         if code in dictionaries.DICTIONARIES:
             values['meanings_from'] = code

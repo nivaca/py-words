@@ -1,7 +1,7 @@
-"""Pruebas del diccionario de py-words cuyos significados van primero
-(dictionaries.py): el significado de ese diccionario en su idioma, marcado
-cuando no es el de los significados, el de siempre donde no tiene uno, la
-elección guardada y la opción --meanings-from de words.py."""
+"""Pruebas del diccionario de py-words cuyas entradas se muestran
+(dictionaries.py): cada uno solo en su idioma, solo sus entradas, con su
+significado, lo que se dice de una palabra que no tiene, la elección
+guardada y la opción --meanings-from de words.py."""
 
 import contextlib
 import io
@@ -31,29 +31,60 @@ def lexicon():
     return LEXICON
 
 
-def meaning(word: str, code: str, language: str = 'en') -> str:
-    """The meaning of the first entry that reads WORD, with the meanings
-    of the dictionary CODE first, in LANGUAGE."""
+def results(word: str, code: str, language: str = 'en',
+            to_latin: bool = False) -> str:
+    """The results for WORD with the dictionary CODE, in LANGUAGE."""
     settings = Settings()
     settings.language = language
     session = Session(lexicon(), settings, meanings_only=True,
                       write=lambda text: None)
     session.meanings_from = code
-    return session.lookup(word).splitlines()[2].strip()
+    session.reverse = to_latin
+    return session.lookup(word)
+
+
+def meaning(word: str, code: str, language: str = 'en') -> str:
+    """The meaning of the first entry that reads WORD, with the dictionary
+    CODE, in LANGUAGE."""
+    return results(word, code, language).splitlines()[2].strip()
 
 
 class MeaningsTests(unittest.TestCase):
 
-    def test_spanish_dictionary_in_english(self):
-        # De Miguel writes in Spanish: so marked in the English results
-        text = meaning('amicus', 'miguel')
-        self.assertTrue(text.startswith('[es] El amigo'), text)
-        self.assertTrue(text.endswith('(De Miguel)'), text)
+    def test_each_in_its_language(self):
+        self.assertEqual(dictionaries.available('en'),
+                         ['all', 'words', 'latham', 'ls', 'wiktionary'])
+        self.assertEqual(dictionaries.available('es'),
+                         ['all', 'miguel', 'echave', 'wiktionary'])
+        self.assertEqual(dictionaries.available('la'), ['all'])
 
-    def test_english_dictionary_in_spanish(self):
-        text = meaning('amicus', 'ls', 'es')
-        self.assertTrue(text.startswith('[en] A friend, patron'), text)
-        self.assertTrue(text.endswith('(Lewis and Short)'), text)
+    def test_another_language_is_all(self):
+        # De Miguel wrote in Spanish: with English meanings, all, as usual
+        self.assertEqual(dictionaries.effective('miguel', 'en'), 'all')
+        self.assertEqual(results('bredum', 'miguel'),
+                         results('bredum', 'all'))
+        self.assertEqual(results('bredum', 'ls', 'es'),
+                         results('bredum', 'all', 'es'))
+
+    def test_only_its_entries(self):
+        # Lewis and Short has amicus, not the medieval bredum
+        self.assertIn('A friend, patron', results('amicus', 'ls'))
+        self.assertEqual(results('bredum', 'ls'),
+                         'bredum\n  Lewis and Short has no entry for '
+                         'bredum.\n')
+        # Echave-Sustaeta: hauri, sí; amicus, no
+        self.assertIn('(Echave-Sustaeta)', results('hausit', 'echave', 'es'))
+        self.assertIn('Echave-Sustaeta has no entry for amicus.',
+                      results('amicus', 'echave', 'es'))
+
+    def test_irregular_forms_stay(self):
+        # sum (esse, of the program itself) is no dictionary's
+        self.assertIn('sum, esse, fui, futurus', results('est', 'wiktionary'))
+
+    def test_to_latin(self):
+        self.assertIn('Echave-Sustaeta has no entry for amigo.',
+                      results('amigo', 'echave', 'es', to_latin=True))
+        self.assertIn('amicus', results('friend', 'ls', to_latin=True))
 
     def test_words(self):
         # las acepciones breves de WORDS, en lugar de las de Lewis y Short
@@ -62,21 +93,16 @@ class MeaningsTests(unittest.TestCase):
         self.assertTrue(text.startswith('friend, ally, disciple'), text)
         self.assertTrue(text.endswith('(WORDS)'), text)
 
-    def test_the_usual_meaning_where_it_has_none(self):
-        # bredum is not in De Miguel
-        self.assertEqual(meaning('bredum', 'miguel'),
-                         meaning('bredum', 'all'))
-
     def test_a_dictionary_in_two_languages(self):
-        # el Wiktionary inglés dio bredum; su español es una traducción
-        self.assertEqual(meaning('bredum', 'wiktionary', 'es'),
-                         '[en] a flat frying pan; (Wiktionary)')
+        # el Wiktionary inglés dio bredum: también con los significados
+        # en español, con su traducción
         self.assertEqual(meaning('bredum', 'wiktionary'),
                          'a flat frying pan; (Wiktionary)')
+        self.assertEqual(meaning('bredum', 'wiktionary', 'es'),
+                         meaning('bredum', 'all', 'es'))
 
     def test_all_is_the_usual(self):
-        meanings = dictionaries.Meanings('all', lexicon().language,
-                                         lexicon().language_names())
+        meanings = dictionaries.Meanings('all', lexicon().language)
         entry = lexicon().entries[0]
         self.assertIsNone(meanings.meaning(entry))
 
@@ -116,8 +142,8 @@ class CommandLineTests(unittest.TestCase):
         return out.getvalue()
 
     def test_meanings_from(self):
-        out = self.run_words('--meanings-from', 'miguel', '-m', 'amicus')
-        self.assertIn('[es] El amigo', out)
+        out = self.run_words('--meanings-from', 'words', '-m', 'amicus')
+        self.assertIn('friend, ally, disciple', out)
         # solo esta vez: no se guarda
         self.assertEqual(dictionaries.saved(), 'all')
 
@@ -125,6 +151,12 @@ class CommandLineTests(unittest.TestCase):
         with self.assertRaises(SystemExit) as e:
             self.run_words('--meanings-from', 'gaffiot', 'amicus')
         self.assertIn('there is no dictionary gaffiot in py-words',
+                      str(e.exception.code))
+
+    def test_not_in_this_language(self):
+        with self.assertRaises(SystemExit) as e:
+            self.run_words('--meanings-from', 'miguel', 'amicus')
+        self.assertIn('De Miguel has no meanings in English',
                       str(e.exception.code))
 
 

@@ -724,45 +724,50 @@ cosa.  Es [docs/MANUAL_es.pdf](docs/MANUAL_es.pdf) (en inglés,
 `docs/MANUAL_es.tex`, que `latexmk` compone con LuaLaTeX en `docs/`; sus
 imágenes son las de `docs/img/` (véase "Capturas de pantalla").
 
-### Los significados de un solo diccionario
+### Las entradas de un solo diccionario
 
 El diccionario de py-words se hizo con varios: WORDS, la lista de latín
 medieval de Latham, Lewis y Short, De Miguel, Echave-Sustaeta y el
-Wiktionary (véase "Fuentes").  De ordinario cada entrada muestra un
-significado, el que le dan los datos en el idioma elegido.  En su lugar
-puede ponerse primero uno de esos diccionarios: entonces una entrada que
-tiene un significado suyo muestra ese, en su propio idioma, con su nombre
-detrás, y las demás muestran el de siempre; ninguna entrada queda fuera.
-Con De Miguel, *amicus* muestra “[es] El amigo (en el sent. más general
-de la palabra); … (De Miguel)” también en los resultados en inglés; con
-WORDS, el breve “friend, ally, disciple; …” de Whitaker en lugar de la
-definición de Lewis y Short.  “[es]” o “[en]” delante de un significado
-dice que no está en el idioma de los significados: De Miguel y
-Echave-Sustaeta escribieron en español; WORDS, Latham y Lewis y Short en
-inglés, y el Wiktionary en los dos.  Los significados propios de un
-diccionario son los que dio a sus propias entradas (en `dictionary.xml`)
-y los que se tomaron de él en `data/languages/` (el `source` de un
-`<meaning>`); para WORDS, los primeros significados de las 39 338 entradas
-que vinieron de él.
+Wiktionary (véase "Fuentes").  De ordinario los resultados muestran las
+entradas de todos.  Pueden mostrar solo las de uno: sus propias palabras
+y aquellas cuyo significado se tomó de él, cada una con ese significado y
+el nombre del diccionario detrás; una palabra que no tiene lo dice.  Las
+formas irregulares y los numerales, que no son de ningún diccionario, se
+quedan.
+
+Cada diccionario se ofrece en el idioma en que escribió: con los
+significados en inglés, WORDS, Latham, Lewis y Short y el Wiktionary; en
+español, De Miguel, Echave-Sustaeta y el Wiktionary.  Con De Miguel, el
+medieval *bredum* no se encuentra; con WORDS, *amicus* muestra el breve
+“friend, ally, disciple; …” de Whitaker en lugar de la definición de
+Lewis y Short.  Las entradas de un diccionario son las que dio (en
+`dictionary.xml`) y las que tienen un significado tomado de él en
+`data/languages/` (el `source` de un `<meaning>`); para WORDS, las 39 338
+entradas que vinieron de él.  Si el idioma de los significados cambia a
+uno en que el diccionario elegido no escribió, los resultados vuelven a
+mostrar todas las entradas, y la elección regresa con su idioma.
 
 Para elegirlo: en la ventana y en la página web, la lista junto a “Buscar
 en”, que, con Local (py-words) elegido, da estos diccionarios, o “Todos
 los diccionarios”, lo de siempre; en `words_tui.py`, bajo los idiomas de
 F5; en la línea de comandos interactiva, `~M` con un código o un nombre
-(`~M miguel`, `~M "Lewis and Short"`), o `~M` solo para una lista
-numerada.  Los códigos son `all`, `words`, `latham`, `ls`, `miguel`,
-`echave` y `wiktionary`.  La elección se guarda para el próximo arranque
-de cualquiera de los programas (`meanings_from` en la sección `[search]`
-del archivo de configuración; en un servidor público, en las cookies de
-cada visitante), y `--meanings-from` la cambia para una ejecución:
+(`~M miguel`, `~M "De Miguel"`), o `~M` solo para una lista numerada.
+Los códigos son `all`, `words`, `latham`, `ls`, `miguel`, `echave` y
+`wiktionary`.  La elección se guarda para el próximo arranque de
+cualquiera de los programas (`meanings_from` en la sección `[search]` del
+archivo de configuración; en un servidor público, en las cookies de cada
+visitante), y `--meanings-from` la cambia para una ejecución:
 
-    $ python3 words.py --language es --meanings-from ls -m amicus
+    $ python3 words.py --language es --meanings-from miguel -m bredum amicus
+    bredum
+      De Miguel has no entry for bredum.
+
     amicus
       amicus, amici  sustantivo, 2.ª declinación, masculino  [XXXBO]
-        [en] A friend, patron, protector, companion; … (Lewis and Short)
+        El amigo (en el sent. más general de la palabra); … (De Miguel)
 
-Solo cambia los significados que se muestran: la búsqueda del inglés o
-del español al latín sigue mirando en todos.
+(El aviso sale en el idioma de la interfaz.)  La búsqueda del inglés o del
+español al latín muestra también solo las entradas de ese diccionario.
 
 ### Logeion
 
@@ -984,7 +989,7 @@ es otra.
     words.py --no-fuzzy ...           sin grafías cercanas si no hay resultados
     words.py --language es ...        los significados en otro idioma
     words.py --languages              listar los idiomas de los significados
-    words.py --meanings-from ls ...   primero los significados de un diccionario
+    words.py --meanings-from ls ...   solo las entradas de un diccionario
     words.py --interface es ...       la interfaz en otro idioma
     words.py --datadir DIR ...        los archivos de datos en DIR
     words.py --guide                  la ayuda: cómo leer los resultados
@@ -1002,8 +1007,8 @@ estos:
     ~E / ~L    inglés al latín / latín al inglés
     ~G         Logeion o este diccionario (véase "Logeion")
     ~D [DICC]  el diccionario de Logeion (solo: una lista para elegir)
-    ~M [DICC]  el diccionario cuyos significados van primero (véase "Los
-               significados de un solo diccionario"; solo: una lista)
+    ~M [DICC]  solo las entradas de un diccionario (véase "Las entradas de
+               un solo diccionario"; solo: una lista)
     ~V TEXTO   el vocabulario de TEXTO: sus lemas, los más frecuentes primero
     @ARCHIVO   buscar cada línea de ARCHIVO
     #          cambiar los parámetros

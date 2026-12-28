@@ -80,7 +80,7 @@ USAGE = """\
     F3 / Ctrl-O     settings: every parameter and developer mode
     F4 / Ctrl-E     edit the dictionary
     F5 / Ctrl-G     the language of the meanings, and the dictionary
-                    whose meanings go first (with Logeion: its
+                    whose entries are shown (with Logeion: its
                     dictionary, or all)
     F6              the language of the interface
     F7              copy all the results
@@ -89,8 +89,8 @@ USAGE = """\
     F1              this help
     F10 / Ctrl-Q    quit
     ~E ~L ~G ~D    as in interactive mode: the direction, the source,
-    ~M ~V           Logeion's dictionary, the dictionary whose meanings go
-                    first, the vocabulary of a text
+    ~M ~V           Logeion's dictionary, the dictionary whose entries
+                    are shown, the vocabulary of a text
 
 The results are those of words.py (in colour, if the terminal has
 colours and $NO_COLOR is not set), or with F8 the entries of Logeion
@@ -374,6 +374,10 @@ class DictionaryTUI(Screen):
                                   '(~M lists them).', name=command.argument)
             elif code is None:
                 self.choose_language()
+            elif code not in dictionaries.available(
+                    self.session.language.code):
+                self.message = dictionaries.not_in_language(
+                    code, self.session.language.name)
             else:
                 self.set_meanings_from(code)
         elif command.letter in (c.HELP, c.ABOUT):
@@ -451,11 +455,13 @@ class DictionaryTUI(Screen):
         lines = [f"{'*' if code == current else ' '} {tr(name)}  ({code})"
                  for code, name in languages.items()]
         # debajo, separados por una línea, los diccionarios
-        chosen = self.session.meanings_from
-        sources = list(dictionaries.DICTIONARIES)
+        # (solo los de ese idioma; uno de otro: todos, mientras tanto)
+        chosen = dictionaries.effective(self.session.meanings_from, current)
+        sources = dictionaries.available(current)
         lines += ['─' * 12] + [
             f"{'*' if code == chosen else ' '} " +
-            tr('From: {dictionary}', dictionary=dictionaries.name(code))
+            tr('Dictionary: {dictionary}',
+               dictionary=dictionaries.name(code))
             for code in sources]
         start = codes.index(current) if current in codes else 0
         pos = self.popup(tr('Meanings (Enter chooses)'), lines,
@@ -477,7 +483,7 @@ class DictionaryTUI(Screen):
         search on."""
         problem = self.choices.set_meanings_from(code)
         self.session.meanings_from = code
-        self.message = problem or tr('Meanings from: {dictionary}.',
+        self.message = problem or tr('Dictionary: {dictionary}.',
                                      dictionary=dictionaries.name(code))
 
     def choose_interface(self):

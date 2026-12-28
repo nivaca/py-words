@@ -164,6 +164,7 @@ class App:
         #  that go first); show_source fills it
         names = [logeion.dictionary_name(c) for c in logeion.DICTIONARIES] + \
             [dictionaries.name(c) for c in dictionaries.DICTIONARIES]
+        #  (la anchura, la de todos los nombres)
         self.dictionaries = ttk.Combobox(
             sources, values=names, state='readonly',
             width=max(map(len, names)))
@@ -585,6 +586,8 @@ class App:
             return
         self.fuzzy.set(self.saved.fuzzy_search)     # (also when it changes
                                                     # in the dialogue)
+        # (otro idioma, otros diccionarios en la lista)
+        self.fill_dictionaries(self.source.get() == logeion.LOGEION)
         if self.settings_window is not None:
             self.settings_window.refresh()
         if self.entry.get().strip():
@@ -653,15 +656,25 @@ class App:
 
     def fill_dictionaries(self, on: bool):
         """The list beside "Search in": Logeion's dictionaries (ON), or
-        py-words' own, with the one chosen."""
+        py-words' own in the language of the meanings, with the one
+        chosen."""
         if on:
             names = [logeion.dictionary_name(c) for c in logeion.DICTIONARIES]
             current = logeion.dictionary_name(self.choices.dictionary)
         else:
-            names = [dictionaries.name(c) for c in dictionaries.DICTIONARIES]
-            current = dictionaries.name(self.choices.meanings_from)
+            language = self.language_code()
+            names = [dictionaries.name(c)
+                     for c in dictionaries.available(language)]
+            # (uno de otro idioma: todos, mientras tanto)
+            current = dictionaries.name(dictionaries.effective(
+                self.choices.meanings_from, language))
         self.dictionaries.config(values=names)
         self.dictionaries.set(current)
+
+    def language_code(self) -> str:
+        """The code of the language of the meanings (English until the
+        dictionary is loaded)."""
+        return self.session.language.code if self.session else 'en'
 
     def choose_dictionary(self):
         """A dictionary chosen in the list: of Logeion (kept, and the
@@ -672,7 +685,8 @@ class App:
             names = {dictionaries.name(c): c
                      for c in dictionaries.DICTIONARIES}
             code = names.get(self.dictionaries.get(), dictionaries.ALL)
-            if code == self.choices.meanings_from:
+            if code == dictionaries.effective(self.choices.meanings_from,
+                                              self.language_code()):
                 return
             error = self.choices.set_meanings_from(code)
             if self.session is not None:

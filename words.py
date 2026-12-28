@@ -16,10 +16,10 @@
                                    internet
     words --dictionary ls arma     lo mismo, en uno de sus diccionarios
                                    (--dictionaries los enumera)
-    words --meanings-from miguel amicus
-                                   los significados de uno de los
-                                   diccionarios de py-words primero (ls,
-                                   miguel, wiktionary ... o all)
+    words --meanings-from ls amicus
+                                   solo las entradas de uno de los
+                                   diccionarios de py-words, en su idioma
+                                   (ls, miguel, wiktionary ... o all)
     words --guide                  la ayuda: cómo buscar y leer los
                                    resultados
 
@@ -31,8 +31,8 @@ estas:
     ~G          Logeion o este diccionario (como --logeion)
     ~D [DICT]   el diccionario de Logeion (como --dictionary; solo, una
                 lista)
-    ~M [DICT]   el diccionario de py-words cuyos significados van primero
-                (como --meanings-from; solo, una lista)
+    ~M [DICT]   solo las entradas de un diccionario de py-words (como
+                --meanings-from; solo, una lista)
     ~V TEXTO    el vocabulario de TEXTO (como --vocabulary): sus lemas, los
                 más frecuentes primero
     ~H          la ayuda: cómo buscar y leer los resultados
@@ -483,8 +483,8 @@ def interactive_help(s: Settings, language: str = 'English') -> str:
         '  ~D ' + f'{tr("DICT"):<7} ' + tr("Logeion's dictionary (ls, "
                                            "gaffiot … or all; ~D alone "
                                            "lists them)"),
-        '  ~M ' + f'{tr("DICT"):<7} ' + tr("the dictionary whose meanings "
-                                           "go first (ls, miguel … or "
+        '  ~M ' + f'{tr("DICT"):<7} ' + tr("only the entries of one "
+                                           "dictionary (ls, miguel … or "
                                            "all; ~M alone lists them)"),
         '  ~V ' + f'{tr("TEXT"):<7} ' + tr('the vocabulary of TEXT: its '
                                            'lemmas, the most frequent '
@@ -647,10 +647,10 @@ def _main(argv: list[str] | None, meanings_only: bool):
                         help=tr("list Logeion's dictionaries that "
                                 "--dictionary can choose, and exit"))
     parser.add_argument('--meanings-from', metavar=tr('DICTIONARY'),
-                        help=tr('the meanings of this dictionary of '
-                                'py-words first, where it has one: all, '
-                                'words, latham, ls, miguel, echave or '
-                                'wiktionary; this time only'))
+                        help=tr('only the entries of this dictionary of '
+                                'py-words, with its meanings: all, words, '
+                                'latham, ls (English), miguel, echave '
+                                '(Spanish) or wiktionary; this time only'))
     parser.add_argument('--language', metavar=tr('CODE'),
                         help=tr('the language of the meanings (en, es ...); '
                                 'this time only (the setting is language)'))
@@ -756,6 +756,10 @@ def _main(argv: list[str] | None, meanings_only: bool):
     session.colour = out is sys.stdout and colours.enabled(out)
     if args.local and (args.logeion or dictionary):
         parser.error(tr('--local cannot go with --logeion or --dictionary'))
+    if meanings_from and meanings_from not in dictionaries.available(
+            session.language.code):
+        sys.exit('words: ' + dictionaries.not_in_language(
+            meanings_from, session.language.name))
     restore(session, out, interactive, args.local, args.logeion, dictionary,
             args.english, meanings_from)
     if session.notice:
@@ -926,11 +930,13 @@ def choose_dictionary(session: Session, wanted: str, ask: Ask,
 
 def choose_meanings(session: Session, wanted: str, ask: Ask,
                     keep: bool = False) -> str:
-    """~M [DICT]: the dictionary of py-words whose meanings go first:
+    """~M [DICT]: the dictionary of py-words whose entries are shown:
     WANTED, by its code or name, or else one chosen from a list; with
     KEEP, kept for the next start.  Returns a message."""
-    codes = list(dictionaries.DICTIONARIES)
-    current = session.meanings_from
+    language = session.language.code
+    # solo los diccionarios de ese idioma
+    codes = dictionaries.available(language)
+    current = dictionaries.effective(session.meanings_from, language)
     if not wanted:
         lines = [f"{'*' if code == current else ' '} {n:>2}  {code:<11} "
                  f"{dictionaries.name(code)}"
@@ -943,7 +949,7 @@ def choose_meanings(session: Session, wanted: str, ask: Ask,
         except EOFError:
             wanted = ''
         if not wanted:
-            return tr('Meanings from: {dictionary}.',
+            return tr('Dictionary: {dictionary}.',
                       dictionary=dictionaries.name(current))
     if wanted.isdigit() and 1 <= int(wanted) <= len(codes):
         code = codes[int(wanted) - 1]
@@ -952,9 +958,11 @@ def choose_meanings(session: Session, wanted: str, ask: Ask,
     if code is None:
         return tr('There is no dictionary {name} in py-words (~M lists '
                   'them).', name=wanted)
+    if code not in codes:
+        return dictionaries.not_in_language(code, session.language.name)
     session.meanings_from = code
     return (keep and dictionaries.save(code)) or tr(
-        'Meanings from: {dictionary}.', dictionary=dictionaries.name(code))
+        'Dictionary: {dictionary}.', dictionary=dictionaries.name(code))
 
 
 def make_config(settings: Settings) -> str:
