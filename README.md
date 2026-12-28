@@ -13,12 +13,14 @@ latino-español etimológico*).  It analyses inflected Latin words (and also com
 their forms and dictionary entries, with the meanings in English or in
 Spanish, and it finds the Latin for English or Spanish words.  The
 Spanish meanings come from De Miguel's and Echave-Sustaeta's
-Latin-Spanish dictionaries wherever they have the word; the others, and
+Latin-Spanish dictionaries wherever they have the word, and some from the
+Spanish Wiktionary; the others, and
 the rest of the results in Spanish, were translated from the English
 (see "The Spanish meanings").  It is possible to add other languages.  Besides the entries of WORDS
 and those of these three dictionaries (the rare words and English
 definitions of Lewis and Short, the rare words and proper names of De
-Miguel), the dictionary has R. E. Latham's medieval word-list, and the
+Miguel), the dictionary has R. E. Latham's medieval word-list and some
+1,500 rare, medieval and modern words of Wiktionary, and the
 long vowels come from Collatinus, Lewis and Short and De Miguel (see
 "Sources").  It is free software, under the GNU General Public License
 (see "Licensing").
@@ -1596,6 +1598,33 @@ Echave-Sustaeta, and the other 44,872 are translations.  In 3.12 the
 same was done for 114 English definitions that 3.3 had missed, because
 the copies differed only in capitals (*subsisto*, *agmen*, *cura*).
 
+In 3.48 came Wiktionary.  I compared the dictionary with the Latin
+entries of the English Wiktionary (some 47,000 lemmas of one word, in the
+data that wiktextract extracts for kaikki.org): py-words read about
+43,000 of them, and some 3,800 not at all, half of them proper names.
+Of the others, the words whose grammar the inflection tables of
+Wiktionary make clear got entries of their own.  For each, the program
+tried the declensions or conjugations that its endings allow, and kept
+the one whose stems read at least nine in ten of the forms of the table
+with the right case and number; a word was left out if one of its forms
+is also a form of a frequent word (as *umber*, "Umbrian", whose *umbra*
+would have been read beside the shadow).  So 1,503 entries were added
+(1,046 adjectives, 407 nouns, 43 verbs and 7 adverbs; 586 of them New
+Latin, many of them epithets of plants and animals, and 98 medieval),
+with the source code w and the meanings of Wiktionary.  When a meaning
+did not fit in the 80 letters of `dictionary.xml`, its first senses are
+there and the whole meaning is in `data/languages/en.xml`, after which
+the results say "(Wiktionary)".  Their Spanish meanings were translated
+from the English.  The Spanish Wiktionary is much smaller (about 3,200
+Latin lemmas of one word) and had hardly a word that py-words lacked, but
+its Spanish was written by people: 265 entries whose Spanish was only a
+translation, and two of the new words, took its meaning, and the results
+say "(Wiktionary)" after it.  An entry took it only when the word is the
+dictionary form of that entry and of no other of its part of speech.
+Now the dictionary has 94,876 entries; 48,745 Spanish meanings come from
+De Miguel, 168 from Echave-Sustaeta and 267 from Wiktionary, and the
+other 45,687 are translations.
+
 The translation follows the English closely: it keeps the senses and
 their order (separated by `;`), the source codes and the abbreviations
 (L+S, OLD, Ecc, PASS, GEN ...), and the Latin in brackets
@@ -2587,6 +2616,21 @@ The dictionary of py-words comes from these works:
   English (source code m), with the long vowels of 12,756 of their
   headwords, and the Spanish meanings of 48,744 entries in all (see "The
   Spanish meanings").  The book is in the public domain.
+- Wiktionary, the free dictionary (<https://en.wiktionary.org>,
+  <https://es.wiktionary.org>), by its contributors, under the Creative
+  Commons Attribution-ShareAlike licence (CC BY-SA 4.0): 1,503 rare,
+  medieval and modern words of the English edition, with their grammar
+  and their English meanings (source code w), and the Spanish meanings of
+  267 entries from the Spanish edition (see "The Spanish meanings").  The
+  data were taken from kaikki.org, where Tatu Ylönen's wiktextract
+  (<https://github.com/tatuylonen/wiktextract>, MIT License) extracts
+  them from the dumps of Wiktionary (English edition of 1 October 2026),
+  on 28 December 2026: Tatu Ylonen, "Wiktextract: Wiktionary as
+  Machine-Readable Structured Data", *Proceedings of the 13th Conference
+  on Language Resources and Evaluation* (LREC 2022), pp. 1317-1325.  The
+  code of wiktextract was not used, only its data.  As with Lewis and
+  Short, CC BY-SA 4.0 lets these data be used in a program under the GPL
+  version 3.
 - Collatinus 11, by Yves Ouvrard and Philippe Verkerk
   (<https://outils.biblissima.fr/collatinus/>), under the GNU GPL: the
   long vowels of the stems and endings, six abbreviations and the form

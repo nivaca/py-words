@@ -5,7 +5,7 @@ py-words itself is under the GNU General Public License, version 3 or
 later (GPL-3.0-or-later; see [LICENCE.txt](../LICENCE.txt)).  This list
 gives the other free and open-source software it uses, with the licence
 of each one, as SPDX identifiers where there is one.  The books and data
-that the dictionary comes from (Lewis and Short, De Miguel,
+that the dictionary comes from (Lewis and Short, De Miguel, Wiktionary,
 Echave-Sustaeta, Latham ...) are not software; the README lists them, with
 their licences, under "Sources".
 

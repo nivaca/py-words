@@ -76,14 +76,14 @@ xyzzyq
 03 athletes; (Lewis and Short)
 02 near: Xystilis, Xystilis  noun, 3rd declension, feminine  [XXXES]  uncommon
 03 Xystilis, a woman's name in Plautus;
+02 near: yaeyamensis, yaeyamensis, yaeyamense  adjective, 3rd declension  [GXXFw]  neo-Latin  very rare
+03 of Yaeyama;
+02 near: yakushimensis, yakushimensis, yakushimense  adjective, 3rd declension  [GXXFw]  neo-Latin  very rare
+03 of Yakushima;
+02 near: yanayacuus, yanayacua, yanayacuum  adjective, 1st/2nd declension  [GXXFw]  neo-Latin  very rare
+03 of Yanayacu Biological Station in Napo Province, Ecuador;
 02 near: yara, yarae  noun, 1st declension, feminine  [FXXEM]  medieval  uncommon
 03 yare, fish-lock (Sc. & Durham);
-02 near: yatus, yata, yatum  adjective, 1st/2nd declension  [XXXFX]  very rare
-03 gaped;
-02 near: yburthananseca, yburthanansecae  noun, 1st declension, feminine  [GXXEM]  neo-Latin  uncommon
-03 byrthynsak, back-bearing theft (Sc.);
-02 near: ydimptitas, ydimptitatis  noun, 3rd declension, feminine  [FXXCM]  medieval  common
-03 identity, sameness;
 
 redeo
 02 redeo, redire, redivi(ii), reditus  verb, irregular  [XXXAX]  very frequent

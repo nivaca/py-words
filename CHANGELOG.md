@@ -10,6 +10,26 @@ without dates, from the list "Version" of the README.
 
 ## Unreleased
 
+
+- **1,503 words from the English Wiktionary**, rare, medieval and modern
+  (New Latin) words that the dictionary did not have: 1,046 adjectives,
+  407 nouns, 43 verbs and 7 adverbs, with the new source code `w`. Their
+  grammar comes from the inflection tables of Wiktionary, as extracted by
+  wiktextract (kaikki.org); each was kept only if the analyzer reads at
+  least nine in ten of the forms of its table with the right case and
+  number, and not if one of its forms is also a form of a frequent word
+  (so *umbra* is not read as *umber*, "Umbrian"). Their meanings are
+  Wiktionary's; when one is longer than 80 letters, `dictionary.xml` has
+  its first senses and `data/languages/en.xml` the whole of it, marked
+  "(Wiktionary)". Their Spanish meanings were translated from the English.
+  The dictionary now has 94,876 entries.
+- **Spanish meanings from the Spanish Wiktionary** for 265 entries whose
+  Spanish was only a translation from the English (*citra*, *octies*,
+  *contagium*), and for two of the new words; the results say
+  "(Wiktionary)" after them (`source="w"` in `data/languages/es.xml`).
+- The credits (About, Help > Sources and licence), the READMEs, the
+  manuals and the list of licences name Wiktionary, under CC BY-SA 4.0.
+- New `tests/test_wiktionary.py`.
 - The Zenodo deposit holds the source of the tag as a `.zip`
   (`py-words-VERSION-source.zip`, made by `git archive`, manuals included),
   with its signature, a signed `SHA256SUMS` and the public key; before, it

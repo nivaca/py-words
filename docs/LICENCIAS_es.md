@@ -5,7 +5,7 @@ py-words está bajo la Licencia Pública General de GNU, versión 3 o
 posterior (GPL-3.0-or-later; véase [LICENCE.txt](../LICENCE.txt)).  Esta
 lista da el resto del software libre y de código abierto que usa, con la
 licencia de cada uno, con su identificador SPDX cuando lo tiene.  Los
-libros y datos de los que viene el diccionario (Lewis y Short, De Miguel,
+libros y datos de los que viene el diccionario (Lewis y Short, De Miguel, Wiktionary,
 Echave-Sustaeta, Latham...) no son software; el README los enumera, con
 sus licencias, en "Fuentes".
 

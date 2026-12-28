@@ -13,12 +13,14 @@ Latina flexa (et etiam integras lineas Latinas) resolvit in formas suas et
 in articulos dictionarii, cum significationibus Anglice vel Hispanice, et
 invenit verbum Latinum pro verbis Anglicis vel Hispanicis.  Significationes
 Hispanice sumuntur ex dictionariis Latino-Hispanicis De Miguel et
-Echave-Sustaeta ubicumque verbum habent; cetere, et reliqua inventorum
+Echave-Sustaeta ubicumque verbum habent, et quedam ex Wiktionario
+Hispanico; cetere, et reliqua inventorum
 Hispanice, ex Anglico translata sunt (vide "De significationibus
 Hispanicis").  Alie lingue addi possunt.  Preter articulos WORDS et
 eorum trium dictionariorum (verba rara et definitiones Anglicas Lewis et
 Short, verba rara et nomina propria De Miguel), dictionarium habet indicem
-verborum medievalium R. E. Latham, et vocales longe veniunt ex Collatino,
+verborum medievalium R. E. Latham et circiter 1.500 verba rara, mediei
+evi et recentia ex Wiktionario, et vocales longe veniunt ex Collatino,
 ex Lewis et Short et ex De Miguel (vide "Fontes").  Est programma liberum,
 sub GNU General Public License (vide "De licentia").
 
@@ -1597,6 +1599,35 @@ translationes.  In versione 3.12 idem factum est pro 114 definitionibus
 Anglicis quas 3.3 preterierat, quia exemplaria tantum maiusculis
 differebant (*subsisto*, *agmen*, *cura*).
 
+In versione 3.48 accessit Wiktionarium.  Dictionarium contuli cum
+articulis Latinis Wiktionarii Anglici (circiter 47.000 lemmata unius
+verbi, in datis que wiktextract pro kaikki.org excerpit): py-words
+circiter 43.000 legebat, et circiter 3.800 omnino non legebat, quorum
+dimidia pars nomina propria sunt.  Ex ceteris, verba quorum grammaticam
+tabule flexionis Wiktionarii claram faciunt articulos proprios
+acceperunt.  Pro singulis programma declinationes vel coniugationes
+temptavit quas terminationes eius admittunt, et eam retinuit cuius
+radices saltem novem ex decem formis tabule cum casu et numero debitis
+legunt; verbum omissum est si aliqua eius forma etiam forma est verbi
+frequentis (ut *umber*, "Umber", cuius *umbra* preter umbram lecta
+esset).  Sic additi sunt 1.503 articuli (1.046 adiectiva, 407
+substantiva, 43 verba et 7 adverbia; 586 ex eis Latinitatis recentioris,
+multa epitheta plantarum et animalium, et 98 mediei evi), cum nota
+fontis w et significationibus Wiktionarii.  Cum significatio 80 litteris
+`dictionary.xml` non caperetur, primi eius sensus ibi sunt et tota
+significatio in `data/languages/en.xml`, post quam inventa dicunt
+"(Wiktionary)".  Significationes eorum Hispanice ex Anglico translate
+sunt.  Wiktionarium Hispanicum multo minus est (circiter 3.200 lemmata
+Latina unius verbi) et vix verbum habebat quod py-words deesset, sed
+Hispanicum eius ab hominibus scriptum est: 265 articuli quorum
+Hispanicum sola translatio erat, et duo ex verbis novis, significationem
+eius acceperunt, et inventa post eam dicunt "(Wiktionary)".  Articulus
+eam accepit solum cum verbum forma dictionarii est eius articuli et
+nullius alterius eiusdem partis orationis.  Nunc dictionarium habet
+94.876 articulos; 48.745 significationes Hispanice veniunt ex De Miguel,
+168 ex Echave-Sustaeta et 267 ex Wiktionario, et cetere 45.687
+translationes sunt.
+
 Translatio Anglicum proxime sequitur: sensus et ordinem eorum servat
 (separatos per `;`), notas fontium et abbreviationes (L+S, OLD, Ecc, PASS,
 GEN ...), et Latinum inter uncos (`[domi => en casa]`); "w/" scribitur
@@ -2603,6 +2634,21 @@ Dictionarium py-words venit ex his operibus:
   cum vocalibus longis 12 756 lemmatum eorum, et significationes Hispanice
   48 744 articulorum in summa (vide "De significationibus Hispanicis").
   Liber est in dominio publico.
+- Wiktionarium, dictionarium liberum (<https://en.wiktionary.org>,
+  <https://es.wiktionary.org>), a collaboratoribus suis factum, sub
+  licentia Creative Commons Attribution-ShareAlike (CC BY-SA 4.0): 1.503
+  verba rara, mediei evi et recentia editionis Anglice, cum grammatica et
+  significationibus Anglicis (nota fontis w), et significationes
+  Hispanicas 267 articulorum ex editione Hispanica (vide "De
+  significationibus Hispanicis").  Data sumpta sunt ex kaikki.org, ubi
+  wiktextract Tatu Ylönen (<https://github.com/tatuylonen/wiktextract>,
+  licentia MIT) ea ex exemplaribus Wiktionarii excerpit (editionis
+  Anglice diei 1 Octobris 2026), die 28 Decembris 2026: Tatu Ylonen,
+  "Wiktextract: Wiktionary as Machine-Readable Structured Data",
+  *Proceedings of the 13th Conference on Language Resources and
+  Evaluation* (LREC 2022), pp. 1317-1325.  Codex ipsius wiktextract non
+  adhibitus est, sola eius data.  Sicut de Lewis et Short, CC BY-SA 4.0
+  sinit hec data in programmate sub GPL versione 3 adhiberi.
 - Collatinus 11, ab Yves Ouvrard et Philippe Verkerk
   (<https://outils.biblissima.fr/collatinus/>), sub GNU GPL: vocales longe
   radicum et terminationum, sex abbreviationes et forma quaesumus (nota

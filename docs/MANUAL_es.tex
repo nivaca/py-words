@@ -168,14 +168,15 @@ comandos, en una terminal a pantalla completa y en un navegador web.
 También está en línea, sin nada que instalar, en
 \url{https://nivaca.pythonanywhere.com/}.
 
-\index{WORDS (Whitaker)}\index{Lewis y Short}\index{De Miguel}\index{Echave-Sustaeta}\index{Latham}\index{Collatinus}%
+\index{WORDS (Whitaker)}\index{Lewis y Short}\index{De Miguel}\index{Echave-Sustaeta}\index{Latham}\index{Wiktionary}\index{Collatinus}%
 Lo escribí en 2026. Su punto de partida fue WORDS, el programa de William
 Whitaker, pero el código y los datos se rediseñaron, y el diccionario
 creció: ahora tiene las palabras raras y las definiciones inglesas del
 \textit{A Latin Dictionary} de Lewis y Short, las palabras, los nombres
 propios y las definiciones españolas del \textit{Nuevo diccionario
 latino-español etimológico} de R.~de~Miguel, el vocabulario básico de
-J.~Echave-Sustaeta, la lista de palabras medievales de R.~E. Latham y las
+J.~Echave-Sustaeta, la lista de palabras medievales de R.~E. Latham, unas
+1500 palabras raras, medievales y modernas del Wiktionary, y las
 vocales largas y los recuentos de los textos del LASLA de Collatinus.
 Cada entrada dice de dónde viene
 (sección~\ref{sec:codes}).
@@ -754,7 +755,7 @@ amicorum
 \item La línea siguiente es el significado. Sus acepciones van separadas
   por punto y coma, la más común primero. Al final, el diccionario del que
   viene, cuando no es WORDS: (De Miguel), (Echave-Sustaeta), (Lewis and
-  Short). \texttt{[en]} ante un significado indica que no tiene
+  Short), (Wiktionary). \texttt{[en]} ante un significado indica que no tiene
   traducción, y se da en inglés.
 \item Luego vienen las formas que puede ser la palabra: la raíz y la
   desinencia, unidas por un guion, con las vocales largas marcadas donde
@@ -927,6 +928,7 @@ W & conjetura de Whitaker\\
 Y & provisional\\
 Z & enviada por un usuario\\
 m & De Miguel, \textit{Nuevo diccionario latino-español etimológico}\\
+w & Wiktionary, ediciones inglesa y española\\
 \bottomrule
 \end{longtable}
 
@@ -975,7 +977,8 @@ resultados (\enquote{sustantivo, 2.ª declinación, masculino}). Los
 significados en español vienen del diccionario de De Miguel siempre que
 este tiene la palabra, tal como él los escribió en 1867, con su ortografía
 (\textit{razon}, \textit{á}), y lo dicen al final, \enquote{(De Miguel)};
-unos pocos vienen de Echave-Sustaeta; los demás se tradujeron del inglés.
+unos pocos vienen de Echave-Sustaeta, y otros pocos del Wiktionary en
+español, \enquote{(Wiktionary)}; los demás se tradujeron del inglés.
 Se elige con \menu{Significados en} en la ventana y en la página web, con
 \key{F5} en la terminal, o con \texttt{--language en} en la línea de
 comandos, para una sola ejecución. La búsqueda hacia el latín parte del

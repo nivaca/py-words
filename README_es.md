@@ -14,13 +14,15 @@ palabras latinas flexionadas (y líneas enteras de latín) en sus formas y
 entradas de diccionario, con sus significados en inglés o en español, y
 busca el latín de palabras inglesas o españolas.  Los significados en
 español vienen de los diccionarios latín-español de De Miguel y de
-Echave-Sustaeta dondequiera que tienen la palabra; los demás, y el resto
+Echave-Sustaeta dondequiera que tienen la palabra, y algunos del
+Wiktionary en español; los demás, y el resto
 de los resultados en español, se tradujeron del inglés (véase "Los
 significados en español").  Pueden añadirse otros idiomas.  Además de las entradas de WORDS y las
 de esos tres diccionarios (las palabras raras y las definiciones en
 inglés de Lewis y Short, las palabras raras y los nombres propios de De
 Miguel), el diccionario tiene la lista de latín medieval de R. E.
-Latham, y las vocales largas vienen de Collatinus, de Lewis y Short y de
+Latham y unas 1500 palabras raras, medievales y modernas del Wiktionary,
+y las vocales largas vienen de Collatinus, de Lewis y Short y de
 De Miguel (véase "Fuentes").  Es software libre, bajo la Licencia Pública General de GNU
 (véase "Licencia").
 
@@ -1643,6 +1645,35 @@ En la 3.12 se hizo lo mismo con 114 definiciones inglesas que la 3.3
 había pasado por alto, porque las copias solo se diferenciaban en las
 mayúsculas (*subsisto*, *agmen*, *cura*).
 
+En la 3.48 llegó el Wiktionary.  Comparé el diccionario con las entradas
+latinas del Wiktionary en inglés (unos 47 000 lemas de una palabra, en
+los datos que wiktextract extrae para kaikki.org): py-words leía unos
+43 000, y unos 3800 no los leía en absoluto, la mitad de ellos nombres
+propios.  De los demás, las palabras cuya gramática dejan clara las
+tablas de flexión del Wiktionary recibieron entradas propias.  Para cada
+una, el programa probó las declinaciones o conjugaciones que permiten
+sus terminaciones, y se quedó con aquella cuyas raíces leen al menos
+nueve de cada diez formas de la tabla con el caso y el número debidos;
+una palabra quedó fuera si alguna de sus formas es también forma de una
+palabra frecuente (como *umber*, “umbro”, con cuyo *umbra* se habría
+leído algo más que la sombra).  Así se añadieron 1503 entradas (1046
+adjetivos, 407 sustantivos, 43 verbos y 7 adverbios; 586 de ellas
+neolatinas, muchas epítetos de plantas y animales, y 98 medievales), con
+el código de fuente w y los significados del Wiktionary.  Cuando un
+significado no cabía en las 80 letras de `dictionary.xml`, allí están
+sus primeros sentidos y el significado entero está en
+`data/languages/en.xml`, tras el cual los resultados dicen
+“(Wiktionary)”.  Sus significados en español se tradujeron del inglés.
+El Wiktionary en español es mucho menor (unos 3200 lemas latinos de una
+palabra) y apenas tenía palabras que le faltaran a py-words, pero su
+español lo escribieron personas: 265 entradas cuyo español era solo una
+traducción, y dos de las palabras nuevas, tomaron su significado, y los
+resultados dicen “(Wiktionary)” después de él.  Una entrada lo tomó solo
+cuando la palabra es la forma de diccionario de esa entrada y de ninguna
+otra de su categoría.  Ahora el diccionario tiene 94 876 entradas; 48 745
+significados en español vienen de De Miguel, 168 de Echave-Sustaeta y
+267 del Wiktionary, y los otros 45 687 son traducciones.
+
 La traducción sigue de cerca el inglés: conserva los sentidos y su orden
 (separados por `;`), los códigos de fuente y las abreviaturas (L+S, OLD,
 Ecc, PASS, GEN ...) y el latín entre corchetes (`[domi => en casa]`);
@@ -2681,6 +2712,22 @@ El diccionario de py-words viene de estas obras:
   lemas, y los significados en español de 48 744 entradas en total
   (véase "Los significados en español").  El libro es de dominio
   público.
+- Wiktionary, el diccionario libre (<https://en.wiktionary.org>,
+  <https://es.wiktionary.org>), de sus colaboradores, bajo la licencia
+  Creative Commons Atribución-CompartirIgual (CC BY-SA 4.0): 1503
+  palabras raras, medievales y modernas de la edición inglesa, con su
+  gramática y sus significados en inglés (código de fuente w), y los
+  significados en español de 267 entradas, de la edición española (véase
+  "Los significados en español").  Los datos se tomaron de kaikki.org,
+  donde wiktextract, de Tatu Ylönen
+  (<https://github.com/tatuylonen/wiktextract>, licencia MIT), los extrae
+  de los volcados del Wiktionary (edición inglesa del 1 de octubre de
+  2026), el 28 de diciembre de 2026: Tatu Ylonen, “Wiktextract: Wiktionary
+  as Machine-Readable Structured Data”, *Proceedings of the 13th
+  Conference on Language Resources and Evaluation* (LREC 2022), pp.
+  1317-1325.  No se usó el código de wiktextract, solo sus datos.  Como
+  con Lewis y Short, la CC BY-SA 4.0 permite usar estos datos en un
+  programa bajo la GPL versión 3.
 - Collatinus 11, de Yves Ouvrard y Philippe Verkerk
   (<https://outils.biblissima.fr/collatinus/>), bajo la GPL de GNU:
   las vocales largas de las raíces y las desinencias, seis abreviaturas

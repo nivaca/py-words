@@ -167,15 +167,16 @@ can be used in four ways: in a window, on the command line, in a terminal in
 full screen, and in a web browser. It is also online, with nothing to
 install, at \url{https://nivaca.pythonanywhere.com/}.
 
-\index{WORDS (Whitaker)}\index{Lewis and Short}\index{De Miguel}\index{Echave-Sustaeta}\index{Latham}\index{Collatinus}%
+\index{WORDS (Whitaker)}\index{Lewis and Short}\index{De Miguel}\index{Echave-Sustaeta}\index{Latham}\index{Wiktionary}\index{Collatinus}%
 I wrote it in 2026. Its starting point was WORDS, the program of William
 Whitaker, but the code and the data were redesigned, and the dictionary
 grew: it now has the rare words and the English definitions of Lewis and
 Short's \textit{A Latin Dictionary}, the words, names and Spanish
 definitions of R.~de~Miguel's \textit{Nuevo diccionario latino-español
 etimológico}, the basic vocabulary of J.~Echave-Sustaeta, R.~E. Latham's
-medieval word-list, and the long vowels and the counts of the LASLA texts
-of Collatinus. Each entry says
+medieval word-list, some 1,500 rare, medieval and modern words of
+Wiktionary, and the long vowels and the counts of the LASLA texts of
+Collatinus. Each entry says
 where it comes from (section~\ref{sec:codes}).
 
 \index{conventions}\index{macos and windows@macOS and Windows}%
@@ -743,7 +744,7 @@ amicorum
 \item The next line is the meaning. Its senses are separated by
   semicolons, the commonest first. At its end, the dictionary it comes
   from, when it is not WORDS: (Lewis and Short), (De Miguel),
-  (Echave-Sustaeta). \texttt{[en]} before a meaning says that it has no
+  (Echave-Sustaeta), (Wiktionary). \texttt{[en]} before a meaning says that it has no
   translation, and is given in English.
 \item Then come the forms the word can be: the stem and the ending,
   joined by a hyphen, with the long vowels marked where they are known
@@ -912,6 +913,7 @@ W & Whitaker's guess\\
 Y & temporary\\
 Z & sent by a user\\
 m & De Miguel, \textit{Nuevo diccionario latino-español etimológico}\\
+w & Wiktionary, English and Spanish editions\\
 \bottomrule
 \end{longtable}
 
@@ -958,7 +960,8 @@ results (\enquote{sustantivo, 2.ª declinación, masculino}); the glossing
 abbreviations are the same in both. The Spanish meanings come from De
 Miguel's dictionary wherever it has the word, as he wrote them in 1867,
 with his spelling (\textit{razon}, \textit{á}), and they say so at their
-end, \enquote{(De Miguel)}; a few come from Echave-Sustaeta; the others
+end, \enquote{(De Miguel)}; a few come from Echave-Sustaeta, and a few
+from the Spanish Wiktionary, \enquote{(Wiktionary)}; the others
 were translated from the English. It is chosen with \menu{Meanings in} in
 the window and on the web page, with \key{F5} in the terminal, or with
 \texttt{--language es} on the command line, for one run. The search to

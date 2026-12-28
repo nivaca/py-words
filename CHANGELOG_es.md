@@ -10,6 +10,29 @@ final, sin fechas, a partir de la lista "Versiones" del README.
 
 ## Sin publicar
 
+
+- **1503 palabras del Wiktionary en inglés**, palabras raras, medievales
+  y modernas (neolatinas) que el diccionario no tenía: 1046 adjetivos, 407
+  sustantivos, 43 verbos y 7 adverbios, con el código de fuente nuevo `w`.
+  Su gramática sale de las tablas de flexión del Wiktionary, tal como las
+  extrae wiktextract (kaikki.org); cada una se quedó solo si el analizador
+  lee al menos nueve de cada diez formas de su tabla con el caso y el
+  número debidos, y no si alguna de sus formas es también forma de una
+  palabra frecuente (así *umbra* no se lee como *umber*, “umbro”). Sus
+  significados son los del Wiktionary; cuando uno pasa de 80 letras,
+  `dictionary.xml` tiene sus primeros sentidos y
+  `data/languages/en.xml` el significado entero, marcado “(Wiktionary)”.
+  Sus significados en español se tradujeron del inglés. El diccionario
+  tiene ahora 94 876 entradas.
+- **Significados en español del Wiktionary en español** para 265 entradas
+  cuyo español era solo una traducción del inglés (*citra*, *octies*,
+  *contagium*), y para dos de las palabras nuevas; los resultados dicen
+  “(Wiktionary)” después de ellos (`source="w"` en
+  `data/languages/es.xml`).
+- Los créditos (Acerca de, Ayuda > Fuentes y licencia), los README, los
+  manuales y la lista de licencias nombran el Wiktionary, bajo CC BY-SA
+  4.0.
+- `tests/test_wiktionary.py`, nuevo.
 - El depósito de Zenodo lleva el código de la etiqueta en un `.zip`
   (`py-words-VERSIÓN-source.zip`, hecho con `git archive`, con los
   manuales), con su firma, un `SHA256SUMS` firmado y la clave pública; antes

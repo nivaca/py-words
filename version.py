@@ -44,6 +44,10 @@ CREDITS_TEXT = (
     'R. de Miguel and the Marqués de Morante, Nuevo diccionario latino-\n'
     'español etimológico, 1867 (rare words and proper names, Latin-'
     'Spanish);\n'
+    'Wiktionary, in English and in Spanish (rare, medieval and modern '
+    'words;\n'
+    'Spanish meanings; CC BY-SA 4.0, in the data of kaikki.org, by '
+    'wiktextract);\n'
     'Collatinus, by Yves Ouvrard and Philippe Verkerk (long vowels; the\n'
     'counts of the texts of the LASLA, Liège).\n'
     'Code © 2026 Nicolas Vaughan (nicolasvaughan@proton.me), under the GNU '
@@ -51,8 +55,9 @@ CREDITS_TEXT = (
     'Public License, version 3 or later (see LICENCE.txt).  The data of '
     'WORDS,\n'
     'by William Whitaker, are free for any use.\n'
-    'The Spanish meanings come from De Miguel and Echave-Sustaeta; for the\n'
-    'words that neither has, they were translated from the English.  The\n'
+    'The Spanish meanings come from De Miguel, Echave-Sustaeta and the\n'
+    'Spanish Wiktionary; for the words that none of them has, they were\n'
+    'translated from the English.  The\n'
     'English meanings of the words taken from De Miguel were translated\n'
     'from his Spanish.')
 CREDITS = CREDITS_TEXT.format(name=NAME, version=VERSION, url=URL)

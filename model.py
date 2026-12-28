@@ -229,6 +229,7 @@ class Source(IntEnum):
     #  Los códigos añadidos a los de WORDS (sus mayúsculas están todas
     #  ocupadas): en minúscula
     m = 26          # De Miguel, Latin-Spanish dictionary (1867)
+    w = 27          # Wiktionary (en inglés y en español)
 
 
 Kind = NounKind | PronounKind | VerbKind | None

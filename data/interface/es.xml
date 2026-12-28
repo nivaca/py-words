@@ -2222,13 +2222,16 @@ C. T. Lewis and C. Short, A Latin Dictionary (rare words and names,
 English definitions; text of the Perseus Digital Library, CC BY-SA 4.0);
 R. de Miguel and the Marqués de Morante, Nuevo diccionario latino-
 español etimológico, 1867 (rare words and proper names, Latin-Spanish);
+Wiktionary, in English and in Spanish (rare, medieval and modern words;
+Spanish meanings; CC BY-SA 4.0, in the data of kaikki.org, by wiktextract);
 Collatinus, by Yves Ouvrard and Philippe Verkerk (long vowels; the
 counts of the texts of the LASLA, Liège).
 Code © 2026 Nicolas Vaughan (nicolasvaughan@proton.me), under the GNU General
 Public License, version 3 or later (see LICENCE.txt).  The data of WORDS,
 by William Whitaker, are free for any use.
-The Spanish meanings come from De Miguel and Echave-Sustaeta; for the
-words that neither has, they were translated from the English.  The
+The Spanish meanings come from De Miguel, Echave-Sustaeta and the
+Spanish Wiktionary; for the words that none of them has, they were
+translated from the English.  The
 English meanings of the words taken from De Miguel were translated
 from his Spanish.</en>
     <tr>{name} {version}, un diccionario de latín de Nicolas Vaughan
@@ -2244,14 +2247,17 @@ C. T. Lewis y C. Short, A Latin Dictionary (palabras raras y nombres,
 definiciones en inglés; texto de la Perseus Digital Library, CC BY-SA 4.0);
 R. de Miguel y el Marqués de Morante, Nuevo diccionario latino-
 español etimológico, 1867 (palabras raras y nombres propios, latín-español);
+Wiktionary, en inglés y en español (palabras raras, medievales y modernas;
+significados en español; CC BY-SA 4.0, en los datos de kaikki.org, de
+wiktextract);
 Collatinus, de Yves Ouvrard y Philippe Verkerk (vocales largas; los
 recuentos de los textos del LASLA, Lieja).
 Código © 2026 Nicolas Vaughan (nicolasvaughan@proton.me), bajo la Licencia Pública
 General de GNU, versión 3 o posterior (véase LICENCE.txt).  Los datos de
 WORDS, de William Whitaker, son de uso libre.
-Los significados en español vienen de De Miguel y de Echave-Sustaeta;
-para las palabras que ninguno de los dos tiene, se tradujeron del
-inglés.  Los significados en inglés de las palabras tomadas de De Miguel
+Los significados en español vienen de De Miguel, de Echave-Sustaeta y
+del Wiktionary en español; para las palabras que ninguno tiene, se
+tradujeron del inglés.  Los significados en inglés de las palabras tomadas de De Miguel
 se tradujeron de su español.</tr>
   </text>
   <text>
@@ -2259,8 +2265,8 @@ se tradujeron de su español.</tr>
     <tr>Fuentes y licencia</tr>
   </text>
   <text>
-    <en>The program started from WORDS, by William Whitaker (1936-2010), but both its code and its data have been redesigned, and it now includes a new English dictionary (Lewis and Short) and two new Spanish ones (Echave-Sustaeta and De Miguel), besides other works.  R. E. Latham, Revised Medieval Latin Word-List from British and Irish Sources, gave medieval senses, words and spellings (source code M).  J. Echave-Sustaeta, Lengua latina. Vocabulario básico, gave senses and words, in English and in Spanish (source code A).  Lewis and Short, A Latin Dictionary, in the text of the Perseus Digital Library (CC BY-SA 4.0), gave some 8,400 rare words and names that WORDS did not have (source code S, as other entries of WORDS taken from it), and the English definitions of some 31,000 entries.  R. de Miguel and the Marqués de Morante, Nuevo diccionario latino-español etimológico (1867), gave some 25,000 words and proper names that WORDS did not have, and the Spanish meanings of some 49,000 entries (source code m); Echave-Sustaeta gave those of the entries De Miguel does not have, and the other Spanish meanings are translations.  Collatinus, by Yves Ouvrard and Philippe Verkerk, gave the long vowels of the stems and endings, some abbreviations (source code H), and the counts of the texts lemmatised by the LASLA (Liège) by which the most usual readings come first.  Collatinus, in its turn, made its lexicon with the help of the dictionaries of Gaffiot, Jeanneau, Du Cange and Lewis and Short, among others; the README names all the sources and people it thanks.</en>
-    <tr>El programa partió de WORDS, de William Whitaker (1936-2010), pero tanto su código como sus datos se han rediseñado, y ahora incluye un nuevo diccionario inglés (Lewis y Short) y dos nuevos diccionarios españoles (Echave-Sustaeta y De Miguel), además de otras obras.  R. E. Latham, Revised Medieval Latin Word-List from British and Irish Sources, aportó sentidos, palabras y grafías medievales (código de fuente M).  J. Echave-Sustaeta, Lengua latina. Vocabulario básico, aportó sentidos y palabras, en inglés y en español (código de fuente A).  Lewis y Short, A Latin Dictionary, en el texto de la Perseus Digital Library (CC BY-SA 4.0), aportó unas 8400 palabras raras y nombres que WORDS no tenía (código de fuente S, como otras entradas de WORDS tomadas de él), y las definiciones en inglés de unas 31 000 entradas.  R. de Miguel y el Marqués de Morante, Nuevo diccionario latino-español etimológico (1867), aportó unas 25 000 palabras y nombres propios que WORDS no tenía, y los significados en español de unas 49 000 entradas (código de fuente m); Echave-Sustaeta aportó los de las entradas que De Miguel no tiene, y los demás significados en español son traducciones.  Collatinus, de Yves Ouvrard y Philippe Verkerk, aportó las vocales largas de las raíces y las desinencias, algunas abreviaturas (código de fuente H) y los recuentos de los textos lematizados por el LASLA (Lieja) con los que las lecturas más usuales van primero.  Collatinus, a su vez, hizo su léxico con ayuda de los diccionarios de Gaffiot, Jeanneau, Du Cange y Lewis y Short, entre otros; el README nombra todas las fuentes y personas a las que agradece.</tr>
+    <en>The program started from WORDS, by William Whitaker (1936-2010), but both its code and its data have been redesigned, and it now includes a new English dictionary (Lewis and Short) and two new Spanish ones (Echave-Sustaeta and De Miguel), besides other works.  R. E. Latham, Revised Medieval Latin Word-List from British and Irish Sources, gave medieval senses, words and spellings (source code M).  J. Echave-Sustaeta, Lengua latina. Vocabulario básico, gave senses and words, in English and in Spanish (source code A).  Lewis and Short, A Latin Dictionary, in the text of the Perseus Digital Library (CC BY-SA 4.0), gave some 8,400 rare words and names that WORDS did not have (source code S, as other entries of WORDS taken from it), and the English definitions of some 31,000 entries.  R. de Miguel and the Marqués de Morante, Nuevo diccionario latino-español etimológico (1867), gave some 25,000 words and proper names that WORDS did not have, and the Spanish meanings of some 49,000 entries (source code m); Echave-Sustaeta gave those of the entries De Miguel does not have, and the other Spanish meanings are translations.  The English and Spanish editions of Wiktionary (CC BY-SA 4.0), in the data extracted by wiktextract for kaikki.org, gave some 1,500 rare, medieval and modern words that the dictionary did not have, with their English meanings (source code w), and the Spanish meanings of some 270 entries that had only a translation.  Collatinus, by Yves Ouvrard and Philippe Verkerk, gave the long vowels of the stems and endings, some abbreviations (source code H), and the counts of the texts lemmatised by the LASLA (Liège) by which the most usual readings come first.  Collatinus, in its turn, made its lexicon with the help of the dictionaries of Gaffiot, Jeanneau, Du Cange and Lewis and Short, among others; the README names all the sources and people it thanks.</en>
+    <tr>El programa partió de WORDS, de William Whitaker (1936-2010), pero tanto su código como sus datos se han rediseñado, y ahora incluye un nuevo diccionario inglés (Lewis y Short) y dos nuevos diccionarios españoles (Echave-Sustaeta y De Miguel), además de otras obras.  R. E. Latham, Revised Medieval Latin Word-List from British and Irish Sources, aportó sentidos, palabras y grafías medievales (código de fuente M).  J. Echave-Sustaeta, Lengua latina. Vocabulario básico, aportó sentidos y palabras, en inglés y en español (código de fuente A).  Lewis y Short, A Latin Dictionary, en el texto de la Perseus Digital Library (CC BY-SA 4.0), aportó unas 8400 palabras raras y nombres que WORDS no tenía (código de fuente S, como otras entradas de WORDS tomadas de él), y las definiciones en inglés de unas 31 000 entradas.  R. de Miguel y el Marqués de Morante, Nuevo diccionario latino-español etimológico (1867), aportó unas 25 000 palabras y nombres propios que WORDS no tenía, y los significados en español de unas 49 000 entradas (código de fuente m); Echave-Sustaeta aportó los de las entradas que De Miguel no tiene, y los demás significados en español son traducciones.  Las ediciones inglesa y española del Wiktionary (CC BY-SA 4.0), en los datos extraídos por wiktextract para kaikki.org, aportaron unas 1500 palabras raras, medievales y modernas que el diccionario no tenía, con sus significados en inglés (código de fuente w), y los significados en español de unas 270 entradas que solo tenían una traducción.  Collatinus, de Yves Ouvrard y Philippe Verkerk, aportó las vocales largas de las raíces y las desinencias, algunas abreviaturas (código de fuente H) y los recuentos de los textos lematizados por el LASLA (Lieja) con los que las lecturas más usuales van primero.  Collatinus, a su vez, hizo su léxico con ayuda de los diccionarios de Gaffiot, Jeanneau, Du Cange y Lewis y Short, entre otros; el README nombra todas las fuentes y personas a las que agradece.</tr>
   </text>
   <text>
     <en>{name} is free software, distributed under the GNU General Public License, version 3 or later (see LICENCE.txt): it can be used, copied, changed and shared, but a program that includes it must be shared under the same licence, with its source code.  The data of WORDS are free for any use, by permission of William Whitaker.  "About" gives the version and the credits.</en>
