@@ -9,7 +9,7 @@ wrote, in the Ada version maintained at
 both the code and the data have been redesigned, and it now includes a new
 English dictionary (Lewis and Short) and two new Spanish ones
 (Echave-Sustaeta and De Miguel).  Here I explain how it was made, in
-seventeen stages.
+eighteen stages.
 
 The dictionary has six sources: WORDS, by William Whitaker, the starting
 point of the program and of the entries; R. E. Latham's *Revised Medieval
@@ -897,10 +897,73 @@ written; now it names each step.  And when the answer to "Go on?" was
 not a yes, or could not be read, the script ended in silence, as if it
 had done nothing; now it says why it stops.
 
+18. Wiktionary
+--------------
+
+In 3.48 I looked at Wiktionary, which has a Latin dictionary inside its
+English edition and a much smaller one inside the Spanish edition, both
+under CC BY-SA 4.0, which a program under the GPL 3 can use.  I did not
+read the pages one by one: wiktextract, the program of Tatu Ylönen,
+extracts every edition into structured data, and kaikki.org publishes
+them, the Latin of the English edition in a file of 1.2 GB that holds
+also every inflected form.  Kept as it streamed in, without its forms,
+it came to some 47,000 lemmas of one word.
+
+The first question was what py-words did not have.  Each lemma went
+through the analyzer: about 43,000 were read, 2,500 only as another part
+of speech (*maga*, a witch, read only as an adjective), and some 3,800
+not at all.  Half of these were proper names; of the rest, most are New
+Latin, many of them epithets of plants and animals (*maculicollis*,
+*ohioensis*), some medieval (*bredum*, a frying pan) and some classical
+but rare.  The Spanish edition gave almost nothing new: of its 3,200
+lemmas the program read all but 54, mostly names.  Its value was
+elsewhere, in its Spanish, written by people.
+
+To make entries from the English edition, I used what Wiktionary gives
+of each word: its declension or conjugation and gender, and the whole
+table of its forms.  The stems cannot be read from the headword alone
+(the genitive or the perfect decides), so for each word the program
+built every entry that its endings allow (*bredum* as a neuter of the
+second declension, or of the Greek type in -um ...), and checked each
+one against the table: the one kept had to read at least nine in ten of
+the forms, with the right case and number, and its headword.  A first
+run left out most nouns, because their gender was not in the tags of the
+senses but in the template of the headword; reading it there, and
+guessing it from the ending only when absent, gave 1,560 words.  The
+meanings needed care too: Wiktionary writes the meaning of a relational
+adjective as the bare name of a place ("Tahiti"), so these became "of
+Tahiti", and its capitals had to be kept for peoples (*Japanese*) and
+dropped for a sentence that begins with one.  Some records turned out
+to be a second page of the same word, a misspelling or a form, with an
+empty meaning, and they went out; two homographs became one entry with
+both meanings.
+
+The regression tests then showed the danger of rare words: *umber*,
+Umbrian, made the *umbra* of the Aeneid also an adjective, and *ulter*
+gave a new reading to *ultro*.  It was the same problem that the words
+of Lewis and Short had had, and it got the same rule: a new word whose
+forms are also forms of a frequent word (A to D) stays out.  That took
+out 52 words, and left 1,503: 1,046 adjectives, 407 nouns, 43 verbs and 7
+adverbs, with the new source code w.  A meaning longer than the 80
+letters that `dictionary.xml` allows has its first senses there and
+the whole of it in `data/languages/en.xml`, as the definitions of Lewis
+and Short have.  Their Spanish meanings were translated from the
+English, in four parts, and the doubtful ones read again; this also found
+a few English meanings that were wrong ("purple-leafed" for
+*prunifolius*, which is plum-leaved).
+
+From the Spanish edition I took meanings only.  An entry whose Spanish
+was a translation took the meaning of the Spanish Wiktionary when the
+word is the dictionary form of that entry and no other of its part of
+speech; this left out the pronouns and particles with many uses, where
+Wiktionary gives only one (for *qui* it has only "cualquiera").  265
+entries took it, and two of the new words; the results say
+"(Wiktionary)" after them.  The dictionary now has 94,876 entries.
+
 Testing
 -------
 
-The program has unit tests and regression tests (`tests/`), 573 in total,
+The program has unit tests and regression tests (`tests/`), 579 in total,
 that run with Python 3.13 (the oldest it supports) and with the latest
 Python; `tools/test.py` runs them all at once, each class of tests in a
 process of its own, in about two and a half minutes.  The regression tests
