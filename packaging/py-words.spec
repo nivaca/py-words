@@ -10,7 +10,7 @@
 # Build with packaging/build-rpm.sh, which makes the source tarball.
 
 Name:           py-words
-Version:        3.48
+Version:        3.49
 Release:        1%{?dist}
 Summary:        Latin dictionary and parser (Latin-English and Latin-Spanish)
 
@@ -107,6 +107,10 @@ bash check-py-words cli --version | grep -q '%{version}'
 %{_datadir}/icons/hicolor/*/apps/py-words.*
 
 %changelog
+* Mon Dec 28 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 3.49-1
+- Version 3.49: the results can show only the entries of one of the dictionaries
+  that py-words was made from, each in its own language.
+
 * Mon Dec 28 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 3.48-1
 - Version 3.48: 1,503 rare, medieval and modern words from the English
   Wiktionary, and Spanish meanings from the Spanish Wiktionary for 265 entries.

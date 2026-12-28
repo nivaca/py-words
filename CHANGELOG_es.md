@@ -10,6 +10,8 @@ final, sin fechas, a partir de la lista "Versiones" del README.
 
 ## Sin publicar
 
+## 3.49 — 2026-12-28
+
 - **Las entradas de un solo diccionario:** los resultados pueden mostrar
   solo las entradas de uno de los diccionarios con que se hizo py-words,
   cada uno ofrecido en su propio idioma (con los significados en inglés

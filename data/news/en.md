@@ -1,3 +1,9 @@
+- 3.49:
+  - The results can show only the entries of one of the dictionaries
+    that py-words was made from (WORDS, Latham, Lewis and Short and
+    Wiktionary in English; De Miguel, Echave-Sustaeta and Wiktionary in
+    Spanish): the list beside "Search in" with Local, F5 in the terminal,
+    `~M` and `--meanings-from`.  A word it lacks shows its usual entries.
 - 3.48:
   - 1,503 rare, medieval and modern words from the English Wiktionary,
     with their meanings (source code w): the dictionary has 94,876

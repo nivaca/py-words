@@ -1,3 +1,10 @@
+- 3.49:
+  - Inventa possunt solos articulos unius ex dictionariis ostendere ex
+    quibus py-words factum est (WORDS, Latham, Lewis et Short et
+    Wiktionarium Anglice; De Miguel, Echave-Sustaeta et Wiktionarium
+    Hispanice): index iuxta "Quere in" cum Hic, F5 in terminali, `~M` et
+    `--meanings-from`.  Verbum quod non habet articulos suos solitos
+    ostendit.
 - 3.48:
   - 1.503 verba rara, mediei evi et recentia ex Wiktionario Anglico, cum
     significationibus suis (nota fontis w): dictionarium habet 94.876

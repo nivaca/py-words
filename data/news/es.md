@@ -1,3 +1,10 @@
+- 3.49:
+  - Los resultados pueden mostrar solo las entradas de uno de los
+    diccionarios con que se hizo py-words (WORDS, Latham, Lewis y Short
+    y el Wiktionary en inglés; De Miguel, Echave-Sustaeta y el Wiktionary
+    en español): la lista junto a “Buscar en” con Local, F5 en la
+    terminal, `~M` y `--meanings-from`.  Una palabra que no tiene muestra
+    sus entradas de siempre.
 - 3.48:
   - 1503 palabras raras, medievales y modernas del Wiktionary en inglés,
     con sus significados (código de fuente w): el diccionario tiene

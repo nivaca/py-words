@@ -10,6 +10,8 @@ without dates, from the list "Version" of the README.
 
 ## Unreleased
 
+## 3.49 — 2026-12-28
+
 - **The entries of one dictionary:** the results can show only the
   entries of one of the dictionaries that py-words was made from, each
   offered in its own language (with English meanings WORDS, Latham, Lewis
