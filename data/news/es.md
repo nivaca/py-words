@@ -1,3 +1,10 @@
+- 3.48:
+  - 1503 palabras raras, medievales y modernas del Wiktionary en inglés,
+    con sus significados (código de fuente w): el diccionario tiene
+    94 876 entradas.
+  - Significados en español del Wiktionary en español para 265 entradas
+    cuyo español era solo una traducción; los resultados dicen
+    “(Wiktionary)”.
 - 3.47:
   - El instalador para Linux (`.run`) abre la ventana en sistemas sin las
     bibliotecas de X11 que Qt necesita, como la AppImage desde la 3.46.

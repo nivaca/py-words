@@ -102,6 +102,11 @@
   </supports>
 
   <releases>
+    <release version="3.48" date="2026-12-28">
+      <description>
+        <p>1,503 rare, medieval and modern words from the English Wiktionary, and Spanish meanings from the Spanish Wiktionary for 265 entries.</p>
+      </description>
+    </release>
     <release version="3.47" date="2026-12-17">
       <description>
         <p>The installer for Linux opens the window on systems without the X11 libraries that Qt needs.</p>

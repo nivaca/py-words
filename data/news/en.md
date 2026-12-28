@@ -1,3 +1,9 @@
+- 3.48:
+  - 1,503 rare, medieval and modern words from the English Wiktionary,
+    with their meanings (source code w): the dictionary has 94,876
+    entries.
+  - Spanish meanings from the Spanish Wiktionary for 265 entries whose
+    Spanish was only a translation; the results say "(Wiktionary)".
 - 3.47:
   - The installer for Linux (`.run`) opens the window on systems without
     the X11 libraries that Qt needs, as the AppImage does since 3.46.

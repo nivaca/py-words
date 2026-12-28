@@ -1,3 +1,10 @@
+- 3.48:
+  - 1.503 verba rara, mediei evi et recentia ex Wiktionario Anglico, cum
+    significationibus suis (nota fontis w): dictionarium habet 94.876
+    articulos.
+  - Significationes Hispanice ex Wiktionario Hispanico pro 265 articulis
+    quorum Hispanicum sola translatio erat; inventa dicunt
+    "(Wiktionary)".
 - 3.47:
   - Installator pro Linux (`.run`) fenestram aperit in systematibus sine
     bibliothecis X11 quas Qt requirit, sicut AppImage ab editione 3.46.

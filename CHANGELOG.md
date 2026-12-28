@@ -10,7 +10,7 @@ without dates, from the list "Version" of the README.
 
 ## Unreleased
 
-
+## 3.48 — 2026-12-28
 - **1,503 words from the English Wiktionary**, rare, medieval and modern
   (New Latin) words that the dictionary did not have: 1,046 adjectives,
   407 nouns, 43 verbs and 7 adverbs, with the new source code `w`. Their

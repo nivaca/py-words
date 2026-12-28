@@ -10,7 +10,7 @@ final, sin fechas, a partir de la lista "Versiones" del README.
 
 ## Sin publicar
 
-
+## 3.48 — 2026-12-28
 - **1503 palabras del Wiktionary en inglés**, palabras raras, medievales
   y modernas (neolatinas) que el diccionario no tenía: 1046 adjetivos, 407
   sustantivos, 43 verbos y 7 adverbios, con el código de fuente nuevo `w`.
