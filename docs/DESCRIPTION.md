@@ -9,7 +9,7 @@ wrote, in the Ada version maintained at
 both the code and the data have been redesigned, and it now includes a new
 English dictionary (Lewis and Short) and two new Spanish ones
 (Echave-Sustaeta and De Miguel).  Here I explain how it was made, in
-eighteen stages.
+nineteen stages.
 
 The dictionary has six sources: WORDS, by William Whitaker, the starting
 point of the program and of the entries; R. E. Latham's *Revised Medieval
@@ -960,10 +960,52 @@ Wiktionary gives only one (for *qui* it has only "cualquiera").  265
 entries took it, and two of the new words; the results say
 "(Wiktionary)" after them.  The dictionary now has 94,876 entries.
 
+19. The entries of one dictionary
+---------------------------------
+
+With seven sources in one dictionary, I wanted in 3.49 to see what a
+single one of them says: Lewis and Short alone, or De Miguel alone.
+Logeion already had such a list beside "Search in"; now, with Local
+chosen, the same list gives py-words' own dictionaries.  The data knew
+already where each meaning came from, since the language files keep its
+source (`source="m"` for De Miguel, `"S"` for Lewis and Short), and the
+entries of WORDS are simply the first 39,338, those of the version 2.13,
+before any other dictionary came in.  So the new module `dictionaries.py`
+needed no new data.
+
+The first version kept every entry and put the meaning of the dictionary
+chosen first, also across languages: in English, De Miguel's Spanish
+came with "[es]" before it.  It worked, but it mixed the languages, and I
+preferred that each dictionary be offered only in the language it wrote
+in: in English WORDS, Latham, Lewis and Short and Wiktionary; in Spanish
+De Miguel, Echave-Sustaeta and Wiktionary.  When the language changes to
+one that the dictionary chosen lacks, the results are those of all of
+them, but the choice is kept, and it comes back with its language.
+
+That showed a second problem.  In its own language, most of the meanings
+of Lewis and Short, De Miguel and Wiktionary are already the ones shown,
+so choosing one of them changed almost nothing.  The choice therefore
+became a filter: only the entries of that dictionary, its own words and
+those with a meaning taken from it, with its name after the meaning.
+With Lewis and Short, *quia* loses its medieval entry.  The irregular
+forms, the numerals and the entries of the program itself (*esse*) are
+no dictionary's, and they stay.  The first filter said of every other
+word "Wiktionary has no entry for quia.", and since Wiktionary gave only
+1,503 words and Echave-Sustaeta 168 meanings, a sentence came out made
+of these lines.  Now a word that the dictionary does not have at all
+shows its usual entries; the filter acts only where it has something to
+show.
+
+The choice is made in the list of the window, of the web page (where a
+visitor keeps it in a cookie), under the languages of F5 in the
+terminal, with `~M` in interactive mode and with `--meanings-from` for
+one run, and it is kept for the next start in `[search]`.  The search
+from English or Spanish to Latin follows the same rule.
+
 Testing
 -------
 
-The program has unit tests and regression tests (`tests/`), 579 in total,
+The program has unit tests and regression tests (`tests/`), 598 in total,
 that run with Python 3.13 (the oldest it supports) and with the latest
 Python; `tools/test.py` runs them all at once, each class of tests in a
 process of its own, in about two and a half minutes.  The regression tests
@@ -988,5 +1030,8 @@ before an ablative or a subjunctive), and the vocabulary and the stress
 with their own examples.  The background and its tray are tested with a
 second process that hands its words to the window, and the refusal of
 Logeion with a stand-in for it, as are its references, its progress
-and its Stop.  The program now has 60 files, around
-23,400 lines (the windows of Tk, kept as a reserve, are some 3,000 of them).
+and its Stop.  The entries of one dictionary are tested with words whose
+dictionaries are known (*quia*, *bredum*, *est*, *hausit*), in both
+directions and in each language, and in the window, the terminal and the
+web page.  The program now has 61 files, around
+24,000 lines (the windows of Tk, kept as a reserve, are some 3,000 of them).
