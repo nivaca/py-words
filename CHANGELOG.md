@@ -10,6 +10,10 @@ without dates, from the list "Version" of the README.
 
 ## Unreleased
 
+- `tools/release.py --no-zenodo` passes `--no-zenodo` on to the script of
+  py-words for Android, which in 3.48 still tried to upload the app's
+  deposit to Zenodo, and stopped there before the F-Droid repository.
+
 ## 3.48 — 2026-12-28
 - **1,503 words from the English Wiktionary**, rare, medieval and modern
   (New Latin) words that the dictionary did not have: 1,046 adjectives,

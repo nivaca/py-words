@@ -486,6 +486,9 @@ class Release:
                   'not updated.)')
             return
         command = [sys.executable, script, '--tag', TAG]
+        # sin Zenodo aquí, tampoco allá
+        if self.args.no_zenodo:
+            command.append('--no-zenodo')
         if self.args.dry_run:
             command.append('--dry-run')
         elif self.args.yes:

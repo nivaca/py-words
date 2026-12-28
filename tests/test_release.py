@@ -1,7 +1,8 @@
 """Pruebas de tools/release.py --keep-in-dist: al final de una publicación,
 dist/ guarda el zip más nuevo, en lugar de los viejos, borra el código
 fuente del depósito que quede de antes (.tar.gz) y deja lo demás que haya
-allí (el RPM) como estaba.
+allí (el RPM) como estaba.  También, que --no-zenodo llegue al script de
+py-words para Android.
 
 No publican nada: llaman la función en una carpeta temporal.
 """
@@ -68,6 +69,40 @@ class KeepInDist(unittest.TestCase):
         release.Release.clean_up(fake)
         self.assertIn('--keep-in-dist', steps[0])
         self.assertEqual(steps[1][1], 'rm')
+
+
+
+class AndroidCommand(unittest.TestCase):
+    """The command that release.py gives to update-py-words.py."""
+
+    def command(self, **flags):
+        args = dict(no_android=False, dry_run=False, yes=True,
+                    no_zenodo=False)
+        args.update(flags)
+        fake = type('Fake', (), {})()
+        fake.args = type('Args', (), args)()
+        seen = []
+
+        # en lugar de correrlo, se guarda la orden
+        def run(command, **kw):
+            seen.append(command)
+            return type('Done', (), {'returncode': 0})()
+        old_run, old_isfile = release.subprocess.run, release.os.path.isfile
+        release.subprocess.run = run
+        release.os.path.isfile = lambda path: True
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                release.Release.android(fake)
+        finally:
+            release.subprocess.run, release.os.path.isfile = old_run, old_isfile
+        return seen[0]
+
+    def test_no_zenodo_goes_on(self):
+        # Zenodo en pausa: la app tampoco sube allí
+        self.assertIn('--no-zenodo', self.command(no_zenodo=True))
+
+    def test_zenodo_by_default(self):
+        self.assertNotIn('--no-zenodo', self.command())
 
 
 if __name__ == '__main__':
