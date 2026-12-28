@@ -707,6 +707,45 @@ optiones et editores dictionarii, claves, et ubi omnia serventur.  Est
 `docs/MANUAL_la.tex`, quem `latexmk` cum LuaLaTeX in `docs/` componit;
 imagines eius sunt ille que in `docs/img/` (vide "Imagines fenestrarum").
 
+### De significationibus unius dictionarii
+
+Dictionarium py-words ex pluribus factum est: WORDS, indice verborum
+mediei evi Latham, Lewis et Short, De Miguel, Echave-Sustaeta et
+Wiktionario (vide "Fontes").  Solet quisque articulus unam
+significationem ostendere, eam quam data ei dant in lingua electa.  Pro
+ea unum ex his dictionariis primo poni potest: tunc articulus qui
+significationem eius habet eam ostendit, in lingua sua, cum nomine eius
+post eam, et ceteri solitam ostendunt; nullus articulus omittitur.  Cum
+De Miguel, *amicus* ostendit "[es] El amigo (en el sent. más general de
+la palabra); … (De Miguel)" etiam in inventis Anglicis; cum WORDS, brevem
+Whitaker "friend, ally, disciple; …" pro definitione Lewis et Short.
+"[es]" vel "[en]" ante significationem dicit eam non esse in lingua
+significationum: De Miguel et Echave-Sustaeta Hispanice scripserunt,
+WORDS, Latham et Lewis et Short Anglice, Wiktionarium utraque lingua.
+Significationes propriae dictionarii sunt quas articulis suis dedit (in
+`dictionary.xml`) et que ex eo sumpte sunt in `data/languages/` (`source`
+elementi `<meaning>`); pro WORDS, prime significationes 39.338
+articulorum qui ex eo venerunt.
+
+Ad eligendum: in fenestra et in pagina interretiali, index iuxta "Quere
+in", qui, Hic (py-words) electo, hec dictionaria dat, vel "Omnia
+dictionaria", solitum; in `words_tui.py`, sub linguis F5; in linea
+mandatorum interactiva, `~M` cum nota vel nomine (`~M miguel`, `~M
+"Lewis and Short"`), vel `~M` solum pro indice numerato.  Note sunt
+`all`, `words`, `latham`, `ls`, `miguel`, `echave` et `wiktionary`.
+Electio servatur pro proximo initio cuiuslibet programmatis
+(`meanings_from` in sectione `[search]` fasciculi configurationis; in
+servitore publico, in crustulis cuiusque visitatoris), et
+`--meanings-from` eam pro una exsecutione mutat:
+
+    $ python3 words.py --meanings-from miguel -m amicus
+    amicus
+      amicus, amici  noun, 2nd declension, masculine  [XXXBO]
+        [es] El amigo (en el sent. más general de la palabra); Amigo político; … (De Miguel)
+
+Solas significationes ostensas mutat: inquisitio ab Anglico vel
+Hispanico in Latinum adhuc in omnibus quaerit.
+
 ### De Logeion
 
 Fenestra, `words_tui.py`, linea mandatorum et pagina interretialis
@@ -918,6 +957,7 @@ sicut sunt, sine coloribus, quia dispositio eorum alia est.
     words.py --no-fuzzy ...           no near spellings when nothing is found
     words.py --language es ...        the meanings in another language
     words.py --languages              list the languages of the meanings
+    words.py --meanings-from ls ...   the meanings of one dictionary first
     words.py --interface es ...       the interface in another language
     words.py --datadir DIR ...        the data files in DIR
     words.py --guide                  the help: how to read the results
@@ -935,6 +975,8 @@ istorum:
     ~E / ~L    English to Latin / Latin to English
     ~G         Logeion or this dictionary (see "Logeion")
     ~D [DICT]  Logeion's dictionary (alone: a list to choose from)
+    ~M [DICT]  the dictionary whose meanings go first (alone: a list to
+               choose from)
     ~V TEXT    the vocabulary of TEXT: its lemmas, the most frequent first
     @FILE      look up each line of FILE
     #          change the parameters

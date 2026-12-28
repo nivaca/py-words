@@ -29,6 +29,7 @@ from tkinter import filedialog, font as tkfont, messagebox, ttk
 import guide
 import arguments
 import interface
+import dictionaries
 import logeion
 import news
 from config import ConfigError
@@ -159,13 +160,13 @@ class App:
                             value=source, variable=self.source,
                             command=self.choose_source
                             ).pack(side='left', padx=(16 if i else 0, 0))
-        #  and in Logeion, which dictionary
-        names = [logeion.dictionary_name(c) for c in logeion.DICTIONARIES]
+        #  and which dictionary: of Logeion, or of py-words (the meanings
+        #  that go first); show_source fills it
+        names = [logeion.dictionary_name(c) for c in logeion.DICTIONARIES] + \
+            [dictionaries.name(c) for c in dictionaries.DICTIONARIES]
         self.dictionaries = ttk.Combobox(
             sources, values=names, state='readonly',
             width=max(map(len, names)))
-        self.dictionaries.set(logeion.dictionary_name(
-            self.choices.dictionary))
         self.dictionaries.pack(side='left', padx=(10, 0))
         self.dictionaries.bind('<<ComboboxSelected>>',
                                lambda e: self.choose_dictionary())
@@ -511,6 +512,8 @@ class App:
             self.root.destroy()
             return
         self.session = session
+        # el diccionario de los significados, también para el vocabulario
+        session.meanings_from = self.choices.meanings_from
         #  los ajustes tal como se guardaron, que la ventana conserva para la
         #  línea de comandos (session.settings difiere en lo que la ventana no
         #  puede usar)
@@ -642,16 +645,43 @@ class App:
         self.dictionary_menu.entryconfig(
             0, state='disabled' if on or read_only(self.datadir)
             else 'normal')
-        self.dictionaries.config(state='readonly' if on else 'disabled')
+        self.fill_dictionaries(on)
         self.to_latin.config(state='disabled' if on else 'normal')
         self.fuzzy_box.config(state='disabled' if on else 'normal')
         if self.session is not None:
             self.language.config(state='disabled' if on else 'readonly')
 
+    def fill_dictionaries(self, on: bool):
+        """The list beside "Search in": Logeion's dictionaries (ON), or
+        py-words' own, with the one chosen."""
+        if on:
+            names = [logeion.dictionary_name(c) for c in logeion.DICTIONARIES]
+            current = logeion.dictionary_name(self.choices.dictionary)
+        else:
+            names = [dictionaries.name(c) for c in dictionaries.DICTIONARIES]
+            current = dictionaries.name(self.choices.meanings_from)
+        self.dictionaries.config(values=names)
+        self.dictionaries.set(current)
+
     def choose_dictionary(self):
-        """The dictionary of Logeion chosen: kept, and the results shown
-        again with it (Logeion is not asked again)."""
+        """A dictionary chosen in the list: of Logeion (kept, and the
+        results shown again with it; Logeion is not asked again), or of
+        py-words (kept, and the words looked up again)."""
         self.dictionaries.selection_clear()
+        if self.source.get() != logeion.LOGEION:
+            names = {dictionaries.name(c): c
+                     for c in dictionaries.DICTIONARIES}
+            code = names.get(self.dictionaries.get(), dictionaries.ALL)
+            if code == self.choices.meanings_from:
+                return
+            error = self.choices.set_meanings_from(code)
+            if self.session is not None:
+                self.session.meanings_from = code
+            if error:
+                self.status.config(text=error)
+            if self.entry.get().strip():
+                self.lookup()
+            return
         names = {logeion.dictionary_name(c): c for c in logeion.DICTIONARIES}
         code = names.get(self.dictionaries.get(), logeion.ALL)
         if code == self.choices.dictionary:

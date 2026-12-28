@@ -348,11 +348,12 @@ class LogeionWindowTests(unittest.TestCase):
 
     def test_dictionary(self):
         app, t = self.app, self.app.text
-        names = list(app.dictionaries['values'])
-        self.assertEqual(names[:2], ['All dictionaries', 'Lewis & Short'])
-        self.assertEqual(str(app.dictionaries['state']), 'disabled')
+        def names():
+            return list(app.dictionaries['values'])
+        # en py-words, sus propios diccionarios; en Logeion, los de este
+        self.assertEqual(names()[:2], ['All dictionaries', 'WORDS'])
         self.choose(logeion.LOGEION)
-        self.assertEqual(str(app.dictionaries['state']), 'readonly')
+        self.assertEqual(names()[:2], ['All dictionaries', 'Lewis & Short'])
         app.look_up('arma')
         self.wait(lambda: app.shown_words is not None and
                   str(app.button['state']) == 'normal')
@@ -367,7 +368,7 @@ class LogeionWindowTests(unittest.TestCase):
         self.assertEqual(app.logeion.client.asked, asked)   # (not again)
         self.assertEqual(logeion.saved_dictionary(), 'gaffiot')
         self.choose(logeion.LOCAL)
-        self.assertEqual(str(app.dictionaries['state']), 'disabled')
+        self.assertEqual(names()[:2], ['All dictionaries', 'WORDS'])
 
     def test_direction_kept(self):
         import words_gui_tk

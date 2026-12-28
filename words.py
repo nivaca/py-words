@@ -16,6 +16,10 @@
                                    internet
     words --dictionary ls arma     lo mismo, en uno de sus diccionarios
                                    (--dictionaries los enumera)
+    words --meanings-from miguel amicus
+                                   los significados de uno de los
+                                   diccionarios de py-words primero (ls,
+                                   miguel, wiktionary ... o all)
     words --guide                  la ayuda: cómo buscar y leer los
                                    resultados
 
@@ -27,6 +31,8 @@ estas:
     ~G          Logeion o este diccionario (como --logeion)
     ~D [DICT]   el diccionario de Logeion (como --dictionary; solo, una
                 lista)
+    ~M [DICT]   el diccionario de py-words cuyos significados van primero
+                (como --meanings-from; solo, una lista)
     ~V TEXTO    el vocabulario de TEXTO (como --vocabulary): sus lemas, los
                 más frecuentes primero
     ~H          la ayuda: cómo buscar y leer los resultados
@@ -36,11 +42,11 @@ estas:
     !           cambia los modos de desarrollador
     ?           esta ayuda
 
-La dirección (~E, ~L), la fuente (~G) y el diccionario (~D) elegidos por
-última vez se guardan para el próximo inicio, también el de los otros
-programas; las palabras buscadas desde la línea de comandos usan la fuente
-y el diccionario guardados (--local, --logeion y --dictionary los cambian
-para una sola ejecución).
+La dirección (~E, ~L), la fuente (~G) y los diccionarios (~D, ~M)
+elegidos por última vez se guardan para el próximo inicio, también el de
+los otros programas; las palabras buscadas desde la línea de comandos usan
+la fuente y los diccionarios guardados (--local, --logeion, --dictionary y
+--meanings-from los cambian para una sola ejecución).
 
 Dos líneas vacías seguidas, o el fin de la entrada, cierran el programa.
 Ctrl-C detiene lo que se está haciendo (una lista larga de resultados, un
@@ -74,6 +80,7 @@ from version import NAME, VERSION, about
 import colours
 import commands
 import config
+import dictionaries
 import guide
 import interface
 import languages
@@ -476,6 +483,9 @@ def interactive_help(s: Settings, language: str = 'English') -> str:
         '  ~D ' + f'{tr("DICT"):<7} ' + tr("Logeion's dictionary (ls, "
                                            "gaffiot … or all; ~D alone "
                                            "lists them)"),
+        '  ~M ' + f'{tr("DICT"):<7} ' + tr("the dictionary whose meanings "
+                                           "go first (ls, miguel … or "
+                                           "all; ~M alone lists them)"),
         '  ~V ' + f'{tr("TEXT"):<7} ' + tr('the vocabulary of TEXT: its '
                                            'lemmas, the most frequent '
                                            'first'),
@@ -511,6 +521,8 @@ def tilde(session: Session, command: commands.Command, line: str,
         say(switch_logeion(session, keep=keep))
     elif command.letter == c.DICTIONARY:
         say(choose_dictionary(session, command.argument, ask, keep=keep))
+    elif command.letter == c.MEANINGS:
+        say(choose_meanings(session, command.argument, ask, keep=keep))
     elif command.letter == c.VOCABULARY:
         session.process(line)
     else:
@@ -634,6 +646,11 @@ def _main(argv: list[str] | None, meanings_only: bool):
     parser.add_argument('--dictionaries', action='store_true',
                         help=tr("list Logeion's dictionaries that "
                                 "--dictionary can choose, and exit"))
+    parser.add_argument('--meanings-from', metavar=tr('DICTIONARY'),
+                        help=tr('the meanings of this dictionary of '
+                                'py-words first, where it has one: all, '
+                                'words, latham, ls, miguel, echave or '
+                                'wiktionary; this time only'))
     parser.add_argument('--language', metavar=tr('CODE'),
                         help=tr('the language of the meanings (en, es ...); '
                                 'this time only (the setting is language)'))
@@ -694,6 +711,14 @@ def _main(argv: list[str] | None, meanings_only: bool):
             sys.exit('words: ' + tr('there is no dictionary {name} in '
                                     'Logeion (--dictionaries lists them)',
                                     name=args.dictionary))
+    meanings_from = None
+    if args.meanings_from:
+        meanings_from = dictionaries.code_of(args.meanings_from)
+        if meanings_from is None:
+            sys.exit('words: ' + tr('there is no dictionary {name} in '
+                                    'py-words (all, words, latham, ls, '
+                                    'miguel, echave, wiktionary)',
+                                    name=args.meanings_from))
     interactive = not args.words and not args.file and \
         not args.vocabulary and sys.stdin.isatty()
     #  el archivo de palabras se abre antes de cargar el diccionario: si no
@@ -732,7 +757,7 @@ def _main(argv: list[str] | None, meanings_only: bool):
     if args.local and (args.logeion or dictionary):
         parser.error(tr('--local cannot go with --logeion or --dictionary'))
     restore(session, out, interactive, args.local, args.logeion, dictionary,
-            args.english)
+            args.english, meanings_from)
     if session.notice:
         print(session.notice, file=sys.stderr)
     if args.guide:
@@ -806,13 +831,15 @@ def logeion_state(session: Session) -> str:
 
 def restore(session: Session, out=None, interactive: bool = False,
             local: bool = False, logeion_on: bool = False,
-            dictionary: str | None = None, english: bool = False) -> None:
-    """The source, the dictionary and the direction to start with: those
-    of the options (LOCAL, LOGEION_ON, DICTIONARY, ENGLISH: --local,
-    --logeion, --dictionary, -e), or else the ones last chosen, here or in
-    the other programs (the direction only in INTERACTIVE mode: words
-    given are Latin unless -e)."""
+            dictionary: str | None = None, english: bool = False,
+            meanings_from: str | None = None) -> None:
+    """The source, the dictionaries and the direction to start with: those
+    of the options (LOCAL, LOGEION_ON, DICTIONARY, ENGLISH, MEANINGS_FROM:
+    --local, --logeion, --dictionary, -e, --meanings-from), or else the
+    ones last chosen, here or in the other programs (the direction only in
+    INTERACTIVE mode: words given are Latin unless -e)."""
     saved = Choices.saved()
+    session.meanings_from = meanings_from or saved.meanings_from
     on = not local and (logeion_on or bool(dictionary) or saved.logeion)
     if on:
         session.logeion = LogeionLookup(session, out, dictionary)
@@ -840,7 +867,8 @@ def keep_source(session: Session) -> str:
     dictionary = session.logeion.dictionary if session.logeion \
         else logeion.saved_dictionary()
     return Choices(logeion.LOGEION if on else logeion.LOCAL, dictionary,
-                   session.reverse).save()
+                   session.reverse,
+                   meanings_from=session.meanings_from).save()
 
 
 def switch_logeion(session: Session, on: bool | None = None,
@@ -894,6 +922,39 @@ def choose_dictionary(session: Session, wanted: str, ask: Ask,
     return (keep and keep_source(session)) or tr(
         'Searching in Logeion: {dictionary}.',
         dictionary=logeion.dictionary_name(code))
+
+
+def choose_meanings(session: Session, wanted: str, ask: Ask,
+                    keep: bool = False) -> str:
+    """~M [DICT]: the dictionary of py-words whose meanings go first:
+    WANTED, by its code or name, or else one chosen from a list; with
+    KEEP, kept for the next start.  Returns a message."""
+    codes = list(dictionaries.DICTIONARIES)
+    current = session.meanings_from
+    if not wanted:
+        lines = [f"{'*' if code == current else ' '} {n:>2}  {code:<11} "
+                 f"{dictionaries.name(code)}"
+                 for n, code in enumerate(codes, 1)]
+        try:
+            wanted = ask('\n'.join(lines) + '\n' + tr(
+                'Dictionary (its number, code or name; Enter keeps '
+                '{dictionary}): ', dictionary=dictionaries.name(
+                    current))).strip()
+        except EOFError:
+            wanted = ''
+        if not wanted:
+            return tr('Meanings from: {dictionary}.',
+                      dictionary=dictionaries.name(current))
+    if wanted.isdigit() and 1 <= int(wanted) <= len(codes):
+        code = codes[int(wanted) - 1]
+    else:
+        code = dictionaries.code_of(wanted)
+    if code is None:
+        return tr('There is no dictionary {name} in py-words (~M lists '
+                  'them).', name=wanted)
+    session.meanings_from = code
+    return (keep and dictionaries.save(code)) or tr(
+        'Meanings from: {dictionary}.', dictionary=dictionaries.name(code))
 
 
 def make_config(settings: Settings) -> str:

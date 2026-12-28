@@ -25,6 +25,7 @@ import textwrap
 import clipboard
 import colours
 import commands
+import dictionaries
 import guide
 import interface
 import logeion
@@ -78,7 +79,8 @@ USAGE = """\
                     or back
     F3 / Ctrl-O     settings: every parameter and developer mode
     F4 / Ctrl-E     edit the dictionary
-    F5 / Ctrl-G     the language of the meanings (with Logeion: its
+    F5 / Ctrl-G     the language of the meanings, and the dictionary
+                    whose meanings go first (with Logeion: its
                     dictionary, or all)
     F6              the language of the interface
     F7              copy all the results
@@ -86,8 +88,9 @@ USAGE = """\
     F9              clear the history of the searches
     F1              this help
     F10 / Ctrl-Q    quit
-    ~E ~L ~G ~D ~V  as in interactive mode: the direction, the source,
-                    Logeion's dictionary, the vocabulary of a text
+    ~E ~L ~G ~D    as in interactive mode: the direction, the source,
+    ~M ~V           Logeion's dictionary, the dictionary whose meanings go
+                    first, the vocabulary of a text
 
 The results are those of words.py (in colour, if the terminal has
 colours and $NO_COLOR is not set), or with F8 the entries of Logeion
@@ -165,6 +168,7 @@ class DictionaryTUI(Screen):
         #  se guarda con cada cambio)
         self.choices = Choices.saved()
         self.session.reverse = self.choices.to_latin
+        self.session.meanings_from = self.choices.meanings_from
         self.logeion = logeion.Logeion()    # (sus páginas, guardadas)
         self.words = None               # (the results of Logeion shown)
         self.colour = False             # (run() dice si hay colores)
@@ -334,7 +338,8 @@ class DictionaryTUI(Screen):
 
     def tilde(self, command: commands.Command):
         """A ~ command typed in the search line: the same as its key
-        (~E and ~L, F2; ~G, F8; ~D, F5 with Logeion; ~H and ~A, F1)."""
+        (~E and ~L, F2; ~G, F8; ~D, F5 with Logeion; ~M, F5; ~H and ~A,
+        F1)."""
         c = commands
         if command.letter in (c.TO_LATIN, c.FROM_LATIN):
             if self.session.reverse != (command.letter == c.TO_LATIN):
@@ -361,6 +366,16 @@ class DictionaryTUI(Screen):
                 tr('Searching in Logeion: {dictionary}.',
                    dictionary=logeion.dictionary_name(code))
             self.wrapped = (0, [])
+        elif command.letter == c.MEANINGS:
+            code = dictionaries.code_of(command.argument) \
+                if command.argument else None
+            if command.argument and code is None:
+                self.message = tr('There is no dictionary {name} in py-words '
+                                  '(~M lists them).', name=command.argument)
+            elif code is None:
+                self.choose_language()
+            else:
+                self.set_meanings_from(code)
         elif command.letter in (c.HELP, c.ABOUT):
             self.help()
         else:
@@ -428,21 +443,42 @@ class DictionaryTUI(Screen):
                dictionary=logeion.dictionary_name(self.choices.dictionary))
 
     def choose_language(self):
-        """A list of the languages of the meanings; Enter chooses one."""
+        """A list of the languages of the meanings and, under them, of the
+        dictionaries whose meanings can go first; Enter chooses one."""
         languages = self.session.lexicon.language_names()
         codes = list(languages)
         current = self.session.language.code
         lines = [f"{'*' if code == current else ' '} {tr(name)}  ({code})"
                  for code, name in languages.items()]
+        # debajo, separados por una línea, los diccionarios
+        chosen = self.session.meanings_from
+        sources = list(dictionaries.DICTIONARIES)
+        lines += ['─' * 12] + [
+            f"{'*' if code == chosen else ' '} " +
+            tr('From: {dictionary}', dictionary=dictionaries.name(code))
+            for code in sources]
         start = codes.index(current) if current in codes else 0
-        pos = self.popup(tr('Meanings in (Enter chooses)'), lines,
+        pos = self.popup(tr('Meanings (Enter chooses)'), lines,
                          choose=True, start=start)
-        if pos is None or codes[pos] == current:
+        if pos is None or pos == len(codes):
+            return
+        if pos > len(codes):
+            self.set_meanings_from(sources[pos - len(codes) - 1])
+            return
+        if codes[pos] == current:
             return
         self.change('language', codes[pos])
         self.message = self.session.notice or \
             tr('The meanings are in {language}.',
                language=tr(self.session.language.name))
+
+    def set_meanings_from(self, code: str):
+        """The meanings of the dictionary CODE first (kept), from the next
+        search on."""
+        problem = self.choices.set_meanings_from(code)
+        self.session.meanings_from = code
+        self.message = problem or tr('Meanings from: {dictionary}.',
+                                     dictionary=dictionaries.name(code))
 
     def choose_interface(self):
         """A list of the languages of the interface; Enter chooses one."""

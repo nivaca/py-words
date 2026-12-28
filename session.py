@@ -16,6 +16,7 @@ from collections.abc import Callable
 
 import colours
 import config
+import dictionaries
 import reverse
 import vocabulary
 from analyzer import Analyzer, is_capitalized
@@ -70,6 +71,8 @@ class Session:
         self.logeion = None
         #  si los resultados se colorean para una terminal (colours.py)
         self.colour = False
+        #  el diccionario cuyos significados van primero (dictionaries.py)
+        self.meanings_from = dictionaries.ALL
         self.analyzer = Analyzer(lexicon, settings)
         self.settings_changed()
 
@@ -94,9 +97,15 @@ class Session:
 
     def renderer(self, cls: type = Renderer) -> Renderer:
         """A renderer of the results (CLS: Renderer or a subclass)."""
+        meanings = None
+        if self.meanings_from != dictionaries.ALL:
+            meanings = dictionaries.Meanings(
+                self.meanings_from, self.lexicon.language,
+                self.lexicon.language_names())
         return cls(self.settings, self.meanings_only,
                    self.lexicon.glosses, self.language,
-                   self.lexicon.long_stems, self.lexicon.uses)
+                   self.lexicon.long_stems, self.lexicon.uses,
+                   meanings=meanings)
 
     # -----------------------------------------------------------------
 

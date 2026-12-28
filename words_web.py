@@ -41,6 +41,7 @@ from urllib.parse import parse_qs, quote, unquote, urlencode
 from wsgiref.simple_server import WSGIRequestHandler, WSGIServer, make_server
 
 import config
+import dictionaries
 import guide
 import interface
 import logeion
@@ -397,34 +398,40 @@ class WebApp:
         theme = jar.get(COOKIE + 'theme')
         self.theme = theme if theme in ('dark', 'light') else 'system'
         self.visitor = self._visitor_choices(
-            jar.get(COOKIE + 'source'), jar.get(COOKIE + 'dictionary'))
+            jar.get(COOKIE + 'source'), jar.get(COOKIE + 'dictionary'),
+            jar.get(COOKIE + 'meanings_from'))
         self.message = jar.get(COOKIE + 'message', '')[:1000]
         if self.message:
             self._keep('message', None)
 
-    def choices(self) -> tuple[str, str]:
-        """Where the words are looked up, and Logeion's dictionary: public,
-        as the visitor of the request chose (see _visit); if not, as the
+    def choices(self) -> tuple[str, str, str]:
+        """Where the words are looked up, Logeion's dictionary and the
+        dictionary of py-words whose meanings go first: public, as the
+        visitor of the request chose (see _visit); if not, as the
         configuration file says (shared with the other programs)."""
         choices = self.visitor if self.public else Choices.saved()
-        return choices.source, choices.dictionary
+        return choices.source, choices.dictionary, choices.meanings_from
 
     def _visitor_choices(self, source: str | None = None,
-                         dictionary: str | None = None) -> Choices:
-        """A public visitor's choices: SOURCE and DICTIONARY, from the
-        cookies (or else those of the configuration file), kept in the
-        cookies when they change."""
+                         dictionary: str | None = None,
+                         meanings_from: str | None = None) -> Choices:
+        """A public visitor's choices: SOURCE, DICTIONARY and
+        MEANINGS_FROM, from the cookies (or else those of the
+        configuration file), kept in the cookies when they change."""
         default = self.defaults_of_source
 
         def store(name: str, value) -> str:
             #  (la dirección va en la dirección de la página, ?lang=)
-            if name in ('source', 'dictionary'):
+            if name in ('source', 'dictionary', 'meanings_from'):
                 self._keep(name, value)
             return ''
         return Choices(
             source if source in logeion.SOURCES else default.source,
             dictionary if dictionary in logeion.DICTIONARIES
-            else default.dictionary, store=store)
+            else default.dictionary, store=store,
+            meanings_from=meanings_from
+            if meanings_from in dictionaries.DICTIONARIES
+            else default.meanings_from)
 
     def _ask_logeion(self, environ):
         """For a search in Logeion: its words analysed (as the visitor's
@@ -589,7 +596,7 @@ class WebApp:
         params = parse_qs(environ.get('QUERY_STRING', ''))
         query = query_of(params)
         reverse = bool(from_language(params))
-        source, dictionary = self.choices()
+        source, dictionary, meanings_from = self.choices()
         if reverse and source == logeion.LOGEION:
             #  (Logeion solo busca en latín: como en la ventana)
             self._keep_source({'source': logeion.LOCAL})
@@ -603,6 +610,7 @@ class WebApp:
             with self.lock:
                 self._fresh()
                 self.session.reverse = reverse
+                self.session.meanings_from = meanings_from
                 results = None
                 if params.get('v') and not reverse:
                     #  (el vocabulario de las palabras, también con
@@ -665,7 +673,8 @@ class WebApp:
             meanings_off=' disabled' if on else '',
             fuzzy_off=' disabled' if on else '',
             sources=self.source_options(source),
-            dictionaries=self.dictionary_select(dictionary) if on else '',
+            dictionaries=self.dictionary_select(dictionary) if on
+            else self.meanings_select(meanings_from),
             code=esc(language.code),
             to_language=esc(tr('Latin → {language}', language=name)),
             from_language=esc(tr('{language} → Latin', language=name)),
@@ -914,6 +923,20 @@ class WebApp:
                 f'{options}</select>')
 
     @staticmethod
+    def meanings_select(current: str) -> str:
+        """The pull-down of py-words' dictionaries: whose meanings go
+        first (all, or one)."""
+        options = ''.join(
+            f'<option value="{esc(code)}"'
+            f'{" selected" if code == current else ""}>'
+            f'{esc(dictionaries.name(code))}</option>'
+            for code in dictionaries.DICTIONARIES)
+        name = esc(tr('The dictionary whose meanings go first, where it '
+                      'has one'))
+        return (f'<select name="meanings_from" aria-label="{name}" '
+                f'title="{name}">{options}</select>')
+
+    @staticmethod
     def interface_switch() -> str:
         """The buttons of the list under the round button with the code
         of the language of the interface (EN, ES, LA): each language in
@@ -1065,10 +1088,10 @@ class WebApp:
         return self._back(start_response, form)
 
     def choose_source(self, form, start_response):
-        """"Search in" and the list of Logeion's dictionaries beside it
-        (kept in the configuration file, shared with the other programs;
-        public, in the visitor's cookies).  Logeion searches in Latin
-        only."""
+        """"Search in" and the list of dictionaries beside it, Logeion's or
+        py-words' own (whose meanings go first): kept in the configuration
+        file, shared with the other programs; public, in the visitor's
+        cookies.  Logeion searches in Latin only."""
         values = {}
         source = form.get('source', [''])[0]
         if source in logeion.SOURCES:
@@ -1076,17 +1099,23 @@ class WebApp:
         code = form.get('dictionary', [''])[0]
         if code in logeion.DICTIONARIES:
             values['dictionary'] = code
+        # el diccionario de py-words cuyos significados van primero
+        code = form.get('meanings_from', [''])[0]
+        if code in dictionaries.DICTIONARIES:
+            values['meanings_from'] = code
         self._keep_source(values)
         if source == logeion.LOGEION:
             form['lang'] = ['la']
         return self._back(start_response, form)
 
     def _keep_source(self, values: dict[str, str]):
-        """Keeps VALUES ('source', 'dictionary'): public, in the visitor's
-        cookies; if not, in the configuration file."""
+        """Keeps VALUES ('source', 'dictionary', 'meanings_from'): public,
+        in the visitor's cookies; if not, in the configuration file."""
         choices = self.visitor if self.public else Choices.saved()
         for name, value in values.items():
             problem = choices.set_source(value) if name == 'source' \
+                else choices.set_meanings_from(value) \
+                if name == 'meanings_from' \
                 else choices.set_dictionary(value)
             if problem:
                 self.message = problem

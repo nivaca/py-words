@@ -210,7 +210,9 @@ class TerminalDictionaryTests(unittest.TestCase):
                                      ('est\r', 1.5), (F10, 1)],
                                     ['--datadir', data])
         self.assertEqual(status, 0)
-        self.assertIn('Meanings in', out)
+        self.assertIn('Meanings (Enter chooses)', out)
+        # debajo de los idiomas, los diccionarios
+        self.assertIn('From: De Miguel', out)
         self.assertIn('The meanings are in Spanish.', out)
         self.assertIn('ser; existir;', out)
         with open(os.path.join(self.config, 'config.toml'), 'rb') as f:

@@ -47,6 +47,7 @@ import arguments
 import config
 import guide
 import gui_tray
+import dictionaries
 import interface
 import logeion
 import news
@@ -186,11 +187,10 @@ class App(QMainWindow):
             button.toggled.connect(lambda on, s=source:
                                    on and self.choose_source(s))
             sources.addWidget(button)
+        #  los diccionarios de la fuente elegida: los de Logeion, o los de
+        #  py-words cuyos significados van primero (show_source la llena)
         self.dictionaries = QComboBox()
-        for code in logeion.DICTIONARIES:
-            self.dictionaries.addItem(logeion.dictionary_name(code), code)
-        self.dictionaries.setCurrentIndex(
-            max(0, self.dictionaries.findData(self.choices.dictionary)))
+        self.dictionaries_of = None
         self.dictionaries.activated.connect(lambda _: self.choose_dictionary())
         sources.addWidget(self.dictionaries)
         sources.addStretch()
@@ -496,6 +496,8 @@ class App(QMainWindow):
                 end()
             return
         self.session = session
+        # el diccionario de los significados, también para el vocabulario
+        session.meanings_from = self.choices.meanings_from
         #  los ajustes tal como se guardaron, que la ventana conserva para
         #  la línea de comandos (session.settings difiere en lo que la
         #  ventana no puede usar)
@@ -628,14 +630,51 @@ class App(QMainWindow):
             self.set_direction(False)
         #  (el editor edita este diccionario, no el de Logeion)
         self.edit_action.setEnabled(not on and not read_only(self.datadir))
-        self.dictionaries.setEnabled(on)
+        self.fill_dictionaries()
         self.to_latin.setEnabled(not on)
         self.fuzzy_box.setEnabled(not on)
         self.language.setEnabled(self.session is not None and not on)
 
+    def fill_dictionaries(self):
+        """The list beside "Search in": Logeion's dictionaries, or py-words'
+        own, with the one chosen."""
+        on = self.choices.logeion
+        if self.dictionaries_of == on:
+            return
+        self.dictionaries_of = on
+        self.dictionaries.blockSignals(True)
+        self.dictionaries.clear()
+        if on:
+            for code in logeion.DICTIONARIES:
+                self.dictionaries.addItem(logeion.dictionary_name(code), code)
+            current = self.choices.dictionary
+        else:
+            for code in dictionaries.DICTIONARIES:
+                self.dictionaries.addItem(dictionaries.name(code), code)
+            current = self.choices.meanings_from
+        self.dictionaries.setCurrentIndex(
+            max(0, self.dictionaries.findData(current)))
+        self.dictionaries.setToolTip(
+            tr("Logeion's dictionary") if on else
+            tr('The dictionary whose meanings go first, where it has one'))
+        self.dictionaries.blockSignals(False)
+
     def choose_dictionary(self):
-        """The dictionary of Logeion chosen: kept, and the results shown
-        again with it (Logeion is not asked again)."""
+        """A dictionary chosen in the list: of Logeion (kept, and the
+        results shown again with it; Logeion is not asked again), or of
+        py-words (kept, and the words looked up again)."""
+        if not self.choices.logeion:
+            code = self.dictionaries.currentData() or dictionaries.ALL
+            if code == self.choices.meanings_from:
+                return
+            problem = self.choices.set_meanings_from(code)
+            if self.session is not None:
+                self.session.meanings_from = code
+            if problem:
+                self.status.setText(problem)
+            if self.shown is not None and self.entry.currentText().strip():
+                self.lookup()
+            return
         code = self.dictionaries.currentData() or logeion.ALL
         if code == self.choices.dictionary:
             return
@@ -823,10 +862,12 @@ class App(QMainWindow):
             return
         self.status.setText(tr('Looking up…'))
         reverse = self.choices.to_latin
+        meanings_from = self.choices.meanings_from
 
         def work():
             with self.lock:
                 self.session.reverse = reverse
+                self.session.meanings_from = meanings_from
                 try:
                     result = self.session.lookup(line)
                 except Exception as e:      # show it, keep going

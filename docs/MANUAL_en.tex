@@ -530,7 +530,9 @@ Below it are the choices of the search:
 \begin{description}
 \item[Search in] \menu{Local}, this dictionary, or \menu{Logeion}, the
   dictionaries of the University of Chicago (section~\ref{sec:logeion}),
-  with the list of Logeion's dictionaries beside it;
+  with a list beside it: with \menu{Local}, the dictionary whose meanings
+  go first (section~\ref{sec:meanings-from}); with \menu{Logeion}, its
+  dictionaries;
 \item[the direction] \menu{Latin\,$\rightarrow$\,English} or
   \menu{English\,$\rightarrow$\,Latin} (with the Spanish meanings,
   \menu{Spanish} instead of \menu{English});
@@ -967,6 +969,32 @@ the window and on the web page, with \key{F5} in the terminal, or with
 \texttt{--language es} on the command line, for one run. The search to
 Latin goes from the language chosen.
 
+\subsection{The meanings of one dictionary}
+\label{sec:meanings-from}
+
+\index{meanings from}\index{dictionaries of py-words}%
+The dictionary was made from several: WORDS, Latham, Lewis and Short, De
+Miguel, Echave-Sustaeta and Wiktionary. One of them can go first: then an
+entry that has a meaning of it shows that one instead of the usual, in its
+own language, with its name at the end; the other entries show their
+usual meaning, and none is left out. With De Miguel, \textit{amicus} shows
+\enquote{[es] El amigo \ldots{} (De Miguel)} also in the English results;
+with WORDS, Whitaker's short \enquote{friend, ally, disciple; \ldots} instead
+of the definition of Lewis and Short. \texttt{[es]} or \texttt{[en]} before
+a meaning says that it is not in the language of the meanings: De Miguel
+and Echave-Sustaeta wrote in Spanish, the others in English, and
+Wiktionary in both.
+
+It is chosen with the list beside \menu{Search in} in the window and on
+the web page (with \menu{Local} chosen), under the languages of \key{F5}
+in the terminal, with \texttt{\tl M} in the interactive command line
+(\texttt{\tl M miguel}, or \texttt{\tl M} alone for a list), or with
+\texttt{--meanings-from} and its code for one run: \texttt{all} (the
+usual), \texttt{words}, \texttt{latham}, \texttt{ls}, \texttt{miguel},
+\texttt{echave} or \texttt{wiktionary}. The choice is kept for the next
+start. It changes only the meanings shown: the search to Latin still
+looks in all of them.
+
 \subsection{The language of the interface}
 
 \index{language of the interface}%
@@ -1103,6 +1131,7 @@ Line & What it does\\
 \texttt{\tl E}, \texttt{\tl L} & English to Latin; Latin to English\\
 \texttt{\tl G} & Logeion or this dictionary\\
 \texttt{\tl D [DICT]} & Logeion's dictionary (alone: a list to choose from)\\
+\texttt{\tl M [DICT]} & the dictionary whose meanings go first (alone: a list to choose from)\\
 \texttt{\tl V TEXT} & the vocabulary of TEXT (section~\ref{sec:vocabulary})\\
 \texttt{@FILE} & looks up each line of FILE\\
 \texttt{\#} & changes the parameters (section~\ref{sec:settings})\\
@@ -1153,13 +1182,13 @@ Key & Action\\
 \key{F2}, \key{Ctrl+L} & Latin to English, or English to Latin\\
 \key{F3}, \key{Ctrl+O} & the settings (\key{Space} changes one)\\
 \key{F4}, \key{Ctrl+E} & the dictionary editor\\
-\key{F5}, \key{Ctrl+G} & the language of the meanings (with Logeion, its dictionary)\\
+\key{F5}, \key{Ctrl+G} & the language of the meanings, and the dictionary whose meanings go first (with Logeion, its dictionary)\\
 \key{F6} & the language of the interface\\
 \key{F7} & copies all the results\\
 \key{F8} & this dictionary or Logeion\\
 \key{F9} & clears the history\\
 \key{F10}, \key{Ctrl+Q} & quits\\
-\texttt{\tl E}, \texttt{\tl L}, \texttt{\tl G}, \texttt{\tl D}, \texttt{\tl V} & typed in the search line, as in interactive mode\\
+\texttt{\tl E}, \texttt{\tl L}, \texttt{\tl G}, \texttt{\tl D}, \texttt{\tl M}, \texttt{\tl V} & typed in the search line, as in interactive mode\\
 \bottomrule
 \end{longtable}
 

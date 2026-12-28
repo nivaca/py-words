@@ -1,6 +1,8 @@
-"""Dónde se buscan las palabras, con qué diccionario de Logeion y en qué
-dirección: las tres elecciones que comparten todos los programas (la línea
-de comandos, la terminal, las ventanas y la página web).
+"""Dónde se buscan las palabras, con qué diccionario de Logeion, en qué
+dirección y de qué diccionario de py-words van primero los significados
+(véase dictionaries.py): las cuatro elecciones que comparten todos los
+programas (la línea de comandos, la terminal, las ventanas y la página
+web).
 
 Cada programa las tenía por su cuenta, con reglas que no siempre eran las
 mismas.  Aquí son una sola: Logeion solo se busca en latín (elegirlo deja
@@ -13,11 +15,12 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
+import dictionaries
 import logeion
 from session import save_to_latin, saved_to_latin
 
-#  Keeps one choice ('source', 'dictionary' or 'to_latin') and returns ''
-#  or why it could not be kept
+#  Keeps one choice ('source', 'dictionary', 'to_latin' or
+#  'meanings_from') and returns '' or why it could not be kept
 Store = Callable[[str, object], str]
 
 
@@ -27,23 +30,29 @@ def config_store(name: str, value) -> str:
         return logeion.save_source(value)
     if name == 'dictionary':
         return logeion.save_dictionary(value)
+    if name == 'meanings_from':
+        return dictionaries.save(value)
     return save_to_latin(bool(value))
 
 
 class Choices:
     """SOURCE (logeion.LOCAL or LOGEION), DICTIONARY (the code of Logeion's
-    dictionary shown) and TO_LATIN (the direction), kept with STORE when
+    dictionary shown), TO_LATIN (the direction) and MEANINGS_FROM (the
+    dictionary of py-words whose meanings go first), kept with STORE when
     they change."""
 
     def __init__(self, source: str = logeion.LOCAL,
                  dictionary: str = logeion.DEFAULT_DICTIONARY,
-                 to_latin: bool = False, store: Store | None = None):
+                 to_latin: bool = False, store: Store | None = None,
+                 meanings_from: str = dictionaries.ALL):
         self.source = source if source in logeion.SOURCES \
             else logeion.LOCAL
         self.dictionary = dictionary if dictionary in logeion.DICTIONARIES \
             else logeion.DEFAULT_DICTIONARY
         #  (con Logeion, siempre desde el latín)
         self.to_latin = bool(to_latin) and not self.logeion
+        self.meanings_from = meanings_from \
+            if meanings_from in dictionaries.DICTIONARIES else dictionaries.ALL
         self.store = store or config_store
 
     @classmethod
@@ -51,7 +60,8 @@ class Choices:
         """The choices last kept by any of the programs; TO_LATIN, if
         given, instead of the direction kept (words given at start)."""
         return cls(logeion.saved_source(), logeion.saved_dictionary(),
-                   saved_to_latin() if to_latin is None else to_latin)
+                   saved_to_latin() if to_latin is None else to_latin,
+                   meanings_from=dictionaries.saved())
 
     @property
     def logeion(self) -> bool:
@@ -88,6 +98,14 @@ class Choices:
         self.dictionary = code
         return self._keep('dictionary')
 
+    def set_meanings_from(self, code: str) -> str:
+        """The meanings of py-words' dictionary CODE first (kept); unknown
+        codes are ignored.  Returns '' or why it could not be kept."""
+        if code not in dictionaries.DICTIONARIES:
+            return ''
+        self.meanings_from = code
+        return self._keep('meanings_from')
+
     def set_to_latin(self, to_latin: bool) -> str:
         """The direction (kept); with Logeion, only from Latin.  Returns ''
         or why it could not be kept."""
@@ -95,5 +113,6 @@ class Choices:
         return self._keep('to_latin')
 
     def save(self) -> str:
-        """Keeps all three, as they are now."""
-        return self._keep('source', 'dictionary', 'to_latin')
+        """Keeps all four, as they are now."""
+        return self._keep('source', 'dictionary', 'to_latin',
+                          'meanings_from')

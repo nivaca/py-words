@@ -1058,8 +1058,8 @@
     <tr>Latín al {language}.</tr>
   </text>
   <text>
-    <en>Meanings in (Enter chooses)</en>
-    <tr>Significados en (Intro elige)</tr>
+    <en>Meanings (Enter chooses)</en>
+    <tr>Significados (Intro elige)</tr>
   </text>
   <text>
     <en>The meanings are in {language}.</en>
@@ -2015,7 +2015,8 @@ F2 / Ctrl-L     Latin to English (or the language of the meanings),
                 or back
 F3 / Ctrl-O     settings: every parameter and developer mode
 F4 / Ctrl-E     edit the dictionary
-F5 / Ctrl-G     the language of the meanings (with Logeion: its
+F5 / Ctrl-G     the language of the meanings, and the dictionary
+                whose meanings go first (with Logeion: its
                 dictionary, or all)
 F6              the language of the interface
 F7              copy all the results
@@ -2023,8 +2024,9 @@ F8              search in this dictionary or in Logeion
 F9              clear the history of the searches
 F1              this help
 F10 / Ctrl-Q    quit
-~E ~L ~G ~D ~V  as in interactive mode: the direction, the source,
-                Logeion's dictionary, the vocabulary of a text</en>
+~E ~L ~G ~D    as in interactive mode: the direction, the source,
+~M ~V           Logeion's dictionary, the dictionary whose meanings go
+                first, the vocabulary of a text</en>
     <tr>Escriba una palabra o una línea en latín (o, tras F2, una palabra en el idioma de
 los significados) y pulse Intro.
 
@@ -2034,7 +2036,8 @@ F2 / Ctrl-L     latín al inglés (o al idioma de los significados),
                 o al revés
 F3 / Ctrl-O     ajustes: todos los parámetros y modos de desarrollo
 F4 / Ctrl-E     editar el diccionario
-F5 / Ctrl-G     el idioma de los significados (con Logeion: su
+F5 / Ctrl-G     el idioma de los significados, y el diccionario
+                cuyos significados van primero (con Logeion: su
                 diccionario, o todos)
 F6              el idioma de la interfaz
 F7              copiar todos los resultados
@@ -2042,8 +2045,9 @@ F8              buscar en este diccionario o en Logeion
 F9              borrar el historial de búsquedas
 F1              esta ayuda
 F10 / Ctrl-Q    salir
-~E ~L ~G ~D ~V  como en el modo interactivo: la dirección, la fuente,
-                el diccionario de Logeion, el vocabulario de un texto</tr>
+~E ~L ~G ~D    como en el modo interactivo: la dirección, la fuente,
+~M ~V           el diccionario de Logeion, el diccionario cuyos
+                significados van primero, el vocabulario de un texto</tr>
   </text>
   <text>
     <en>The results are those of words.py (in colour, if the terminal has
@@ -2795,8 +2799,8 @@ Humanidades de la Universidad de los Andes, Bogotá, Colombia.</tr>
     <tr>Dónde buscan las palabras los programas: source = "local" (este diccionario) o "logeion" (las entradas de Logeion para los lemas de las palabras, que necesita internet); y dictionary = "all" o el código del único diccionario de Logeion que se muestra (dmlbs, el habitual; ls, gaffiot …; words.py --dictionaries los lista).  Se guardan al cambiarlos con "Buscar en" y la lista junto a ella en la ventana y en la página web, F8 y F5 en la terminal, y ~G y ~D en el modo interactivo; --logeion, --local y --dictionary los cambian para una ejecución.</tr>
   </text>
   <text>
-    <en>The direction of the last search, for the next start: to_latin = true (from the language of the meanings to Latin) or false.  Kept when changed in the window, with F2 in the terminal and with ~E and ~L in interactive mode.</en>
-    <tr>La dirección de la última búsqueda, para el próximo arranque: to_latin = true (del idioma de los significados al latín) o false.  Se guarda al cambiarla en la ventana, con F2 en la terminal y con ~E y ~L en el modo interactivo.</tr>
+    <en>The direction of the last search, for the next start: to_latin = true (from the language of the meanings to Latin) or false.  Kept when changed in the window, with F2 in the terminal and with ~E and ~L in interactive mode.  And meanings_from: the dictionary of py-words whose meanings go first ("all", the usual; words, latham, ls, miguel, echave or wiktionary), kept when chosen in the list beside "Search in", under the languages of F5 in the terminal and with ~M in interactive mode; --meanings-from changes it for one run.</en>
+    <tr>La dirección de la última búsqueda, para el próximo arranque: to_latin = true (del idioma de los significados al latín) o false.  Se guarda al cambiarla en la ventana, con F2 en la terminal y con ~E y ~L en el modo interactivo.  Y meanings_from: el diccionario de py-words cuyos significados van primero (“all”, lo de siempre; words, latham, ls, miguel, echave o wiktionary), que se guarda al elegirlo en la lista junto a “Buscar en”, bajo los idiomas de F5 en la terminal y con ~M en el modo interactivo; --meanings-from lo cambia para una ejecución.</tr>
   </text>
   <text>
     <en>--local cannot go with --logeion or --dictionary</en>
@@ -3205,5 +3209,41 @@ Humanidades de la Universidad de los Andes, Bogotá, Colombia.</tr>
   <text>
     <en>{path} does not have the expected SHA256 sum</en>
     <tr>{path} no tiene la suma SHA256 esperada</tr>
+  </text>
+  <text>
+    <en>From: {dictionary}</en>
+    <tr>De: {dictionary}</tr>
+  </text>
+  <text>
+    <en>Meanings from: {dictionary}.</en>
+    <tr>Significados de: {dictionary}.</tr>
+  </text>
+  <text>
+    <en>The dictionary whose meanings go first, where it has one</en>
+    <tr>El diccionario cuyos significados van primero, donde tiene uno</tr>
+  </text>
+  <text>
+    <en>There is no dictionary {name} in py-words (~M lists them).</en>
+    <tr>No hay ningún diccionario {name} en py-words (~M los enumera).</tr>
+  </text>
+  <text>
+    <en>the dictionary whose meanings go first (ls, miguel … or all; ~M alone lists them)</en>
+    <tr>el diccionario cuyos significados van primero (ls, miguel … o all; ~M solo los lista)</tr>
+  </text>
+  <text>
+    <en>the meanings of this dictionary of py-words first, where it has one: all, words, latham, ls, miguel, echave or wiktionary; this time only</en>
+    <tr>primero los significados de este diccionario de py-words, donde tiene uno: all, words, latham, ls, miguel, echave o wiktionary; solo esta vez</tr>
+  </text>
+  <text>
+    <en>there is no dictionary {name} in py-words (all, words, latham, ls, miguel, echave, wiktionary)</en>
+    <tr>no hay ningún diccionario {name} en py-words (all, words, latham, ls, miguel, echave, wiktionary)</tr>
+  </text>
+  <text>
+    <en>With Local chosen, the list beside "Search in" gives the dictionaries of py-words itself (WORDS, Latham, Lewis and Short, De Miguel, Echave-Sustaeta, Wiktionary), or all of them, as usual.  With one chosen, an entry that has a meaning of it shows that one instead of the usual, in its own language, with its name after it ("(De Miguel)"), and "[es]" or "[en]" before it when it is not in the language of the meanings; the other entries show their usual meaning.  In the terminal it is chosen under the languages of F5; on the command line, with --meanings-from (ls, miguel …), and in interactive mode with ~M.</en>
+    <tr>Con Local elegido, la lista junto a “Buscar en” da los diccionarios del propio py-words (WORDS, Latham, Lewis y Short, De Miguel, Echave-Sustaeta, Wiktionary), o todos, como siempre.  Con uno elegido, una entrada que tiene un significado suyo muestra ese en lugar del de siempre, en su propio idioma, con su nombre detrás (“(De Miguel)”) y “[es]” o “[en]” delante cuando no está en el idioma de los significados; las demás entradas muestran el de siempre.  En la terminal se elige bajo los idiomas de F5; en la línea de comandos, con --meanings-from (ls, miguel …), y en el modo interactivo con ~M.</tr>
+  </text>
+  <text>
+    <en>With py-words chosen, the list beside "Search in" gives the dictionaries of py-words itself (WORDS, Latham, Lewis and Short, De Miguel, Echave-Sustaeta, Wiktionary), or all of them, as usual.  With one chosen, an entry that has a meaning of it shows that one instead of the usual, in its own language, with its name after it ("(De Miguel)"), and "[es]" or "[en]" before it when it is not in the language of the meanings.</en>
+    <tr>Con py-words elegido, la lista junto a “Buscar en” da los diccionarios del propio py-words (WORDS, Latham, Lewis y Short, De Miguel, Echave-Sustaeta, Wiktionary), o todos, como siempre.  Con uno elegido, una entrada que tiene un significado suyo muestra ese en lugar del de siempre, en su propio idioma, con su nombre detrás (“(De Miguel)”) y “[es]” o “[en]” delante cuando no está en el idioma de los significados.</tr>
   </text>
 </interface>

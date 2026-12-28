@@ -770,12 +770,13 @@ class WindowTests(unittest.TestCase):
 
     def test_dictionary(self):
         app = self.app
-        names = [app.dictionaries.itemText(i)
-                 for i in range(app.dictionaries.count())]
-        self.assertEqual(names[:2], ['All dictionaries', 'Lewis & Short'])
-        self.assertFalse(app.dictionaries.isEnabled())
+        def names():
+            return [app.dictionaries.itemText(i)
+                    for i in range(app.dictionaries.count())]
+        # en py-words, sus propios diccionarios; en Logeion, los de este
+        self.assertEqual(names()[:2], ['All dictionaries', 'WORDS'])
         self.choose(logeion.LOGEION)
-        self.assertTrue(app.dictionaries.isEnabled())
+        self.assertEqual(names()[:2], ['All dictionaries', 'Lewis & Short'])
         app.look_up('arma')
         self.wait(lambda: app.shown_words is not None and not app.busy)
         self.assertIn('Lewis & Short', self.text())
@@ -789,7 +790,20 @@ class WindowTests(unittest.TestCase):
         self.assertEqual(app.logeion.client.asked, asked)   # (not again)
         self.assertEqual(logeion.saved_dictionary(), 'gaffiot')
         self.choose(logeion.LOCAL)
-        self.assertFalse(app.dictionaries.isEnabled())
+        self.assertEqual(names()[:2], ['All dictionaries', 'WORDS'])
+
+    def test_meanings_from(self):
+        """With py-words chosen, a dictionary of the list puts its meanings
+        first (kept), and the words are looked up again."""
+        import dictionaries
+        app = self.app
+        app.look_up('amicus')
+        self.wait(lambda: app.shown is not None and not app.busy)
+        self.assertNotIn('[es] El amigo', self.text())
+        app.dictionaries.setCurrentText('De Miguel')
+        app.choose_dictionary()
+        self.wait(lambda: '[es] El amigo' in self.text() and not app.busy)
+        self.assertEqual(dictionaries.saved(), 'miguel')
 
     def test_direction_kept(self):
         import words_gui

@@ -56,19 +56,23 @@ class Renderer:
                  glosses: dict[tuple[str, str], str] | None = None,
                  language: Language | None = None,
                  long_stems: dict[int, tuple[str, ...]] | None = None,
-                 counted: dict[int, int] | None = None):
+                 counted: dict[int, int] | None = None,
+                 meanings=None):
         """GLOSSES: the abbreviations for the analyses (from gloss.xml);
         without them the analyses are in words.  LANGUAGE: that of the
         meanings (None: those of the data files, in English).  LONG_STEMS:
         the stems with their long vowels marked (Lexicon.long_stems).
         COUNTED: the entries matched with a lemma of Collatinus
-        (Lexicon.uses), whose stems without marks have no long vowel."""
+        (Lexicon.uses), whose stems without marks have no long vowel.
+        MEANINGS: the dictionary whose meanings go first
+        (dictionaries.Meanings), or None for the usual ones."""
         self.s = settings
         self.long_stems = long_stems or {}
         self.counted = counted or {}
         self.meanings_only = meanings_only or settings.show_only_meanings
         self.glosses = glosses or {}
         self.language = language
+        self.meanings = meanings
         self.lines: list[str] = []
 
     def t(self, english: str) -> str:
@@ -79,6 +83,12 @@ class Renderer:
 
     def meaning(self, thing) -> str:
         """The meaning of an entry, irregular form or affix."""
+        if self.meanings is not None:
+            # el del diccionario elegido, si lo tiene
+            chosen = self.meanings.meaning(
+                thing, self.language.code if self.language else 'en')
+            if chosen:
+                return chosen
         if self.language is None:
             return thing.meaning
         return self.language.meaning(thing)

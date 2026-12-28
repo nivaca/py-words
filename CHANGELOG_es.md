@@ -10,6 +10,18 @@ final, sin fechas, a partir de la lista "Versiones" del README.
 
 ## Sin publicar
 
+- **Los significados de un solo diccionario:** uno de los diccionarios
+  con que se hizo py-words (WORDS, Latham, Lewis y Short, De Miguel,
+  Echave-Sustaeta, el Wiktionary) puede ir primero; una entrada que tiene
+  un significado suyo muestra ese, en su propio idioma, con su nombre
+  detrás (“[es] El amigo … (De Miguel)” en los resultados en inglés), y
+  las demás el de siempre. Se elige en la lista junto a “Buscar en” (que
+  con Local muestra estos diccionarios, y con Logeion los de Logeion),
+  bajo los idiomas de F5 en `words_tui.py`, con la nueva `~M` en el modo
+  interactivo y con `--meanings-from` en la línea de comandos; se guarda
+  para el próximo arranque (`meanings_from` en `[search]`, o en las
+  cookies de un visitante). Módulo nuevo `dictionaries.py`,
+  `tests/test_dictionaries.py`.
 - `tools/release.py --no-zenodo` le pasa `--no-zenodo` al script de
   py-words para Android, que en la 3.48 aún intentó subir a Zenodo el
   depósito de la app, y se detuvo allí, antes del repositorio de F-Droid.

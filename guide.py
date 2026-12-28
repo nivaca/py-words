@@ -115,6 +115,16 @@ WINDOW = (
        'dictionary; on the command line, --logeion and --dictionary, and '
        'in interactive mode ~G and ~D.  The source, the dictionary and the '
        'direction last chosen are kept for the next start.'),
+    N_('With Local chosen, the list beside "Search in" gives the '
+       'dictionaries of py-words itself (WORDS, Latham, Lewis and Short, De '
+       'Miguel, Echave-Sustaeta, Wiktionary), or all of them, as usual.  '
+       'With one chosen, an entry that has a meaning of it shows that one '
+       'instead of the usual, in its own language, with its name after it '
+       '("(De Miguel)"), and "[es]" or "[en]" before it when it is not in '
+       'the language of the meanings; the other entries show their usual '
+       'meaning.  In the terminal it is chosen under the languages of F5; '
+       'on the command line, with --meanings-from (ls, miguel …), and in '
+       'interactive mode with ~M.'),
 )
 WEB = (
     N_('Type in the box at the top and press Enter, or "Look up"; the two '
@@ -143,6 +153,13 @@ WEB = (
        'list beside "Search in" chooses Logeion\'s dictionary, or all of '
        'them.  In the entries, a link to another word of Logeion looks it '
        'up, and the other links open in a new tab.'),
+    N_('With py-words chosen, the list beside "Search in" gives the '
+       'dictionaries of py-words itself (WORDS, Latham, Lewis and Short, De '
+       'Miguel, Echave-Sustaeta, Wiktionary), or all of them, as usual.  '
+       'With one chosen, an entry that has a meaning of it shows that one '
+       'instead of the usual, in its own language, with its name after it '
+       '("(De Miguel)"), and "[es]" or "[en]" before it when it is not in '
+       'the language of the meanings.'),
 )
 
 RESULTS = N_('This is what {name} shows for {word}:')

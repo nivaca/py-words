@@ -709,6 +709,45 @@ kept.  It is [docs/MANUAL_en.pdf](docs/MANUAL_en.pdf) (in Spanish,
 `docs/MANUAL_en.tex`, which `latexmk` builds with LuaLaTeX in `docs/`;
 its pictures are those of `docs/img/` (see "Screenshots").
 
+### The meanings of one dictionary
+
+The dictionary of py-words was made from several: WORDS, Latham's
+medieval word-list, Lewis and Short, De Miguel, Echave-Sustaeta and
+Wiktionary (see "Sources").  Usually each entry shows one meaning, the
+one the data give it in the language chosen.  One of these dictionaries
+can be put first instead: then an entry that has a meaning of it shows
+that one, in its own language, with its name after it, and the others
+show their usual meaning; no entry is left out.  With De Miguel, *amicus*
+shows "[es] El amigo (en el sent. más general de la palabra); … (De
+Miguel)" also in the English results; with WORDS, Whitaker's short
+"friend, ally, disciple; …" instead of the definition of Lewis and Short.
+"[es]" or "[en]" before a meaning says that it is not in the language of
+the meanings: De Miguel and Echave-Sustaeta wrote in Spanish, WORDS,
+Latham and Lewis and Short in English, and Wiktionary in both.  The
+dictionary's own meanings are those it gave to entries of its own (in
+`dictionary.xml`) and those taken from it in `data/languages/` (the
+`source` of a `<meaning>`); for WORDS, the first meanings of the 39,338
+entries that came from it.
+
+To choose: in the window and on the web page, the list beside "Search
+in", which, with Local (py-words) chosen, gives these dictionaries, or
+"All dictionaries", the usual; in `words_tui.py`, under the languages of
+F5; in the interactive command line, `~M` with a code or a name (`~M
+miguel`, `~M "Lewis and Short"`), or `~M` alone for a numbered list.  The
+codes are `all`, `words`, `latham`, `ls`, `miguel`, `echave` and
+`wiktionary`.  The choice is kept for the next start of any of the
+programs (`meanings_from` in the section `[search]` of the configuration
+file; on a public server, in each visitor's cookies), and
+`--meanings-from` changes it for one run:
+
+    $ python3 words.py --meanings-from miguel -m amicus
+    amicus
+      amicus, amici  noun, 2nd declension, masculine  [XXXBO]
+        [es] El amigo (en el sent. más general de la palabra); Amigo político; … (De Miguel)
+
+It changes only the meanings shown: the search from English or Spanish to
+Latin still looks in all of them.
+
 ### Logeion
 
 The window, `words_tui.py`, the command line and the web page
@@ -921,6 +960,7 @@ shown as they are, without colours, because their layout is different.
     words.py --no-fuzzy ...           no near spellings when nothing is found
     words.py --language es ...        the meanings in another language
     words.py --languages              list the languages of the meanings
+    words.py --meanings-from ls ...   the meanings of one dictionary first
     words.py --interface es ...       the interface in another language
     words.py --datadir DIR ...        the data files in DIR
     words.py --guide                  the help: how to read the results
@@ -938,6 +978,8 @@ these:
     ~E / ~L    English to Latin / Latin to English
     ~G         Logeion or this dictionary (see "Logeion")
     ~D [DICT]  Logeion's dictionary (alone: a list to choose from)
+    ~M [DICT]  the dictionary whose meanings go first (see "The meanings
+               of one dictionary"; alone: a list to choose from)
     ~V TEXT    the vocabulary of TEXT: its lemmas, the most frequent first
     @FILE      look up each line of FILE
     #          change the parameters

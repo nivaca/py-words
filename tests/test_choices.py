@@ -67,7 +67,8 @@ class ChoicesTests(unittest.TestCase):
                          logeion.LOCAL)
         choices.save()
         self.assertEqual([name for name, _ in self.kept],
-                         ['source', 'dictionary', 'to_latin'])
+                         ['source', 'dictionary', 'to_latin',
+                          'meanings_from'])
 
     def test_problem(self):
         """The first problem of the store is returned."""

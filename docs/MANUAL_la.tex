@@ -533,7 +533,9 @@ Infra sunt electiones inquisitionis:
 \begin{description}
 \item[Quere in] \menu{Hic}, hoc dictionarium, vel \menu{Logeion},
   dictionaria Universitatis Chicagiensis (capitulum~\ref{sec:logeion}),
-  cum indice dictionariorum Logeion iuxta;
+  cum indice iuxta: cum \menu{Hic}, dictionarium cuius significationes
+  primo veniunt (capitulum~\ref{sec:meanings-from}); cum \menu{Logeion},
+  eius dictionaria;
 \item[directio] \menu{Latine\,$\rightarrow$\,Anglice} vel
   \menu{Anglice\,$\rightarrow$\,Latine} (cum significationibus Hispanicis,
   \menu{Hispanice} loco \menu{Anglice});
@@ -974,6 +976,31 @@ fenestra et in pagina interretiali, per \key{F5} in terminali, vel per
 \texttt{--language es} in linea mandatorum, pro una vice. Inquisitio in
 Latinum incipit a lingua electa.
 
+\subsection{De significationibus unius dictionarii}
+\label{sec:meanings-from}
+
+\index{significationes unius dictionarii}\index{dictionaria py-words}%
+Dictionarium ex pluribus factum est: WORDS, Latham, Lewis et Short, De
+Miguel, Echave-Sustaeta et Wiktionario. Unum ex eis primo venire potest:
+tunc articulus qui significationem eius habet eam pro solita ostendit, in
+lingua sua, cum nomine eius in fine; ceteri articuli solitam ostendunt, et
+nullus omittitur. Cum De Miguel, \textit{amicus} ostendit \enquote{[es] El
+amigo \ldots{} (De Miguel)} etiam in inventis Anglicis; cum WORDS, brevem
+Whitaker \enquote{friend, ally, disciple; \ldots} pro definitione Lewis et
+Short. \texttt{[es]} vel \texttt{[en]} ante significationem dicit eam non
+esse in lingua significationum: De Miguel et Echave-Sustaeta Hispanice
+scripserunt, ceteri Anglice, Wiktionarium utraque lingua.
+
+Eligitur per indicem iuxta \menu{Quere in} in fenestra et in pagina
+interretiali (\menu{Hic} electo), sub linguis \key{F5} in terminali, per
+\texttt{\tl M} in linea mandatorum interactiva (\texttt{\tl M miguel},
+vel \texttt{\tl M} solum pro indice), vel per \texttt{--meanings-from} et
+notam eius pro una exsecutione: \texttt{all} (solitum), \texttt{words},
+\texttt{latham}, \texttt{ls}, \texttt{miguel}, \texttt{echave} vel
+\texttt{wiktionary}. Electio servatur pro proximo initio. Solas
+significationes ostensas mutat: inquisitio in Latinum adhuc in omnibus
+quaerit.
+
 \subsection{De lingua interfaciei}
 
 \index{lingua interfaciei}%
@@ -1110,6 +1137,7 @@ Linea & Quid faciat\\
 \texttt{\tl E}, \texttt{\tl L} & ab Anglico in Latinum; a Latino in Anglicum\\
 \texttt{\tl G} & Logeion vel hoc dictionarium\\
 \texttt{\tl D [DICT]} & dictionarium Logeion (solum: index ex quo eligatur)\\
+\texttt{\tl M [DICT]} & dictionarium cuius significationes primo veniunt (solum: index ex quo eligatur)\\
 \texttt{\tl V TEXTUS} & vocabularium TEXTUS (capitulum~\ref{sec:vocabulary})\\
 \texttt{@FILE} & querit quamlibet lineam fasciculi FILE\\
 \texttt{\#} & mutat parametra (capitulum~\ref{sec:settings})\\
@@ -1161,13 +1189,13 @@ Clavis & Actio\\
 \key{F2}, \key{Ctrl+L} & a Latino, vel in Latinum\\
 \key{F3}, \key{Ctrl+O} & optiones (\key{Space} unam mutat)\\
 \key{F4}, \key{Ctrl+E} & editor dictionarii\\
-\key{F5}, \key{Ctrl+G} & lingua significationum (cum Logeion, eius dictionarium)\\
+\key{F5}, \key{Ctrl+G} & lingua significationum, et dictionarium cuius significationes primo veniunt (cum Logeion, eius dictionarium)\\
 \key{F6} & lingua interfaciei\\
 \key{F7} & omnia inventa transcribit\\
 \key{F8} & hoc dictionarium vel Logeion\\
 \key{F9} & historiam delet\\
 \key{F10}, \key{Ctrl+Q} & programma claudit\\
-\texttt{\tl E}, \texttt{\tl L}, \texttt{\tl G}, \texttt{\tl D}, \texttt{\tl V} & in linea inquisitionis scripta, ut in modo interactivo\\
+\texttt{\tl E}, \texttt{\tl L}, \texttt{\tl G}, \texttt{\tl D}, \texttt{\tl M}, \texttt{\tl V} & in linea inquisitionis scripta, ut in modo interactivo\\
 \bottomrule
 \end{longtable}
 

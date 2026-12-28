@@ -535,6 +535,26 @@ class LogeionTests(unittest.TestCase):
         self.choose('dictionary=nonsense')          # (left as it was)
         self.assertEqual(logeion.saved_dictionary(), 'gaffiot')
 
+    def test_meanings_from(self):
+        """With py-words chosen, the list beside "Search in" gives its own
+        dictionaries: the meanings of the one chosen go first (kept)."""
+        import dictionaries
+        page = self.call(query='q=amicus')[2]
+        self.assertIn('<select name="meanings_from"', page)
+        self.assertIn('<option value="all" selected>All dictionaries'
+                      '</option>', page)
+        try:
+            self.choose('meanings_from=miguel')
+            self.assertEqual(dictionaries.saved(), 'miguel')
+            page = self.call(query='q=amicus')[2]
+            self.assertIn('[es] El amigo', page)
+            self.assertIn('<option value="miguel" selected>', page)
+            # (un código que no existe se deja como estaba)
+            self.choose('meanings_from=nonsense')
+            self.assertEqual(dictionaries.saved(), 'miguel')
+        finally:
+            dictionaries.save('all')
+
     def test_to_latin(self):
         """Logeion searches in Latin only: a search to Latin is made in
         this dictionary, which is then kept (as the window does); choosing
@@ -632,6 +652,16 @@ class PublicLogeionTests(unittest.TestCase):
         page = self.call(b, query='q=arma')[1]
         self.assertIn('<option value="dmlbs" selected>', page)
         self.assertIn('DMLBS has no entry for arma', page)
+
+    def test_meanings_apart(self):
+        """The dictionary of the meanings, in each visitor's cookies."""
+        import dictionaries
+        a, b = {}, {}
+        self.post(a, '/source', 'meanings_from=miguel')
+        self.assertEqual(a['words_meanings_from'], 'miguel')
+        self.assertEqual(dictionaries.saved(), 'all')
+        self.assertIn('[es] El amigo', self.call(a, query='q=amicus')[1])
+        self.assertNotIn('[es] El amigo', self.call(b, query='q=amicus')[1])
 
 
 if __name__ == '__main__':
