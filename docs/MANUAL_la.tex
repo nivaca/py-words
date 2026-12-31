@@ -215,8 +215,6 @@ fasciculis:
   ut sectio~\ref{sec:installers} dicit);
 \item \texttt{py-words-v.VERSIO-x86\_64.AppImage}: AppImage, pro
   quolibet Linux;
-\item \texttt{py-words-v.VERSIO.flatpak}: Flatpak, pro quolibet Linux
-  cum \texttt{flatpak};
 \item \texttt{py-words-VERSIO-1.fc45.noarch.rpm}: fasciculus Fedore,
   signatus, cum clave que ipsum signat, \texttt{RPM-GPG-KEY-py-words};
 \item \texttt{py-words\_VERSIO-1\_all.deb}: fasciculus pro Debian et
@@ -377,10 +375,13 @@ Lever eam addunt tabelle systematis.
 
 \index{flatpak@Flatpak}%
 Flatpak currit per Qt ambitus KDE Flathub, quem \texttt{flatpak} prima
-vice accipit. Institue eum pro usore tuo et curre:
+vice accipit. Editiones eum habent usque ad 3.49; postea ex fonte fit,
+cum \texttt{flatpak-builder}: \texttt{python3 tools/bundle-flatpak.py}
+eum in \texttt{build/release/} scribit. Institue eum pro usore tuo et
+curre:
 
 \begin{verbatim}
-$ flatpak install --user py-words-v.3.49.flatpak
+$ flatpak install --user build/release/py-words-v.3.49.flatpak
 $ flatpak run io.github.nivaca.py-words              (fenestra)
 $ flatpak run io.github.nivaca.py-words cli amicus   (in terminali)
 \end{verbatim}

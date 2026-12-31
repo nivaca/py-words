@@ -231,12 +231,14 @@ Lever ipsum addunt tabelle.
 
 ### De Flatpak (Linux)
 
-Est etiam Flatpak, unus fasciculus `py-words-v.VERSIO.flatpak` in
-[Releases](https://github.com/nivaca/py-words/releases) GitHub.  Currit
-per Qt (PySide6) ambitus KDE Flathub, quem `flatpak` prima vice
-accipit; in Flathub ipso non est.  Institue eum pro usore tuo et curre:
+Est etiam Flatpak, unus fasciculus `py-words-v.VERSIO.flatpak`.
+[Releases](https://github.com/nivaca/py-words/releases) GitHub eum
+habent usque ad 3.49; postea ex fonte fit per `python3
+tools/bundle-flatpak.py` (vide "Quid ubi sit").  Currit per Qt (PySide6)
+ambitus KDE Flathub, quem `flatpak` prima vice accipit; in Flathub ipso
+non est.  Institue eum pro usore tuo et curre:
 
-    $ flatpak install --user py-words-v.3.49.flatpak
+    $ flatpak install --user build/release/py-words-v.3.49.flatpak
     $ flatpak run io.github.nivaca.py-words                # fenestra
     $ flatpak run io.github.nivaca.py-words cli amicus     # linea mandatorum
     $ flatpak run io.github.nivaca.py-words help           # cetera programmata
@@ -246,7 +248,7 @@ menus cum eo instituuntur.  Ut in AppImage, dictionarium ibi mutari non
 potest, et Tk non habet, ita ut fenestre semper per Qt fiant.  Optiones
 eius sunt in `~/.var/app/io.github.nivaca.py-words/config/py-words`, seorsum
 ab optionibus ceterarum formarum programmatis.  Fasciculus recentior super
-veterem eodem modo instituitur; `flatpak uninstall io.github.nivaca.py-words`
+veterem eodem modo fit et instituitur; `flatpak uninstall io.github.nivaca.py-words`
 eum tollit.
 
 ### De fasciculo RPM (Fedora)
@@ -477,7 +479,7 @@ trahuntur prima vice et servantur in `~/.cache/py-words-build`;
 `.github/workflows/appimage.yml` ipsum facit in GitHub, et addit ipsum
 editioni cuiuslibet signi (tag) impulsi.
 
-Flatpak (vide "De Flatpak") fit per
+Flatpak (vide "De Flatpak"), quem editiones iam non habent, fit per
 
     $ python3 tools/bundle-flatpak.py [-o CAPSULA] [--install]
 
@@ -538,11 +540,12 @@ componit `.ico` per Pillow et `.icns` sicut `words_install.py` facit.
 Editio in GitHub, cum fasciculis suis, fit per
 
     $ python3 tools/release.py [--redo] [--notes TEXT | --notes-file FILE]
-          [--no-build] [--no-appimage] [--no-installer] [--no-deb]
+          [--no-build] [--no-appimage] [--flatpak] [--no-installer] [--no-deb]
           [--no-rpm | --no-copr] [--no-android] [--dry-run] [--yes]
 
 Requirit `gh` (GitHub) et `main` mundum.  Facit zip,
 AppImage, institutorem pro Linux (`--no-installer` ipsum omittit),
+Flatpak solum cum `--flatpak`,
 fasciculum .deb signatum (per `packaging/build-deb.py --sign`;
 `--no-deb` ipsum omittit) et RPM signatum (per `packaging/build-rpm.sh
 --sign`; `--no-rpm` ipsum omittit).  Deinde unumquemque fasciculum

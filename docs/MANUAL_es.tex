@@ -212,8 +212,6 @@ página), con estos archivos:
   como dice la sección~\ref{sec:installers});
 \item \texttt{py-words-v.VERSIÓN-x86\_64.AppImage}: la AppImage, para
   cualquier Linux;
-\item \texttt{py-words-v.VERSIÓN.flatpak}: el Flatpak, para cualquier
-  Linux con \texttt{flatpak};
 \item \texttt{py-words-VERSIÓN-1.fc45.noarch.rpm}: el paquete de Fedora,
   firmado, con la clave que lo firma, \texttt{RPM-GPG-KEY-py-words};
 \item \texttt{py-words\_VERSIÓN-1\_all.deb}: el paquete para Debian y
@@ -376,11 +374,13 @@ la añaden al menú del sistema.
 
 \index{flatpak@Flatpak}%
 El Flatpak funciona con el Qt del runtime de KDE de Flathub, que
-\texttt{flatpak} descarga la primera vez. Instálelo para su usuario y
-ejecútelo:
+\texttt{flatpak} descarga la primera vez. Las versiones lo traen hasta
+la 3.49; después se hace desde el código, con \texttt{flatpak-builder}:
+\texttt{python3 tools/bundle-flatpak.py} lo escribe en
+\texttt{build/release/}. Instálelo para su usuario y ejecútelo:
 
 \begin{verbatim}
-$ flatpak install --user py-words-v.3.49.flatpak
+$ flatpak install --user build/release/py-words-v.3.49.flatpak
 $ flatpak run io.github.nivaca.py-words              (la ventana)
 $ flatpak run io.github.nivaca.py-words cli amicus   (en la terminal)
 \end{verbatim}

@@ -13,7 +13,7 @@ final, sin fechas, a partir de la lista "Versiones" del README.
 - **Las versiones ya no traen Flatpak** (el último está en la 3.49):
   `tools/release.py` lo hace solo con `--flatpak` (en lugar de
   `--no-flatpak`). Quien lo quiera lo hace desde el código con
-  `tools/bundle-flatpak.py`, como explican los README.
+  `tools/bundle-flatpak.py`, como explican los README y los manuales.
 
 ## 3.49 — 2026-12-28
 

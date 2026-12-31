@@ -211,8 +211,6 @@ with these files:
   yourself, as section~\ref{sec:installers} says);
 \item \texttt{py-words-v.VERSION-x86\_64.AppImage}: the AppImage, for any
   Linux;
-\item \texttt{py-words-v.VERSION.flatpak}: the Flatpak, for any Linux with
-  \texttt{flatpak};
 \item \texttt{py-words-VERSION-1.fc45.noarch.rpm}: the Fedora package,
   signed, with the key that signs it, \texttt{RPM-GPG-KEY-py-words};
 \item \texttt{py-words\_VERSION-1\_all.deb}: the package for Debian and
@@ -372,11 +370,13 @@ system.
 
 \index{flatpak@Flatpak}%
 The Flatpak runs on the Qt of Flathub's KDE runtime, which
-\texttt{flatpak} downloads the first time. Install it for your user and
-run it:
+\texttt{flatpak} downloads the first time. The releases have it up to
+3.49; after that you make it from the source, with
+\texttt{flatpak-builder}: \texttt{python3 tools/bundle-flatpak.py} writes
+it in \texttt{build/release/}. Install it for your user and run it:
 
 \begin{verbatim}
-$ flatpak install --user py-words-v.3.49.flatpak
+$ flatpak install --user build/release/py-words-v.3.49.flatpak
 $ flatpak run io.github.nivaca.py-words              (the window)
 $ flatpak run io.github.nivaca.py-words cli amicus   (the command line)
 \end{verbatim}
