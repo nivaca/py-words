@@ -232,13 +232,14 @@ AppImageLauncher or Gear Lever add it to the menu.
 
 ### A Flatpak (Linux)
 
-There is also a Flatpak, a single file `py-words-v.VERSION.flatpak` in
-the [Releases](https://github.com/nivaca/py-words/releases) on GitHub.
-It runs on the Qt (PySide6) of Flathub's KDE runtime, which `flatpak`
-downloads the first time; it is not on Flathub itself.  Install it for
-your user and run it:
+There is also a Flatpak, a single file `py-words-v.VERSION.flatpak`. The
+[Releases](https://github.com/nivaca/py-words/releases) have it up to
+3.49; after that you make it from the source with `python3
+tools/bundle-flatpak.py` (see "What is where").  It runs on the Qt
+(PySide6) of Flathub's KDE runtime, which `flatpak` downloads the first
+time; it is not on Flathub itself.  Install it for your user and run it:
 
-    $ flatpak install --user py-words-v.3.49.flatpak
+    $ flatpak install --user build/release/py-words-v.3.49.flatpak
     $ flatpak run io.github.nivaca.py-words                # the window
     $ flatpak run io.github.nivaca.py-words cli amicus     # the command line
     $ flatpak run io.github.nivaca.py-words help           # the other programs
@@ -248,7 +249,7 @@ menu entries are installed with it.  As in the AppImage, the dictionary
 cannot be edited there, and it has no Tk, so the windows are always of
 Qt.  Its settings are in `~/.var/app/io.github.nivaca.py-words/config/py-words`,
 apart from those of the other forms of the program.  A newer file is
-installed over the older one in the same way; `flatpak uninstall
+made and installed over the older one in the same way; `flatpak uninstall
 io.github.nivaca.py-words` removes it.
 
 ### An RPM package (Fedora)
@@ -479,7 +480,8 @@ downloaded the first time and kept in `~/.cache/py-words-build`;
 `.github/workflows/appimage.yml` makes it on GitHub, and adds it to the
 release of each pushed tag.
 
-The Flatpak (see "A Flatpak") is made with
+The Flatpak (see "A Flatpak"), which the releases no longer have, is
+made with
 
     $ python3 tools/bundle-flatpak.py [-o FOLDER] [--install]
 
@@ -540,12 +542,12 @@ puts together the `.ico` with Pillow and the `.icns` as
 A release on GitHub, with its files, is made with
 
     $ python3 tools/release.py [--redo] [--notes TEXT | --notes-file FILE]
-          [--no-build] [--no-appimage] [--no-installer] [--no-deb]
+          [--no-build] [--no-appimage] [--flatpak] [--no-installer] [--no-deb]
           [--no-rpm | --no-copr] [--no-android] [--dry-run] [--yes]
 
 It needs `gh` (GitHub) and a clean `main`.  It makes
 the zip, the AppImage, the installer for Linux (`--no-installer` leaves
-it out), the signed .deb (with `packaging/build-deb.py --sign`;
+it out), the Flatpak only with `--flatpak`, the signed .deb (with `packaging/build-deb.py --sign`;
 `--no-deb` leaves it out) and the signed RPM (with
 `packaging/build-rpm.sh --sign`; `--no-rpm` leaves it out).  Then it
 signs every file, writes `SHA256SUMS` and signs it, and checks each

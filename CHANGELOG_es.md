@@ -10,6 +10,11 @@ final, sin fechas, a partir de la lista "Versiones" del README.
 
 ## Sin publicar
 
+- **Las versiones ya no traen Flatpak** (el último está en la 3.49):
+  `tools/release.py` lo hace solo con `--flatpak` (en lugar de
+  `--no-flatpak`). Quien lo quiera lo hace desde el código con
+  `tools/bundle-flatpak.py`, como explican los README.
+
 ## 3.49 — 2026-12-28
 
 - **Las entradas de un solo diccionario:** los resultados pueden mostrar

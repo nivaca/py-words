@@ -239,13 +239,15 @@ Gear Lever la añaden al menú.
 
 ### Un Flatpak (Linux)
 
-Hay también un Flatpak, un solo archivo `py-words-v.VERSIÓN.flatpak` en
-las [Releases](https://github.com/nivaca/py-words/releases) de GitHub.
-Funciona con el Qt (PySide6) del runtime de KDE de Flathub, que `flatpak`
-descarga la primera vez; no está en Flathub mismo.  Instálelo para su
-usuario y ejecútelo:
+Hay también un Flatpak, un solo archivo `py-words-v.VERSIÓN.flatpak`.
+Las [Releases](https://github.com/nivaca/py-words/releases) lo traen
+hasta la 3.49; después se hace desde el código con `python3
+tools/bundle-flatpak.py` (véase “Qué hay en cada sitio”).  Funciona con
+el Qt (PySide6) del runtime de KDE de Flathub, que `flatpak` descarga la
+primera vez; no está en Flathub mismo.  Instálelo para su usuario y
+ejecútelo:
 
-    $ flatpak install --user py-words-v.3.49.flatpak
+    $ flatpak install --user build/release/py-words-v.3.49.flatpak
     $ flatpak run io.github.nivaca.py-words                # la ventana
     $ flatpak run io.github.nivaca.py-words cli amicus     # la línea de comandos
     $ flatpak run io.github.nivaca.py-words help           # los demás programas
@@ -255,8 +257,8 @@ entradas del menú se instalan con él.  Como en el AppImage, el
 diccionario no se puede editar ahí, y no tiene Tk, así que las ventanas
 son siempre de Qt.  Sus ajustes están en
 `~/.var/app/io.github.nivaca.py-words/config/py-words`, aparte de los de
-las demás formas del programa.  Un archivo más nuevo se instala sobre el
-viejo de la misma manera; `flatpak uninstall io.github.nivaca.py-words` lo
+las demás formas del programa.  Un archivo más nuevo se hace y se instala
+sobre el viejo de la misma manera; `flatpak uninstall io.github.nivaca.py-words` lo
 quita.
 
 ### Un paquete RPM (Fedora)
@@ -492,7 +494,8 @@ la primera vez y se guardan en `~/.cache/py-words-build`; `--python` y
 `.github/workflows/appimage.yml` la hace en GitHub, y la añade a la
 release de cada tag que se sube.
 
-El Flatpak (véase "Un Flatpak") se hace con
+El Flatpak (véase "Un Flatpak"), que ya no viene en las releases, se
+hace con
 
     $ python3 tools/bundle-flatpak.py [-o CARPETA] [--install]
 
@@ -553,11 +556,11 @@ que dibuja cada tamaño con Inkscape (el Flatpak, si lo hay) y arma el
 Una release en GitHub, con sus archivos, se hace con
 
     $ python3 tools/release.py [--redo] [--notes TEXTO | --notes-file ARCHIVO]
-          [--no-build] [--no-appimage] [--no-installer] [--no-deb]
+          [--no-build] [--no-appimage] [--flatpak] [--no-installer] [--no-deb]
           [--no-rpm | --no-copr] [--no-android] [--dry-run] [--yes]
 
 Necesita `gh` (GitHub) y `main` sin cambios por confirmar.  Hace el zip, la AppImage, el instalador de Linux
-(`--no-installer` lo omite), el .deb firmado (con
+(`--no-installer` lo omite), el Flatpak solo con `--flatpak`, el .deb firmado (con
 `packaging/build-deb.py --sign`; `--no-deb` lo omite) y el RPM firmado
 (con `packaging/build-rpm.sh --sign`; `--no-rpm` lo omite).  Después
 firma cada archivo, escribe `SHA256SUMS` y lo firma, y comprueba cada

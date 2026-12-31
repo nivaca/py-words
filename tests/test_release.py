@@ -72,6 +72,36 @@ class KeepInDist(unittest.TestCase):
 
 
 
+class Planned(Exception):
+    """Stops the release right after it chose its files."""
+
+
+class Flatpak(unittest.TestCase):
+    """The releases have no Flatpak, unless --flatpak asks for it."""
+
+    def files(self, *argv):
+        chosen = []
+
+        def check(self):
+            chosen.extend(self.files)
+            raise Planned
+        # (sin rpmspec ni herramientas: solo la elección de los archivos)
+        old_check, old_rpm = release.Release.check, release.rpm
+        release.Release.check, release.rpm = check, lambda: 'x.noarch.rpm'
+        try:
+            with self.assertRaises(Planned):
+                release.main(['--dry-run', '--no-android', *argv])
+        finally:
+            release.Release.check, release.rpm = old_check, old_rpm
+        return chosen
+
+    def test_none_by_default(self):
+        self.assertNotIn(release.FLATPAK, self.files())
+
+    def test_only_when_asked(self):
+        self.assertIn(release.FLATPAK, self.files('--flatpak'))
+
+
 class AndroidCommand(unittest.TestCase):
     """The command that release.py gives to update-py-words.py."""
 
