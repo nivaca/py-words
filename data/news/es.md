@@ -1,3 +1,8 @@
+- 3.50:
+  - Las versiones ya no traen Flatpak (el último está en la 3.49):
+    quien lo quiera lo hace desde el código con
+    `tools/bundle-flatpak.py`, y `tools/release.py` lo hace solo con
+    `--flatpak`.
 - 3.49:
   - Los resultados pueden mostrar solo las entradas de uno de los
     diccionarios con que se hizo py-words (WORDS, Latham, Lewis y Short

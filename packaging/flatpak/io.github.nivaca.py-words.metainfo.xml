@@ -102,6 +102,11 @@
   </supports>
 
   <releases>
+    <release version="3.50" date="2026-12-31">
+      <description>
+        <p>No Flatpak in the releases any more: it is made from the source with tools/bundle-flatpak.py.</p>
+      </description>
+    </release>
     <release version="3.49" date="2026-12-28">
       <description>
         <p>The results can show only the entries of one of the dictionaries that py-words was made from, each in its own language.</p>

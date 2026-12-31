@@ -1,3 +1,7 @@
+- 3.50:
+  - Editiones iam Flatpak non habent (ultimum in 3.49 est): qui eum
+    vult ex fonte facit per `tools/bundle-flatpak.py`, et
+    `tools/release.py` eum solum cum `--flatpak` facit.
 - 3.49:
   - Inventa possunt solos articulos unius ex dictionariis ostendere ex
     quibus py-words factum est (WORDS, Latham, Lewis et Short et

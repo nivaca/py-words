@@ -1,3 +1,8 @@
+- 3.50:
+  - No Flatpak in the releases any more (3.49 has the last one):
+    whoever wants it makes it from the source with
+    `tools/bundle-flatpak.py`, and `tools/release.py` makes it only with
+    `--flatpak`.
 - 3.49:
   - The results can show only the entries of one of the dictionaries
     that py-words was made from (WORDS, Latham, Lewis and Short and

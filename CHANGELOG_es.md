@@ -10,6 +10,8 @@ final, sin fechas, a partir de la lista "Versiones" del README.
 
 ## Sin publicar
 
+## 3.50 — 2026-12-31
+
 - **Las versiones ya no traen Flatpak** (el último está en la 3.49):
   `tools/release.py` lo hace solo con `--flatpak` (en lugar de
   `--no-flatpak`). Quien lo quiera lo hace desde el código con

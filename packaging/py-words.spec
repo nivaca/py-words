@@ -10,7 +10,7 @@
 # Build with packaging/build-rpm.sh, which makes the source tarball.
 
 Name:           py-words
-Version:        3.49
+Version:        3.50
 Release:        1%{?dist}
 Summary:        Latin dictionary and parser (Latin-English and Latin-Spanish)
 
@@ -107,6 +107,10 @@ bash check-py-words cli --version | grep -q '%{version}'
 %{_datadir}/icons/hicolor/*/apps/py-words.*
 
 %changelog
+* Thu Dec 31 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 3.50-1
+- No Flatpak in the releases any more: tools/release.py makes it only with
+  --flatpak
+
 * Mon Dec 28 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 3.49-1
 - Version 3.49: the results can show only the entries of one of the dictionaries
   that py-words was made from, each in its own language.

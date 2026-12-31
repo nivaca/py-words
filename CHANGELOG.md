@@ -10,6 +10,8 @@ without dates, from the list "Version" of the README.
 
 ## Unreleased
 
+## 3.50 — 2026-12-31
+
 - **No Flatpak in the releases** any more (3.49 has the last one):
   `tools/release.py` makes it only with `--flatpak` (in place of
   `--no-flatpak`). Whoever wants it makes it from the source with
