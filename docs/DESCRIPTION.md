@@ -9,7 +9,7 @@ wrote, in the Ada version maintained at
 both the code and the data have been redesigned, and it now includes a new
 English dictionary (Lewis and Short) and two new Spanish ones
 (Echave-Sustaeta and De Miguel).  Here I explain how it was made, in
-nineteen stages.
+twenty stages.
 
 The dictionary has six sources: WORDS, by William Whitaker, the starting
 point of the program and of the entries; R. E. Latham's *Revised Medieval
@@ -1002,10 +1002,24 @@ terminal, with `~M` in interactive mode and with `--meanings-from` for
 one run, and it is kept for the next start in `[search]`.  The search
 from English or Spanish to Latin follows the same rule.
 
+20. No more Flatpak in the releases
+-----------------------------------
+
+In 3.50 the Flatpak left the releases, as it did in my other programs on
+the same day.  It had come back in 3.40, and each release built it, signed
+it and attached it; but it is one more long build for every version, for
+a form of the program that few install from a file, while the AppImage,
+the installer for Linux, the .deb and the RPM do the same work.  So
+`tools/release.py` makes it now only with `--flatpak` (in place of
+`--no-flatpak`), and the three READMEs and the three manuals tell how to
+make it from the source with `tools/bundle-flatpak.py`; 3.49 has the last
+one.  Two new tests check that a release chooses no Flatpak unless it is
+asked for one.
+
 Testing
 -------
 
-The program has unit tests and regression tests (`tests/`), 598 in total,
+The program has unit tests and regression tests (`tests/`), 600 in total,
 that run with Python 3.13 (the oldest it supports) and with the latest
 Python; `tools/test.py` runs them all at once, each class of tests in a
 process of its own, in about two and a half minutes.  The regression tests
