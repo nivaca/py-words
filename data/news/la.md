@@ -257,9 +257,9 @@
     et ubi inventa non erant in foco, album in griseo claro.  Nunc est
     album in colore selectionis, in utroque aspectu.
 - 3.15:
-  - Fenestra habet tabellam Emendatio, cum Excide, Transcribe et Insere (Ctrl et X, C,
-    V), pro capsa inquisitionis et capsa "Find in results", vel ad
-    textum in inventis selectum copiandum.
+  - Fenestra habet tabellam Emendatio, cum Excide, Transcribe et Insere
+    (Ctrl et X, C, V), pro capsa inquisitionis et capsa "Find in results",
+    vel ad textum in inventis selectum copiandum.
   - In terminali, F7 omnia inventa copiat, sicut sunt (non ad latitudinem
     aree visualis precisa), per programma tabule communis systematis
     (wl-copy, xclip, xsel, pbcopy, clip) vel aliter per ipsum terminale.
@@ -446,13 +446,13 @@
   - Novus numerus primus notat, cum his mutationibus, illas versionis
     2.16: GNU General Public License et data Collatini.
   - Programma nunc dicit unde dictionarium eius veniat: WORDS, Guillelmi
-    Whitaker; *Revised Medieval Latin Word-List* R. E. Latham;
-    *Lengua latina. Vocabulario básico* J. Echave-Sustaeta; et
-    Collatinus, Yvonis Ouvrard et Philippi Verkerk.  Hi fontes, et GNU
-    General Public License (versio 3 vel posterior), sunt in "De programmate" (in
-    fenestra, terminali, pagina interretiali, `~A` et `--version`), in
-    nova ultima parte auxilii, "Fontes et licentia", in nova parte
-    "Fontes" huius README, et in initio descriptionum in `docs/`.
+    Whitaker; *Revised Medieval Latin Word-List* R. E. Latham; *Lengua
+    latina. Vocabulario básico* J. Echave-Sustaeta; et Collatinus, Yvonis
+    Ouvrard et Philippi Verkerk.  Hi fontes, et GNU General Public License
+    (versio 3 vel posterior), sunt in "De programmate" (in fenestra,
+    terminali, pagina interretiali, `~A` et `--version`), in nova ultima
+    parte auxilii, "Fontes et licentia", in nova parte "Fontes" huius
+    README, et in initio descriptionum in `docs/`.
   - Dictionaria et persone quibus Collatinus gratias agit pro lexico et
     translationibus suis hic quoque gratias accipiunt: dictionaria
     Gaffiot, Jeanneau, Du Cange et Lewis et Short, extensio lexici
@@ -551,10 +551,10 @@
     ipsius rosa ostendit, sicut antea.  Vide "Quomodo operetur".
   - Auxilium iam non dicit verba sine notis longitudinis esse scribenda.
 - 2.10:
-  - "Inquisitio approximata" iam non est in Settings: nunc est in area principali
-    fenestre et pagine interretialis, ut capsa iuxta "Significationes".
-    Quando eam notas vel denotas, inquisitio denuo fit.  In
-    `words_tui.py` (F3) et in linea mandatorum interactiva (`#`) adhuc
+  - "Inquisitio approximata" iam non est in Settings: nunc est in area
+    principali fenestre et pagine interretialis, ut capsa iuxta
+    "Significationes".  Quando eam notas vel denotas, inquisitio denuo fit.
+    In `words_tui.py` (F3) et in linea mandatorum interactiva (`#`) adhuc
     inter optiones est.
 - 2.9:
   - Versio in interreti citius incipit.  Programma nunc trahitur eodem
@@ -574,12 +574,12 @@
     notas apparere tantum cum show_dictionary_codes (quod utique agit).
 - 2.7:
   - Inquisitio approximata: quando verbum trium litterarum vel plurium
-    nichil invenit, ex Latino vel in Latinum, inventa trium
-    orthographiarum vicinarum ad summum post id veniunt ("amicuss"
-    invenit *amicus*, "freind" invenit "friend").  Est parametrum
-    `fuzzy_search`, agens nisi id denotes ("Inquisitio approximata" in Settings,
-    `--no-fuzzy` in linea mandatorum).  Vide "De inquisitione
-    approximata", et "Quomodo operetur" pro singulis.
+    nichil invenit, ex Latino vel in Latinum, inventa trium orthographiarum
+    vicinarum ad summum post id veniunt ("amicuss" invenit *amicus*,
+    "freind" invenit "friend").  Est parametrum `fuzzy_search`, agens nisi
+    id denotes ("Inquisitio approximata" in Settings, `--no-fuzzy` in linea
+    mandatorum).  Vide "De inquisitione approximata", et "Quomodo operetur"
+    pro singulis.
   - `bundle-zip.py` etiam omittit `local-only/` et `TAGS` editoris.
 - 2.6:
   - Versio in interreti novam versionem in proxima visitatione capit:

@@ -11,27 +11,28 @@ English dictionary (Lewis and Short) and two new Spanish ones
 (Echave-Sustaeta and De Miguel).  Here I explain how it was made, in
 twenty stages.
 
-The dictionary has six sources: WORDS, by William Whitaker, the starting
+The dictionary has seven sources: WORDS, by William Whitaker, the starting
 point of the program and of the entries; R. E. Latham's *Revised Medieval
-Latin Word-List from British and Irish Sources*, for medieval senses,
-words and spellings; J. Echave-Sustaeta's *Lengua latina. Vocabulario
-básico*, for senses and words in English and in Spanish; Lewis and Short's
-*A Latin Dictionary*, in the text of the Perseus Digital Library (CC BY-SA
-4.0), for 8,436 rare words and names and most of the English meanings; R.
-de Miguel and the Marqués de Morante's *Nuevo diccionario latino-español
-etimológico*, for 25,149 words and proper names and for most of the
-Spanish meanings; and Collatinus, by Yves Ouvrard and Philippe Verkerk,
-for the long vowels and for the counts of the Latin texts of the LASLA
-(Université de Liège) that order the readings and choose them in context
-(Collatinus, in its turn, built its lexicon from the
+Latin Word-List from British and Irish Sources*, for medieval senses, words
+and spellings; J. Echave-Sustaeta's *Lengua latina. Vocabulario básico*, for
+senses and words in English and in Spanish; Lewis and Short's *A Latin
+Dictionary*, in the text of the Perseus Digital Library (CC BY-SA 4.0), for
+8,436 rare words and names and most of the English meanings; R. de Miguel
+and the Marqués de Morante's *Nuevo diccionario latino-español etimológico*,
+for 25,149 words and proper names and for most of the Spanish meanings; the
+English and Spanish editions of Wiktionary (CC BY-SA 4.0), for 1,503 rare,
+medieval and modern words and 267 Spanish meanings; and Collatinus, by Yves
+Ouvrard and Philippe Verkerk, for the long vowels and for the counts of the
+Latin texts of the LASLA (Université de Liège) that order the readings and
+choose them in context (Collatinus, in its turn, built its lexicon from the
 dictionaries of Gaffiot, Jeanneau, Du Cange and Lewis and Short, among
-others, and the README names all the sources and people it thanks).
-py-words is free software, under the GNU General Public License, version 3
-or later; the data of WORDS are free for any use, by permission of
-Whitaker.  It uses no libraries outside Python's standard library, which
-is under the Python Software Foundation License, but for the windows,
-which use Qt through PySide6 (both under the GNU LGPL, version 3); the
-terminal uses ncurses (under an MIT-style licence).  [LICENCES.md](LICENCES.md) lists all the software it uses, with
+others, and the README names all the sources and people it thanks). py-words
+is free software, under the GNU General Public License, version 3 or later;
+the data of WORDS are free for any use, by permission of Whitaker.  Only the
+windows use a library outside Python's standard library: Qt, through PySide6
+(both under the GNU LGPL, version 3).  Python is under the Python Software
+Foundation License, and the ncurses of the terminal under an MIT-style
+licence.  [LICENCES.md](LICENCES.md) lists all the software it uses, with
 its licences.
 
 Nicolas Vaughan is Associate Professor of Literature at the School of Arts
@@ -102,8 +103,7 @@ and WORD.STA were kept at first, and taken out later.)  The result has
 around 6,700 lines, in modules organised by task (see "How it works" in
 the README).
 
-Checking the redesign
-~~~~~~~~~~~~~~~~~~~~~
+Checking the redesign ~~~~~~~~~~~~~~~~~~~~~
 
 I compared the new analyser with the faithful translation on a corpus of
 133,671 words: all the stems of the dictionary, forms generated from the
@@ -157,15 +157,14 @@ its tables of codes and its list of abbreviations come directly from the
 program and its data (`sources.xml`, `gloss.xml`), so the help cannot go
 out of date.
 
-In 2.12 the window and the web page got a better look.  The results are
-the same text as in the command line, but each line is shown according to
-what it is (the word looked up, an entry, a meaning, a form, a note),
-which `layout.py` recognizes from the layout of the results, without Tk,
-so the online version can use it too.  The first word of an entry is a
-link, a double click looks up any word, and the codes in brackets and the
-analyses explain themselves when you hover the mouse over them, or tap
-them on a phone.  The window also has menus, a find bar and a right-click
-menu.
+In 2.12 the window and the web page got a better look.  The results are the
+same text as in the command line, but each line is shown according to what
+it is (the word looked up, an entry, a meaning, a form, a note), which
+`layout.py` recognises from the layout of the results, without Tk, so the
+online version can use it too.  The first word of an entry is a link, a
+double click looks up any word, and the codes in brackets and the analyses
+explain themselves when you hover the mouse over them, or tap them on a
+phone.  The window also has menus, a find bar and a right-click menu.
 
 Later I found that words with long marks were not understood: each marked
 letter split the word, so amīcus was looked up as "am" and "cus".  The
@@ -194,15 +193,14 @@ in the terminal, `--dictionary` on the command line) shows only one of
 Logeion's dictionaries, or all of them; changing it shows the results
 again without asking Logeion.
 
-The windows had to learn the scaling of hi-res displays twice.  The
+The windows had to learn the scaling of high-resolution displays twice.  The
 AppImage's Tk (8.6) ignores the scaling that the desktop gives to X11
-programs (`Xft.dpi`), so its windows came out very small; since 3.11
-they read that scaling themselves.  The RPM's Tk (9) reads it, but it
-leaves the sizes of the fonts to fontconfig, and on one of my laptops, at
-200%, a rule in my own fontconfig settings fixed its DPI at 96: the
-windows were scaled, and their text was not.  Since 3.24 the windows
-start fontconfig with the usual configuration plus one rule that sets the
-DPI of the desktop.
+programs (`Xft.dpi`), so its windows came out very small; since 3.11 they
+read that scaling themselves.  The RPM's Tk (9) reads it, but it leaves the
+sizes of the fonts to fontconfig, and on one of my laptops, at 200%, a rule
+in my own fontconfig settings fixed its DPI at 96: the windows were scaled,
+and their text was not.  Since 3.24 the windows start fontconfig with the
+usual configuration plus one rule that sets the DPI of the desktop.
 
 5. Other languages of the meanings
 ----------------------------------
@@ -236,8 +234,7 @@ makes sure that every text is translated and that every translation is
 used.  The Spanish of the interface was also written with the help of
 Claude.
 
-The Spanish translation
-~~~~~~~~~~~~~~~~~~~~~~~
+The Spanish translation ~~~~~~~~~~~~~~~~~~~~~~~
 
 The whole dictionary was translated into Spanish (`es.xml`) with the help
 of Claude, the large language model of Anthropic (the model Claude Opus
@@ -331,16 +328,15 @@ one different, or two adjacent letters swapped.  For a Latin word of seven
 letters this gives around 350, without j and v unless the word has them,
 because these are looked up as i and u anyway.
 
-From Latin, each spelling is looked up like any word, and it is kept only
-if it is a dictionary word by itself, with stems and endings, irregular
-forms, qu- pronouns and tackons, but without prefixes, suffixes or tricks
-(with them, almost any string can be read as something).  These searches
-don't use the cache, because a few hundred for each unknown word would
-fill it; all together they take around ten milliseconds.  To Latin, a
-spelling is kept if it is a word in the index of the meanings that finds
-entries of the part of speech asked for.  The index keeps its words
-without capitals or accents, so each one is written back as its meaning
-spells it.
+From Latin, each spelling is looked up like any word, and it is kept only if
+it is a dictionary word by itself, with stems and endings, irregular forms,
+qu- pronouns and tackons, but without prefixes, suffixes or tricks (with
+them, almost any string can be read as something).  These searches do not
+use the cache, because a few hundred for each unknown word would fill it;
+all together they take around ten milliseconds.  To Latin, a spelling is
+kept if it is a word in the index of the meanings that finds entries of the
+part of speech asked for.  The index keeps its words without capitals or
+accents, so each one is written back as its meaning spells it.
 
 The ones kept are ordered by their best entry (the most frequent from
 Latin, the best ranked to Latin), and then by how common the mistake is:
@@ -390,21 +386,20 @@ tells all of it in detail.
 ----------------
 
 The README had become long, and it mixes what a user needs with how the
-program is made and released.  So in November 2026, after 3.25, I wrote
-a user manual, in English and in Spanish (`docs/MANUAL_en.tex`,
-`docs/MANUAL_es.tex`, and their PDFs), in LaTeX, with the same layout as
-the manuals of my py-pdftools: the same preamble, the same tables, and an
-index.  It follows the order in which a user meets the program:
-installing it, the four programs, searching, reading the results, the
-languages, Logeion, the settings, the editors, the keys and the files it
-keeps.  The tables are the most useful part: the codes in brackets letter
-by letter, the abbreviations of the analyses, Logeion's dictionaries, the
-options of the command line and the keys of each program.  Its examples
-were made by running the program with an empty configuration, so they
-are what a new user sees; its pictures are the screenshots of `docs/img/`.
-One problem of the layout came up at once: the TeX ligatures, which the
-preamble gives to every font, turned the `--` of the options into a dash
-in the typewriter font, so the manuals turn them off for that font.
+program is made and released.  So in November 2026, after 3.25, I wrote a
+user manual, in English and in Spanish (`docs/MANUAL_en.tex`,
+`docs/MANUAL_es.tex`, and their PDFs), in LaTeX, with the same layout as the
+manuals of my py-pdftools: the same preamble, the same tables, and an index.
+It follows the order in which a user meets the program: installing it, the
+four programs, searching, reading the results, the languages, Logeion, the
+settings, the editors, the keys and the files it keeps.  The tables are the
+most useful part: the codes in brackets letter by letter, the abbreviations
+of the analyses, Logeion's dictionaries, the options of the command line and
+the keys of each program.  Its examples were made by running the program
+with an empty configuration, so they are what a new user sees; its pictures
+are the screenshots of `docs/img/`.  The TeX ligatures, which the preamble
+gives to every font, turned the `--` of the options into a dash in
+the typewriter font, so the manuals turn them off for that font.
 
 Then the README and the manual were also written in Medieval Latin
 (`README_la.md`, `docs/MANUAL_la.tex`), in the plain prose of a
@@ -418,55 +413,52 @@ a folder, *articulus* for an entry of the dictionary.  babel's
 10. A Latin interface
 ---------------------
 
-After the Latin documents, the program itself learnt Latin: a third
-language of the interface, `data/interface/la.xml`, beside English and
-Spanish.  Nothing in the code had to change for it, because `tr` reads
-whatever files are in `data/interface/`; but its 692 texts had to be
-written, with the same Medieval Latin as the documents.  The menus are
-*Dictionarium*, *Emendatio*, *Aspectus* and *Auxilium*, the button is
-*Quere*, and the directions read *Latine → Anglice*, with the names of
-the languages as adverbs.  A few things needed care.  The placeholders
-(`{word}`, `%(value)s`) had to stay as they were, which a script
-checked; the help screens of the terminal keep their columns; the bar of
-keys at the foot of `words_tui.py` could not grow longer than the English
-one, so *F7 exscribe* and *F5 sensus*; and the answer to a question is
-*i* (*ita*) or *n*, while *y* still works.  There are no Latin meanings,
-so with the Latin interface the meanings stay in English or Spanish, and
+After the Latin documents, the program itself learnt Latin: a third language
+of the interface, `data/interface/la.xml`, beside English and Spanish.
+Nothing in the code had to change for it, because `tr` reads whatever files
+are in `data/interface/`; but its 692 texts had to be written, with the same
+Medieval Latin as the documents.  The menus are *Dictionarium*, *Emendatio*,
+*Aspectus* and *Auxilium*, the button is *Quere*, and the directions read
+*Latine → Anglice*, with the names of the languages as adverbs.  The
+placeholders (`{word}`, `%(value)s`) had to stay as they were, which a
+script checked; the help screens of the terminal keep their columns; the bar
+of keys at the foot of `words_tui.py` could not grow longer than the English
+one, so *F7 exscribe* and *F5 sensus*; and the answer to a question is *i*
+(*ita*) or *n*, while *y* still works.  There are no Latin meanings, so with
+the Latin interface the meanings stay in English or Spanish, and
 `tools/screenshots.py`, which sets both languages, now takes English
 meanings for a language that has none.  The Latin README and manual were
 then changed to name the Latin menus and to show Latin screenshots.
 
-Later, in 3.28, the language of the interface also came into the main
-window of each program, as on my web page: its code (EN, ES or LA),
-which in the window and on the web page opens the list of the
-languages.  The web page has a round button before the moon, made of
-an HTML `details` element, so it needs no script; the window has a flat
-button beside the moon, with a menu; the terminal version shows the
-code at the end of its top line.  One problem came up on the web page:
-the page's rule for its `details` sections (a line above, and space
-around) also applied to the button, which then sat lower than the moon,
-under a short line.
+Later, in 3.28, the language of the interface also came into the main window
+of each program, as on my web page: its code (EN, ES or LA), which in the
+window and on the web page opens the list of the languages.  The web page
+has a round button before the moon, made of an HTML `details` element, so it
+needs no script; the window has a flat button beside the moon, with a menu;
+the terminal version shows the code at the end of its top line.  On the web
+page something went wrong: the page's rule for its `details` sections (a
+line above, and space around) also applied to the button, which then sat
+lower than the moon, under a short line.
 
 11. A package for Debian and Ubuntu
 ------------------------------------
 
-Since 3.10 there was a signed RPM for Fedora, but nothing for Debian,
-Ubuntu and the systems derived from them, where the AppImage was the only
-choice.  So in 3.27 I added a `.deb` package that installs the same as the
-RPM: the program in `/usr/share/py-words`, the `py-words` command, the
-four menu entries, the icons and the documentation.  The difficulty was
-that I build the releases on Fedora, where `dpkg-deb` is not at hand.
-But a `.deb` is a simple thing: an `ar` archive with a version line and
-two tar files, one for the control data and one for the files.  So
-`packaging/build-deb.py` makes it with Python's standard library alone,
-with every file owned by root and dated to the commit, so that the same
-commit gives the same package.  It compiles the modules at installation,
-as the RPM does at build time, and removes the compiled files when the
-package is removed.  The package is not signed inside, as Debian does not
-use that; instead it goes with a detached OpenPGP signature, made with the
-same key as the RPM, and `tools/release.py` builds it, signs it and
-attaches both files to each release.  One problem came up in the first
-build: git writes the names with letters outside ASCII in quoted form
+Since 3.10 there was a signed RPM for Fedora, but nothing for Debian, Ubuntu
+and the systems derived from them, where the AppImage was the only choice.
+So in 3.27 I added a `.deb` package that installs the same as the RPM: the
+program in `/usr/share/py-words`, the `py-words` command, the four menu
+entries, the icons and the documentation.  The difficulty was that I build
+the releases on Fedora, where `dpkg-deb` is not at hand.  But a `.deb` is a
+simple thing: an `ar` archive with a version line and two tar files, one for
+the control data and one for the files.  So `packaging/build-deb.py` makes
+it with Python's standard library alone, with every file owned by root and
+dated to the commit, so that the same commit gives the same package.  It
+compiles the modules at installation, as the RPM does at build time, and
+removes the compiled files when the package is removed.  The package is not
+signed inside, as Debian does not use that; instead it goes with a detached
+OpenPGP signature, made with the same key as the RPM, and `tools/release.py`
+builds it, signs it and attaches both files to each release.  The first
+build failed: git writes the names with letters outside ASCII in quoted form
 (`DESCRIPCI\303\223N_es.md`), so the script could not find the Spanish
 description, and it now asks git for the names as they are.
 
@@ -492,19 +484,18 @@ installer is a shell script with a tar.gz after it, made with the
 standard library, which installs for the user or, as root, for everyone,
 and writes its own uninstaller.
 
-The difficulty was that Inno Setup and Apple's tools only run on their
-own systems, and I build the releases on Fedora.  So a workflow on GitHub
-makes them on Windows and on macOS (on Apple silicon and on Intel), and
-also there installs each one, tries it, and removes it again, before
-adding them to the release.  Two problems came up.  The first Linux
-installer was 85 MB, because those Python builds keep their debug
-symbols; the stripped builds that the project also publishes brought it
-to 43 MB.  And in trimming that Python of what the program does not use
-(the tests, IDLE, pip), I had at first removed its whole `share` folder,
-where its curses keeps the descriptions of the terminals; without them
-the full-screen terminal version would not start.  As in the packages,
-the installed dictionary is read-only, so that an update cannot replace
-someone's edits.
+The difficulty was that Inno Setup and Apple's tools only run on their own
+systems, and I build the releases on Fedora.  So a workflow on GitHub makes
+them on Windows and on macOS (on Apple silicon and on Intel), and also there
+installs each one, tries it, and removes it again, before adding them to the
+release.  The first Linux installer was 85 MB, because those Python builds
+keep their debug symbols; the stripped builds that the project also
+publishes brought it to 43 MB.  And in trimming that Python of what the
+program does not use (the tests, IDLE, pip), I had at first removed its
+whole `share` folder, where its curses keeps the descriptions of the
+terminals; without them the full-screen terminal version would not start.
+As in the packages, the installed dictionary is read-only, so that an update
+cannot replace someone's edits.
 
 A third problem appeared only later, on a real Windows computer: Logeion
 could not be reached ("self-signed certificate in certificate chain").
@@ -563,13 +554,13 @@ releases were made; now it goes before the tag, and the script waits for
 the build, which runs the tests again on each Fedora.  If it fails, nothing
 reaches GitHub or Codeberg.
 
-A few days later, still in December 2026, I gave up Codeberg altogether,
-for this and my other projects.  py-words is now on GitHub only: the
-repository there is the one that is pushed to, and the releases are made
-only there.  The repository on Codeberg is no longer kept up to date;
-`tools/release.py` lost its step for Codeberg and its options for it, and
-`tools/codeberg.py` went away.  The F-Droid repository of the Android app
-still lives on Codeberg's pages, as before.
+A few days later, still in December 2026, I gave up Codeberg altogether, for
+this and my other projects.  py-words is now on GitHub only: the repository
+there is the one that is pushed to, and the releases are made only there.
+The repository on Codeberg is no longer kept up to date; `tools/release.py`
+lost its step for Codeberg and its options for it, and `tools/codeberg.py`
+went away.  The F-Droid repository of the Android app stayed on Codeberg's
+pages until the end of that month, and then it moved to GitHub too.
 
 14. Collatinus again: the most usual readings first
 --------------------------------------------------
@@ -650,15 +641,14 @@ the app for Android shows, `-V` on the command line, and a line that
 starts with `~V` in any box of the search.
 
 The third marks the stressed vowel, with the rule of the penult, as
-Collatinus does (`show_stress`, off as usual).  The difficulty was that
+Collatinus does (`show_stress`, off by default).  The difficulty was that
 py-words does not know the length of every vowel: `quantities.xml` lists
-only the stems that have a long vowel, so a stem missing from it may be
-all short or may never have been matched.  I count it as short when its
-entry was matched with a lemma of Collatinus for the counts, and
-otherwise mark nothing; the same for the few endings whose length depends
-on the word.  A small bug of Python taught me something here: an empty
-string is "in" any string, so a final i after a vowel (diei) was first
-read as a consonant.
+only the stems that have a long vowel, so a stem missing from it may be all
+short or may never have been matched.  I count it as short when its entry
+was matched with a lemma of Collatinus for the counts, and otherwise mark
+nothing; the same for the few endings whose length depends on the word.
+Here a small bug taught me something about Python: an empty string is "in"
+any string, so a final i after a vowel (diei) was first read as a consonant.
 
 16. Windows in Qt
 -----------------
@@ -909,34 +899,33 @@ them, the Latin of the English edition in a file of 1.2 GB that holds
 also every inflected form.  Kept as it streamed in, without its forms,
 it came to some 47,000 lemmas of one word.
 
-The first question was what py-words did not have.  Each lemma went
-through the analyzer: about 43,000 were read, 2,500 only as another part
-of speech (*maga*, a witch, read only as an adjective), and some 3,800
-not at all.  Half of these were proper names; of the rest, most are New
-Latin, many of them epithets of plants and animals (*maculicollis*,
-*ohioensis*), some medieval (*bredum*, a frying pan) and some classical
-but rare.  The Spanish edition gave almost nothing new: of its 3,200
-lemmas the program read all but 54, mostly names.  Its value was
-elsewhere, in its Spanish, written by people.
+The first question was what py-words did not have.  Each lemma went through
+the analyser: about 43,000 were read, 2,500 only as another part of speech
+(*maga*, a witch, read only as an adjective), and some 3,800 not at all.
+Half of these were proper names; of the rest, most are New Latin, many of
+them epithets of plants and animals (*maculicollis*, *ohioensis*), some
+medieval (*bredum*, a frying pan) and some classical but rare.  The Spanish
+edition gave almost nothing new: of its 3,200 lemmas the program read all
+but 54, mostly names.  Its value was elsewhere, in its Spanish, written by
+people.
 
-To make entries from the English edition, I used what Wiktionary gives
-of each word: its declension or conjugation and gender, and the whole
-table of its forms.  The stems cannot be read from the headword alone
-(the genitive or the perfect decides), so for each word the program
-built every entry that its endings allow (*bredum* as a neuter of the
-second declension, or of the Greek type in -um ...), and checked each
-one against the table: the one kept had to read at least nine in ten of
-the forms, with the right case and number, and its headword.  A first
-run left out most nouns, because their gender was not in the tags of the
-senses but in the template of the headword; reading it there, and
-guessing it from the ending only when absent, gave 1,560 words.  The
-meanings needed care too: Wiktionary writes the meaning of a relational
-adjective as the bare name of a place ("Tahiti"), so these became "of
-Tahiti", and its capitals had to be kept for peoples (*Japanese*) and
-dropped for a sentence that begins with one.  Some records turned out
-to be a second page of the same word, a misspelling or a form, with an
-empty meaning, and they went out; two homographs became one entry with
-both meanings.
+To make entries from the English edition, I used what Wiktionary gives of
+each word: its declension or conjugation and gender, and the whole table of
+its forms.  The stems cannot be read from the headword alone (the genitive
+or the perfect decides), so for each word the program built every entry that
+its endings allow (*bredum* as a neuter of the second declension, or of the
+Greek type in -um ...), and checked each one against the table: the one kept
+had to read at least nine in ten of the forms, with the right case and
+number, and its headword.  A first run left out most nouns, because their
+gender was not in the tags of the senses but in the template of the
+headword; reading it there, and guessing it from the ending only when
+absent, gave 1,560 words.  The meanings had to be adapted too: Wiktionary
+writes the meaning of a relational adjective as the bare name of a place
+("Tahiti"), so these became "of Tahiti", and its capitals had to be kept for
+peoples (*Japanese*) and dropped for a sentence that begins with one.  Some
+records turned out to be a second page of the same word, a misspelling or a
+form, with an empty meaning, and they went out; two homographs became one
+entry with both meanings.
 
 The regression tests then showed the danger of rare words: *umber*,
 Umbrian, made the *umbra* of the Aeneid also an adjective, and *ulter*
@@ -1024,28 +1013,27 @@ that run with Python 3.13 (the oldest it supports) and with the latest
 Python; `tools/test.py` runs them all at once, each class of tests in a
 process of its own, in about two and a half minutes.  The regression tests
 run the inputs inherited from the Ada version and compare the output with
-expected files already reviewed.  The editors are tested by using them as
-a user does, in a terminal and in a window (the windows drawn by Qt
-off screen; a program that fills the
-terminal has up to 60 seconds to quit after its last key: with every test
-running at once, the editor fell behind the keys typed ahead, and 20
-seconds were not always enough), and the languages with a
-Spanish file of their own.  The online version was tried in a browser
+expected files already reviewed.  The editors are tested by using them as a
+user does, in a terminal and in a window (the windows drawn by Qt off
+screen; a program that fills the terminal has up to 60 seconds to quit after
+its last key: with every test running at once, the editor fell behind the
+keys typed ahead, and 20 seconds were not always enough), and the languages
+with a Spanish file of their own.  The online version was tried in a browser
 controlled by a script (searches in both directions, the links of the
-results, the Back button, dark mode, the Spanish interface, and the
-settings that stay after reloading), from a local server and also on the
-site then published.  The installers are tried on GitHub, each on its own
-system, by installing them, running a search and removing them; the one
-for Linux is also built, installed and removed by the tests, with a
-stand-in for its Python.  The signing of a release is tested with a key
-made in the test, and the order of the results with words whose most
-usual reading is known (suis, amor, Aeneas, rosarum), in context (cum
-before an ablative or a subjunctive), and the vocabulary and the stress
-with their own examples.  The background and its tray are tested with a
-second process that hands its words to the window, and the refusal of
-Logeion with a stand-in for it, as are its references, its progress
-and its Stop.  The entries of one dictionary are tested with words whose
-dictionaries are known (*quia*, *bredum*, *est*, *hausit*), in both
-directions and in each language, and in the window, the terminal and the
-web page.  The program now has 61 files, around
-24,000 lines (the windows of Tk, kept as a reserve, are some 3,000 of them).
+results, the Back button, dark mode, the Spanish interface, and the settings
+that stay after reloading), from a local server and also on the site then
+published.  The installers are tried on GitHub, each on its own system, by
+installing them, running a search and removing them; the one for Linux is
+also built, installed and removed by the tests, with a stand-in for its
+Python.  The signing of a release is tested with a key made in the test, and
+the order of the results with words whose most usual reading is known (suis,
+amor, Aeneas, rosarum), in context (cum before an ablative or a
+subjunctive), and the vocabulary and the stress with their own examples.
+The background and its tray are tested with a second process that hands its
+words to the window, and the refusal of Logeion with a stand-in for it, as
+are its references, its progress and its Stop.  The entries of one
+dictionary are tested with words whose dictionaries are known (*quia*,
+*bredum*, *est*, *hausit*), in both directions and in each language, and in
+the window, the terminal and the web page.  The program now has 61 files,
+around 24,000 lines (the windows of Tk, kept as a reserve, are some 3,000 of
+them).

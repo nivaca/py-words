@@ -1,7 +1,7 @@
 """El vocabulario de un texto: sus lemas, de los más frecuentes en él a los
 menos, con lo que significan y las formas en que aparecen.
 
-Es la «lista de lemas» de Collatinus (Lemmatiseur::frequences), escrita de
+Es la “lista de lemas” de Collatinus (Lemmatiseur::frequences), escrita de
 nuevo.  Cada palabra del texto se cuenta para su primera lectura, la más
 usual en su frase (véanse usage.py y tagger.py); si tenía otras, se cuenta
 además como dudosa.  Las palabras desconocidas se listan al final.  Las

@@ -4,45 +4,43 @@ py-words
 *(Español: [README_es.md](README_es.md); Latine: [README_la.md](README_la.md))*
 
 py-words is a Latin-English-Latin and Latin-Spanish-Latin dictionary with
-inflectional morphology.  William Whitaker's WORDS was its starting
-point, but both the code and the data have been redesigned, and it now
-includes a new English dictionary (Lewis and Short's *A Latin
-Dictionary*) and two new Spanish ones (J. Echave-Sustaeta's *Lengua
-latina. Vocabulario básico* and R. de Miguel's *Nuevo diccionario
-latino-español etimológico*).  It analyses inflected Latin words (and also complete lines of Latin) into
-their forms and dictionary entries, with the meanings in English or in
-Spanish, and it finds the Latin for English or Spanish words.  The
-Spanish meanings come from De Miguel's and Echave-Sustaeta's
-Latin-Spanish dictionaries wherever they have the word, and some from the
-Spanish Wiktionary; the others, and
-the rest of the results in Spanish, were translated from the English
-(see "The Spanish meanings").  It is possible to add other languages.  Besides the entries of WORDS
-and those of these three dictionaries (the rare words and English
-definitions of Lewis and Short, the rare words and proper names of De
-Miguel), the dictionary has R. E. Latham's medieval word-list and some
-1,500 rare, medieval and modern words of Wiktionary, and the
-long vowels come from Collatinus, Lewis and Short and De Miguel (see
-"Sources").  It is free software, under the GNU General Public License
-(see "Licensing").
+inflectional morphology.  William Whitaker's WORDS was its starting point,
+but both the code and the data have been redesigned, and it now includes a
+new English dictionary (Lewis and Short's *A Latin Dictionary*) and two new
+Spanish ones (J. Echave-Sustaeta's *Lengua latina. Vocabulario básico* and
+R. de Miguel's *Nuevo diccionario latino-español etimológico*).  It analyses
+inflected Latin words (and also complete lines of Latin) into their forms
+and dictionary entries, with the meanings in English or in Spanish, and it
+finds the Latin for English or Spanish words.  The Spanish meanings come
+from De Miguel's and Echave-Sustaeta's Latin-Spanish dictionaries wherever
+they have the word, and some from the Spanish Wiktionary; the others, and
+the rest of the results in Spanish, were translated from the English (see
+"The Spanish meanings").  It is possible to add other languages.  Besides
+the entries of WORDS and those of these three dictionaries (the rare words
+and English definitions of Lewis and Short, the rare words and proper names
+of De Miguel), the dictionary has R. E. Latham's medieval word-list and some
+1,500 rare, medieval and modern words of Wiktionary, and the long vowels
+come from Collatinus, Lewis and Short and De Miguel (see "Sources").  It is
+free software, under the GNU General Public License (see "Licensing").
 
-I am Nicolas Vaughan (<nicolasvaughan@proton.me>), and I wrote it
-in 2026.  First it was a
-faithful translation of the Ada version maintained at
+I am Nicolas Vaughan (<nicolasvaughan@proton.me>), and I wrote it in 2026.
+First it was a faithful translation of the Ada version maintained at
 [mk270/whitakers-words](https://github.com/mk270/whitakers-words); then I
 redesigned it as idiomatic Python, with the same analyses, easier-to-read
 output and a modern command line, and moved its data from the fixed-column
 text files of the original to XML.  The only thing you need is Python 3.13
-or later.  You can also use it online:
-<https://nivaca.pythonanywhere.com/> (see "Online").
+or later.  You can also use it online: <https://nivaca.pythonanywhere.com/>
+(see "Online").
 
-[Nicolas Vaughan](https://artehum.uniandes.edu.co/profesores/nicolas-vaughan/) is Associate Professor of Literature at the School of Arts
-and Humanities of the Universidad de los Andes, Bogotá, Colombia.
+[Nicolas
+Vaughan](https://artehum.uniandes.edu.co/profesores/nicolas-vaughan/) is
+Associate Professor of Literature at the School of Arts and Humanities of
+the Universidad de los Andes, Bogotá, Colombia.
 
 Screenshots
 -----------
 
-Here is the same word, *perspicio*, in the window (`words_gui.py`, here
-in dark mode):
+The same word, *perspicio*, in the window (`words_gui.py`, in dark mode):
 
 ![The window](docs/img/gui_en.png)
 
@@ -69,13 +67,12 @@ Installation
 
 ### What is needed
 
-The installers (see "Installers" below), the AppImage and the packages
-need nothing else: the first two bring their own Python and Qt, and the
-packages install what they need.  To run the program from its folder, you
-need Python 3.13 or later: the command line, the full-screen terminal
-version and the web page use only the standard library of Python.  The
-windows (the dictionary and the editor) need also PySide6, that is, Qt
-for Python:
+The installers (see "Installers" below), the AppImage and the packages need
+nothing else: the first two bring their own Python and Qt, and the packages
+install what they need.  To run the program from its folder, you need Python
+3.13 or later: the command line, the full-screen terminal version and the
+web page use only the standard library of Python.  The windows (the
+dictionary and the editor) also need PySide6, that is, Qt for Python:
 
     $ sudo dnf install python3-pyside6               # Fedora
     $ sudo apt install python3-pyside6.qtwidgets     # Debian, Ubuntu
@@ -127,7 +124,7 @@ else is needed.
 | Windows 10 or later (64-bit)          | `py-words-v.VERSION-windows-x64-setup.exe` |
 | macOS 11 or later, Apple silicon      | `py-words-v.VERSION-macos-arm64.pkg`       |
 | macOS 11 or later, Intel              | `py-words-v.VERSION-macos-x86_64.pkg`      |
-| Linux on x86-64 (glibc 2.17 or later) | `py-words-v.VERSION-linux-x86_64.run`      |
+| Linux on x86-64 (glibc 2.28 or later) | `py-words-v.VERSION-linux-x86_64.run`      |
 
 The installer for Linux comes with every release, on
 [GitHub](https://github.com/nivaca/py-words/releases).  Those for
@@ -139,15 +136,14 @@ on that system, from the source (a clone of the repository, or the
     > python tools\bundle-installer.py          (Windows)
     $ python3 tools/bundle-installer.py         (macOS)
 
-It needs Python 3.13 or later, and the internet the first time, to
-download the Python that goes into the installer.  On Windows it needs
-also [Inno Setup](https://jrsoftware.org/isinfo.php); on macOS,
-`pkgbuild` and `productbuild`, which come with the system.  It makes the
-installer for this computer's architecture and writes it in
-`build/installers/`;
-the end of "What is where" gives the other options.  An installer
-made in this way is not signed by anybody.  If you prefer not to make
-one, run the program from its folder with Python, as described above.
+It needs Python 3.13 or later, and the internet the first time, to download
+the Python that goes into the installer.  On Windows it also needs [Inno
+Setup](https://jrsoftware.org/isinfo.php); on macOS, `pkgbuild` and
+`productbuild`, which come with the system.  It makes the installer for this
+computer's architecture and writes it in `build/installers/`; the end of
+"What is where" gives the other options.  An installer made in this way is
+not signed by anybody.  If you prefer not to make one, run the program from
+its folder with Python, as described above.
 
 Each one installs the program, the menu entries and the `py-words`
 command, which has the same commands as the AppImage (`py-words` opens
@@ -244,13 +240,13 @@ time; it is not on Flathub itself.  Install it for your user and run it:
     $ flatpak run io.github.nivaca.py-words cli amicus     # the command line
     $ flatpak run io.github.nivaca.py-words help           # the other programs
 
-The first argument chooses the program, as in the AppImage; the four
-menu entries are installed with it.  As in the AppImage, the dictionary
-cannot be edited there, and it has no Tk, so the windows are always of
-Qt.  Its settings are in `~/.var/app/io.github.nivaca.py-words/config/py-words`,
-apart from those of the other forms of the program.  A newer file is
-made and installed over the older one in the same way; `flatpak uninstall
-io.github.nivaca.py-words` removes it.
+The first argument chooses the program, as in the AppImage; the four menu
+entries are installed with it.  As in the AppImage, the dictionary cannot be
+edited there, and it has no Tk, so the windows are always of Qt.  Its
+settings are in `~/.var/app/io.github.nivaca.py-words/config/py-words`,
+apart from those of the other forms of the program.  A newer file is made
+and installed over the older one in the same way;
+`flatpak uninstall io.github.nivaca.py-words` removes it.
 
 ### An RPM package (Fedora)
 
@@ -292,18 +288,18 @@ the history and the cache are in the user's folders, as always.  If you
 ran `words_install.py` before, run `python3 words_install.py --uninstall`,
 or its entries are shown instead of the package's.
 
-The package is built from the files in the folder as they are,
-committed or not.  Packages you build are not signed, so `dnf` warns
-that it skipped the OpenPGP check; `packaging/build-rpm.sh --sign` signs
-them with the project's key (`SIGNING_KEY` in the script; `--sign=KEY`
-for another one), which needs `rpm-sign`, and exports the public key as
-`build/rpm/RPM-GPG-KEY-py-words`, which others import once before
-installing: `sudo rpm --import RPM-GPG-KEY-py-words`.  The releases are
-signed with the author's key, fingerprint `8187 0643 CA22 1AF9 0C30
-554E BE68 32CD 3599 4948` (from 3.11 on; earlier ones with `1C16 55FF
-C029 6282 8A87 315E E750 A4F9 6998 9DA6`); a copy is in
-`packaging/RPM-GPG-KEY-py-words`.
-`packaging/COPR.org` tells how to publish it on Fedora's Copr.
+The package is built from the files in the folder as they are, committed or
+not.  Packages you build are not signed, so `dnf` warns that it skipped the
+OpenPGP check; `packaging/build-rpm.sh --sign` signs them with the project's
+key (`SIGNING_KEY` in the script; `--sign=KEY` for another one), which needs
+`rpm-sign`, and exports the public key as `build/rpm/RPM-GPG-KEY-py-words`,
+which others import once before installing:
+`sudo rpm --import RPM-GPG-KEY-py-words`.  The releases are signed with the
+author's key, fingerprint
+`8187 0643 CA22 1AF9 0C30 554E BE68 32CD 3599 4948` (from 3.11 on; earlier
+ones with `1C16 55FF C029 6282 8A87 315E E750 A4F9 6998 9DA6`); a copy is in
+`packaging/RPM-GPG-KEY-py-words`.  `packaging/COPR.org` tells how to publish
+it on Fedora's Copr.
 
 ### A .deb package (Debian, Ubuntu)
 
@@ -345,12 +341,11 @@ This writes `build/deb/py-words_VERSION-1_all.deb` and copies it to
 ### On Android
 
 [py-words for Android](https://github.com/nivaca/py-words-android) carries
-the program and its data, with a Python of its own, and works on the
-phone without the Internet; in its settings it can show the web page
-instead.  It needs Android 10 or newer, on a 64-bit ARM device.  Each
-release of py-words brings a version of the app with it.  The app can be
-installed in three ways, all with the same signed APK, so that any of
-them updates the others:
+the program and its data, with a Python of its own, and works on the phone
+without the internet; in its settings it can show the web page instead.  It
+needs Android 10 or newer, on a 64-bit ARM device.  Each release of py-words
+brings a version of the app with it.  The app can be installed in three
+ways, all with the same signed APK, so that any of them updates the others:
 
 - from the releases of the app, on
   [GitHub](https://github.com/nivaca/py-words-android/releases):
@@ -358,20 +353,19 @@ them updates the others:
 - with [Obtainium](https://github.com/ImranR98/Obtainium), adding the app
   with the address `https://github.com/nivaca/py-words-android`;
 - with F-Droid (or Droid-ify, Neo Store), adding the repository
-  `https://nivaca.codeberg.page/fdroid/repo`, whose key has the
-  fingerprint `E930B855E234BD2DE4F083D454DA0195549005D91A89309F9A3E5510D71E2E46`.
-  The page <https://nivaca.codeberg.page/fdroid/>, opened on the phone,
-  adds it in one touch.
+  `https://nicolasvaughan.org/fdroid/repo`, whose key has the fingerprint
+  `E930B855E234BD2DE4F083D454DA0195549005D91A89309F9A3E5510D71E2E46`.  The
+  page <https://nicolasvaughan.org/fdroid/>, opened on the phone, adds it in
+  one touch.
 
 ### Checking a download
 
-From the release after 3.29 on, every file of a release is signed with
-the author's key, the same that signs the RPM: each comes with its
-detached OpenPGP signature, `FILE.asc`, and the release has also
-`SHA256SUMS`, with the SHA-256 sum of each file, and its signature,
-`SHA256SUMS.asc`.  The tag of the version is signed with the same key.  To check a download,
-import the key once, and then check the signature of the file, or its
-sum:
+From the release after 3.29 on, every file of a release is signed with the
+author's key, the same that signs the RPM: each comes with its detached
+OpenPGP signature, `FILE.asc`, and the release has also `SHA256SUMS`, with
+the SHA-256 sum of each file, and its signature, `SHA256SUMS.asc`.  The tag
+of the version is signed with the same key.  To check a download, import the
+key once, and then check the signature of the file, or its sum:
 
     $ gpg --import RPM-GPG-KEY-py-words
     $ gpg --verify py-words-v.3.50.zip.asc py-words-v.3.50.zip
@@ -454,29 +448,30 @@ distribute it:
 
     $ python3 tools/bundle-zip.py [-o FOLDER] [--tests]
 
-This writes `build/release/py-words-v.3.50.zip` (with the version of the program;
-`-o` gives another folder), with the program inside a folder of the same
-name.  It contains the programs, the data, the icons and the documents,
+This writes `build/release/py-words-v.3.50.zip` (with the version of the
+program; `-o` gives another folder), with the program inside a folder of the
+same name.  It contains the programs, the data, the icons and the documents,
 and a file `COMMIT` with the commit it was made from, which "About" shows.
-It does not contain hidden files (`.git` ...), nor the things that are
-made when the program runs or is edited (`__pycache__`, `.bak` files,
-WORD.OUT ...), nor the things that are in its folder but are not part of
-it (`dist/`, `local-only/`, `tools/`, `packaging/`, `build/`, the `TAGS`
-of an editor), nor the tests, unless you give `--tests`.
+It does not contain hidden files (`.git` ...), nor the things that are made
+when the program runs or is edited (`__pycache__`, `.bak` files, WORD.OUT
+...), nor the things that are in its folder but are not part of it (`dist/`,
+`local-only/`, `tools/`, `packaging/`, `build/`, the `TAGS` of an editor),
+nor the tests, unless you give `--tests`.
 
 On Linux, the AppImage (see "An AppImage") is made with
 
     $ python3 tools/bundle-appimage.py [-o FOLDER] [--python APPIMAGE]
           [--python-version VERSION] [--appimagetool APPIMAGE]
 
-It writes `build/release/py-words-v.3.50-x86_64.AppImage` (`-o` gives another
-folder), with the same files as the zip (but not `words_install.py`), a
-Python of its own with PySide6, and the menu entry and icons.  The Python
-(Python 3.13, from [python-appimage](https://github.com/niess/python-appimage)),
-the wheels of PySide6 (the same as in the installers) and
-[appimagetool](https://github.com/AppImage/appimagetool) are
-downloaded the first time and kept in `~/.cache/py-words-build`;
-`--python` and `--appimagetool` give others instead.  The workflow
+It writes `build/release/py-words-v.3.50-x86_64.AppImage` (`-o` gives
+another folder), with the same files as the zip (but not
+`words_install.py`), a Python of its own with PySide6, and the menu entry
+and icons.  The Python (Python 3.13, from
+[python-appimage](https://github.com/niess/python-appimage)), the wheels of
+PySide6 (the same as in the installers) and
+[appimagetool](https://github.com/AppImage/appimagetool) are downloaded the
+first time and kept in `~/.cache/py-words-build`; `--python` and
+`--appimagetool` give others instead.  The workflow
 `.github/workflows/appimage.yml` makes it on GitHub, and adds it to the
 release of each pushed tag.
 
@@ -499,23 +494,22 @@ The installers (see "Installers") are made with
           [--stage-only]
 
 It writes, for this system unless `--system` and `--arch` say otherwise,
-`build/installers/py-words-v.3.50-linux-x86_64.run` or its Windows or
-macOS counterpart (`-o` gives another folder; in `build/installers/`,
-the installers of
-older versions for the same system are removed).  Each one has the files
-of the zip (but not `words_install.py`), a Python of its own and
+`build/installers/py-words-v.3.50-linux-x86_64.run` or its Windows or macOS
+counterpart (`-o` gives another folder; in `build/installers/`, the
+installers of older versions for the same system are removed).  Each one has
+the files of the zip (but not `words_install.py`), a Python of its own and
 `packaging/installer/launcher.py`, which is the `py-words` command.  The
 Python is Python 3.13, from
 [python-build-standalone](https://github.com/astral-sh/python-build-standalone),
-of a fixed version whose checksums are in the script; tests, IDLE, pip
-and the files for building extensions are left out.  It also gets
-[certifi](https://pypi.org/project/certifi/) (the certificates for
-Logeion, beside the system's: these may be missing where that Python
-looks for them, and Windows lacks some roots until it fetches them), PySide6 for the windows
-(version 6.9, whose wheels run on more systems than the newest: glibc
-2.28 on Linux, macOS 12; without Designer and the other tools of Qt) and,
-for Windows, [windows-curses](https://pypi.org/project/windows-curses/).
-All of them are downloaded the first time, checked, and kept in
+of a fixed version whose checksums are in the script; tests, IDLE, pip and
+the files for building extensions are left out.  It also gets
+[certifi](https://pypi.org/project/certifi/) (the certificates for Logeion,
+beside the system's: these may be missing where that Python looks for them,
+and Windows lacks some roots until it fetches them), PySide6 for the windows
+(version 6.9, whose wheels run on more systems than the newest: glibc 2.28
+on Linux, macOS 12; without Designer and the other tools of Qt) and, for
+Windows, [windows-curses](https://pypi.org/project/windows-curses/).  All of
+them are downloaded the first time, checked, and kept in
 `~/.cache/py-words-build`; `--python` gives another Python, and
 `--no-extras` leaves out the others.
 
@@ -545,36 +539,34 @@ A release on GitHub, with its files, is made with
           [--no-build] [--no-appimage] [--flatpak] [--no-installer] [--no-deb]
           [--no-rpm | --no-copr] [--no-android] [--dry-run] [--yes]
 
-It needs `gh` (GitHub) and a clean `main`.  It makes
-the zip, the AppImage, the installer for Linux (`--no-installer` leaves
-it out), the Flatpak only with `--flatpak`, the signed .deb (with `packaging/build-deb.py --sign`;
+It needs `gh` (GitHub) and a clean `main`.  It makes the zip, the AppImage,
+the installer for Linux (`--no-installer` leaves it out), the Flatpak only
+with `--flatpak`, the signed .deb (with `packaging/build-deb.py --sign`;
 `--no-deb` leaves it out) and the signed RPM (with
-`packaging/build-rpm.sh --sign`; `--no-rpm` leaves it out).  Then it
-signs every file, writes `SHA256SUMS` and signs it, and checks each
-signature with only the public key that is published,
-`packaging/RPM-GPG-KEY-py-words` (`tools/sign_release.py`; see "Checking
-a download"); if one does not verify, it stops before publishing
-anything.  It tags the commit `vVERSION` with a tag signed by the same
-key, and checks it, pushes `main` and the tag, and makes the release on
-GitHub (or keeps the existing one), attaching the files, their
-signatures and the public key, and replacing those of the same name.  It shows the
-commands and asks before running them; `--dry-run` only shows them.  If
-the tag is on another commit it stops, unless `--redo` moves it, which
-remakes a release.  Before the tag, it sends the RPM to Copr and waits for the
-build (`copr-cli build py-words`; `--no-copr` skips this): if the build
-fails, nothing is published.  Since December 2026 the releases are no
-longer published on Codeberg.  `--rpm`, which used to add the RPM,
-is still accepted and changes nothing.  The installers for Windows and
-macOS are not part of a release: whoever needs one makes it on that
-system (see "Installers").  Everything but the RPM is made in `build/release/`
-(and the deposit for Zenodo in `build/zenodo/`), and both are deleted
-once all is published: only the RPM (also in `build/rpm/`) and the zip
-are kept here, in `dist/`, the newest of each.  At the end, if there is a clone of py-words for Android in
-`../../Android/py-words-android` or `../../android/py-words-android` (or where
-`PY_WORDS_ANDROID` says), it
-runs that project's `tools/update-py-words.py --tag vVERSION`, which puts
-this version in the app and releases the app; it asks on its own before
-doing anything.  `--no-android` skips this.
+`packaging/build-rpm.sh --sign`; `--no-rpm` leaves it out).  Then it signs
+every file, writes `SHA256SUMS` and signs it, and checks each signature with
+only the public key that is published, `packaging/RPM-GPG-KEY-py-words`
+(`tools/sign_release.py`; see "Checking a download"); if one does not
+verify, it stops before publishing anything.  It tags the commit `vVERSION`
+with a tag signed by the same key, and checks it, pushes `main` and the tag,
+and makes the release on GitHub (or keeps the existing one), attaching the
+files, their signatures and the public key, and replacing those of the same
+name.  It shows the commands and asks before running them; `--dry-run` only
+shows them.  If the tag is on another commit it stops, unless `--redo` moves
+it, which remakes a release.  Before the tag, it sends the RPM to Copr and
+waits for the build (`copr-cli build py-words`; `--no-copr` skips this): if
+the build fails, nothing is published.  `--rpm`, which used to add the
+RPM, is still accepted and changes nothing.  The installers for Windows and
+macOS are not part of a release: whoever needs one makes it on that system
+(see "Installers").  Everything but the RPM is made in `build/release/` (and
+the deposit for Zenodo in `build/zenodo/`), and both are deleted once all is
+published: only the RPM (also in `build/rpm/`) and the zip are kept here, in
+`dist/`, the newest of each.  At the end, if there is a clone of py-words
+for Android in `../../Android/py-words-android` or
+`../../android/py-words-android` (or where `PY_WORDS_ANDROID` says), it runs
+that project's `tools/update-py-words.py --tag vVERSION`, which puts this
+version in the app and releases the app; it asks on its own before doing
+anything.  `--no-android` skips this.
 
 Usage
 -----
@@ -589,22 +581,20 @@ Usage
     $ python3 words.py --logeion arma          # the entries of Logeion
     $ python3 words.py --dictionary ls arma    # those of Lewis and Short
 
-`words_tui.py` is like the window, but in the terminal: there is a line
-for searching (Up and Down bring back the earlier searches), the results
-below (PgUp and PgDn scroll them), and the keys are shown in the last
-line.  F2 switches between Latin to English and English to Latin, F3 lists
-the settings (Space changes one), F4 opens the dictionary editor, F5
-chooses the language of the meanings (with Logeion, its dictionary), F6
-that of the interface (its code, EN, ES or LA, is at the right of the
-top line), F7 copies all the results, F8 searches in this
-dictionary or in Logeion (see "Logeion"), F9 clears the history, F1 shows
-the help, and F10 quits.  The `~` commands of interactive mode work in
-its search line too (`~E`, `~L`, `~G`, `~D`, `~V TEXT`, `~H`).  Like
-`words.py`, it takes words to look up at once, `-e` for English to
-Latin, and `--logeion` or `--local`, all for that run only
-(`words_tui.py --help`).  It
-shares the settings and the history with
-`words.py` and with the window.  (On Windows it needs the package
+`words_tui.py` is like the window, but in the terminal: there is a line for
+searching (Up and Down bring back the earlier searches), the results below
+(PgUp and PgDn scroll them), and the keys are shown in the last line.  F2
+switches between Latin to English and English to Latin, F3 lists the
+settings (Space changes one), F4 opens the dictionary editor, F5 chooses the
+language of the meanings (with Logeion, its dictionary), F6 that of the
+interface (its code, EN, ES or LA, is at the right of the top line), F7
+copies all the results, F8 searches in this dictionary or in Logeion (see
+"Logeion"), F9 clears the history, F1 shows the help, and F10 quits.  The
+`~` commands of interactive mode work in its search line too (`~E`, `~L`,
+`~G`, `~D`, `~V TEXT`, `~H`).  Like `words.py`, it takes words to look up at
+once, `-e` for English to Latin, and `--logeion` or `--local`, all for that
+run only (`words_tui.py --help`).  It shares the settings and the history
+with `words.py` and with the window.  (On Windows it needs the package
 windows-curses.)
 
 `words_web.py` starts a small web server and opens the browser at
@@ -631,12 +621,11 @@ The results on the page are shown as in the window: the dictionary form in
 bold and as a link, the codes and the notes in grey, the analyses in blue.
 If you hover the mouse over the codes in brackets or over an analysis
 (GEN.PL), or tap them on a phone, a small box explains what they mean.  A
-double click on any word looks it up (a word of the meanings is looked up
-in Latin), and before the first search there are some examples to click.
-On a phone one tap on a form (arm-a) looks it up, and a double tap on a
-word of the meanings does not zoom; with the keyboard, Tab reaches the
-codes and the analyses and shows their box.
-All this also works in the online version.
+double click on any word looks it up (a word of the meanings is looked up in
+Latin), and before the first search there are some examples to click.  On a
+phone one tap on a form (arm-a) looks it up, and a double tap on a word of
+the meanings does not zoom; with the keyboard, Tab reaches the codes and the
+analyses and shows their box.  All this also works in the online version.
 
 The credits (the authors, the sources and the Spanish translation) are
 shown only when you ask for them: "About" in the window and at the foot
@@ -762,23 +751,22 @@ The window, `words_tui.py`, the command line and the web page
 (`words_web.py`) can also show, instead of the entries of this dictionary,
 those of [Logeion](https://logeion.uchicago.edu), the Latin and Greek
 dictionaries of the University of Chicago: Lewis and Short, Lewis's
-Elementary, Georges, Gaffiot, the DMLBS, Du Cange and others, with the
-short definition, the frequency and examples from its corpus.  In the
-window it is "Search in" (Local or Logeion), above the direction; on the
-web page, "Search in" (py-words or Logeion), beside "Meanings in"; in
-`words_tui.py`, F8; in the interactive command line, `~G`.  The last
-choice made in any of them is kept the next time any of them starts
-(`source` in the section `[logeion]` of the configuration file), and so
-are Logeion's dictionary (see below) and the direction, Latin to English
-or back (`to_latin` in `[search]`): the programs start as they were left.
-On the command line, `--logeion`, `--local` and `--dictionary` change them
-for one run, without keeping them.  It needs an internet connection.
-Its pages are asked for four at a time; while they come, the window
-counts them in its status line and its "Look up" button becomes "Stop",
-and in `words_tui.py` Esc stops the search.
-A dictionary that on a lemma's page only refers to other pages (the DMLBS
-files verbs under the infinitive: *indico* says only "See: indicare, See:
-indicere") shows the entries of those pages instead.
+Elementary, Georges, Gaffiot, the DMLBS, Du Cange and others, with the short
+definition, the frequency and examples from its corpus.  In the window it is
+"Search in" (Local or Logeion), above the direction; on the web page,
+"Search in" (py-words or Logeion), beside "Meanings in"; in `words_tui.py`,
+F8; in the interactive command line, `~G`.  The last choice made in any of
+them is kept the next time any of them starts (`source` in the section
+`[logeion]` of the configuration file), and so are Logeion's dictionary (see
+below) and the direction, Latin to English or back (`to_latin` in
+`[search]`): the programs start as they were left.  On the command line,
+`--logeion`, `--local` and `--dictionary` change them for one run, without
+keeping them.  It needs an internet connection.  Its pages are asked for
+four at a time; while they come, the window counts them in its status line
+and its "Look up" button becomes "Stop", and in `words_tui.py` Esc stops the
+search.  A dictionary that on a lemma's page only refers to other pages (the
+DMLBS files verbs under the infinitive: *indico* says only "See: indicare,
+See: indicere") shows the entries of those pages instead.
 
 Logeion does not analyse inflected forms, so the words are analysed here
 first, and Logeion is asked for their lemmas: the first of the principal
@@ -860,11 +848,10 @@ from my program [py-logeion](https://github.com/nivaca/py-logeion).
 The dictionary is also online, with nothing to install, at
 <https://nivaca.pythonanywhere.com/>: the page of `words_web.py`, on a
 public server (see below), where each visitor has their own settings and
-earlier searches.
-There, Logeion cannot be reached (the free accounts of PythonAnywhere
-reach only some sites); the page says so, with a link to the same search
-at <https://py-words.uniandes.edu.co/>, the copy of the Universidad de los
-Andes, where Logeion is reached.
+earlier searches.  There, Logeion cannot be reached (the free accounts of
+PythonAnywhere reach only some sites); the page says so, with a link to the
+same search at <https://py-words.uniandes.edu.co/>, the copy of the
+Universidad de los Andes, where Logeion is reached.
 
 The whole program can also run on a public web server (the searches are
 made by the server, and there is nothing to download).  Its WSGI
@@ -901,21 +888,20 @@ how to install it.
 ### The language of the interface
 
 The programs can talk in English, in Spanish or in Medieval Latin: their
-menus, buttons,
-labels, messages, help, the settings and what they mean, the dictionary
-editors, the checker and the comments of the configuration file.  You
-choose the language with the button with its code (EN, ES or LA) at the
-bottom right of the window and at the top of the web page, with
-"Language of the interface" in the Settings of the window and of the web
-page, with F6 in `words_tui.py`,
-or at the end of the `#` dialogue of `words.py` (`--interface es` or
-`--interface la` uses another one for one run only).  The choice is kept in the configuration
-file (the setting `interface`, `en` unless it says otherwise), so all the
-programs start with it, including the next time; if a program saves
-another setting, it does not touch this one.  The window and the web page
-change immediately.  There are no Latin meanings, so with the Latin
-interface the meanings stay in English or Spanish, as they were, and so
-do the notes of the results, such as "(unknown)".
+menus, buttons, labels, messages, help, the settings and what they mean, the
+dictionary editors, the checker and the comments of the configuration file.
+You choose the language with the button with its code (EN, ES or LA) at the
+bottom right of the window and at the top of the web page, with "Language of
+the interface" in the Settings of the window and of the web page, with F6 in
+`words_tui.py`, or at the end of the `#` dialogue of `words.py`
+(`--interface es` or `--interface la` uses another one for one run only).
+The choice is kept in the configuration file (the setting `interface`, `en`
+unless it says otherwise), so all the programs start with it, including the
+next time; if a program saves another setting, it does not touch this one.
+The window and the web page change immediately.  There are no Latin
+meanings, so with the Latin interface the meanings stay in English or
+Spanish, as they were, and so do the notes of the results, such as
+"(unknown)".
 
 When you change the language of the interface, that of the meanings
 changes too, if the dictionary has it (Spanish: the Spanish meanings;
@@ -937,25 +923,24 @@ editor's window), chooses the fonts: a fixed-width one for the results,
 because their columns must be aligned, and another for the rest of the
 window.  The moon (☾) at the bottom right of the window makes the windows
 dark at once (the dictionary, its dialogues and the editor), and then the
-sun (☀) makes them light again.  Beside it, the code of the language of
-the interface (EN, ES or LA) opens the list of the languages.  Both
-choices are remembered in the
-configuration file (see "Settings and files").  To start the program from
-the applications menu, see "Installation" above.
+sun (☀) makes them light again.  Beside it, the code of the language of the
+interface (EN, ES or LA) opens the list of the languages.  Both choices are
+remembered in the configuration file (see "Settings and files").  To start
+the program from the applications menu, see "Installation" above.
 
-The window has four menus: Dictionary (the dictionary editor, the
-Settings, and Quit), Edit (cut, copy and paste), View (find in the
-results, the size of the text, the fonts and the dark mode) and Help (the
-help and the credits).  The results are the same text as on the command
-line, but laid out more clearly for the eye: the word looked up is bigger,
-the dictionary form is in bold, and the codes, the forms and the notes
-have other colours.  You can click the first word of an entry to look it
-up, or double-click any word (a word of the meanings is looked up in
-Latin).  If you hover the mouse over the codes in brackets or over an
-analysis (GEN.PL), a small box explains what they mean.  With a right
-click you can copy or look up a word, and Ctrl and F finds a text in the
-results.  When the developer mode pearse_codes is on, the results are
-shown as they are, without colours, because their layout is different.
+The window has four menus: Dictionary (the dictionary editor, the Settings,
+and Quit), Edit (cut, copy and paste), View (find in the results, the size
+of the text, the fonts and the dark mode) and Help (the help and the
+credits).  The results are the same text as on the command line, but laid
+out more clearly: the word looked up is bigger, the dictionary form is in
+bold, and the codes, the forms and the notes have other colours.  You can
+click the first word of an entry to look it up, or double-click any word (a
+word of the meanings is looked up in Latin).  If you hover the mouse over
+the codes in brackets or over an analysis (GEN.PL), a small box explains
+what they mean.  With a right click you can copy or look up a word, and Ctrl
+and F finds a text in the results.  When the developer mode pearse_codes is
+on, the results are shown as they are, without colours, because their layout
+is different.
 
     words.py                          interactive
     words.py amicus est               look up words (a line of Latin)
@@ -1151,13 +1136,13 @@ person singular perfect active indicative").
 
 ### Fuzzy search
 
-Normally the program looks up a word exactly as it was written (well, with
-u/v and i/j as the same letter, and with the spelling tricks of WORDS), so
-with a typo it finds nothing.  That is what the fuzzy search is for.  When
-a word of three letters or more still finds nothing, it tries the words
-one change away (one letter less, one more, one different, or two adjacent
-letters swapped) and shows the results of three of them at most, first
-those of the most frequent entries and of the most probable typos:
+Normally the program looks up a word exactly as it was written (with u/v and
+i/j as the same letter, and with the spelling tricks of WORDS), so with a
+typo it finds nothing.  That is what the fuzzy search is for.  When a word
+of three letters or more still finds nothing, it tries the words one change
+away (one letter less, one more, one different, or two adjacent letters
+swapped) and shows the results of three of them at most, first those of the
+most frequent entries and of the most probable typos:
 
     amcius
       (unknown)
@@ -1187,13 +1172,13 @@ program; in their dialogues, `?` explains each one.  In the window,
 "Settings…" shows all of them, with what each one does; a change there is
 applied immediately.  The parameters are of two kinds.  What the results
 show: show_dictionary_forms, show_only_meanings, use_glosses,
-show_long_vowels, show_stress, show_codes, explain_codes (the age and frequency in
-words), trim_output and trim_medieval.  How words are looked up:
-fuzzy_search, use_affixes, use_tricks, medieval_spellings, read_compounds,
-read_in_context, ignore_unknown_names and near_entries.  The developer modes are
-show_entry_source, pearse_codes and pause_in_screen_output.  In 3.2 three
-more were removed: show_examples (the English example glosses),
-unknowns_only and word_list_check.
+show_long_vowels, show_stress, show_codes, explain_codes (the age and
+frequency in words), trim_output and trim_medieval.  How words are looked
+up: fuzzy_search, use_affixes, use_tricks, medieval_spellings,
+read_compounds, read_in_context, ignore_unknown_names and near_entries.  The
+developer modes are show_entry_source, pearse_codes and
+pause_in_screen_output.  In 3.2 three more were removed: show_examples (the
+English example glosses), unknowns_only and word_list_check.
 
 Until 3.1 there were 33 of them, many only for testing WORDS itself.  Now
 some have been merged (show_age and show_frequency are explain_codes;
@@ -1360,14 +1345,14 @@ file for each in `data/languages/`, named with the code of the language
 (`reference="yes"`): it does not have `<meaning>`s, only the lists of
 words and the numerals.
 
-You choose the language with the list "Meanings in" in the window and on
-the web page, or with F5 in `words_tui.py`; the choice is kept for the
-next time (the setting `language` in the configuration file, `en` unless
-it says otherwise).  `--language es` uses another one for one run of
-`words.py`, and `--languages` lists the ones that exist.  The search to
-Latin (`~E`, the second direction in the window, F2) goes from the
-language chosen.  `words_check.py` also checks the language files, and
-warns about meanings of ids that don't exist.
+You choose the language with the list "Meanings in" in the window and on the
+web page, or with F5 in `words_tui.py`; the choice is kept for the next time
+(the setting `language` in the configuration file, `en` unless it says
+otherwise).  `--language es` uses another one for one run of `words.py`, and
+`--languages` lists the ones that exist.  The search to Latin (`~E`, the
+second direction in the window, F2) goes from the language chosen.
+`words_check.py` also checks the language files, and warns about meanings of
+ids that do not exist.
 
 ### The long vowels
 
@@ -1607,31 +1592,30 @@ Miguel and 168 from Echave-Sustaeta, and the other 40,399 are still
 translations (mostly medieval words and senses that De Miguel does not
 have).
 
-At first the meanings taken from De Miguel were shortened to our style,
-but Nicolas Vaughan preferred his whole definitions.  So now a Spanish
-meaning taken from De Miguel is his definition as he wrote it, with his
-spelling of 1867 (*ú*, *razon*): everything after the headword, the
-grammar and the etymology, without the examples (after "—") and the names
-of the authors he cites; his senses, which he ends with a period, are
-separated by ";" like ours.  And the results say where a Spanish meaning
-comes from, after it: "(De Miguel)" or "(Echave-Sustaeta)".  The search
-from Spanish ignores accents, so *corazón* finds his *corazon*.  In
-`data/languages/es.xml` a meaning taken from a dictionary carries its
-source code (`<meaning entry="12" source="m">`); a meaning without it is a
-translation.  When you change a meaning in the editors, the code goes
-away, since the text is no longer the dictionary's.
+At first the meanings taken from De Miguel were shortened to our style, but
+I preferred his whole definitions.  So now a Spanish meaning taken from De
+Miguel is his definition as he wrote it, with his spelling of 1867 (*ú*,
+*razon*): everything after the headword, the grammar and the etymology,
+without the examples (after "—") and the names of the authors he cites; his
+senses, which he ends with a period, are separated by ";" like ours.  And
+the results say where a Spanish meaning comes from, after it: "(De Miguel)"
+or "(Echave-Sustaeta)".  The search from Spanish ignores accents, so
+*corazón* finds his *corazon*.  In `data/languages/es.xml` a meaning taken
+from a dictionary carries its source code
+(`<meaning entry="12" source="m">`); a meaning without it is a translation.
+When you change a meaning in the editors, the code goes away, since the text
+is no longer the dictionary's.
 
-The same was done for English with Lewis and Short.  Every entry he has
-(30,601 of them) shows his definition: the glosses in italics of his
-senses, without the citations, the Latin examples and the notes on
-grammar, after which the results say "(Lewis and Short)".  An entry
-takes his definition only if it shares words with ours, so a medieval
-or another sense keeps its own meaning.  These definitions are in
-`data/languages/en.xml` (`source="S"`), and the meanings of WORDS stay
-in `data/dictionary.xml`: the search from English looks in both.  His
-proper names were added too, and the words whose grammar differs from
-ours; in all, 8,436 entries come from him (6,653 words and 1,783
-names), and the dictionary has 93,373 entries.
+The same was done for English with Lewis and Short.  Every entry they have
+(30,601 of them) shows their definition: the glosses in italics of its
+senses, without the citations, the Latin examples and the notes on grammar,
+after which the results say "(Lewis and Short)".  An entry takes their
+definition only if it shares words with ours, so a medieval or another sense
+keeps its own meaning.  These definitions are in `data/languages/en.xml`
+(`source="S"`), and the meanings of WORDS stay in `data/dictionary.xml`: the
+search from English looks in both.  Their proper names were added too, and
+the words whose grammar differs from ours; in all, 8,436 entries come from
+them (6,653 words and 1,783 names), and the dictionary has 93,373 entries.
 
 In 3.3 a mistake of these two imports was corrected.  A definition of
 De Miguel or of Lewis and Short had been given to every entry with the
@@ -1686,11 +1670,11 @@ dictionary"), or directly in the file.
 
 Reading the files takes around half a second, so the program keeps what it
 read in a cache (in `~/.cache/py-words` on Linux,
-`~/Library/Caches/py-words` on macOS, `%LOCALAPPDATA%\py-words` on
-Windows) and uses it as long as the files don't change; then the next
-start takes around a quarter of a second.  The cache keeps four data
-folders at most.  `$PY_WORDS_CACHE` gives another folder for it; if it is
-empty, there is no cache.  It is always safe to delete the cache.
+`~/Library/Caches/py-words` on macOS, `%LOCALAPPDATA%\py-words` on Windows)
+and uses it as long as the files do not change; then the next start takes
+around a quarter of a second.  The cache keeps four data folders at most.
+`$PY_WORDS_CACHE` gives another folder for it; if it is empty, there is no
+cache.  It is always safe to delete the cache.
 
 Editing the dictionary
 ----------------------
@@ -1737,11 +1721,11 @@ You can also edit the files by hand: copy the entry of a similar word in
 
     $ python3 words_check.py
 
-This reports, with the line numbers, what WORDS cannot read (malformed
-XML, unknown codes, stems with characters that are not letters), and the
-entries that probably don't do what you wanted (a declension without
-endings, a missing stem, a meaning that is too long, a duplicate).  WORDS
-itself stops at the file and line of the first error.
+This reports, with the line numbers, what WORDS cannot read (malformed XML,
+unknown codes, stems with characters that are not letters), and the entries
+that probably do not do what you wanted (a declension without endings, a
+missing stem, a meaning that is too long, a duplicate).  WORDS itself stops
+at the file and line of the first error.
 
 Data in the original text format (DICTLINE.GEN, INFLECTS.LAT, UNIQUES.LAT,
 ADDONS.LAT) is converted with
@@ -1831,25 +1815,24 @@ came five abbreviations of praenomina that the dictionary did not have
 (Agr., Opet., Sert., Vol., Vop.), Kalen. for the Kalends, and the
 irregular quaesumus.
 
-The fuzzy search is not a new way of searching; it is the normal search,
-but with other spellings.  `fuzzy.edits` makes all the spellings one
-change away from the word (around 350 for a word of seven letters).  From
-Latin, `Analyzer.near_spellings` keeps the ones that are words of the
-dictionary by themselves: stems and endings, irregular forms, qu- pronouns
-and tackons, but not prefixes, suffixes or tricks, because with them
-almost any string becomes something.  It orders them by their most
-frequent entry, and then by how common the typo is (first swapped letters,
-and the letters doubled or not doubled).  To Latin, `ReverseIndex.near`
-keeps the words of the index that find entries of the part of speech asked
-for, ordered by their best entry, and `reverse.spelled` gives them back
-their accents ("corazon" is shown as "corazón").  None of these searches
-go to the cache.  It costs around ten milliseconds for an unknown Latin
-word, and less than one in the search to Latin.  `Session` decides when to
-use it (the setting is on, nothing was found, the word has at least three
-letters and it is not an ignored name or a word that the search to Latin
-skips), and shows the results of the near spellings after the note `(near
-spellings: ...)`, as if you had typed them, but without counting them as
-words of the line.
+The fuzzy search runs the normal search with other spellings.  `fuzzy.edits`
+makes all the spellings one change away from the word (around 350 for a word
+of seven letters).  From Latin, `Analyzer.near_spellings` keeps the ones
+that are words of the dictionary by themselves: stems and endings, irregular
+forms, qu- pronouns and tackons, but not prefixes, suffixes or tricks,
+because with them almost any string becomes something.  It orders them by
+their most frequent entry, and then by how common the typo is (first swapped
+letters, and the letters doubled or not doubled).  To Latin,
+`ReverseIndex.near` keeps the words of the index that find entries of the
+part of speech asked for, ordered by their best entry, and `reverse.spelled`
+gives them back their accents ("corazon" is shown as "corazón").  None of
+these searches go to the cache.  It takes around ten milliseconds for an
+unknown Latin word, and less than one in the search to Latin.  `Session`
+decides when to use it (the setting is on, nothing was found, the word has
+at least three letters and it is not an ignored name or a word that the
+search to Latin skips), and shows the results of the near spellings after
+the note `(near spellings: ...)`, as if you had typed them, but without
+counting them as words of the line.
 
 Changes from the original program
 ---------------------------------
@@ -1880,7 +1863,7 @@ deliberate:
 Testing
 -------
 
-    $ python3 tools/test.py                    # all, at once (1–2 minutes)
+    $ python3 tools/test.py                    # all, at once (2–3 minutes)
     $ python3 tools/test.py test_cli test_editor.TranslationTests
     $ python3 -m unittest discover -s tests    # all, one after the other
     $ uv run python tools/test.py              # all, in the environment of uv
@@ -1893,14 +1876,14 @@ tests share a cache of the dictionary of their own (never the user's),
 made once, and the tests of `words_tui.py` and of the terminal editor
 wait for the program's answers rather than for fixed times.
 
-This runs the unit tests and the regression tests in `tests/regression`,
+The suite has the unit tests and the regression tests in `tests/regression`,
 which compare the output for some inputs (among them, 735 lines of the
 Aeneid) with the expected output.  Some regression tests activate options
-with their own `config.toml`: the English examples and the dictionary
-forms of every kind (`50_forms`), the developer modes
-(`60_developer_modes`), and leaving out dictionary forms or known words.
-After a deliberate change in the output, remake the expected files with
-`UPDATE_GOLDEN=1` and review them with `git diff`.
+with their own `config.toml`: the dictionary forms of every kind
+(`50_forms`), the developer modes (`60_developer_modes`), and the results
+without dictionary forms (`70_no_dictionary_forms`).  After a deliberate
+change in the output, remake the expected files with `UPDATE_GOLDEN=1` and
+review them with `git diff`.
 
 The tests of the windows run out of sight, as `tools/screenshots.py`
 does: Qt draws them on its "offscreen" platform, so nothing shows on the
@@ -2092,10 +2075,9 @@ Version
     what it runs on, the code it took in, what the AppImage and the RPM
     carry or need, and the tools used to make it.  The RPM installs both.
 - 3.24:
-  - On a hi-res display scaled to 200%, the windows' text follows the
-    scaling even when fontconfig fixes a DPI (a rule of 96 in the user's
-    fontconfig settings left it at half its size with the Tk 9 of the
-    RPM).
+  - On a high-resolution display scaled to 200%, the windows' text follows
+    the scaling even when fontconfig fixes a DPI (a rule of 96 in the user's
+    fontconfig settings left it at half its size with the Tk 9 of the RPM).
 - 3.23:
   - Logeion's dictionary is the DMLBS until another one is chosen, in
     all the programs (it was all of them); a choice already made is
@@ -2203,11 +2185,11 @@ Version
     entry it belongs to has it, and the others have their own meanings
     again (see "The Spanish meanings").
 - 3.11:
-  - On a hi-res display with the desktop scaled (for example at 200% in
-    Plasma), the windows of the AppImage came out very small: its Tk
+  - On a high-resolution display with the desktop scaled (for example at
+    200% in Plasma), the windows of the AppImage came out very small: its Tk
     (8.6) ignored the scaling that the desktop gives to X11 programs
-    (`Xft.dpi`).  Now the windows read it, and their text and size grow
-    with it.  (The RPM, with the system's Tk 9, was already right.)
+    (`Xft.dpi`).  Now the windows read it, and their text and size grow with
+    it.  (The RPM, with the system's Tk 9, was already right.)
   - `tools/release.py --rpm` also sends the signed RPM to Copr
     (`--no-copr` skips this).
 - 3.10:
@@ -2316,11 +2298,11 @@ Version
     `data/languages/es.xml` such a meaning carries its source
     (`source="m"`), and the results say it after the meaning: "(De
     Miguel)".
-  - The English meanings come from Lewis and Short (31,755, his
-    definitions made from his glosses) where he has the word and the
+  - The English meanings come from Lewis and Short (31,755, their
+    definitions made from their glosses) where they have the word and the
     sense; the others are those of WORDS.  They are in
-    `data/languages/en.xml` (`source="S"`), and the results say "(Lewis
-    and Short)" after them.
+    `data/languages/en.xml` (`source="S"`), and the results say "(Lewis and
+    Short)" after them.
   - Only English and Spanish remain as languages of the meanings; the
     meanings in French, German, Catalan and Galician of Collatinus were
     taken out.
@@ -2386,7 +2368,7 @@ Version
     Collatinus; the parameter show_long_vowels hides them (see "The long
     vowels").  The new file `data/quantities.xml` has the stems, and the
     endings have an attribute `long` in `data/inflections.xml`.
-  - Medieval spellings are recognized in a more general way (michi,
+  - Medieval spellings are recognised in a more general way (michi,
     ecclesie, hystorie), the prodelision of est is understood (amatust,
     bonumst), and two words declined together (rempublicam) give only the
     forms that agree.  Six abbreviations (Agr., Kalen. ...) and the form
@@ -2420,16 +2402,15 @@ Version
     with "usted" and not with "tú" (for example "Escriba una palabra… y
     pulse Intro", "Haga doble clic", "Pruebe, por ejemplo:").
 - 2.12:
-  - The window is easier to read and to use.  The results are the same
-    text, but laid out more clearly for the eye: the word looked up is
-    bigger, the dictionary form is in bold, and the codes, the forms and
-    the notes have other colours, also in dark mode.  A click on the first
-    word of an entry looks it up, and so does a double click on any word
-    (a word of the meanings is looked up in Latin, and arm-a looks up
-    arma).  If you hover the mouse over the codes in brackets or over an
-    analysis (GEN.PL), a small box explains what they mean.  There is a
-    right-click menu (Copy, Look up), and Ctrl and F finds a text in the
-    results.
+  - The window is easier to read and to use.  The results are the same text,
+    but laid out more clearly: the word looked up is bigger, the dictionary
+    form is in bold, and the codes, the forms and the notes have other
+    colours, also in dark mode.  A click on the first word of an entry looks
+    it up, and so does a double click on any word (a word of the meanings is
+    looked up in Latin, and arm-a looks up arma).  If you hover the mouse
+    over the codes in brackets or over an analysis (GEN.PL), a small box
+    explains what they mean.  There is a right-click menu (Copy, Look up),
+    and Ctrl and F finds a text in the results.
   - The window now has three menus, Dictionary, View and Help, instead of
     the four buttons it had, and before the first search it shows some
     examples to click.
@@ -2640,23 +2621,22 @@ Background
 
 WORDS was written by Colonel William Whitaker (USAF, Retired), who died in
 2010.  The Ada version that py-words started from is a cleaned version of
-his programme, maintained as an exercise of digital preservation.  Its
-lexicon does not register the length of the vowels; py-words takes them
-from Collatinus.
+       his program, maintained as an exercise of digital preservation.  Its
+lexicon does not register the length of the vowels; py-words takes them from
+Collatinus.
 
 Sources
 -------
 
 The dictionary of py-words comes from these works:
 
-- WORDS, by William Whitaker (1936-2010): the starting point of the
-  program, its analyses, its inflections and irregular forms, and the
-  original entries of the dictionary, in
-  the Ada version maintained at
+- WORDS, by William Whitaker (1936-2010): the starting point of the program,
+  its analyses, its inflections and irregular forms, and the original
+  entries of the dictionary, in the Ada version maintained at
   [mk270/whitakers-words](https://github.com/mk270/whitakers-words).
   Whitaker made his dictionary from many others (the Oxford Latin
-  Dictionary, Lewis and Short, Du Cange ...), which the source codes of
-  the entries name (`data/sources.xml`).
+  Dictionary, Lewis and Short, Du Cange ...), which the source codes of the
+  entries name (`data/sources.xml`).
 - R. E. Latham, *Revised Medieval Latin Word-List from British and Irish
   Sources* (London: Oxford University Press for the British Academy,
   1965): 2,444 medieval senses of words that the dictionary had, 21
@@ -2755,11 +2735,11 @@ Licensing
 ---------
 
 py-words is distributed under the GNU General Public License, version 3 or
-(at your option) any later version (see [LICENCE.txt](LICENCE.txt)):
-anybody can use, copy, change and redistribute it, even commercially, but
-a changed or bigger program that includes it must be distributed under the
-same licence, with its source code.  The copyright notices recognize
-Nicolas Vaughan (<nicolasvaughan@proton.me>, 2026) for the Python program and
+(at your option) any later version (see [LICENCE.txt](LICENCE.txt)): anybody
+can use, copy, change and redistribute it, even commercially, but a changed
+or bigger program that includes it must be distributed under the same
+licence, with its source code.  The copyright notices recognise Nicolas
+Vaughan (<nicolasvaughan@proton.me>, 2026) for the Python program and
 William A. Whitaker (1936-2010) for WORDS and its dictionary data.  Until
 version 2.15 py-words was distributed under the MIT License; I changed to
 the GPL so that the program can include code from Collatinus, by Yves

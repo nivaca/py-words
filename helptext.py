@@ -73,7 +73,7 @@ HELP = {
            'chooses it from the texts of the LASLA.'),
     'ignore_unknown_names':
         N_('Do not try spelling tricks on an unknown word that is '
-           'capitalized: it is probably a name.'),
+           'capitalised: it is probably a name.'),
     'near_entries':
         N_('For an unknown word, list the dictionary entries near where it '
            'would be.  This can catch a word whose stem is in the '

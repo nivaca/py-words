@@ -1,5 +1,5 @@
 """Pruebas de tools/bundle-zip.py, que hace el zip de la distribución, y
-del commit que muestra «Acerca de» (version.commit())."""
+del commit que muestra “Acerca de” (version.commit())."""
 
 import os
 import subprocess

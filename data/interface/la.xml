@@ -142,7 +142,7 @@
     <tr>Dele historiam</tr>
   </text>
   <text>
-    <en>Do not try spelling tricks on an unknown word that is capitalized: it is probably a name.</en>
+    <en>Do not try spelling tricks on an unknown word that is capitalised: it is probably a name.</en>
     <tr>Noli artificia orthographie temptare in verbo ignoto quod a littera maiuscula incipit: probabiliter est nomen proprium.</tr>
   </text>
   <text>
@@ -2409,7 +2409,7 @@ Artium et Humanitatum Universitatis de los Andes, Bogotá, Columbia.</tr>
     <tr>In altera directione, a lingua significationum in Latinum, scribe unum verbum et, si placet, partem orationis post ipsum (friend N, friend ADJ; partes orationis sunt N, PRON, ADJ, NUM, ADV, V, PREP, CONJ et INTERJ): enumerantur articuli Latini quorum significationes illud verbum habent, optimi primo.</tr>
   </text>
   <text>
-    <en>When a word finds nothing as it is typed, the program tries other spellings (medieval ones, syncope, two words written as one ...) and says what it did.  With the fuzzy search (on as usual), a word that still finds nothing is followed by the results of its near spellings: amicuss finds amicus.  Unknown words with a capital are taken as names, and left alone.</en>
+    <en>When a word finds nothing as it is typed, the program tries other spellings (medieval ones, syncope, two words written as one ...) and says what it did.  With the fuzzy search (on by default), a word that still finds nothing is followed by the results of its near spellings: amicuss finds amicus.  Unknown words with a capital are taken as names, and left alone.</en>
     <tr>Cum verbum, sicut scriptum est, nichil invenit, programma temptat alias orthographias (mediei evi, syncopen, duo verba tamquam unum scripta ...) et dicit quid fecerit.  Cum inquisitione approximata (que communiter agit), verbum quod adhuc nichil invenit sequuntur inventa orthographiarum vicinarum: amicuss invenit amicus.  Verba ignota cum littera maiuscula habentur pro nominibus, et relinquuntur.</tr>
   </text>
   <text>
@@ -2429,7 +2429,7 @@ Artium et Humanitatum Universitatis de los Andes, Bogotá, Columbia.</tr>
     <tr>In inventis, preme primum verbum articuli ut queratur, vel duplici pressu quodlibet verbum (verbum significationum queritur in Latino).  Indica notas inter uncos vel analysim (GEN.PL) ut videas quid significent.  Pressus dexter verbum transcribit vel querit, et Ctrl et F textum in inventis querit.</tr>
   </text>
   <text>
-    <en>Ctrl and + or − make the text larger or smaller (Ctrl and 0: as usual), and the moon at the bottom right makes the window dark (a sun, then, makes it light again).</en>
+    <en>Ctrl and + or − make the text larger or smaller (Ctrl and 0: the usual size), and the moon at the bottom right makes the window dark (a sun, then, makes it light again).</en>
     <tr>Ctrl et + vel − textum maiorem vel minorem faciunt (Ctrl et 0: ut consuetum), et luna in imo ad dexteram fenestram obscurat (sol deinde eam iterum illuminat).</tr>
   </text>
   <text>
@@ -2793,7 +2793,7 @@ Artium et Humanitatum Universitatis de los Andes, Bogotá, Columbia.</tr>
     <tr>"Quere in" eligit ubi verba querantur: Hic, hoc dictionarium, vel Logeion (logeion.uchicago.edu), dictionaria Universitatis Chicagiensis (Lewis and Short, Georges, Gaffiot, DMLBS, Du Cange …), quod interrete requirit.  Logeion formas flexas non resolvit; ideo quodlibet verbum hic resolvitur et a Logeion petuntur lemmata eius (arma: armum et armo; et ipsum arma, lemma Lewis et Short); primo ostenditur analysis, sine significationibus suis (dixi: dix-ī 1SG.PRF.ACT.IND), et deinde articuli Logeion.  In solo Latino querit: altera directio, lingua significationum, inquisitio approximata et editor dictionarii (qui hoc dictionarium emendat) interim obscurantur.  Index iuxta "Quere in" eligit dictionarium Logeion (Lewis and Short, Gaffiot …) vel omnia; definitio brevis, frequentia et exempla cum quolibet ostenduntur.  Nexus eius ad alia verba ipsa querunt; ceteri in navigatro aperiuntur.  In terminali, F8 fontem mutat et F5 dictionarium; in linea mandatorum, --logeion et --dictionary, et in modo interlocutorio ~G et ~D.  Fons, dictionarium et directio ultimo electa pro proximo initio servantur.</tr>
   </text>
   <text>
-    <en>Where the programs look words up: source = "local" (this dictionary) or "logeion" (the entries of Logeion for the lemmas of the words, which needs the internet); and dictionary = "all" or the code of the only dictionary of Logeion shown (dmlbs, as usual; ls, gaffiot …; words.py --dictionaries lists them).  Kept when changed with "Search in" and the list beside it in the window and on the web page, F8 and F5 in the terminal, and ~G and ~D in interactive mode; --logeion, --local and --dictionary change them for one run.</en>
+    <en>Where the programs look words up: source = "local" (this dictionary) or "logeion" (the entries of Logeion for the lemmas of the words, which needs the internet); and dictionary = "all" or the code of the only dictionary of Logeion shown (dmlbs by default; ls, gaffiot …; words.py --dictionaries lists them).  Kept when changed with "Search in" and the list beside it in the window and on the web page, F8 and F5 in the terminal, and ~G and ~D in interactive mode; --logeion, --local and --dictionary change them for one run.</en>
     <tr>Ubi programmata verba querant: source = "local" (hoc dictionarium) vel "logeion" (articuli Logeion pro lemmatibus verborum, quod interrete requirit); et dictionary = "all" vel nota solius dictionarii Logeion quod ostenditur (dmlbs, ut solet; ls, gaffiot …; words.py --dictionaries ea enumerat).  Servantur cum mutantur per "Quere in" et indicem iuxta ipsum in fenestra et in pagina interretiali, per F8 et F5 in terminali, et per ~G et ~D in modo interlocutorio; --logeion, --local et --dictionary ea mutant pro una vice.</tr>
   </text>
   <text>

@@ -35,11 +35,11 @@
   </text>
   <text>
     <en>the {field} is missing</en>
-    <tr>falta el campo «{field}»</tr>
+    <tr>falta el campo “{field}”</tr>
   </text>
   <text>
     <en>the {field} "{value}" {problem}</en>
-    <tr>el campo «{field}» "{value}" {problem}</tr>
+    <tr>el campo “{field}” "{value}" {problem}</tr>
   </text>
   <text>
     <en>the entry is not in the dictionary</en>
@@ -111,7 +111,7 @@
   </text>
   <text>
     <en>Point at a setting to read more about it.  Changes apply at once and are kept for next time.</en>
-    <tr>Señala un ajuste para saber más sobre él.  Los cambios se aplican al instante y se conservan para la próxima vez.</tr>
+    <tr>Señale un ajuste para saber más sobre él.  Los cambios se aplican al instante y se conservan para la próxima vez.</tr>
   </text>
   <text>
     <en>“{value}” cannot be {setting}: it must be one punctuation character, different from the others and from ~.</en>
@@ -142,7 +142,7 @@
     <tr>Borrar historial</tr>
   </text>
   <text>
-    <en>Do not try spelling tricks on an unknown word that is capitalized: it is probably a name.</en>
+    <en>Do not try spelling tricks on an unknown word that is capitalised: it is probably a name.</en>
     <tr>No probar trucos ortográficos con una palabra desconocida que empieza por mayúscula: probablemente es un nombre.</tr>
   </text>
   <text>
@@ -307,11 +307,11 @@
   </text>
   <text>
     <en>Answer Y or N; Enter keeps the current value, ? gives help, a space skips the rest.</en>
-    <tr>Responde Y (sí) o N (no); Intro mantiene el valor actual, ? da ayuda, un espacio salta el resto.</tr>
+    <tr>Responda Y (sí) o N (no); Intro mantiene el valor actual, ? da ayuda, un espacio salta el resto.</tr>
   </text>
   <text>
     <en>Answer Y or N; Enter keeps the current value, ? gives help, a space skips the rest.  Developer modes are for special purposes.</en>
-    <tr>Responde Y (sí) o N (no); Intro mantiene el valor actual, ? da ayuda, un espacio salta el resto.  Los modos de desarrollo son para usos especiales.</tr>
+    <tr>Responda Y (sí) o N (no); Intro mantiene el valor actual, ? da ayuda, un espacio salta el resto.  Los modos de desarrollo son para usos especiales.</tr>
   </text>
   <text>
     <en>The configuration file is {path}</en>
@@ -467,7 +467,7 @@
   </text>
   <text>
     <en>Answer Y or N, ? for help, Enter to keep, a space to stop.</en>
-    <tr>Responde Y (sí) o N (no), ? para ayuda, Intro para mantener, un espacio para parar.</tr>
+    <tr>Responda Y (sí) o N (no), ? para ayuda, Intro para mantener, un espacio para parar.</tr>
   </text>
   <text>
     <en>Not an acceptable character: it may conflict with another.</en>
@@ -1743,11 +1743,11 @@
   </text>
   <text>
     <en>the verb "to be"</en>
-    <tr>el verbo «ser»</tr>
+    <tr>el verbo “ser”</tr>
   </text>
   <text>
     <en>compound of "to be"</en>
-    <tr>compuesto de «ser»</tr>
+    <tr>compuesto de “ser”</tr>
   </text>
   <text>
     <en>in use throughout</en>
@@ -2139,7 +2139,7 @@ you trust; the dictionary cannot be edited from the browser.
 </en>
     <tr>Solo este equipo puede acceder al servidor, salvo que --host diga otra cosa
 (--host 0.0.0.0: cualquier equipo que pueda llegar a este, como un teléfono
-en la misma red).  No hay contraseñas, así que hazlo solo en una red de
+en la misma red).  No hay contraseñas, así que hágalo solo en una red de
 confianza; el diccionario no puede editarse desde el navegador.</tr>
   </text>
   <text>
@@ -2284,7 +2284,7 @@ Humanidades de la Universidad de los Andes, Bogotá, Colombia.</tr>
   </text>
   <text>
     <en>Answer one of: {codes}; Enter keeps the current one.</en>
-    <tr>Responde uno de: {codes}; Intro mantiene el actual.</tr>
+    <tr>Responda uno de: {codes}; Intro mantiene el actual.</tr>
   </text>
   <text>
     <en>(Ctrl-C does not quit: an empty line twice, or Ctrl-D, quits)</en>
@@ -2409,7 +2409,7 @@ Humanidades de la Universidad de los Andes, Bogotá, Colombia.</tr>
     <tr>En la otra dirección, del idioma de los significados al latín, escriba una palabra y, si lo desea, una categoría gramatical tras ella (amigo N, amigo ADJ; las categorías son N, PRON, ADJ, NUM, ADV, V, PREP, CONJ e INTERJ): se listan las entradas latinas cuyos significados tienen esa palabra, primero las mejores.</tr>
   </text>
   <text>
-    <en>When a word finds nothing as it is typed, the program tries other spellings (medieval ones, syncope, two words written as one ...) and says what it did.  With the fuzzy search (on as usual), a word that still finds nothing is followed by the results of its near spellings: amicuss finds amicus.  Unknown words with a capital are taken as names, and left alone.</en>
+    <en>When a word finds nothing as it is typed, the program tries other spellings (medieval ones, syncope, two words written as one ...) and says what it did.  With the fuzzy search (on by default), a word that still finds nothing is followed by the results of its near spellings: amicuss finds amicus.  Unknown words with a capital are taken as names, and left alone.</en>
     <tr>Cuando una palabra no encuentra nada tal como se escribió, el programa prueba otras grafías (medievales, síncopa, dos palabras escritas como una...) y dice lo que hizo.  Con la búsqueda aproximada (activada por omisión), a una palabra que sigue sin encontrar nada le siguen los resultados de sus grafías cercanas: amicuss encuentra amicus.  Las palabras desconocidas con mayúscula inicial se toman como nombres, y se dejan como están.</tr>
   </text>
   <text>
@@ -2429,8 +2429,8 @@ Humanidades de la Universidad de los Andes, Bogotá, Colombia.</tr>
     <tr>En los resultados, haga clic en la primera palabra de una entrada para buscarla, o doble clic en cualquier palabra (una palabra de los significados se busca en latín).  Ponga el puntero sobre los códigos entre corchetes o sobre un análisis (GEN.PL) para ver qué significan.  El botón derecho copia o busca una palabra, y Ctrl y F buscan un texto en los resultados.</tr>
   </text>
   <text>
-    <en>Ctrl and + or − make the text larger or smaller (Ctrl and 0: as usual), and the moon at the bottom right makes the window dark (a sun, then, makes it light again).</en>
-    <tr>Ctrl y + o − agrandan o achican el texto (Ctrl y 0: como de costumbre), y la luna de abajo a la derecha oscurece la ventana (un sol, entonces, la vuelve a aclarar).</tr>
+    <en>Ctrl and + or − make the text larger or smaller (Ctrl and 0: the usual size), and the moon at the bottom right makes the window dark (a sun, then, makes it light again).</en>
+    <tr>Ctrl y + o − agrandan o achican el texto (Ctrl y 0: el tamaño habitual), y la luna de abajo a la derecha oscurece la ventana (un sol, entonces, la vuelve a aclarar).</tr>
   </text>
   <text>
     <en>Type in the box at the top and press Enter, or "Look up"; the two choices below it give the direction of the search, "Meanings in" the language of the meanings, and "Fuzzy search" whether a word that finds nothing is followed by its near spellings.</en>
@@ -2795,7 +2795,7 @@ Humanidades de la Universidad de los Andes, Bogotá, Colombia.</tr>
     <tr>"Buscar en" elige dónde se buscan las palabras: Local, este diccionario, o Logeion (logeion.uchicago.edu), los diccionarios de la Universidad de Chicago (Lewis y Short, Georges, Gaffiot, DMLBS, Du Cange …), que necesita internet.  Logeion no analiza las formas flexionadas, así que cada palabra se analiza aquí y a Logeion se le piden sus lemas (arma: armum y armo; y arma misma, que es un lema de Lewis y Short); el análisis se muestra primero, sin sus significados (dixi: dix-ī 1SG.PRF.ACT.IND), y luego las entradas de Logeion.  Solo busca en latín: la otra dirección, el idioma de los significados, la búsqueda aproximada y el editor del diccionario (que edita este diccionario) quedan en gris mientras tanto.  La lista junto a "Buscar en" elige el diccionario de Logeion (Lewis y Short, Gaffiot …) o todos; la definición breve, la frecuencia y los ejemplos se muestran con cualquiera.  Sus enlaces a otras palabras las buscan; los demás se abren en el navegador.  En la terminal, F8 cambia la fuente y F5 el diccionario; en la línea de comandos, --logeion y --dictionary, y en el modo interactivo ~G y ~D.  La fuente, el diccionario y la dirección elegidos por última vez se guardan para el próximo arranque.</tr>
   </text>
   <text>
-    <en>Where the programs look words up: source = "local" (this dictionary) or "logeion" (the entries of Logeion for the lemmas of the words, which needs the internet); and dictionary = "all" or the code of the only dictionary of Logeion shown (dmlbs, as usual; ls, gaffiot …; words.py --dictionaries lists them).  Kept when changed with "Search in" and the list beside it in the window and on the web page, F8 and F5 in the terminal, and ~G and ~D in interactive mode; --logeion, --local and --dictionary change them for one run.</en>
+    <en>Where the programs look words up: source = "local" (this dictionary) or "logeion" (the entries of Logeion for the lemmas of the words, which needs the internet); and dictionary = "all" or the code of the only dictionary of Logeion shown (dmlbs by default; ls, gaffiot …; words.py --dictionaries lists them).  Kept when changed with "Search in" and the list beside it in the window and on the web page, F8 and F5 in the terminal, and ~G and ~D in interactive mode; --logeion, --local and --dictionary change them for one run.</en>
     <tr>Dónde buscan las palabras los programas: source = "local" (este diccionario) o "logeion" (las entradas de Logeion para los lemas de las palabras, que necesita internet); y dictionary = "all" o el código del único diccionario de Logeion que se muestra (dmlbs, el habitual; ls, gaffiot …; words.py --dictionaries los lista).  Se guardan al cambiarlos con "Buscar en" y la lista junto a ella en la ventana y en la página web, F8 y F5 en la terminal, y ~G y ~D en el modo interactivo; --logeion, --local y --dictionary los cambian para una ejecución.</tr>
   </text>
   <text>
@@ -3012,7 +3012,7 @@ Humanidades de la Universidad de los Andes, Bogotá, Colombia.</tr>
   </text>
   <text>
     <en>The entries of a word come from the most usual to the least, by how often they occur in the Latin texts of the LASLA; in a line, the reading that fits the sentence comes first (cum before an ablative: the preposition).  A line that starts with ~V gives instead the vocabulary of its words: their lemmas, the most frequent first, with their meanings and forms.</en>
-    <tr>Las entradas de una palabra van de la más usual a la menos, según lo que aparecen en los textos latinos del LASLA; en una línea, va primero la lectura que cuadra con la frase (cum ante un ablativo: la preposición).  Una línea que empieza por ~V da en cambio el vocabulario de sus palabras: sus lemas, los más frecuentes primero, con sus significados y formas.</tr>
+    <tr>Las entradas de una palabra van de la más usual a la menos, según las veces que aparecen en los textos latinos del LASLA; en una línea, va primero la lectura que cuadra con la frase (cum ante un ablativo: la preposición).  Una línea que empieza por ~V da en cambio el vocabulario de sus palabras: sus lemas, los más frecuentes primero, con sus significados y formas.</tr>
   </text>
   <text>
     <en>Show stress</en>

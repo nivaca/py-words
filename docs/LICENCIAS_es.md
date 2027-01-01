@@ -1,13 +1,13 @@
 Software libre que usa py-words
 ===============================
 
-py-words está bajo la Licencia Pública General de GNU, versión 3 o
-posterior (GPL-3.0-or-later; véase [LICENCE.txt](../LICENCE.txt)).  Esta
-lista da el resto del software libre y de código abierto que usa, con la
-licencia de cada uno, con su identificador SPDX cuando lo tiene.  Los
-libros y datos de los que viene el diccionario (Lewis y Short, De Miguel, Wiktionary,
-Echave-Sustaeta, Latham...) no son software; el README los enumera, con
-sus licencias, en "Fuentes".
+py-words está bajo la Licencia Pública General de GNU, versión 3 o posterior
+(GPL-3.0-or-later; véase [LICENCE.txt](../LICENCE.txt)).  Esta lista da el
+resto del software libre y de código abierto que usa, con la licencia de
+cada uno, con su identificador SPDX cuando lo tiene.  Los libros y datos de
+los que viene el diccionario (Lewis y Short, De Miguel, Wiktionary,
+Echave-Sustaeta, Latham...) no son software; el README los enumera, con sus
+licencias, en “Fuentes”.
 
 Las licencias se tomaron del archivo de licencia o de los metadatos de
 paquete de cada proyecto, en noviembre de 2026.  Si alguno cambia de
@@ -17,9 +17,10 @@ licencia, lo que vale es lo que digan sus propios archivos.
 1.  Lo que el programa necesita para funcionar
 ---------------------------------------------
 
-Sin esto py-words no funciona, se use el zip, el RPM, el .deb o una copia del
-repositorio. py-words no lo incluye: viene con Python o con el sistema.
-(La AppImage, el Flatpak y los instaladores sí lo incluyen; véanse las secciones 3 a 5.)
+Sin esto py-words no funciona, se use el zip, el RPM, el .deb o una copia
+del repositorio. py-words no lo incluye: viene con Python o con el sistema.
+(La AppImage, el Flatpak y los instaladores sí lo incluyen; véanse las
+secciones 3 a 5.)
 
 | Software | Para qué lo usa py-words | Licencia |
 |---|---|---|
@@ -37,8 +38,8 @@ Partes de estos están dentro de py-words, en su código o en `data/`.
 
 | Software | Qué tomó py-words de él | Licencia |
 |---|---|---|
-| [WORDS](https://github.com/mk270/whitakers-words), de William Whitaker (1936-2010), en la versión en Ada que mantiene mk270 | el punto de partida: los análisis, las flexiones, las formas irregulares y las entradas originales del diccionario | el permiso de Whitaker "for any and all use of program and data" (citado entero en LICENCE.txt) |
-| [Collatinus](https://github.com/biblissima/collatinus) 11, de Yves Ouvrard y Philippe Verkerk | las vocales largas de los temas y de las desinencias (de sus modelos de flexión), seis abreviaturas y la forma quaesumus; los recuentos de los textos del LASLA (`lemmes.la`, `tags.la`), ahora en `data/frequencies.xml`; la idea de algunos trucos (la prodelisión de est, también tras un enclítico; -iis escrito -is; dos palabras declinadas juntas) su manera de ordenar las lecturas con esos recuentos, su etiquetador (`tagger.py`, que usa un modelo oculto de Márkov corriente donde Collatinus pondera las etiquetas de cada palabra entre sí), su lista de los lemas de un texto (`vocabulary.py`) y su acento por la regla de la penúltima (`stress.py`). Su código (C++) solo se leyó: lo que py-words hace con estas ideas es código nuevo en Python | GNU GPL: sus archivos fuente dicen versión 2 o posterior, y el proyecto lo distribuye ahora bajo la versión 3 |
+| [WORDS](https://github.com/mk270/whitakers-words), de William Whitaker (1936-2010), en la versión en Ada que mantiene mk270 | el punto de partida: los análisis, las flexiones, las formas irregulares y las entradas originales del diccionario | el permiso de Whitaker “for any and all use of program and data” (citado entero en LICENCE.txt) |
+| [Collatinus](https://github.com/biblissima/collatinus) 11, de Yves Ouvrard y Philippe Verkerk | las vocales largas de los temas y de las desinencias (de sus modelos de flexión), seis abreviaturas y la forma quaesumus; los recuentos de los textos del LASLA (`lemmes.la`, `tags.la`), ahora en `data/frequencies.xml`; la idea de algunos trucos (la prodelisión de est, también tras un enclítico; -iis escrito -is; dos palabras declinadas juntas), su manera de ordenar las lecturas con esos recuentos, su etiquetador (`tagger.py`, que usa un modelo oculto de Márkov corriente donde Collatinus pondera las etiquetas de cada palabra entre sí), su lista de los lemas de un texto (`vocabulary.py`) y su acento por la regla de la penúltima (`stress.py`). Su código (C++) solo se leyó: lo que py-words hace con estas ideas es código nuevo en Python | GNU GPL: sus archivos fuente dicen versión 2 o posterior, y el proyecto lo distribuye ahora bajo la versión 3 |
 | El [LASLA](http://web.philo.ulg.ac.be/lasla/) (Laboratoire d'Analyse Statistique des Langues Anciennes, Université de Liège), por medio de Collatinus | las ocurrencias de los lemas, de las clases de formas y de las sucesiones de tres de ellas en sus textos latinos lematizados, contadas por Philippe Verkerk para Collatinus (`data/frequencies.xml`) | distribuidas con Collatinus bajo la GPL de GNU; el LASLA confió sus textos a los autores de Collatinus para esto |
 | [py-logeion](https://github.com/nivaca/py-logeion) 0.2.1, de Nicolas Vaughan | el código que consulta Logeion y muestra sus entradas (`logeion_api.py`, `logeion_entry.py`, `logeion_render.py`, `logeion_dom.py`, `logeion_text.py`) | GNU GPL, versión 3 o posterior (`GPL-3.0-or-later`) |
 
@@ -69,6 +70,7 @@ base; el runtime se descarga aparte, de Flathub, con `flatpak`.
 |---|---|---|
 | [io.qt.PySide.BaseApp](https://github.com/flathub/io.qt.PySide.BaseApp) 6.11, la base de Qt para aplicaciones de PySide6 en Flathub | sus archivos se copian en el Flatpak: PySide6 y shiboken6 6.11 (las ventanas, como en la sección 1) y algunos paquetes de Python que py-words no usa (numpy, PyOpenGL, distro); QtWebEngine se quita | PySide6 y shiboken6: `LGPL-3.0-only`; numpy: `BSD-3-Clause`; PyOpenGL: de tipo BSD; distro: `Apache-2.0`; el manifiesto de la base: licencia MIT |
 | [org.kde.Platform](https://develop.kde.org/docs/getting-started/building/flatpak/) 6.11, el runtime de KDE (no va en el archivo: lo descarga `flatpak`) | Qt 6.11 mismo, Python 3.13 y las bibliotecas del sistema bajo el Flatpak | cada una la suya: Qt `LGPL-3.0-only`; Python `Python-2.0.1`; lo demás del SDK de freedesktop bajo licencias libres |
+
 
 5.  Dentro de los instaladores
 ------------------------------

@@ -151,8 +151,8 @@
   <text en="{1} infinitive">infinitivo {1}</text>
   <text en="{1} {2} participle">participio {1} {2}</text>
   <text en="{1} participle">participio {1}</text>
-  <text en='the verb "to be"'>el verbo «ser»</text>
-  <text en='compound of "to be"'>compuesto de «ser»</text>
+  <text en='the verb "to be"'>el verbo “ser”</text>
+  <text en='compound of "to be"'>compuesto de “ser”</text>
   <text en="takes the genitive">rige genitivo</text>
   <text en="takes the dative">rige dativo</text>
   <text en="takes the ablative">rige ablativo</text>
@@ -245,9 +245,9 @@
   <text en="Syncopated perfect often drops the 'v' and contracts vowel">El perfecto sincopado suele perder la 'v' y contraer la vocal</text>
   <text en="Syncopated perfect sometimes drops the 'is' after 's' or 'x'">El perfecto sincopado a veces pierde el 'is' tras 's' o 'x'</text>
   <!-- Compound tenses and adverbs from adjectives -->
-  <text en="PERF PASSIVE PPL + verb TO_BE =&gt; PASSIVE perfect system">participio perfecto pasivo + verbo «ser» =&gt; sistema de perfecto pasivo</text>
-  <text en="FUT ACTIVE PPL + verb TO_BE =&gt; ACTIVE Periphrastic - about to, going to">participio futuro activo + verbo «ser» =&gt; perifrástica activa - a punto de, que va a</text>
-  <text en="FUT PASSIVE PPL + verb TO_BE =&gt; PASSIVE Periphrastic - should/ought/had to">participio futuro pasivo + verbo «ser» =&gt; perifrástica pasiva - debería/tendría que/había de</text>
+  <text en="PERF PASSIVE PPL + verb TO_BE =&gt; PASSIVE perfect system">participio perfecto pasivo + verbo “ser” =&gt; sistema de perfecto pasivo</text>
+  <text en="FUT ACTIVE PPL + verb TO_BE =&gt; ACTIVE Periphrastic - about to, going to">participio futuro activo + verbo “ser” =&gt; perifrástica activa - a punto de, que va a</text>
+  <text en="FUT PASSIVE PPL + verb TO_BE =&gt; PASSIVE Periphrastic - should/ought/had to">participio futuro pasivo + verbo “ser” =&gt; perifrástica pasiva - debería/tendría que/había de</text>
   <text en="PERF PASSIVE PPL + esse =&gt; PERF PASSIVE INF">participio perfecto pasivo + esse =&gt; infinitivo perfecto pasivo</text>
   <text en="FUT ACTIVE PPL + esse =&gt; PRES Periphastic/FUT ACTIVE INF - be about/going to">participio futuro activo + esse =&gt; perifrástica de presente/infinitivo futuro activo - estar a punto de/ir a</text>
   <text en="FUT PASSIVE PPL + esse =&gt; PRES PASSIVE INF">participio futuro pasivo + esse =&gt; infinitivo presente pasivo</text>
@@ -18629,7 +18629,7 @@
   <meaning entry="17939">con/que tiene doble nombre;</meaning> <!-- dionymus, dionyma, dionymum -->
   <meaning entry="17940" source="m">Nombre de Baco, como Diony̆sĭus;</meaning> <!-- Dionysus, Dionysi -->
   <meaning entry="17941">Dionisio (y larga); (de Siracusa); Dionisio (Ecc); san Dionisio de París;</meaning> <!-- Dionysius, Dionysi(i) -->
-  <meaning entry="17942">planta (desconocida); (con la primera «y» larga); (también llamada casignete);</meaning> <!-- dionysonymphas, dionysonymphados/is -->
+  <meaning entry="17942">planta (desconocida); (con la primera “y” larga); (también llamada casignete);</meaning> <!-- dionysonymphas, dionysonymphados/is -->
   <meaning entry="17943">caído del cielo; [~ rana =&gt; rana de lluvia];</meaning> <!-- diopetes, diopetes, diopetes -->
   <meaning entry="17944" source="m">Especie de rana ó sapo;</meaning> <!-- diopetes, diopetis -->
   <meaning entry="17945" source="m">Dioptra, instrumento para medir las alturas, profundidades y distancias;</meaning> <!-- dioptra, dioptrae -->

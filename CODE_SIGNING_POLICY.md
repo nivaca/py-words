@@ -9,16 +9,17 @@ Until December 2026, the installer for Windows
 with Authenticode, when the workflow `.github/workflows/installers.yml`
 built it from the source of this repository, at the tag of the release.
 
-Since then the releases have no installers for Windows or macOS, and no
-file of py-words is signed with Authenticode. Whoever needs one of those installers makes
-it from the source with `tools/bundle-installer.py` (see the README), and
-an installer made in that way is not signed by anybody. The software that
-an installer carries (Python and its standard library, Qt and PySide6, and the
-rest, listed with their licences in [docs/LICENCES.md](docs/LICENCES.md))
-is not signed by this project either: it is that of its own maintainers.
+Since then the releases have no installers for Windows or macOS, and no file
+of py-words is signed with Authenticode. Whoever needs one of those
+installers makes it from the source with `tools/bundle-installer.py` (see
+the README), and an installer made in that way is not signed by anybody. The
+software that an installer carries (Python and its standard library, Qt and
+PySide6, and the rest, listed with their licences in
+[docs/LICENCES.md](docs/LICENCES.md)) is not signed by this project either:
+it is that of its own maintainers.
 
-Every file of every release has a
-detached signature (`FILE.asc`) made with the project's own GPG key,
+Every file of every release has a detached signature (`FILE.asc`) made with
+the project's own GPG key,
 [packaging/RPM-GPG-KEY-py-words](packaging/RPM-GPG-KEY-py-words); see the
 README.
 
@@ -30,8 +31,9 @@ py-words has one maintainer, who holds every role:
 - Committers and reviewers: [Nicolas Vaughan](https://github.com/nivaca)
 - Approvers: [Nicolas Vaughan](https://github.com/nivaca)
 
-Changes proposed by anyone else (pull requests) are reviewed by him
-before they are merged. Multi-factor authentication is used for GitHub.
+Changes proposed by anyone else (pull requests) are reviewed by the
+maintainer before they are merged. Multi-factor authentication is used for
+GitHub.
 
 Privacy policy
 --------------

@@ -179,10 +179,9 @@
     what it runs on, the code it took in, what the AppImage and the RPM
     carry or need, and the tools used to make it.  The RPM installs both.
 - 3.24:
-  - On a hi-res display scaled to 200%, the windows' text follows the
-    scaling even when fontconfig fixes a DPI (a rule of 96 in the user's
-    fontconfig settings left it at half its size with the Tk 9 of the
-    RPM).
+  - On a high-resolution display scaled to 200%, the windows' text follows
+    the scaling even when fontconfig fixes a DPI (a rule of 96 in the user's
+    fontconfig settings left it at half its size with the Tk 9 of the RPM).
 - 3.23:
   - Logeion's dictionary is the DMLBS until another one is chosen, in
     all the programs (it was all of them); a choice already made is
@@ -290,11 +289,11 @@
     entry it belongs to has it, and the others have their own meanings
     again (see "The Spanish meanings").
 - 3.11:
-  - On a hi-res display with the desktop scaled (for example at 200% in
-    Plasma), the windows of the AppImage came out very small: its Tk
+  - On a high-resolution display with the desktop scaled (for example at
+    200% in Plasma), the windows of the AppImage came out very small: its Tk
     (8.6) ignored the scaling that the desktop gives to X11 programs
-    (`Xft.dpi`).  Now the windows read it, and their text and size grow
-    with it.  (The RPM, with the system's Tk 9, was already right.)
+    (`Xft.dpi`).  Now the windows read it, and their text and size grow with
+    it.  (The RPM, with the system's Tk 9, was already right.)
   - `tools/release.py --rpm` also sends the signed RPM to Copr
     (`--no-copr` skips this).
 - 3.10:
@@ -403,11 +402,11 @@
     `data/languages/es.xml` such a meaning carries its source
     (`source="m"`), and the results say it after the meaning: "(De
     Miguel)".
-  - The English meanings come from Lewis and Short (31,755, his
-    definitions made from his glosses) where he has the word and the
+  - The English meanings come from Lewis and Short (31,755, their
+    definitions made from their glosses) where they have the word and the
     sense; the others are those of WORDS.  They are in
-    `data/languages/en.xml` (`source="S"`), and the results say "(Lewis
-    and Short)" after them.
+    `data/languages/en.xml` (`source="S"`), and the results say "(Lewis and
+    Short)" after them.
   - Only English and Spanish remain as languages of the meanings; the
     meanings in French, German, Catalan and Galician of Collatinus were
     taken out.
@@ -473,7 +472,7 @@
     Collatinus; the parameter show_long_vowels hides them (see "The long
     vowels").  The new file `data/quantities.xml` has the stems, and the
     endings have an attribute `long` in `data/inflections.xml`.
-  - Medieval spellings are recognized in a more general way (michi,
+  - Medieval spellings are recognised in a more general way (michi,
     ecclesie, hystorie), the prodelision of est is understood (amatust,
     bonumst), and two words declined together (rempublicam) give only the
     forms that agree.  Six abbreviations (Agr., Kalen. ...) and the form
@@ -507,16 +506,15 @@
     with "usted" and not with "tú" (for example "Escriba una palabra… y
     pulse Intro", "Haga doble clic", "Pruebe, por ejemplo:").
 - 2.12:
-  - The window is easier to read and to use.  The results are the same
-    text, but laid out more clearly for the eye: the word looked up is
-    bigger, the dictionary form is in bold, and the codes, the forms and
-    the notes have other colours, also in dark mode.  A click on the first
-    word of an entry looks it up, and so does a double click on any word
-    (a word of the meanings is looked up in Latin, and arm-a looks up
-    arma).  If you hover the mouse over the codes in brackets or over an
-    analysis (GEN.PL), a small box explains what they mean.  There is a
-    right-click menu (Copy, Look up), and Ctrl and F finds a text in the
-    results.
+  - The window is easier to read and to use.  The results are the same text,
+    but laid out more clearly: the word looked up is bigger, the dictionary
+    form is in bold, and the codes, the forms and the notes have other
+    colours, also in dark mode.  A click on the first word of an entry looks
+    it up, and so does a double click on any word (a word of the meanings is
+    looked up in Latin, and arm-a looks up arma).  If you hover the mouse
+    over the codes in brackets or over an analysis (GEN.PL), a small box
+    explains what they mean.  There is a right-click menu (Copy, Look up),
+    and Ctrl and F finds a text in the results.
   - The window now has three menus, Dictionary, View and Help, instead of
     the four buttons it had, and before the first search it shows some
     examples to click.

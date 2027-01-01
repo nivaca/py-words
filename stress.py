@@ -41,7 +41,7 @@ def _nuclei(w: str) -> list[tuple[int, int]]:
         if c not in VOWELS:
             i += 1
             continue
-        #  (un espacio fuera de la palabra: '' estaría «en» toda cadena)
+        #  (un espacio fuera de la palabra: '' estaría “en” toda cadena)
         prev = w[i - 1] if i else ' '
         nxt = w[i + 1] if i + 1 < n else ' '
         if c in 'uū' and (prev == 'q' or (prev == 'g' and nxt in VOWELS

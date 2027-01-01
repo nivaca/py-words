@@ -1,14 +1,26 @@
 # Registro de cambios
 
-Los cambios notables de py-words. Las releases, con el zip, la AppImage,
-los instaladores (desde la 3.29), el .deb firmado y el RPM firmado,
-están en
-[GitHub](https://github.com/nivaca/py-words/releases); el RPM para
-Fedora está también en Copr, en `nivaca/py-words`. El repositorio
+Los cambios notables de py-words. Las versiones publicadas, con el zip, la
+AppImage, los instaladores (desde la 3.29), el .deb firmado y el RPM
+firmado, están en [GitHub](https://github.com/nivaca/py-words/releases); el
+RPM para Fedora está también en Copr, en `nivaca/py-words`. El repositorio
 empieza en la 2.13 (2026-10-22); las versiones anteriores se resumen al
-final, sin fechas, a partir de la lista "Versiones" del README.
+final, sin fechas, a partir de la lista “Versiones” del README.
 
 ## Sin publicar
+
+- La documentación y la ayuda, revisadas en español y en inglés: oraciones
+  más llanas, comillas “ ” en todas partes, *la AppImage*, y *versión
+  publicada*, *etiqueta* y *flujo de trabajo* en lugar de las palabras
+  inglesas. Algunos mensajes que trataban de tú tratan ahora de usted. En
+  inglés, una sola ortografía (la británica, con *-ise*) y sin
+  contracciones.
+- Datos que ya no valían, corregidos en los tres README y los tres
+  manuales: el repositorio de F-Droid está en
+  `https://nicolasvaughan.org/fdroid/repo`; el instalador de Linux necesita
+  glibc 2.28 (no 2.17); los manuales dan el repositorio APT y la opción
+  `--meanings-from`; `docs/DESCRIPTION.md` nombra el Wiktionary entre las
+  fuentes.
 
 ## 3.50 — 2026-12-31
 
@@ -23,17 +35,16 @@ final, sin fechas, a partir de la lista "Versiones" del README.
   solo las entradas de uno de los diccionarios con que se hizo py-words,
   cada uno ofrecido en su propio idioma (con los significados en inglés
   WORDS, Latham, Lewis y Short y el Wiktionary; en español De Miguel,
-  Echave-Sustaeta y el Wiktionary): sus propias palabras y las que tienen
-  un significado tomado de él, con ese significado y su nombre detrás (con
+  Echave-Sustaeta y el Wiktionary): sus propias palabras y las que tienen un
+  significado tomado de él, con ese significado y su nombre detrás (con
   Lewis y Short, `quia` pierde su entrada medieval); una palabra que no
   tiene en absoluto muestra sus entradas de siempre, y las formas
-  irregulares se quedan. Se elige en la lista
-  junto a “Buscar en” (que con Local muestra estos diccionarios, y con
-  Logeion los de Logeion), bajo los idiomas de F5 en `words_tui.py`, con
-  la nueva `~M` en el modo interactivo y con `--meanings-from` en la línea
-  de comandos; se guarda para el próximo arranque (`meanings_from` en
-  `[search]`, o en las cookies de un visitante). Módulo nuevo
-  `dictionaries.py`, `tests/test_dictionaries.py`.
+  irregulares se quedan. Se elige en la lista junto a “Buscar en” (que con
+  Local muestra estos diccionarios, y con Logeion los de Logeion), bajo los
+  idiomas de F5 en `words_tui.py`, con la nueva `~M` en el modo interactivo
+  y con `--meanings-from` en la línea de comandos; se guarda para el próximo
+  arranque (`meanings_from` en `[search]`, o en las cookies de un
+  visitante). Módulo nuevo `dictionaries.py`, `tests/test_dictionaries.py`.
 - `tools/release.py --no-zenodo` le pasa `--no-zenodo` al script de
   py-words para Android, que en la 3.48 aún intentó subir a Zenodo el
   depósito de la app, y se detuvo allí, antes del repositorio de F-Droid.
@@ -71,8 +82,8 @@ final, sin fechas, a partir de la lista "Versiones" del README.
 ## 3.47 — 2026-12-17
 - Instalador para Linux (.run): la ventana se abre en sistemas sin las
   bibliotecas de X11 que Qt necesita, como en la AppImage desde la 3.46 (en
-  un Ubuntu 22.04 recién instalado py-words terminaba con "no Qt platform
-  plugin could be initialized"): tools/bundle-installer.py pone las mismas
+  un Ubuntu 22.04 recién instalado py-words terminaba con “no Qt platform
+  plugin could be initialized”): tools/bundle-installer.py pone las mismas
   bibliotecas de Debian 10 en x11-libs/ y el mismo gancho en el
   sitecustomize.py de su Python, y bin/py-words las señala (solo Linux
   x86_64).
@@ -81,7 +92,7 @@ final, sin fechas, a partir de la lista "Versiones" del README.
 - AppImage: la ventana se abre en sistemas sin las bibliotecas de X11 que Qt
   6.5 y posteriores necesitan (un Ubuntu 22.04 recién instalado no tiene
   libxcb-cursor, libxcb-icccm, libxkbcommon-x11 y otras cinco; la AppImage
-  terminaba con "no Qt platform plugin could be initialized"): las lleva, de
+  terminaba con “no Qt platform plugin could be initialized”): las lleva, de
   Debian 10 (glibc 2.28), y carga cada una solo si el sistema no la tiene
   (packaging/appimage/x11_libs.py, al final del sitecustomize.py de su
   Python), con sus avisos de copyright; docs/LICENCIAS_es.md las enumera.
@@ -138,7 +149,7 @@ final, sin fechas, a partir de la lista "Versiones" del README.
   config.toml).
 - Logeion: sus páginas se piden de cuatro en cuatro, así que una línea de
   varias palabras llega mucho antes; la ventana las cuenta en su línea de
-  estado ("Consultando Logeion… 2 de 5") y su botón Buscar se vuelve
+  estado (“Consultando Logeion… 2 de 5”) y su botón Buscar se vuelve
   Detener, y en words_tui.py Esc detiene la búsqueda; los resultados de
   antes se quedan.
 - La ventana (Qt y Tk) tiene Ver > Atrás y Adelante (Alt+Izquierda,
@@ -170,26 +181,26 @@ final, sin fechas, a partir de la lista "Versiones" del README.
   nombres de los idiomas de la interfaz se leen de nuevo solo cuando cambian
   sus archivos. Un formulario enviado desde una página abierta demasiado
   tiempo (tras reiniciarse el servidor) vuelve a su búsqueda con un mensaje,
-  en lugar de un escueto "403 Forbidden".
+  en lugar de un escueto “403 Forbidden”.
 - Logeion: un diccionario que en la página de un lema solo remite a otras
   páginas muestra en su lugar las entradas de esas páginas. El DMLBS pone
-  sus verbos en el infinitivo, así que indicare mostraba solo "See:
-  indicare, See: indicere"; ahora muestra las dos entradas.
-- Logeion: los lemas del DMLBS ya no se cortan en sitios raros ("affaitare,
-  ~iare" con "[OF afaitier…]" y una coma sola en líneas aparte, "[CL]" bajo
-  "indicare"): los saltos de línea de su XML son espacios, como en un
+  sus verbos en el infinitivo, así que indicare mostraba solo “See:
+  indicare, See: indicere”; ahora muestra las dos entradas.
+- Logeion: los lemas del DMLBS ya no se cortan en sitios raros (“affaitare,
+  ~iare” con “[OF afaitier…]” y una coma sola en líneas aparte, “[CL]” bajo
+  “indicare”): los saltos de línea de su XML son espacios, como en un
   navegador, y sus sentidos y sus citas siguen apartados.
 
 ## 3.43 — 2026-12-10
 
 - **En segundo plano, en la bandeja del sistema** (la ventana hecha con
-  Qt).  Tres ajustes nuevos en "Ajustes…": "Seguir en segundo plano" deja
+  Qt).  Tres ajustes nuevos en “Ajustes…”: “Seguir en segundo plano” deja
   py-words corriendo al cerrar la ventana, con su icono en la bandeja del
   sistema, y la ventana vuelve a abrirse al instante, también cuando se
   arranca otra vez `words_gui.py` (el nuevo arranque le pasa sus palabras
-  al programa que corre); "Diccionario > Salir también termina el
-  programa en segundo plano (y su icono en la bandeja)"; y "Empezar con
-  la sesión, en la bandeja del sistema".  Los dos primeros se guardan en
+  al programa que corre); “Diccionario > Salir también termina el
+  programa en segundo plano (y su icono en la bandeja)”; y “Empezar con
+  la sesión, en la bandeja del sistema”.  Los dos primeros se guardan en
   `[window]` de `config.toml`.  Opciones nuevas `--background` (en la
   bandeja, sin ventana) y `--no-tray`.  El Flatpak puede ahora mostrar el
   icono (`org.kde.StatusNotifierWatcher`) y escribir en
@@ -197,7 +208,7 @@ final, sin fechas, a partir de la lista "Versiones" del README.
   pruebas.
 - **Logeion en PythonAnywhere.**  Las cuentas gratuitas de allí solo
   pueden llegar a algunos sitios, y Logeion no es uno de ellos: su proxy
-  lo rechaza ("Tunnel connection failed: 403 Forbidden").  La página web
+  lo rechaza (“Tunnel connection failed: 403 Forbidden”).  La página web
   ahora lo dice y enlaza la misma búsqueda en
   <https://py-words.uniandes.edu.co/>, la copia de la Universidad de los
   Andes, que sí llega a Logeion.
@@ -234,13 +245,13 @@ final, sin fechas, a partir de la lista "Versiones" del README.
 - **De nuevo un Flatpak.** Cada versión trae `py-words-v.VERSIÓN.flatpak`,
   que se instala con `flatpak install --user` y se ejecuta con
   `flatpak run io.github.nivaca.PyWords` (con `cli`, `tui`, `web` ... como
-  en el AppImage). El Flatpak de las 3.15–3.16 compilaba Tcl/Tk para las
+  en la AppImage). El Flatpak de las 3.15–3.16 compilaba Tcl/Tk para las
   ventanas antiguas; este se apoya en la base de Qt para PySide6
   (`io.qt.PySide.BaseApp` 6.11) y el runtime de KDE del mismo Qt, con su
   Python 3.13. `tools/bundle-flatpak.py` lo hace en `build/release/` a
   partir de `packaging/flatpak/`, y `tools/release.py` lo construye, lo
-  firma y lo publica con lo demás (`--no-flatpak` lo deja fuera). No está
-  en Flathub.
+  firma y lo publica con lo demás (`--no-flatpak` lo deja fuera). No está en
+  Flathub.
 
 ## 3.39 — 2026-12-03
 
@@ -271,7 +282,7 @@ final, sin fechas, a partir de la lista "Versiones" del README.
   en él. No se compila ni se instala nada: los scripts se ejecutan desde
   la carpeta, como antes.
 - **Qt o Tk, a gusto.** Ajustes… en la ventana tiene una elección
-  nueva, "Ventanas hechas con": Qt (PySide6) o Tk. Vale para la ventana y
+  nueva, “Ventanas hechas con”: Qt (PySide6) o Tk. Vale para la ventana y
   el editor, se guarda en `[appearance]` de `config.toml` (`windows =
   "qt"` o `"tk"`) y se aplica desde el próximo arranque; el diálogo ofrece
   volver a arrancar enseguida. Si falta la elegida, se usa la otra. La
@@ -298,25 +309,25 @@ final, sin fechas, a partir de la lista "Versiones" del README.
   PySide6 6.9 (sus ruedas funcionan con glibc 2.28 y macOS 12, sistemas
   más antiguos que los que piden las más nuevas), sin las herramientas
   de desarrollo de Qt.
-- Las pruebas de las ventanas se ejecutan en la plataforma "offscreen" de
+- Las pruebas de las ventanas se ejecutan en la plataforma “offscreen” de
   Qt, así que no necesitan pantalla; `tools/screenshots.py` toma la
   ventana de la misma manera, sin el `import` de ImageMagick.
 
 ## 3.36 — 2026-12-01
 
-- Los instaladores para Windows y macOS ya no se publican con las
-  releases. Quien necesite uno lo hace en ese sistema a partir del código
-  fuente, con `tools/bundle-installer.py` (Python 3.13; Inno Setup en
-  Windows, pkgbuild en macOS; sin firmar), que ahora los escribe en
-  `build/installers/` y no en `dist/`. El workflow `installers.yml` se
-  corre solo a mano, para comprobar que se siguen haciendo bien. El
-  instalador de Linux (`.run`) sigue llegando firmado con cada release.
-- Las releases están solo en GitHub; ya no se publican en Codeberg.
-  `tools/release.py` manda primero el RPM a Copr y espera la
-  construcción, y solo entonces pone la etiqueta, la sube y hace la
-  release en GitHub, de modo que nada se publica si la construcción
-  falla. El depósito de Zenodo enlaza solo la etiqueta en GitHub.
-- «Línea de comandos», no «línea de órdenes», en los textos en español
+- Los instaladores para Windows y macOS ya no se publican con las versiones.
+  Quien necesite uno lo hace en ese sistema a partir del código fuente, con
+  `tools/bundle-installer.py` (Python 3.13; Inno Setup en Windows, pkgbuild
+  en macOS; sin firmar), que ahora los escribe en `build/installers/` y no
+  en `dist/`. El flujo de trabajo `installers.yml` se corre solo a mano,
+  para comprobar que se siguen haciendo bien. El instalador de Linux
+  (`.run`) sigue llegando firmado con cada versión.
+- Las versiones se publican solo en GitHub; ya no se publican en Codeberg.
+  `tools/release.py` manda primero el RPM a Copr y espera la construcción, y
+  solo entonces pone la etiqueta, la sube y publica la versión en GitHub, de
+  modo que nada se publica si la construcción falla. El depósito de Zenodo
+  enlaza solo la etiqueta en GitHub.
+- “Línea de comandos”, no “línea de órdenes”, en los textos en español
   (la documentación, la interfaz, los comentarios y los manuales).
 - Las pruebas le dan a un programa de pantalla completa hasta 60 segundos
   para salir después de su última tecla (antes 20): con todas las
@@ -338,9 +349,9 @@ final, sin fechas, a partir de la lista "Versiones" del README.
 - **El vocabulario de un texto**, como lo da Collatinus: sus lemas, los
   más frecuentes primero, con sus significados y las formas en que
   aparecen, las palabras dudosas contadas y las desconocidas al final. En
-  la ventana, "Vocabulario de las palabras" (F5) y "Vocabulario de un
-  archivo…" en el menú Diccionario; en la página web (y en la app para
-  Android), el botón "Vocabulario"; en la línea de comandos, `-V`
+  la ventana, “Vocabulario de las palabras” (F5) y “Vocabulario de un
+  archivo…” en el menú Diccionario; en la página web (y en la app para
+  Android), el botón “Vocabulario”; en la línea de comandos, `-V`
   (`--vocabulary`); en cualquier cuadro de búsqueda, una línea que empiece
   por `~V`. Nuevo módulo `vocabulary.py`.
 - **El acento**: con el nuevo parámetro `show_stress` (desactivado por
@@ -367,16 +378,16 @@ final, sin fechas, a partir de la lista "Versiones" del README.
   el arcaico *sanguen* (sangre), con sus significados de Lewis y Short y
   De Miguel: 93 373 entradas.
 - **Las lecturas más usuales primero.** Las entradas de una palabra se
-  listan según lo que aparecen en los textos latinos clásicos lematizados
-  por el LASLA (Université de Liège), tal como los contó Philippe Verkerk
-  para Collatinus: *suis* muestra *suus* antes que *sus*, *amor* el
-  sustantivo antes que el verbo, *rosarum* rosa antes que rodo. Los
-  recuentos de 22 829 entradas y de 88 clases de formas están en el nuevo
-  archivo `data/frequencies.xml`; el nuevo módulo `usage.py` los pondera
-  como lo hace Collatinus. Las formas irregulares siguen yendo primero, y
-  los pronombres en qu- conservan su orden por clase. `words_check.py` y
-  `words.xsd` conocen el nuevo archivo.
-- Los créditos ("Acerca de", la ayuda, el README, `docs/LICENCIAS_es.md`)
+  listan según las veces que aparecen en los textos latinos clásicos
+  lematizados por el LASLA (Université de Liège), tal como las contó
+  Philippe Verkerk para Collatinus: *suis* muestra *suus* antes que *sus*,
+  *amor* el sustantivo antes que el verbo, *rosarum* rosa antes que rodo.
+  Los recuentos de 22 829 entradas y de 88 clases de formas están en el
+  nuevo archivo `data/frequencies.xml`; el nuevo módulo `usage.py` los
+  pondera como lo hace Collatinus. Las formas irregulares siguen yendo
+  primero, y los pronombres en qu- conservan su orden por clase.
+  `words_check.py` y `words.xsd` conocen el nuevo archivo.
+- Los créditos (“Acerca de”, la ayuda, el README, `docs/LICENCIAS_es.md`)
   dicen qué vino de Collatinus y del LASLA.
 
 ## 3.33 — 2026-11-27
@@ -395,8 +406,8 @@ final, sin fechas, a partir de la lista "Versiones" del README.
 
 ## 3.32 — 2026-11-26
 
-- Logeion no respondía desde el instalador para Windows ("certificate
-  verify failed: self-signed certificate in certificate chain"). El
+- Logeion no respondía desde el instalador para Windows (“certificate
+  verify failed: self-signed certificate in certificate chain”). El
   servidor de Logeion manda la raíz de su cadena, SSL.com TLS RSA Root CA
   2022, que Windows no trae instalada: la baja solo cuando la necesita su
   propio verificador, y el de Python no la pide. Las conexiones con Logeion
@@ -440,7 +451,7 @@ final, sin fechas, a partir de la lista "Versiones" del README.
 
 ## 3.31 — 2026-11-24
 
-- El README dice cómo tener py-words en Android («En Android»): desde las
+- El README dice cómo tener py-words en Android (“En Android”): desde las
   versiones publicadas de la app, con Obtainium o desde su repositorio de
   F-Droid (`https://nivaca.codeberg.page/fdroid/repo`).
 - tools/release.py encuentra también py-words para Android en
@@ -454,12 +465,12 @@ final, sin fechas, a partir de la lista "Versiones" del README.
 
 - **Cada versión firmada**: además del RPM y del .deb, cada archivo
   publicado (el zip, la AppImage, los instaladores) trae su firma OpenPGP
-  (`.asc`), con `SHA256SUMS` y su firma, y con la clave pública; el tag
-  de la versión va firmado también. `tools/release.py` hace ahora
-  siempre el RPM firmado (`--no-rpm` lo omite) y comprueba cada firma con
-  la clave publicada antes de publicar nada (`tools/sign_release.py`);
-  `--installers` firma los de Windows y macOS. Los workflows de GitHub ya
-  no reemplazan la AppImage ni el instalador de Linux firmados. El README
+  (`.asc`), con `SHA256SUMS` y su firma, y con la clave pública; la etiqueta
+  de la versión va firmada también. `tools/release.py` hace ahora siempre el
+  RPM firmado (`--no-rpm` lo omite) y comprueba cada firma con la clave
+  publicada antes de publicar nada (`tools/sign_release.py`); `--installers`
+  firma los de Windows y macOS. Los flujos de trabajo de GitHub ya no
+  reemplazan la AppImage ni el instalador de Linux firmados. El README
   explica cómo comprobar una descarga.
 
 ## 3.29 — 2026-11-22
@@ -483,12 +494,12 @@ final, sin fechas, a partir de la lista "Versiones" del README.
   - Todos dan la orden `py-words` de la AppImage y los paquetes, más
     `py-words uninstall`, y dejan el diccionario de solo lectura, para
     que una actualización no borre lo editado.
-- `.github/workflows/installers.yml` hace los instaladores en GitHub,
-  cada uno en su sistema, instala cada uno, lo prueba (Tk, curses,
-  HTTPS, una búsqueda) y lo quita, y los añade a la release de cada tag.
+- `.github/workflows/installers.yml` hace los instaladores en GitHub, cada
+  uno en su sistema, instala cada uno, lo prueba (Tk, curses, HTTPS, una
+  búsqueda) y lo quita, y los añade a la versión publicada de cada etiqueta.
 - `tools/release.py` hace el instalador de Linux (`--no-installer` no lo
-  hace), y `--installers` copia los de Windows y macOS de la release de
-  GitHub a la de Codeberg.
+  hace), y `--installers` copia los de Windows y macOS de la versión
+  publicada en GitHub a la de Codeberg.
 - Pruebas de los instaladores (`tests/test_installer.py`); los manuales,
   los README y las listas de licencias los describen.
 
@@ -507,14 +518,14 @@ final, sin fechas, a partir de la lista "Versiones" del README.
 ## 3.27 — 2026-11-21
 
 - **Un paquete .deb para Debian, Ubuntu y sus derivados**
-  (`packaging/build-deb.py`), adjunto a las releases con una firma
-  OpenPGP aparte (`.deb.asc`) hecha con la clave del RPM.  Instala lo
-  mismo que el RPM (el programa en `/usr/share/py-words`, la orden
-  `py-words`, los cuatro accesos del menú, los iconos y la
-  documentación) y depende de `python3 (>= 3.13)` y `python3-tk`.  Se
-  arma solo con la biblioteca estándar de Python (un archivo ar con dos
-  tar.xz), así que se hace en Fedora, sin dpkg; como con el RPM, el más
-  reciente se copia también en `dist/`.
+  (`packaging/build-deb.py`), adjunto a cada versión con una firma OpenPGP
+  aparte (`.deb.asc`) hecha con la clave del RPM.  Instala lo mismo que el
+  RPM (el programa en `/usr/share/py-words`, la orden `py-words`, los cuatro
+  accesos del menú, los iconos y la documentación) y depende de
+  `python3 (>= 3.13)` y `python3-tk`.  Se arma solo con la biblioteca
+  estándar de Python (un archivo ar con dos tar.xz), así que se hace en
+  Fedora, sin dpkg; como con el RPM, el más reciente se copia también en
+  `dist/`.
 - `tools/release.py` hace, firma y adjunta el .deb (`--no-deb` lo omite).
 - `tests/test_build_deb.py` hace el paquete en una carpeta temporal,
   comprueba su formato y su contenido, y corre el programa que instala.
@@ -528,7 +539,7 @@ final, sin fechas, a partir de la lista "Versiones" del README.
   y las teclas, con tablas de los códigos, las abreviaturas, las opciones
   y las teclas, y un índice.  El RPM los instala.
 - La interfaz puede estar también en latín medieval
-  (`data/interface/la.xml`; "Latina" en "Idioma de la interfaz",
+  (`data/interface/la.xml`; “Latina” en “Idioma de la interfaz”,
   `--interface la`): los menús, botones, mensajes y ayuda.  Los
   significados siguen en inglés o en español.
 - `README_la.md`: el README en latín medieval, con capturas en latín
@@ -564,16 +575,16 @@ final, sin fechas, a partir de la lista "Versiones" del README.
 - Cuando Logeion es la fuente, su diccionario es el DMLBS (el Dictionary
   of Medieval Latin from British Sources) mientras no se elija otro, en
   todos los programas; antes eran todos. Un diccionario ya elegido se
-  conserva, y "All dictionaries" ("Todos los diccionarios") sigue en la
+  conserva, y “All dictionaries” (“Todos los diccionarios”) sigue en la
   lista.
-- En la página web, "Search in" ("Buscar en") ofrece py-words o Logeion.
+- En la página web, “Search in” (“Buscar en”) ofrece py-words o Logeion.
 
 ## 3.22 — 2026-11-18
 
 - **La página web también puede mostrar las entradas de Logeion**, como
-  ya podían la ventana, la terminal y la línea de comandos. "Search in"
-  ("Buscar en": Local o Logeion) y una lista de los diccionarios de
-  Logeion están junto a "Meanings in" ("Significados en"). Cada palabra
+  ya podían la ventana, la terminal y la línea de comandos. “Search in”
+  (“Buscar en”: Local o Logeion) y una lista de los diccionarios de
+  Logeion están junto a “Meanings in” (“Significados en”). Cada palabra
   se analiza aquí primero, y su análisis va antes de las entradas de
   Logeion para sus lemas; los enlaces a otras palabras de Logeion las
   buscan en la página.
@@ -587,8 +598,8 @@ final, sin fechas, a partir de la lista "Versiones" del README.
 ## 3.21 — 2026-11-17
 
 - La documentación ya no describe la versión que funcionaba en el
-  navegador (Pyodide), que ya no existe: el apartado "Online" del README
-  ("En línea" en `README_es.md`) y las descripciones de `docs/` hablan
+  navegador (Pyodide), que ya no existe: el apartado “Online” del README
+  (“En línea” en `README_es.md`) y las descripciones de `docs/` hablan
   solo del servidor, <https://nivaca.pythonanywhere.com/>. El programa
   no cambia.
 
@@ -625,8 +636,8 @@ final, sin fechas, a partir de la lista "Versiones" del README.
   comandos y de `words_tui.py` salen en color (`colours.py`; `NO_COLOR`
   lo desactiva).
 - El sitio de `nicolasvaughan.org/py-words/` ya no existe, ni su código
-  (`pages/`); el diccionario en línea está en nivaca.pythonanywhere.com.
-  El workflow de GitHub solo corre las pruebas.
+  (`pages/`); el diccionario en línea está en nivaca.pythonanywhere.com. El
+  flujo de trabajo de GitHub solo corre las pruebas.
 - `tools/test.py` ejecuta cada clase de pruebas en un proceso propio, en
   cerca de un minuto y medio en lugar de nueve. Las pruebas de la
   terminal esperan las respuestas de los programas en lugar de tiempos
@@ -634,12 +645,12 @@ final, sin fechas, a partir de la lista "Versiones" del README.
 
 ## 3.17 — 2026-11-13
 
-- **Logeion como segunda fuente.** La ventana ("Search in", "Buscar en":
+- **Logeion como segunda fuente.** La ventana (“Search in”, “Buscar en”:
   Local o Logeion), `words_tui.py` (F8) y la línea de comandos
   (`--logeion`) pueden mostrar, en lugar de las entradas de este
   diccionario, las de Logeion (logeion.uchicago.edu) para los lemas de
   las palabras. py-words analiza primero las palabras, pues Logeion no
-  analiza las formas flexionadas. Una lista junto a "Buscar en" (F5 en
+  analiza las formas flexionadas. Una lista junto a “Buscar en” (F5 en
   la terminal, `--dictionary` en la línea de comandos) muestra solo uno
   de sus diccionarios (Lewis & Short, Gaffiot, Georges, Du Cange ...) o
   todos. Necesita internet.
@@ -664,7 +675,7 @@ final, sin fechas, a partir de la lista "Versiones" del README.
 
 - La ventana tiene un menú Edit (Editar), con Cut, Copy y Paste (Cortar,
   Copiar y Pegar; Ctrl y X, C, V), para el cuadro de búsqueda y el de
-  "Find in results" ("Buscar en los resultados"), o para copiar texto
+  “Find in results” (“Buscar en los resultados”), o para copiar texto
   seleccionado en los resultados.
 - En la terminal, F7 copia todos los resultados tal como son (sin
   cortarlos al ancho de la pantalla), con el programa de portapapeles
@@ -673,19 +684,18 @@ final, sin fechas, a partir de la lista "Versiones" del README.
   línea, como en 80 columnas, se omiten las que van entre F5 y F10, para
   que siempre se vean F1 y F10.
 - El programa es también un Flatpak (`tools/bundle-flatpak.py`,
-  `release.py --flatpak`), adjunto solo a las releases de 3.15 y 3.16.
-  En el Flatpak el diccionario no se puede editar, y el programa lo dice.
+  `release.py --flatpak`), adjunto solo a las versiones 3.15 y 3.16. En el
+  Flatpak el diccionario no se puede editar, y el programa lo dice.
 - La versión que funcionaba en el navegador (Pyodide) ya no se publica:
   su dirección lleva también al servidor.
 
 ## 3.14 — 2026-11-13
 
 - **La interfaz de terminal arranca en la AppImage.** El Python de la
-  AppImage no podía leer cómo se describen la mayoría de las terminales
-  (las de 256 colores, como en Fedora y en Debian 12 y posteriores), y
-  el `tui` se detenía en seguida con "setupterm: could not find
-  terminal". Ahora la AppImage lleva esas descripciones en una forma que
-  su ncurses puede leer.
+  AppImage no podía leer cómo se describen la mayoría de las terminales (las
+  de 256 colores, como en Fedora y en Debian 12 y posteriores), y el `tui`
+  se detenía enseguida con “setupterm: could not find terminal”. Ahora la
+  AppImage lleva esas descripciones en una forma que su ncurses puede leer.
 
 ## 3.13 — 2026-11-13
 
@@ -707,12 +717,11 @@ final, sin fechas, a partir de la lista "Versiones" del README.
   3.3 había pasado por alto copias que solo se distinguían por las
   mayúsculas. Ahora solo la tiene la entrada a la que pertenece, y las
   demás vuelven a tener sus propios significados.
-- La clave con que se firma el RPM queda fijada en
-  `packaging/build-rpm.sh`, que firma solo con ella y, si falta, explica
-  cómo importarla; `release.py --rpm` la busca antes que nada. Al día
-  siguiente la reemplazó una clave nueva,
-  `8187 0643 CA22 1AF9 0C30 554E BE68 32CD 3599 4948` (ed25519, válida
-  hasta 2029), cuya clave pública está en
+- La clave con que se firma el RPM queda fijada en `packaging/build-rpm.sh`,
+  que firma solo con ella y, si falta, explica cómo importarla;
+  `release.py --rpm` la busca antes que nada. Al día siguiente la reemplazó
+  una clave nueva, `8187 0643 CA22 1AF9 0C30 554E BE68 32CD 3599 4948`
+  (ed25519, válida hasta 2029), cuya clave pública está en
   `packaging/RPM-GPG-KEY-py-words`.
 
 ## 3.11 — 2026-11-11
@@ -729,11 +738,11 @@ final, sin fechas, a partir de la lista "Versiones" del README.
 
 ## 3.10 — 2026-11-11
 
-- **Un paquete RPM para Fedora** (`packaging/`), firmado y adjunto a las
-  releases con su clave pública. Instala el programa en
+- **Un paquete RPM para Fedora** (`packaging/`), firmado y adjunto a cada
+  versión con su clave pública. Instala el programa en
   `/usr/share/py-words`, la orden `py-words` (con las órdenes de la
-  AppImage), los cuatro accesos del menú y el icono. `build-rpm.sh
-  --sign` lo firma y se niega a empaquetar una clave privada, y
+  AppImage), los cuatro accesos del menú y el icono. `build-rpm.sh --sign`
+  lo firma y se niega a empaquetar una clave privada, y
   `tools/release.py --rpm` lo construye y lo adjunta.
 - La página web termina con el logo de la Universidad de los Andes
   (Facultad de Artes y Humanidades) y su aviso legal, como lo pidió la
@@ -765,8 +774,8 @@ final, sin fechas, a partir de la lista "Versiones" del README.
   `.desktop` y los iconos (`py-words.png` y `.svg`, en todos los tamaños
   instalados, incluso uno que el programa ya no tiene), y nada más.
   `icons/linux/uninstall.sh` quita lo mismo, por sus nombres exactos.
-- Los títulos, la página web y los accesos del menú dicen "A Latin
-  Dictionary" ("Un diccionario de latín" en español).
+- Los títulos, la página web y los accesos del menú dicen “A Latin
+  Dictionary” (“Un diccionario de latín” en español).
 
 ## 3.6 — 2026-11-05
 
@@ -779,20 +788,20 @@ final, sin fechas, a partir de la lista "Versiones" del README.
 
 ## 3.5 — 2026-11-03
 
-- **Una AppImage para Linux**: un solo archivo, con un Python propio
-  (con Tk), que funciona sin instalar nada. Abre la ventana, y un primer
+- **Una AppImage para Linux**: un solo archivo, con un Python propio (con
+  Tk), que funciona sin instalar nada. Abre la ventana, y un primer
   argumento elige otro programa (`cli`, `tui`, `web`, `edit` ...).
-  `bundle-appimage.py` la hace, y un workflow de GitHub la añade a la
-  release de cada tag que se sube.
+  `bundle-appimage.py` la hace, y un flujo de trabajo de GitHub la añade a
+  la versión publicada de cada etiqueta que se sube.
 - `bundle-zip.py` escribe el zip en `dist/`, y la AppImage va también
   ahí.
 - El diccionario no se puede editar donde no se puede escribir en su
-  carpeta de datos, como en la AppImage: "Edit dictionary…" ("Editar
-  diccionario…") aparece en gris, y los editores dicen por qué en vez de
+  carpeta de datos, como en la AppImage: “Edit dictionary…” (“Editar
+  diccionario…”) aparece en gris, y los editores dicen por qué en vez de
   fallar al guardar.
 - La versión se muestra en el título de la ventana y de los editores, y
   al empezar el modo interactivo.
-- `tools/release.py` hace una release en GitHub y en Codeberg.
+- `tools/release.py` publica una versión en GitHub y en Codeberg.
 
 ## 3.4 — 2026-10-31
 
@@ -802,7 +811,7 @@ final, sin fechas, a partir de la lista "Versiones" del README.
   para una e final, así que *esse*, *bene* o *ille* no dan nada más.
 - Las ventanas se ven mejor. En Linux, el modo claro tiene los colores
   de la página web en lugar del tema gris sencillo de Tk; en los dos
-  modos "Look up" ("Buscar") va en el color de acento, las casillas
+  modos “Look up” (“Buscar”) va en el color de acento, las casillas
   tienen una marca de verificación y los resultados tienen más espacio.
 - La ventana busca las palabras que se le dan en su línea de comandos
   (`python3 words_gui.py perspicio`; con `-e`, hacia el latín).
@@ -816,40 +825,40 @@ final, sin fechas, a partir de la lista "Versiones" del README.
 - En la búsqueda hacia el latín, los significados ya no muestran las
   barras (|) con que WORDS marca los sentidos adicionales de una
   palabra.
-- También en la página web el commit de "About" ("Acerca de") es un
+- También en la página web el commit de “About” (“Acerca de”) es un
   enlace. El README presenta krunner-py-words, que pone el diccionario
   en KRunner.
 
 ## 3.3 — 2026-10-26
 
-- "About" ("Acerca de"; en la ventana, la terminal, la página web, `~A`
+- “About” (“Acerca de”; en la ventana, la terminal, la página web, `~A`
   y `--version`) da el commit del que viene el programa, como la
   dirección de ese commit en GitHub; en la ventana es un enlace con el
   hash corto. El zip y el sitio web lo llevan en un archivo `COMMIT`.
-- El menú Help (Ayuda) de la ventana tiene "Web page" ("Sitio web"),
+- El menú Help (Ayuda) de la ventana tiene “Web page” (“Sitio web”),
   que abre la página del proyecto en GitHub.
-- Los documentos, "Acerca de", la ayuda y `--help` dicen que WORDS fue
+- Los documentos, “Acerca de”, la ayuda y `--help` dicen que WORDS fue
   el punto de partida, que su código y sus datos se rediseñaron, y que
   py-words incluye ahora un nuevo diccionario inglés (Lewis y Short) y
   dos nuevos diccionarios españoles (Echave-Sustaeta y De Miguel).
 
 ## 3.2 — 2026-10-25
 
-Este tag incluye también la 3.1, que no tuvo tag propio.
+Esta etiqueta incluye también la 3.1, que no tuvo una propia.
 
 ### Nuevo
 
-- **El diccionario tiene 93 370 entradas.** Lewis y Short aportó 6653
+- **El diccionario tiene 93 370 entradas.** Lewis y Short aportaron 6653
   palabras raras y 1783 nombres; el *Nuevo diccionario latino-español
-  etimológico* (1867) de R. de Miguel, 25 149 palabras y nombres, y
-  Latham, 16 995 palabras medievales más.
+  etimológico* (1867) de R. de Miguel, 25 149 palabras y nombres, y Latham,
+  16 995 palabras medievales más.
 - Los significados en español vienen de De Miguel (50 678, sus
   definiciones enteras, con su ortografía) y de Echave-Sustaeta (168)
   donde tienen la palabra; los otros 42 515 son traducciones. Los
-  resultados nombran la fuente tras el significado: "(De Miguel)".
-- Los significados en inglés vienen de Lewis y Short (31 755) donde él
-  tiene la palabra y el sentido; los demás son los de WORDS. Los
-  resultados dicen "(Lewis and Short)" tras ellos.
+  resultados nombran la fuente tras el significado: “(De Miguel)”.
+- Los significados en inglés vienen de Lewis y Short (31 755) donde tienen
+  la palabra y el sentido; los demás son los de WORDS. Los resultados dicen
+  “(Lewis and Short)” tras ellos.
 - En la 3.1, la versión en línea arranca con una barra de carga, y su
   zip es más pequeño (3,2 MB en lugar de 4,4): los significados en
   francés, alemán, catalán y gallego se descargaban solo cuando se
@@ -872,8 +881,8 @@ Este tag incluye también la 3.1, que no tuvo tag propio.
 
 ## 3.0 — 2026-10-23
 
-Este tag incluye también la 2.16, que no tuvo tag propio; el nuevo primer
-número señala los cambios de la 2.16.
+Esta etiqueta incluye también la 2.16, que no tuvo una propia; el nuevo
+primer número señala los cambios de la 2.16.
 
 ### Nuevo
 
@@ -892,9 +901,9 @@ número señala los cambios de la 2.16.
   abreviaturas (*Agr.*, *Kalen.* ...) y la forma *quaesumus*: 44 386
   entradas.
 - El programa dice de dónde viene su diccionario (WORDS, Latham,
-  Echave-Sustaeta y Collatinus) y bajo qué licencia, en "About" ("Acerca
-  de"), en una nueva última sección de la ayuda, "Sources and licence"
-  ("Fuentes y licencia"), en el README y en `docs/`. Los diccionarios y
+  Echave-Sustaeta y Collatinus) y bajo qué licencia, en “About” (“Acerca
+  de”), en una nueva última sección de la ayuda, “Sources and licence”
+  (“Fuentes y licencia”), en el README y en `docs/`. Los diccionarios y
   las personas a quienes Collatinus agradece reciben aquí también el
   agradecimiento.
 
@@ -909,13 +918,13 @@ número señala los cambios de la 2.16.
   se lee sin quejas.
 - El modo oscuro se elige con una luna (☾), que se vuelve un sol (☀)
   mientras la ventana o la página están oscuras, en lugar de la casilla
-  "Dark mode" ("Modo oscuro").
-- El botón "Usual settings" se llama ahora "Default settings" ("Ajustes
-  por defecto").
+  “Dark mode” (“Modo oscuro”).
+- El botón “Usual settings” se llama ahora “Default settings” (“Ajustes
+  por defecto”).
 
 ## 2.15 — 2026-10-22
 
-Este tag incluye también la 2.14.
+Esta etiqueta incluye también la 2.14.
 
 - El diccionario se comparó con la lista de latín medieval de R. E.
   Latham, y ahora tiene 44 380 entradas (antes, 39 846), todas con sus
@@ -928,8 +937,8 @@ Este tag incluye también la 2.14.
   añadieron 254, en inglés y en español, con el nuevo código de fuente
   A.
 - Una entrada puede tener varias fuentes (`source="O M"`), y los códigos
-  las muestran con "+" (`[XXXCO+M]`); los editores del diccionario tienen
-  un campo "otras fuentes", y `words_check.py` revisa cada una.
+  las muestran con “+” (`[XXXCO+M]`); los editores del diccionario tienen
+  un campo “otras fuentes”, y `words_check.py` revisa cada una.
 - Los menús de la ventana siguen también el modo oscuro.
 - `tools/screenshots.py` hace las imágenes del README.
 
@@ -958,22 +967,22 @@ Estas versiones son anteriores al repositorio y no tienen fechas.
   cuatro botones, un menú del botón derecho y Ctrl y F en los
   resultados. La página web tiene lo mismo, a partir de `layout.py`.
 - 2.11: las palabras escritas con marcas de cantidad, breves, diéresis o
-  las ligaduras æ y œ se leen bien (*amīcus* se buscaba como "am" y
-  "cus").
-- 2.10: "Fuzzy search" ("Búsqueda aproximada") es una casilla en la
+  las ligaduras æ y œ se leen bien (*amīcus* se buscaba como “am” y
+  “cus”).
+- 2.10: “Fuzzy search” (“Búsqueda aproximada”) es una casilla en la
   pantalla principal de la ventana y de la página web.
 - 2.9: la versión en línea arranca más rápido, con la caché del
   diccionario guardada en el navegador (IndexedDB).
-- 2.8: una ayuda en cada programa (`guide.py`): "Help" ("Ayuda"), F1,
+- 2.8: una ayuda en cada programa (`guide.py`): “Help” (“Ayuda”), F1,
   `~H` y `--guide`.
 - 2.7: **una búsqueda aproximada**: cuando una palabra de tres letras o
   más no encuentra nada, la siguen los resultados de hasta tres grafías
-  cercanas ("amicuss" encuentra *amicus*); `--no-fuzzy` la desactiva.
+  cercanas (“amicuss” encuentra *amicus*); `--no-fuzzy` la desactiva.
 - 2.6: la versión en línea recoge una versión nueva en la visita
   siguiente.
 - 2.5: el diccionario está en línea, en
-  <https://nicolasvaughan.org/py-words/>, publicado en GitHub Pages con
-  cada push.
+  <https://nicolasvaughan.org/py-words/>, publicado en GitHub Pages con cada
+  envío.
 - 2.4: una primera versión que funciona en el navegador, sin servidor
   (Pyodide).
 - 2.3: las capturas de pantalla del README en español muestran los
@@ -992,7 +1001,7 @@ Estas versiones son anteriores al repositorio y no tienen fechas.
   terminal.
 - 1.6: las búsquedas se recuerdan entre sesiones, y las comparten la
   línea de comandos y la ventana.
-- 1.5: un diálogo "Settings…" ("Ajustes…") en la ventana; el parámetro
+- 1.5: un diálogo “Settings…” (“Ajustes…”) en la ventana; el parámetro
   `use_glosses`.
 - 1.4: los análisis se escriben con las abreviaturas de las Leipzig
   Glossing Rules (`GEN.PL`, `2SG.PRF.ACT.IND`), guardadas en

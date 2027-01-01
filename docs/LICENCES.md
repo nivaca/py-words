@@ -17,9 +17,10 @@ its own files say what holds.
 1. What the program runs on
 ---------------------------
 
-These are needed to run py-words, from the zip, the RPM, the .deb or a clone.
-py-words does not include them: they come with Python or with the system.
-(The AppImage, the Flatpak and the installers do include them; see sections 3 to 5.)
+These are needed to run py-words, from the zip, the RPM, the .deb or a
+clone. py-words does not include them: they come with Python or with the
+system. (The AppImage, the Flatpak and the installers do include them; see
+sections 3 to 5.)
 
 | Software | What py-words uses it for | Licence |
 |---|---|---|
@@ -38,7 +39,7 @@ Parts of these are inside py-words, in its code or in `data/`.
 | Software | What py-words took from it | Licence |
 |---|---|---|
 | [WORDS](https://github.com/mk270/whitakers-words), by William Whitaker (1936-2010), in the Ada version maintained by mk270 | the starting point: the analyses, the inflections, the irregular forms and the original entries of the dictionary | Whitaker's permission "for any and all use of program and data" (quoted in full in LICENCE.txt) |
-| [Collatinus](https://github.com/biblissima/collatinus) 11, by Yves Ouvrard and Philippe Verkerk | the long vowels of the stems and of the endings (from its inflection models), six abbreviations and the form quaesumus; the counts of the LASLA texts (`lemmes.la`, `tags.la`), now in `data/frequencies.xml`; the ideas of some tricks (the prodelision of est, also after an enclitic; -iis written -is; two words declined together) its way of ordering the readings by those counts, its tagger (`tagger.py`, which uses an ordinary hidden Markov model where Collatinus weighs each word's tags among themselves), its list of the lemmas of a text (`vocabulary.py`) and its stress by the rule of the penult (`stress.py`). Its code (C++) was only read: what py-words does with these ideas is new Python code | GNU GPL: its source files say version 2 or later, and the project now distributes it under version 3 |
+| [Collatinus](https://github.com/biblissima/collatinus) 11, by Yves Ouvrard and Philippe Verkerk | the long vowels of the stems and of the endings (from its inflection models), six abbreviations and the form quaesumus; the counts of the LASLA texts (`lemmes.la`, `tags.la`), now in `data/frequencies.xml`; the ideas of some tricks (the prodelision of est, also after an enclitic; -iis written -is; two words declined together), its way of ordering the readings by those counts, its tagger (`tagger.py`, which uses an ordinary hidden Markov model where Collatinus weighs each word's tags among themselves), its list of the lemmas of a text (`vocabulary.py`) and its stress by the rule of the penult (`stress.py`). Its code (C++) was only read: what py-words does with these ideas is new Python code | GNU GPL: its source files say version 2 or later, and the project now distributes it under version 3 |
 | The [LASLA](http://web.philo.ulg.ac.be/lasla/) (Laboratoire d'Analyse Statistique des Langues Anciennes, Université de Liège), through Collatinus | the occurrences of the lemmas, of the kinds of forms and of the sequences of three of them in its lemmatised Latin texts, counted by Philippe Verkerk for Collatinus (`data/frequencies.xml`) | distributed with Collatinus under the GNU GPL; the LASLA entrusted its texts to the authors of Collatinus for this |
 | [py-logeion](https://github.com/nivaca/py-logeion) 0.2.1, by Nicolas Vaughan | the code that asks Logeion and shows its entries (`logeion_api.py`, `logeion_entry.py`, `logeion_render.py`, `logeion_dom.py`, `logeion_text.py`) | GNU GPL, version 3 or later (`GPL-3.0-or-later`) |
 
@@ -68,6 +69,7 @@ brings; the runtime is downloaded apart, from Flathub, by `flatpak`.
 |---|---|---|
 | [io.qt.PySide.BaseApp](https://github.com/flathub/io.qt.PySide.BaseApp) 6.11, the base of Qt for PySide6 apps on Flathub | its files are copied into the Flatpak: PySide6 and shiboken6 6.11 (the windows, as in section 1), and some Python packages py-words does not use (numpy, PyOpenGL, distro); QtWebEngine is removed | PySide6 and shiboken6: `LGPL-3.0-only`; numpy: `BSD-3-Clause`; PyOpenGL: BSD-style; distro: `Apache-2.0`; the manifest of the base: MIT License |
 | [org.kde.Platform](https://develop.kde.org/docs/getting-started/building/flatpak/) 6.11, the KDE runtime (not in the file: `flatpak` downloads it) | Qt 6.11 itself, Python 3.13 and the libraries of the system under the Flatpak | each its own: Qt `LGPL-3.0-only`; Python `Python-2.0.1`; the rest of the freedesktop SDK under free licences |
+
 
 5. Inside the installers
 ------------------------

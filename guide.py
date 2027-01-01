@@ -61,7 +61,7 @@ SEARCHING = (
        'have that word are listed, the best first.'),
     N_('When a word finds nothing as it is typed, the program tries other '
        'spellings (medieval ones, syncope, two words written as one ...) '
-       'and says what it did.  With the fuzzy search (on as usual), a word '
+       'and says what it did.  With the fuzzy search (on by default), a word '
        'that still finds nothing is followed by the results of its near '
        'spellings: amicuss finds amicus.  Unknown words with a capital are '
        'taken as names, and left alone.'),
@@ -93,8 +93,8 @@ WINDOW = (
        'Latin).  Point at the codes in brackets or at an analysis (GEN.PL) '
        'to see what they mean.  A right click copies or looks up a word, '
        'and Ctrl and F finds a text in the results.'),
-    N_('Ctrl and + or − make the text larger or smaller (Ctrl and 0: as '
-       'usual), and the moon at the bottom right makes the window dark (a '
+    N_('Ctrl and + or − make the text larger or smaller (Ctrl and 0: the '
+       'usual size), and the moon at the bottom right makes the window dark (a '
        'sun, then, makes it light again).'),
     N_('"Search in" chooses where the words are looked up: Local, this '
        'dictionary, or Logeion (logeion.uchicago.edu), the dictionaries of '

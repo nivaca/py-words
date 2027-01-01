@@ -49,7 +49,7 @@
 \SetTracking{ encoding = *, shape = sc }{ 30 }
 \SetTracking[context = notracking, ]{encoding = *}{0}
 
-\usepackage[autostyle=false, style=british]{csquotes}
+\usepackage[autostyle=false, style=american]{csquotes}
 \usepackage{latexcolors}
 
 \newcommand{\Rojo}{\color[HTML]{8B0000}}
@@ -126,7 +126,7 @@
   \end{minipage}}
 
 
-\date{2026-11-28}
+\date{2027-01-01}
 
 % The pictures, made by tools/screenshots.py
 \graphicspath{{img/}}
@@ -284,8 +284,8 @@ Requirit Python 3.13 vel posterius, et interrete prima vice, ut Python
 trahat quod in institutorem intrat. In Windows requirit etiam Inno Setup
 (\url{https://jrsoftware.org/isinfo.php}); in macOS, \texttt{pkgbuild} et
 \texttt{productbuild}, que cum systemate veniunt. Facit institutorem pro
-architectura computatri et ponit eum in \texttt{build/installers/}. Institutor sic
-factus a nemine signatur. Si eum facere non vis, adhibe ZIP
+architectura computatri et ponit eum in \texttt{build/installers/}.
+Institutor sic factus a nemine signatur. Si eum facere non vis, adhibe ZIP
 (sectio~\ref{sec:zip}).
 
 \begin{description}
@@ -352,8 +352,8 @@ $ uv run words_gui.py
 \subsection{De AppImage (Linux)}
 
 \index{appimage@AppImage}%
-AppImage est unus fasciculus qui suum proprium Python fert, cum Qt (glibc 2.28 vel posteriore). Fit
-exsecutabilis et aperitur:
+AppImage est unus fasciculus qui suum proprium Python fert, cum Qt (glibc
+2.28 vel posteriore). Fit exsecutabilis et aperitur:
 
 \begin{verbatim}
 $ chmod +x py-words-v.3.50-x86_64.AppImage
@@ -424,20 +424,23 @@ potest; unde nec ibi dictionarium emendari potest, sicut in AppImage.
 \subsection{Debian et Ubuntu}
 
 \index{debian et ubuntu (deb)@Debian et Ubuntu (.deb)}%
-Fasciculus \texttt{.deb} eadem instituit que RPM, et etiam utitur Python
-et PySide6 systematis. Requirit Python 3.13 vel posteriorem (Debian 13, Ubuntu
-25.04 vel posteriores); \texttt{apt} simul instituit \texttt{python3-pyside6.qtwidgets}:
+Fasciculus \texttt{.deb} eadem instituit que RPM, et etiam utitur Python et
+PySide6 systematis. Requirit Python 3.13 vel posteriorem (Debian 13, Ubuntu
+25.04 vel posteriores); \texttt{apt} simul instituit
+\texttt{python3-pyside6.qtwidgets}:
 
 \begin{verbatim}
 $ sudo apt install ./py-words_3.50-1_all.deb
 \end{verbatim}
 
 \noindent
-Subscriptio eius seorsum venit, in fasciculo \texttt{.deb.asc}, facta
-eadem clave qua RPM; \texttt{gpg --verify} eam probat clave importata.
-Mandatum \texttt{py-words} deinde aperit programmata, sicut cum RPM, et
-\texttt{sudo apt remove py-words} ipsum removet. Nullum est repositorium:
-quelibet nova versio eodem modo manu instituitur.
+Subscriptio eius seorsum venit, in fasciculo \texttt{.deb.asc}, facta eadem
+clave qua RPM; \texttt{gpg --verify} eam probat clave importata. Mandatum
+\texttt{py-words} deinde aperit programmata, sicut cum RPM, et \texttt{sudo
+apt remove py-words} ipsum removet. Ut quelibet nova versio per \texttt{apt
+upgrade} veniat, adde semel repositorium APT programmatum meorum,
+\url{https://github.com/nivaca/apt}, eadem clave subscriptum; README mandata
+dat.
 
 \subsection{De loco in tabella applicationum}
 
@@ -541,8 +544,8 @@ Infra sunt electiones inquisitionis:
   \menu{Anglice\,$\rightarrow$\,Latine} (cum significationibus Hispanicis,
   \menu{Hispanice} loco \menu{Anglice});
 \item[Significationes] lingua significationum (capitulum~\ref{sec:languages});
-\item[Inquisitio approximata] cum verbum nichil invenit, inventa orthographiarum
-  vicinarum (capitulum~\ref{sec:fuzzy}).
+\item[Inquisitio approximata] cum verbum nichil invenit, inventa
+  orthographiarum vicinarum (capitulum~\ref{sec:fuzzy}).
 \end{description}
 
 \noindent
@@ -588,8 +591,8 @@ indicem linguarum aperit.
   litterarum, et \menu{Modus obscurus}.
 \item[Auxilium] \menu{Auxilium}, ductus ad querendum et ad inventa legenda;
   \menu{Quid novi\ldots}, quid queque versio attulerit, novissima prima;
-  \menu{Pagina interretialis}, pagina programmatis; \menu{De programmate}, versio et nomina
-  auctorum.
+  \menu{Pagina interretialis}, pagina programmatis; \menu{De programmate},
+  versio et nomina auctorum.
 \end{description}
 
 \subsection{Quomodo textus in inventis queratur}
@@ -604,10 +607,10 @@ virgam sub inventis. Quod ibi scribitur, dum scribitur, illuminatur;
 
 \index{typi litterarum}\index{magnitudo textus}\index{monitoria subtilia}%
 \key{Ctrl++} et \key{Ctrl+-} textum maiorem et minorem faciunt, et
-\key{Ctrl+0} magnitudinem consuetam reddit. \menu{Aspectus\then Typi litterarum\ldots}
-eligit typos litterarum: unum latitudinis fixe pro inventis, quia
-columne eorum ordinate manere debent, et alterum pro reliqua fenestra.
-Ambo servantur. In monitorio subtili fenestre sequuntur scalam
+\key{Ctrl+0} magnitudinem consuetam reddit. \menu{Aspectus\then Typi
+litterarum\ldots} eligit typos litterarum: unum latitudinis fixe pro
+inventis, quia columne eorum ordinate manere debent, et alterum pro reliqua
+fenestra. Ambo servantur. In monitorio subtili fenestre sequuntur scalam
 desktopii.
 
 \section{De inquisitione}
@@ -681,11 +684,11 @@ amicus
 \end{verbatim}
 
 \noindent
-Inquisitio in Latinum idem facit cum verbis significationum:
-\textit{freind} invenit \textit{friend}, et \textit{wolfs} invenit
-\textit{wolf}. Agit nisi auferatur: \menu{Inquisitio approximata} in fenestra et in
-pagina interretiali, \key{F3} in terminali, vel \texttt{--no-fuzzy} in
-linea mandatorum, pro una vice.
+Inquisitio in Latinum idem facit cum verbis significationum: \textit{freind}
+invenit \textit{friend}, et \textit{wolfs} invenit \textit{wolf}. Agit nisi
+auferatur: \menu{Inquisitio approximata} in fenestra et in pagina
+interretiali, \key{F3} in terminali, vel \texttt{--no-fuzzy} in linea
+mandatorum, pro una vice.
 
 \subsection{De vocabulario textus}
 \label{sec:vocabulary}
@@ -755,11 +758,11 @@ amicorum
   (Wiktionary).
   \texttt{[en]} ante significationem dicit quod non est translata, sed
   Anglice datur.
-\item Deinde veniunt forme quas verbum esse potest: radix et terminatio,
-  per lineolam iuncte, cum vocalibus longis notatis ubi noscuntur
-  (\textit{amīc-ōrum}), et que forma sit, per abbreviationes capituli~\ref{sec:glosses}.
-  Eadem scriptura potest esse plures forme: \textit{amīc-ōrum} adiectivi
-  est masculinum et neutrum.
+\item Deinde veniunt forme quas verbum esse potest: radix et terminatio, per
+  lineolam iuncte, cum vocalibus longis notatis ubi noscuntur
+  (\textit{amīc-ōrum}), et que forma sit, per abbreviationes
+  capituli~\ref{sec:glosses}. Eadem scriptura potest esse plures forme:
+  \textit{amīc-ōrum} adiectivi est masculinum et neutrum.
 \item Linea ante articulum potest dicere quomodo verbum inventum sit:
   prefixum, suffixum vel encliticum, cum significatione sua, vel
   mutatio orthographie.
@@ -967,15 +970,16 @@ Abbreviatio & Significatio\\
 
 \index{significationes (electio)}\index{significationes Hispanice}\index{De Miguel}\index{Echave-Sustaeta}%
 Significationes sunt Anglice vel Hispanice, et similiter cetera inventa
-(\enquote{sustantivo, 2.ª declinación, masculino}); abbreviationes
-glossarum in utraque eedem sunt. Significationes Hispanice veniunt ex
-dictionario De Miguel ubicumque verbum habet, sicut ipse eas scripsit
-anno 1867, cum sua orthographia (\textit{razon}, \textit{á}), et hoc in
-fine dicunt, \enquote{(De Miguel)}; pauce ex Echave-Sustaeta veniunt, et
-pauce ex Wiktionario Hispanico, \enquote{(Wiktionary)}; cetere ex Anglico translate sunt. Eligitur per \menu{Significationes} in
-fenestra et in pagina interretiali, per \key{F5} in terminali, vel per
-\texttt{--language es} in linea mandatorum, pro una vice. Inquisitio in
-Latinum incipit a lingua electa.
+(\enquote{sustantivo, 2.ª declinación, masculino}); abbreviationes glossarum
+in utraque eedem sunt. Significationes Hispanice veniunt ex dictionario De
+Miguel ubicumque verbum habet, sicut ipse eas scripsit anno 1867, cum sua
+orthographia (\textit{razon}, \textit{á}), et hoc in fine dicunt,
+\enquote{(De Miguel)}; pauce ex Echave-Sustaeta veniunt, et pauce ex
+Wiktionario Hispanico, \enquote{(Wiktionary)}; cetere ex Anglico translate
+sunt. Eligitur per \menu{Significationes} in fenestra et in pagina
+interretiali, per \key{F5} in terminali, vel per \texttt{--language es} in
+linea mandatorum, pro una vice. Inquisitio in Latinum incipit a lingua
+electa.
 
 \subsection{De articulis unius dictionarii}
 \label{sec:meanings-from}
@@ -1112,6 +1116,7 @@ Optio & Quid faciat\\
 \texttt{--dictionaries} & enumerat dictionaria Logeion\\
 \texttt{--language CODE} & lingua significationum (\texttt{en}, \texttt{es})\\
 \texttt{--languages} & enumerat linguas significationum\\
+\texttt{--meanings-from DICT} & solos articulos unius dictionarii (capitulum~\ref{sec:meanings-from})\\
 \texttt{--interface CODE} & lingua interfaciei\\
 \texttt{--datadir DIR} & fasciculi datorum in capsula DIR\\
 \texttt{--guide} & imprimit auxilium: quomodo inventa legantur\\
@@ -1211,13 +1216,13 @@ Clavis & Actio\\
 \texttt{words\_web.py} incipit parvum servitrum et aperit navigatrum ad
 \url{http://127.0.0.1:8000/}, vel ad aliam portam si hec occupata est
 (descriptio~\ref{fig:web_la}). Pagina habet aream inquisitionis,
-directionem, \menu{Significationes}, \menu{Inquisitio approximata}, \menu{Quere in},
-bullam \menu{Vocabularium} (capitulum~\ref{sec:vocabulary}), et
-inventa sicut in fenestra, cum eisdem nexibus et explanationibus; infra,
-inquisitiones priores, omnes optiones, auxilium et nomina auctorum. Luna
-paginam obscurat, et sol iterum illuminat; donec primo adhibeantur,
-pagina sequitur systema. Ante lunam, bulla rotunda cum nota lingue
-interfaciei (EN, ES vel LA) indicem linguarum aperit.
+directionem, \menu{Significationes}, \menu{Inquisitio approximata},
+\menu{Quere in}, bullam \menu{Vocabularium}
+(capitulum~\ref{sec:vocabulary}), et inventa sicut in fenestra, cum eisdem
+nexibus et explanationibus; infra, inquisitiones priores, omnes optiones,
+auxilium et nomina auctorum. Luna paginam obscurat, et sol iterum illuminat;
+donec primo adhibeantur, pagina sequitur systema. Ante lunam, bulla rotunda
+cum nota lingue interfaciei (EN, ES vel LA) indicem linguarum aperit.
 
 \index{pagina interretialis!loca}%
 Quelibet inquisitio suum proprium locum habet, ut
@@ -1242,31 +1247,31 @@ cum eo quod quelibet facit (murino super optionem posito, eius explanatio
 apparet); mutatio statim valet. Sunt eedem que parametra (\texttt{\#}) et
 modi elaboratoris (\texttt{!}) linee mandatorum, \key{F3} in terminali, et
 optiones pagine interretialis. Dialogus habet etiam \menu{Lingua
-interfaciei}, \menu{Typi litterarum\ldots}, \menu{Dele historiam} et \menu{Optiones
-primitive}. \menu{Fenestre facte per} eligit inter fenestras usitatas, per
-Qt (PySide6) factas, et antiquiores ac simpliciores, per Tk factas. Electio
-servatur in \texttt{[appearance]} fasciculi \texttt{config.toml}
-(\texttt{windows = "qt"} vel \texttt{"tk"}), valet pro fenestra et
-editore, et ab initio proximo valet; dialogus offert statim denuo
-incipere. Optiones in linea mandatorum et in fasciculo configurationis
+interfaciei}, \menu{Typi litterarum\ldots}, \menu{Dele historiam} et
+\menu{Optiones primitive}. \menu{Fenestre facte per} eligit inter fenestras
+usitatas, per Qt (PySide6) factas, et antiquiores ac simpliciores, per Tk
+factas. Electio servatur in \texttt{[appearance]} fasciculi
+\texttt{config.toml} (\texttt{windows = "qt"} vel \texttt{"tk"}), valet pro
+fenestra et editore, et ab initio proximo valet; dialogus offert statim
+denuo incipere. Optiones in linea mandatorum et in fasciculo configurationis
 nomina sua Anglica retinent.
 
 \index{recessus}\index{alveolus systematis}%
-Tres capsule alie fenestram in recessu paratam tenent, ut statim
-aperiatur. \menu{In recessu currere perge} py-words currentem relinquit
-cum fenestra clauditur, icone eius in alveolo systematis; ictus in iconem
-fenestram ostendit, et idem facit \texttt{words\_gui.py} iterum inceptum,
-quod verba sua programmati currenti tradit. Menu iconis habet
-\menu{Fenestram aperi} et \menu{Exi e py-words}. Sine alveolo (si nullus
-intra 30 secunda ab initio adest), fenestra clausa py-words finitur. Cum \menu{Dictionarium\then
-Exi programma in recessu quoque finit}, \key{Ctrl+Q} id quoque finit;
-aliter fenestram tantum claudit. \menu{Cum sessione incipe, in alveolo
-systematis} py-words sine fenestra incipit cum sessio inchoatur, et
-capsulam primam requirit, quam accendit. Due prime servantur in
-\texttt{[window]} fasciculi \texttt{config.toml} (\texttt{background} et
-\texttt{quit\_ends\_all}). \texttt{words\_gui.py -{}-background} in
-alveolo incipit, sine fenestra; \texttt{-{}-no-tray} hac vice fenestram
-propriam aperit. Sole fenestre per Qt facte hoc habent.
+Tres capsule alie fenestram in recessu paratam tenent, ut statim aperiatur.
+\menu{In recessu currere perge} py-words currentem relinquit cum fenestra
+clauditur, icone eius in alveolo systematis; ictus in iconem fenestram
+ostendit, et idem facit \texttt{words\_gui.py} iterum inceptum, quod verba
+sua programmati currenti tradit. Menu iconis habet \menu{Fenestram aperi} et
+\menu{Exi e py-words}. Sine alveolo (si nullus intra 30 secunda ab initio
+adest), fenestra clausa py-words finitur. Cum \menu{Dictionarium\then Exi
+programma in recessu quoque finit}, \key{Ctrl+Q} id quoque finit; aliter
+fenestram tantum claudit. \menu{Cum sessione incipe, in alveolo systematis}
+py-words sine fenestra incipit cum sessio inchoatur, et capsulam primam
+requirit, quam accendit. Due prime servantur in \texttt{[window]} fasciculi
+\texttt{config.toml} (\texttt{background} et \texttt{quit\_ends\_all}).
+\texttt{words\_gui.py -{}-background} in alveolo incipit, sine fenestra;
+\texttt{-{}-no-tray} hac vice fenestram propriam aperit. Sole fenestre per
+Qt facte hoc habent.
 
 
 \index{parametra!quid inventa ostendant}%
@@ -1360,10 +1365,10 @@ Clavis (terminale) & Actio\\
 \end{longtable}
 
 \noindent\index{editores dictionarii!data que scribi non possunt}\index{capsula datorum}%
-In AppImage et in RPM data scribi non possunt, et ideo editores non
-agunt. Ut ibi dictionarium emendetur, capsula \texttt{data} alio
-transcribitur, et exemplar datur tamquam capsula datorum: in fasciculo
-configurationis (\texttt{folder} in \texttt{[data]}), per
+In AppImage, in Flatpak, in fasciculis et in institutoribus data scribi non
+possunt, et ideo editores non agunt. Ut ibi dictionarium emendetur, capsula
+\texttt{data} alio transcribitur, et exemplar datur tamquam capsula datorum:
+in fasciculo configurationis (\texttt{folder} in \texttt{[data]}), per
 \texttt{--datadir}, vel per \texttt{\$PY\_WORDS\_DATADIR}.
 
 \index{words\_check.py}%

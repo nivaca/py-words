@@ -8,21 +8,20 @@ cum morphologia flexionis.  Initium eius fuit WORDS, programma Guillelmi
 Whitaker, sed tam codex quam data denuo sunt disposita, et nunc continet
 novum dictionarium Anglicum (*A Latin Dictionary* Lewis et Short) et duo
 nova Hispanica (*Lengua latina. Vocabulario básico* J. Echave-Sustaeta et
-*Nuevo diccionario latino-español etimológico* R. de Miguel).  Verba
-Latina flexa (et etiam integras lineas Latinas) resolvit in formas suas et
-in articulos dictionarii, cum significationibus Anglice vel Hispanice, et
+*Nuevo diccionario latino-español etimológico* R. de Miguel).  Verba Latina
+flexa (et etiam integras lineas Latinas) resolvit in formas suas et in
+articulos dictionarii, cum significationibus Anglice vel Hispanice, et
 invenit verbum Latinum pro verbis Anglicis vel Hispanicis.  Significationes
 Hispanice sumuntur ex dictionariis Latino-Hispanicis De Miguel et
-Echave-Sustaeta ubicumque verbum habent, et quedam ex Wiktionario
-Hispanico; cetere, et reliqua inventorum
-Hispanice, ex Anglico translata sunt (vide "De significationibus
-Hispanicis").  Alie lingue addi possunt.  Preter articulos WORDS et
-eorum trium dictionariorum (verba rara et definitiones Anglicas Lewis et
-Short, verba rara et nomina propria De Miguel), dictionarium habet indicem
-verborum medievalium R. E. Latham et circiter 1.500 verba rara, mediei
-evi et recentia ex Wiktionario, et vocales longe veniunt ex Collatino,
-ex Lewis et Short et ex De Miguel (vide "Fontes").  Est programma liberum,
-sub GNU General Public License (vide "De licentia").
+Echave-Sustaeta ubicumque verbum habent, et quedam ex Wiktionario Hispanico;
+cetere, et reliqua inventorum Hispanice, ex Anglico translata sunt (vide "De
+significationibus Hispanicis").  Alie lingue addi possunt.  Preter articulos
+WORDS et eorum trium dictionariorum (verba rara et definitiones Anglicas
+Lewis et Short, verba rara et nomina propria De Miguel), dictionarium habet
+indicem verborum medievalium R. E. Latham et circiter 1.500 verba rara,
+mediei evi et recentia ex Wiktionario, et vocales longe veniunt ex
+Collatino, ex Lewis et Short et ex De Miguel (vide "Fontes").  Est programma
+liberum, sub GNU General Public License (vide "De licentia").
 
 Ego sum Nicolas Vaughan (<nicolasvaughan@proton.me>), et scripsi illud
 anno 2026.  Primo fuit fidelis translatio versionis Ada que servatur in
@@ -34,8 +33,10 @@ XML.  Nichil aliud requiritur nisi Python 3.13 vel posterior.  Potest
 etiam adhiberi in interreti: <https://nivaca.pythonanywhere.com/> (vide
 "In interreti").
 
-[Nicolas Vaughan](https://artehum.uniandes.edu.co/profesores/nicolas-vaughan/) est professor associatus litterarum in Facultate Artium
-et Humanitatum Universitatis de los Andes, Bogotá, Colombia.
+[Nicolas
+Vaughan](https://artehum.uniandes.edu.co/profesores/nicolas-vaughan/) est
+professor associatus litterarum in Facultate Artium et Humanitatum
+Universitatis de los Andes, Bogotá, Colombia.
 
 Imagines fenestrarum
 --------------------
@@ -126,7 +127,7 @@ aliud requiritur.
 | Windows 10 vel posterius (64 bit)          | `py-words-v.VERSION-windows-x64-setup.exe` |
 | macOS 11 vel posterius, Apple silicon      | `py-words-v.VERSION-macos-arm64.pkg`       |
 | macOS 11 vel posterius, Intel              | `py-words-v.VERSION-macos-x86_64.pkg`      |
-| Linux in x86-64 (glibc 2.17 vel posterior) | `py-words-v.VERSION-linux-x86_64.run`      |
+| Linux in x86-64 (glibc 2.28 vel posterior) | `py-words-v.VERSION-linux-x86_64.run`      |
 
 Institutor pro Linux cum omni editione venit, in
 [GitHub](https://github.com/nivaca/py-words/releases).  Illi pro
@@ -138,13 +139,13 @@ ex ZIP, cui desunt `tools/` et `packaging/`).  In capsula eius curre
     $ python3 tools/bundle-installer.py         (macOS)
 
 Requirit Python 3.13 vel posterius, et interrete prima vice, ut Python
-trahat quod in institutorem intrat.  In Windows requirit etiam
-[Inno Setup](https://jrsoftware.org/isinfo.php); in macOS, `pkgbuild` et
+trahat quod in institutorem intrat.  In Windows requirit etiam [Inno
+Setup](https://jrsoftware.org/isinfo.php); in macOS, `pkgbuild` et
 `productbuild`, que cum systemate veniunt.  Facit institutorem pro
-architectura huius computatri et ponit eum in `build/installers/`; finis capituli
-"Quid ubi sit" ceteras optiones ostendit.  Institutor sic factus a nemine signatur.
-Si eum facere non vis, curre programma ex capsula sua cum Python, ut
-supra dictum est.
+architectura huius computatri et ponit eum in `build/installers/`; finis
+capituli "Quid ubi sit" ceteras optiones ostendit.  Institutor sic factus a
+nemine signatur.  Si eum facere non vis, curre programma ex capsula sua cum
+Python, ut supra dictum est.
 
 Quilibet instituit programma, locos in tabella et mandatum `py-words`,
 quod eadem mandata habet que AppImage (`py-words` aperit fenestram,
@@ -243,13 +244,13 @@ non est.  Institue eum pro usore tuo et curre:
     $ flatpak run io.github.nivaca.py-words cli amicus     # linea mandatorum
     $ flatpak run io.github.nivaca.py-words help           # cetera programmata
 
-Primum argumentum programma eligit, ut in AppImage; quattuor introitus
-menus cum eo instituuntur.  Ut in AppImage, dictionarium ibi mutari non
-potest, et Tk non habet, ita ut fenestre semper per Qt fiant.  Optiones
-eius sunt in `~/.var/app/io.github.nivaca.py-words/config/py-words`, seorsum
-ab optionibus ceterarum formarum programmatis.  Fasciculus recentior super
-veterem eodem modo fit et instituitur; `flatpak uninstall io.github.nivaca.py-words`
-eum tollit.
+Primum argumentum programma eligit, ut in AppImage; quattuor introitus menus
+cum eo instituuntur.  Ut in AppImage, dictionarium ibi mutari non potest, et
+Tk non habet, ita ut fenestre semper per Qt fiant.  Optiones eius sunt in
+`~/.var/app/io.github.nivaca.py-words/config/py-words`, seorsum ab
+optionibus ceterarum formarum programmatis.  Fasciculus recentior super
+veterem eodem modo fit et instituitur;
+`flatpak uninstall io.github.nivaca.py-words` eum tollit.
 
 ### De fasciculo RPM (Fedora)
 
@@ -291,18 +292,18 @@ historia et cella sunt in capsulis usuarii, ut semper.  Si prius
 cucurristi `words_install.py`, curre `python3 words_install.py
 --uninstall`, alioquin loci eius monstrantur loco locorum fasciculi.
 
-Fasciculus construitur ex fasciculis capsule prout sunt, commissis vel
-non.  Fasciculi quos tu construis non sunt signati, unde `dnf` monet quod
-probationem OpenPGP omisit; `packaging/build-rpm.sh --sign` eos signat
-clave proiecti (`SIGNING_KEY` in scripto; `--sign=KEY` pro alia), quod
-requirit `rpm-sign`, et exportat clavem publicam ut
-`build/rpm/RPM-GPG-KEY-py-words`, quam alii semel important antequam
-instituant: `sudo rpm --import RPM-GPG-KEY-py-words`.  Editiones signantur
-clave auctoris, cuius dactylogramma est `8187 0643 CA22 1AF9 0C30
-554E BE68 32CD 3599 4948` (a 3.11 in antea; priores cum `1C16 55FF
-C029 6282 8A87 315E E750 A4F9 6998 9DA6`); exemplar est in
-`packaging/RPM-GPG-KEY-py-words`.
-`packaging/COPR.org` dicit quomodo publicetur in Copr Fedore.
+Fasciculus construitur ex fasciculis capsule prout sunt, commissis vel non.
+Fasciculi quos tu construis non sunt signati, unde `dnf` monet quod
+probationem OpenPGP omisit; `packaging/build-rpm.sh --sign` eos signat clave
+proiecti (`SIGNING_KEY` in scripto; `--sign=KEY` pro alia), quod requirit
+`rpm-sign`, et exportat clavem publicam ut `build/rpm/RPM-GPG-KEY-py-words`,
+quam alii semel important antequam instituant:
+`sudo rpm --import RPM-GPG-KEY-py-words`.  Editiones signantur clave
+auctoris, cuius dactylogramma est
+`8187 0643 CA22 1AF9 0C30 554E BE68 32CD 3599 4948` (a 3.11 in antea;
+priores cum `1C16 55FF C029 6282 8A87 315E E750 A4F9 6998 9DA6`); exemplar
+est in `packaging/RPM-GPG-KEY-py-words`.  `packaging/COPR.org` dicit quomodo
+publicetur in Copr Fedore.
 
 ### De fasciculo .deb (Debian, Ubuntu)
 
@@ -315,9 +316,9 @@ institue ipsum:
     $ sudo apt install ./py-words_3.50-1_all.deb
 
 Requirit Python 3.13 vel posteriorem (Debian 13, Ubuntu 25.04 vel
-posteriores); `apt` simul instituit `python3-pyside6.qtwidgets`.  Subscriptio est
-seorsum: `py-words_VERSION-1_all.deb.asc` est subscriptio OpenPGP facta
-eadem clave qua RPM, et sic probatur:
+posteriores); `apt` simul instituit `python3-pyside6.qtwidgets`.
+Subscriptio est seorsum: `py-words_VERSION-1_all.deb.asc` est subscriptio
+OpenPGP facta eadem clave qua RPM, et sic probatur:
 
     $ gpg --import RPM-GPG-KEY-py-words
     $ gpg --verify py-words_3.50-1_all.deb.asc py-words_3.50-1_all.deb
@@ -358,19 +359,20 @@ eodem fasciculo APK subscripto, ita ut quilibet modus ceteros renovet:
 - per [Obtainium](https://github.com/ImranR98/Obtainium), addendo
   applicationem cum inscriptione `https://github.com/nivaca/py-words-android`;
 - per F-Droid (vel Droid-ify, Neo Store), addendo repositorium
-  `https://nivaca.codeberg.page/fdroid/repo`, cuius clavis vestigium
-  (*fingerprint*) est `E930B855E234BD2DE4F083D454DA0195549005D91A89309F9A3E5510D71E2E46`.
-  Pagina <https://nivaca.codeberg.page/fdroid/>, in telephono aperta,
-  ipsum uno tactu addit.
+  `https://nicolasvaughan.org/fdroid/repo`, cuius clavis vestigium
+  (*fingerprint*) est
+  `E930B855E234BD2DE4F083D454DA0195549005D91A89309F9A3E5510D71E2E46`.
+  Pagina <https://nicolasvaughan.org/fdroid/>, in telephono aperta, ipsum
+  uno tactu addit.
 
 ### Quomodo fasciculus acceptus probetur
 
 Ab editione que 3.29 sequitur, unusquisque fasciculus editionis signatur
 clave auctoris, eadem qua RPM signatur: unusquisque habet subscriptionem
-suam OpenPGP seorsum, `FASCICULUS.asc`, et editio habet etiam
-`SHA256SUMS`, cum summa SHA-256 uniuscuiusque fasciculi, et subscriptionem
-eius, `SHA256SUMS.asc`.  Signum versionis eadem clave signatur.  Ad fasciculum acceptum
-probandum, importa clavem semel, et deinde proba subscriptionem
+suam OpenPGP seorsum, `FASCICULUS.asc`, et editio habet etiam `SHA256SUMS`,
+cum summa SHA-256 uniuscuiusque fasciculi, et subscriptionem eius,
+`SHA256SUMS.asc`.  Signum versionis eadem clave signatur.  Ad fasciculum
+acceptum probandum, importa clavem semel, et deinde proba subscriptionem
 fasciculi, vel summam eius:
 
     $ gpg --import RPM-GPG-KEY-py-words
@@ -454,13 +456,13 @@ distribuendum:
 
     $ python3 tools/bundle-zip.py [-o FOLDER] [--tests]
 
-Hoc scribit `build/release/py-words-v.3.50.zip` (cum versione programmatis; `-o`
-dat aliam capsulam), cum programmate intra capsulam eiusdem nominis.
-Continet programmata, data, icones et documenta, et fasciculum `COMMIT`
-cum commissione ex qua factum est, quam "De programmate" ostendit.  Non continet
+Hoc scribit `build/release/py-words-v.3.50.zip` (cum versione programmatis;
+`-o` dat aliam capsulam), cum programmate intra capsulam eiusdem nominis.
+Continet programmata, data, icones et documenta, et fasciculum `COMMIT` cum
+commissione ex qua factum est, quam "De programmate" ostendit.  Non continet
 fasciculos occultos (`.git` ...), neque ea que fiunt dum programma currit
-vel emendatur (`__pycache__`, fasciculos `.bak`, WORD.OUT ...), neque ea
-que sunt in capsula eius sed non sunt pars eius (`dist/`, `local-only/`,
+vel emendatur (`__pycache__`, fasciculos `.bak`, WORD.OUT ...), neque ea que
+sunt in capsula eius sed non sunt pars eius (`dist/`, `local-only/`,
 `tools/`, `packaging/`, `build/`, `TAGS` alicuius editoris), neque
 probationes, nisi des `--tests`.
 
@@ -471,11 +473,12 @@ In Linux, AppImage (vide "De AppImage (Linux)") fit per
 
 Scribit `build/release/py-words-v.3.50-x86_64.AppImage` (`-o` dat aliam
 capsulam), cum eisdem fasciculis quibus zip (sed non `words_install.py`),
-proprio Python cum PySide6, et loco in tabella et iconibus.  Python
-(Python 3.13, ex [python-appimage](https://github.com/niess/python-appimage)),
-rote PySide6 (eedem que in institutoribus) et [appimagetool](https://github.com/AppImage/appimagetool) ex interreti
-trahuntur prima vice et servantur in `~/.cache/py-words-build`;
-`--python` et `--appimagetool` dant alia loco eorum.  Processus
+proprio Python cum PySide6, et loco in tabella et iconibus.  Python (Python
+3.13, ex [python-appimage](https://github.com/niess/python-appimage)), rote
+PySide6 (eedem que in institutoribus) et
+[appimagetool](https://github.com/AppImage/appimagetool) ex interreti
+trahuntur prima vice et servantur in `~/.cache/py-words-build`; `--python`
+et `--appimagetool` dant alia loco eorum.  Processus
 `.github/workflows/appimage.yml` ipsum facit in GitHub, et addit ipsum
 editioni cuiuslibet signi (tag) impulsi.
 
@@ -498,23 +501,21 @@ Institutores (vide "De institutoribus") fiunt per
 
 Pro hoc systemate, nisi `--system` et `--arch` aliud dicant, scribit
 `build/installers/py-words-v.3.50-linux-x86_64.run` vel parem eius pro
-Windows vel macOS (`-o` dat aliam capsulam; in `build/installers/`
-delentur institutores
-versionum priorum pro eodem systemate).  Quilibet continet fasciculos zip
-(sed non `words_install.py`), proprium Python et
-`packaging/installer/launcher.py`, quod est mandatum `py-words`.  Python
-est Python 3.13, ex
+Windows vel macOS (`-o` dat aliam capsulam; in `build/installers/` delentur
+institutores versionum priorum pro eodem systemate).  Quilibet continet
+fasciculos zip (sed non `words_install.py`), proprium Python et
+`packaging/installer/launcher.py`, quod est mandatum `py-words`.  Python est
+Python 3.13, ex
 [python-build-standalone](https://github.com/astral-sh/python-build-standalone),
-versionis fixe cuius summe probationis in scripto sunt; sine
-probationibus, IDLE, pip et fasciculis ad extensiones construendas.
-Continet etiam [certifi](https://pypi.org/project/certifi/) (certificata
-pro Logeion, iuxta ea systematis: hec fortasse non sunt ubi illud Python
-ea querit, et Windows quibusdam radicibus caret donec eas trahat),
-PySide6 pro fenestris (versio 6.9, cuius rote in pluribus systematibus
-currunt quam novissime: glibc 2.28 in Linux, macOS 12; sine Designer et
-ceteris instrumentis Qt) et, pro Windows,
-[windows-curses](https://pypi.org/project/windows-curses/).  Omnia ex
-interreti trahuntur prima vice, probantur et servantur in
+versionis fixe cuius summe probationis in scripto sunt; sine probationibus,
+IDLE, pip et fasciculis ad extensiones construendas.  Continet etiam
+[certifi](https://pypi.org/project/certifi/) (certificata pro Logeion, iuxta
+ea systematis: hec fortasse non sunt ubi illud Python ea querit, et Windows
+quibusdam radicibus caret donec eas trahat), PySide6 pro fenestris (versio
+6.9, cuius rote in pluribus systematibus currunt quam novissime: glibc 2.28
+in Linux, macOS 12; sine Designer et ceteris instrumentis Qt) et, pro
+Windows, [windows-curses](https://pypi.org/project/windows-curses/).  Omnia
+ex interreti trahuntur prima vice, probantur et servantur in
 `~/.cache/py-words-build`; `--python` dat aliud Python, et `--no-extras`
 cetera omittit.
 
@@ -543,39 +544,35 @@ Editio in GitHub, cum fasciculis suis, fit per
           [--no-build] [--no-appimage] [--flatpak] [--no-installer] [--no-deb]
           [--no-rpm | --no-copr] [--no-android] [--dry-run] [--yes]
 
-Requirit `gh` (GitHub) et `main` mundum.  Facit zip,
-AppImage, institutorem pro Linux (`--no-installer` ipsum omittit),
-Flatpak solum cum `--flatpak`,
-fasciculum .deb signatum (per `packaging/build-deb.py --sign`;
-`--no-deb` ipsum omittit) et RPM signatum (per `packaging/build-rpm.sh
---sign`; `--no-rpm` ipsum omittit).  Deinde unumquemque fasciculum
-signat, scribit `SHA256SUMS` et ipsum signat, et unamquamque
-subscriptionem probat sola clave publica que editur,
-`packaging/RPM-GPG-KEY-py-words` (`tools/sign_release.py`; vide "Quomodo
-fasciculus acceptus probetur"); si una non probatur, cessat antequam
-quicquam edat.  Signat commissionem ut `vVERSION`, signo eadem clave
-signato, quod probat, impellit `main` et signum, et facit editionem in
-GitHub (vel servat eam que iam est), fasciculos, eorum
-subscriptiones et clavem publicam affigens et substituens eos eiusdem
-nominis.  Ostendit
-mandata et interrogat antequam ea currat; `--dry-run` solum ea ostendit.
-Si signum est in alia commissione, cessat, nisi `--redo` ipsum moveat,
-quod editionem denuo facit.  Ante signum RPM ad Copr mittit et
-exspectat dum construatur (`copr-cli build py-words`; `--no-copr` hoc
-omittit): si construere non potest, nihil editur.  Ab Decembri 2026
-editiones in Codeberg iam non eduntur.  `--rpm`, quod olim RPM addebat,
-adhuc accipitur et nihil mutat.  Institutores pro Windows et macOS non
-sunt pars editionis: qui uno eget, eum in illo systemate facit (vide "De
-institutoribus").  Omnia praeter RPM in `build/release/` fiunt (et depositum pro
-Zenodo in `build/zenodo/`), et ambae capsulae delentur cum omnia edita
-sunt: hic in `dist/` manent solum RPM (etiam in `build/rpm/`), zip et
-fons signi (`.tar.gz`), novissimum cuiusque.
-Ad finem, si exemplar py-words pro Android adest in
+Requirit `gh` (GitHub) et `main` mundum.  Facit zip, AppImage, institutorem
+pro Linux (`--no-installer` ipsum omittit), Flatpak solum cum `--flatpak`,
+fasciculum .deb signatum (per `packaging/build-deb.py --sign`; `--no-deb`
+ipsum omittit) et RPM signatum (per `packaging/build-rpm.sh --sign`;
+`--no-rpm` ipsum omittit).  Deinde unumquemque fasciculum signat, scribit
+`SHA256SUMS` et ipsum signat, et unamquamque subscriptionem probat sola
+clave publica que editur, `packaging/RPM-GPG-KEY-py-words`
+(`tools/sign_release.py`; vide "Quomodo fasciculus acceptus probetur"); si
+una non probatur, cessat antequam quicquam edat.  Signat commissionem ut
+`vVERSION`, signo eadem clave signato, quod probat, impellit `main` et
+signum, et facit editionem in GitHub (vel servat eam que iam est),
+fasciculos, eorum subscriptiones et clavem publicam affigens et substituens
+eos eiusdem nominis.  Ostendit mandata et interrogat antequam ea currat;
+`--dry-run` solum ea ostendit.  Si signum est in alia commissione, cessat,
+nisi `--redo` ipsum moveat, quod editionem denuo facit.  Ante signum RPM ad
+Copr mittit et exspectat dum construatur (`copr-cli build py-words`;
+`--no-copr` hoc omittit): si construere non potest, nihil editur.
+`--rpm`, quod olim RPM addebat, adhuc accipitur et nihil mutat.
+Institutores pro Windows et macOS non sunt pars editionis: qui uno eget, eum
+in illo systemate facit (vide "De institutoribus").  Omnia praeter RPM in
+`build/release/` fiunt (et depositum pro Zenodo in `build/zenodo/`), et
+ambae capsulae delentur cum omnia edita sunt: hic in `dist/` manent solum
+RPM (etiam in `build/rpm/`), zip et fons signi (`.tar.gz`), novissimum
+cuiusque.  Ad finem, si exemplar py-words pro Android adest in
 `../../Android/py-words-android` vel `../../android/py-words-android` (vel
-ubi `PY_WORDS_ANDROID` dicit),
-currit eius `tools/update-py-words.py --tag vVERSION`, quod hanc
-versionem in applicationem ponit et applicationem edit; ipsum per se
-interrogat antequam quicquam faciat.  `--no-android` hoc omittit.
+ubi `PY_WORDS_ANDROID` dicit), currit eius
+`tools/update-py-words.py --tag vVERSION`, quod hanc versionem in
+applicationem ponit et applicationem edit; ipsum per se interrogat antequam
+quicquam faciat.  `--no-android` hoc omittit.
 
 De usu
 ------
@@ -590,54 +587,51 @@ De usu
     $ python3 words.py --logeion arma          # the entries of Logeion
     $ python3 words.py --dictionary ls arma    # those of Lewis and Short
 
-`words_tui.py` est sicut fenestra, sed in terminali: est linea ad
-querendum (claves Up et Down inquisitiones priores reducunt), inventa
-infra (PgUp et PgDn ea volvunt), et claves in ultima linea ostenduntur.
-F2 mutat inter Latinum in Anglicum et Anglicum in Latinum, F3 optiones
-enumerat (Space unam mutat), F4 editorem dictionarii aperit, F5 linguam
-significationum eligit (cum Logeion, dictionarium eius), F6 linguam
-interfaciei (nota eius, EN, ES vel LA, est ad dexteram linee superioris),
-F7 omnia inventa transcribit, F8 querit in hoc dictionario vel
-in Logeion (vide "De Logeion"), F9 historiam delet, F1 auxilium ostendit,
-et F10 exit.  Mandata `~` modi interactivi in eius linea inquisitionis
-quoque valent (`~E`, `~L`, `~G`, `~D`, `~V TEXTUS`, `~H`).  Sicut
-`words.py`, verba statim querenda accipit, `-e` ab Anglico in Latinum,
-et `--logeion` vel `--local`, omnia pro illa vice tantum
-(`words_tui.py --help`).  Optiones
-et historiam communes habet cum `words.py` et cum
-fenestra.  (In Windows requirit fasciculum windows-curses.)
+`words_tui.py` est sicut fenestra, sed in terminali: est linea ad querendum
+(claves Up et Down inquisitiones priores reducunt), inventa infra (PgUp et
+PgDn ea volvunt), et claves in ultima linea ostenduntur.  F2 mutat inter
+Latinum in Anglicum et Anglicum in Latinum, F3 optiones enumerat (Space unam
+mutat), F4 editorem dictionarii aperit, F5 linguam significationum eligit
+(cum Logeion, dictionarium eius), F6 linguam interfaciei (nota eius, EN, ES
+vel LA, est ad dexteram linee superioris), F7 omnia inventa transcribit, F8
+querit in hoc dictionario vel in Logeion (vide "De Logeion"), F9 historiam
+delet, F1 auxilium ostendit, et F10 exit.  Mandata `~` modi interactivi in
+eius linea inquisitionis quoque valent (`~E`, `~L`, `~G`, `~D`, `~V TEXTUS`,
+`~H`).  Sicut `words.py`, verba statim querenda accipit, `-e` ab Anglico in
+Latinum, et `--logeion` vel `--local`, omnia pro illa vice tantum
+(`words_tui.py --help`).  Optiones et historiam communes habet cum
+`words.py` et cum fenestra.  (In Windows requirit fasciculum
+windows-curses.)
 
-`words_web.py` parvum servitrum interretiale incipit et navigatrum aperit
-ad `http://127.0.0.1:8000/` (vel ad alium portum, si iste occupatus est).
+`words_web.py` parvum servitrum interretiale incipit et navigatrum aperit ad
+`http://127.0.0.1:8000/` (vel ad alium portum, si iste occupatus est).
 Pagina habet capsellam inquisitionis cum Latino in Anglicum vel Anglico in
-Latinum, linguam significationum, inventa sicut in fenestra (primum
-verbum cuiusque articuli est nexus ad inquisitionem suam propriam),
-inquisitiones priores, et omnes optiones.  Quelibet inquisitio habet
-inscriptionem suam, verbi gratia
-`http://127.0.0.1:8000/?q=amicus+est` (`&lang=en` ab Anglico in Latinum),
-ita quod eam inter signa libri servare potes.  Optiones et historiam
-communes habet cum ceteris programmatibus, et dictionarium iterum legit
-quando editor illud mutat.  Solum hoc computatrum ad eam accedere potest,
-nisi aliter dicas per `--host` (`--host 0.0.0.0` sinit ut ea utaris ex
-telephono in eodem reti); nulla sunt verba secreta, unde hoc fac solum in
+Latinum, linguam significationum, inventa sicut in fenestra (primum verbum
+cuiusque articuli est nexus ad inquisitionem suam propriam), inquisitiones
+priores, et omnes optiones.  Quelibet inquisitio habet inscriptionem suam,
+verbi gratia `http://127.0.0.1:8000/?q=amicus+est` (`&lang=en` ab Anglico in
+Latinum), ita quod eam inter signa libri servare potes.  Optiones et
+historiam communes habet cum ceteris programmatibus, et dictionarium iterum
+legit quando editor illud mutat.  Solum hoc computatrum ad eam accedere
+potest, nisi aliter dicas per `--host` (`--host 0.0.0.0` sinit ut ea utaris
+ex telephono in eodem reti); nulla sunt verba secreta, unde hoc fac solum in
 reti cui confidis.  Luna eius (☾), iuxta "Significationes", paginam obscuram
 facit, et deinde sol (☀) iterum claram (donec primum ea utaris, pagina
-sequitur systema); est eadem optio que in fenestra.  Ante lunam, bulla rotunda cum nota
-lingue interfaciei (EN, ES vel LA) indicem linguarum aperit.  Dictionarium ex
-navigatro emendari non potest.  `--port` portum eligit et `--no-browser`
-navigatrum non aperit; Ctrl-C servitrum sistit.
+sequitur systema); est eadem optio que in fenestra.  Ante lunam, bulla
+rotunda cum nota lingue interfaciei (EN, ES vel LA) indicem linguarum
+aperit.  Dictionarium ex navigatro emendari non potest.  `--port` portum
+eligit et `--no-browser` navigatrum non aperit; Ctrl-C servitrum sistit.
 
 Inventa in pagina ostenduntur sicut in fenestra: forma dictionarii in
-litteris crassis et ut nexus, note et adnotationes colore griseo,
-analyses colore ceruleo.  Si murem super notas inter uncos vel super
-analysin (GEN.PL) tenes, vel eas in telephono tangis, parva capsella
-explicat quid significent.  Duplex pressus in quolibet verbo illud querit
-(verbum significationum in Latino queritur), et ante primam inquisitionem
-sunt quedam exempla ad premendum.  Hec omnia etiam in versione que est in
-interreti operantur.
-In telephono forma (arm-a) semel tacta queritur, et duplex tactus in
-verbo significationum paginam non amplificat; cum claviatura, Tab ad
-notas et analyses pervenit et capsellam earum ostendit.
+litteris crassis et ut nexus, note et adnotationes colore griseo, analyses
+colore ceruleo.  Si murem super notas inter uncos vel super analysin
+(GEN.PL) tenes, vel eas in telephono tangis, parva capsella explicat quid
+significent.  Duplex pressus in quolibet verbo illud querit (verbum
+significationum in Latino queritur), et ante primam inquisitionem sunt
+quedam exempla ad premendum.  Hec omnia etiam in versione que est in
+interreti operantur.  In telephono forma (arm-a) semel tacta queritur, et
+duplex tactus in verbo significationum paginam non amplificat; cum
+claviatura, Tab ad notas et analyses pervenit et capsellam earum ostendit.
 
 Grates (auctores, fontes et translatio Hispanica) ostenduntur solum quando
 eas petis: "De programmate" in fenestra et in pede pagine interretialis, F1 in
@@ -648,23 +642,23 @@ eas petis: "De programmate" in fenestra et in pede pagine interretialis, F1 in
 Fenestra parata manere potest, ut statim aperiatur, dictionario non iterum
 onerato.  In "Optiones…", "In recessu currere perge" py-words currentem
 relinquit cum fenestra clauditur, icone eius in alveolo systematis (ubi
-desktop eum habet).  Ubi nullum habet (vel nondum,
-30 secundis post initium), fenestra clausa py-words finitur, ut prius.  Ictus in iconem fenestram iterum ostendit, et idem
-facit `words_gui.py` iterum incepto: novum initium verba sua
-(`words_gui.py amicus`) programmati currenti tradit et statim finitur.
-Menu iconis habet "Fenestram aperi" et "Exi e py-words".  Cum
-"Dictionarium > Exi programma in recessu quoque finit", Ctrl+Q id quoque
+desktop eum habet).  Ubi nullum habet (vel nondum, 30 secundis post
+initium), fenestra clausa py-words finitur, ut prius.  Ictus in iconem
+fenestram iterum ostendit, et idem facit `words_gui.py` iterum incepto:
+novum initium verba sua (`words_gui.py amicus`) programmati currenti tradit
+et statim finitur.  Menu iconis habet "Fenestram aperi" et "Exi e py-words".
+Cum "Dictionarium > Exi programma in recessu quoque finit", Ctrl+Q id quoque
 finit; aliter Ctrl+Q fenestram tantum claudit.  "Cum sessione incipe, in
 alveolo systematis" py-words sine fenestra incipit cum sessio inchoatur
 (fasciculus in `~/.config/autostart` in Linux, clavis Run registri in
 Windows, agens launchd in macOS), ut prima quoque inquisitio celeris sit;
-optionem primam accendit, et illa exstincta haec quoque exstinguitur.
-Due prime servantur in `[window]` fasciculi `config.toml` (`background`
-et `quit_ends_all`).  `words_gui.py --background` in alveolo incipit,
-sine fenestra, et `--no-tray` hac vice fenestram propriam aperit, extra
-programma in recessu.  Sola fenestra per Qt facta hoc habet.
-Eadem sectio magnitudinem fenestrae servat cum ultimo clausa est
-(`width`, `height`, `maximized`), ad initium proximum.
+optionem primam accendit, et illa exstincta haec quoque exstinguitur.  Due
+prime servantur in `[window]` fasciculi `config.toml` (`background` et
+`quit_ends_all`).  `words_gui.py --background` in alveolo incipit, sine
+fenestra, et `--no-tray` hac vice fenestram propriam aperit, extra programma
+in recessu.  Sola fenestra per Qt facta hoc habet.  Eadem sectio
+magnitudinem fenestrae servat cum ultimo clausa est (`width`, `height`,
+`maximized`), ad initium proximum.
 
 ### De vocabulario textus
 
@@ -692,13 +686,13 @@ inquisitionis, linea que a `~V` incipit.
 
 ### De auxilio
 
-Quodlibet programma habet libellum auxilii qui explicat quomodo queratur
-et quomodo inventa legantur: quid quelibet linea significet, notas inter
-uncos post articulum ([XXXBO]; vide "De notis inter uncos") et
-abbreviationes analysium, cum exemplo vero ex dictionario sumpto.  In
-fenestra est "Auxilium" (vel F1); in pagina interretiali, "Auxilium" in pede; in
-`words_tui.py`, F1; in linea mandatorum interactiva, `~H`; et `python3
-words.py --guide` illud imprimit.  Venit in lingua interfaciei.
+Quodlibet programma habet libellum auxilii qui explicat quomodo queratur et
+quomodo inventa legantur: quid quelibet linea significet, notas inter uncos
+post articulum ([XXXBO]; vide "De notis inter uncos") et abbreviationes
+analysium, cum exemplo vero ex dictionario sumpto.  In fenestra est
+"Auxilium" (vel F1); in pagina interretiali, "Auxilium" in pede; in
+`words_tui.py`, F1; in linea mandatorum interactiva, `~H`; et
+`python3 words.py --guide` illud imprimit.  Venit in lingua interfaciei.
 
 Est etiam manuale usuarii, in forma PDF, cum his omnibus et pluribus:
 quomodo programma instituatur, fenestra et tria cetera programmata, quomodo
@@ -763,23 +757,22 @@ Fenestra, `words_tui.py`, linea mandatorum et pagina interretialis
 dictionarii, articulos [Logeion](https://logeion.uchicago.edu), id est
 dictionaria Latina et Greca Universitatis Chicagiensis: Lewis and Short,
 Lewis's Elementary, Georges, Gaffiot, DMLBS, Du Cange et alia, cum
-definitione brevi, frequentia et exemplis ex corpore eius.  In fenestra
-est "Quere in" (Local vel Logeion), supra directionem; in pagina
-interretiali, "Quere in" (py-words vel Logeion), iuxta "Significationes"; in
+definitione brevi, frequentia et exemplis ex corpore eius.  In fenestra est
+"Quere in" (Local vel Logeion), supra directionem; in pagina interretiali,
+"Quere in" (py-words vel Logeion), iuxta "Significationes"; in
 `words_tui.py`, F8; in linea mandatorum interactiva, `~G`.  Ultima electio
 in quolibet eorum facta servatur proxima vice qua quodlibet eorum incipit
 (`source` in sectione `[logeion]` fasciculi configurationis), et similiter
 dictionarium Logeion (vide infra) et directio, a Latino in Anglicum vel
-retro (`to_latin` in `[search]`): programmata incipiunt sicut relicta
-sunt.  In linea mandatorum, `--logeion`, `--local` et `--dictionary` ea
-mutant pro una executione, non servando ea.  Requirit coniunctionem cum
-interreti.
-Paginae eius quaternae petuntur; dum adveniunt, fenestra eas in linea
-status numerat et bulla eius "Quere" fit "Siste", et in `words_tui.py`
-Esc inquisitionem sistit.
-Dictionarium quod in pagina lemmatis ad alias paginas tantum remittit
-(DMLBS verba sub infinitivo ponit: *indico* tantum dicit "See: indicare,
-See: indicere") earum paginarum articulos eius loco ostendit.
+retro (`to_latin` in `[search]`): programmata incipiunt sicut relicta sunt.
+In linea mandatorum, `--logeion`, `--local` et `--dictionary` ea mutant pro
+una executione, non servando ea.  Requirit coniunctionem cum interreti.
+Paginae eius quaternae petuntur; dum adveniunt, fenestra eas in linea status
+numerat et bulla eius "Quere" fit "Siste", et in `words_tui.py` Esc
+inquisitionem sistit.  Dictionarium quod in pagina lemmatis ad alias paginas
+tantum remittit (DMLBS verba sub infinitivo ponit: *indico* tantum dicit
+"See: indicare, See: indicere") earum paginarum articulos eius loco
+ostendit.
 
 Logeion formas flexas non analysat, unde verba hic primo analysantur, et a
 Logeion petuntur lemmata eorum: prima ex partibus principalibus cuiusque
@@ -860,11 +853,11 @@ eius ostendit (`logeion_*.py`) venit ex programmate meo
 Dictionarium est etiam in interreti, nichil instituendo, ad
 <https://nivaca.pythonanywhere.com/>: pagina ipsius `words_web.py`, in
 servitro publico (vide infra), ubi quilibet visitator habet optiones et
-inquisitiones priores suas proprias.
-Ibi Logeion attingi non potest (rationes gratuite PythonAnywhere quosdam
-tantum situs attingunt); pagina id dicit, cum nexu ad eandem inquisitionem
-in <https://py-words.uniandes.edu.co/>, exemplar Universitatis de los
-Andes, ubi Logeion attingitur.
+inquisitiones priores suas proprias.  Ibi Logeion attingi non potest
+(rationes gratuite PythonAnywhere quosdam tantum situs attingunt); pagina id
+dicit, cum nexu ad eandem inquisitionem in
+<https://py-words.uniandes.edu.co/>, exemplar Universitatis de los Andes,
+ubi Logeion attingitur.
 
 Totum programma potest etiam currere in servitro interretiali publico
 (inquisitiones fiunt a servitro, et nichil est ex interreti trahendum).
@@ -901,41 +894,41 @@ eius quomodo instituantur.
 
 ### De lingua interfaciei
 
-Programmata possunt loqui Latine, Anglice vel Hispanice: tabelle eorum, bulle,
-tituli, nuntii, auxilium, optiones et quid significent, editores
+Programmata possunt loqui Latine, Anglice vel Hispanice: tabelle eorum,
+bulle, tituli, nuntii, auxilium, optiones et quid significent, editores
 dictionarii, examinator et commentarii fasciculi configurationis.  Linguam
-eligis per bullam cum nota eius (EN, ES vel LA), in parte dextra
-inferiore fenestre et in summa pagina interretiali, per "Lingua
-interfaciei" in optionibus fenestre ("Optiones") et pagine interretialis,
-per F6 in `words_tui.py`, vel in
-fine dialogi `#` ipsius `words.py` (`--interface la` vel `--interface es` aliam
-adhibet pro una tantum executione).  Electio servatur in fasciculo configurationis (optio
-`interface`, `en` nisi aliud dicat), ita quod omnia programmata cum ea
-incipiunt, etiam proxima vice; si programma aliam optionem servat, hanc
-non tangit.  Fenestra et pagina interretialis statim mutantur.  Interfacies
-Latina (`la`) est Latinitatis mediei evi, sicut hic liber.
+eligis per bullam cum nota eius (EN, ES vel LA), in parte dextra inferiore
+fenestre et in summa pagina interretiali, per "Lingua interfaciei" in
+optionibus fenestre ("Optiones") et pagine interretialis, per F6 in
+`words_tui.py`, vel in fine dialogi `#` ipsius `words.py` (`--interface la`
+vel `--interface es` aliam adhibet pro una tantum executione).  Electio
+servatur in fasciculo configurationis (optio `interface`, `en` nisi aliud
+dicat), ita quod omnia programmata cum ea incipiunt, etiam proxima vice; si
+programma aliam optionem servat, hanc non tangit.  Fenestra et pagina
+interretialis statim mutantur.  Interfacies Latina (`la`) est Latinitatis
+mediei evi, sicut hic liber.
 
 Quando linguam interfaciei mutas, etiam lingua significationum mutatur, si
 dictionarium eam habet (Hispanice: significationes Hispanice; Anglice:
 Anglice).  Significationes Latine non sunt: cum interfacie Latina manent
-sicut erant, Anglice vel Hispanice, et cum eis annotationes inventorum,
-ut "(unknown)".  Post hoc adhuc potes significationes seorsum eligere (vide "De
+sicut erant, Anglice vel Hispanice, et cum eis annotationes inventorum, ut
+"(unknown)".  Post hoc adhuc potes significationes seorsum eligere (vide "De
 linguis significationum"): interfacies potest esse Hispanica et
 significationes Anglice, vel e contrario.  Translationes sunt in
-`data/interface/es.xml` et `data/interface/la.xml`, una `<text>` pro quolibet textu programmatum, cum
-Anglico (`<en>`) et translatione eius (`<tr>`); ad aliam linguam addendam,
-fac fasciculum pro ea (`fr.xml` ...), et quod ipse non transfert Anglice
-ostenditur.
+`data/interface/es.xml` et `data/interface/la.xml`, una `<text>` pro
+quolibet textu programmatum, cum Anglico (`<en>`) et translatione eius
+(`<tr>`); ad aliam linguam addendam, fac fasciculum pro ea (`fr.xml` ...),
+et quod ipse non transfert Anglice ostenditur.
 
 In Windows, scribe `python` loco `python3`; `pythonw words_gui.py`
 fenestram sine consolatorio aperit.
 
-In fenestris, Ctrl et + vel − textum maiorem vel minorem faciunt, et Ctrl
-et 0 magnitudinem consuetam restituit (in macOS, Command loco Ctrl).
-"Typi litterarum…", in tabella Aspectus et in optionibus fenestre (et in fenestra
-editoris), typos litterarum eligit: unum latitudinis fixe pro inventis,
-quia columne eorum ordinate esse debent, et alium pro ceteris fenestre.
-Luna (☾) in parte dextra inferiore fenestre fenestras statim obscuras facit
+In fenestris, Ctrl et + vel − textum maiorem vel minorem faciunt, et Ctrl et
+0 magnitudinem consuetam restituit (in macOS, Command loco Ctrl).  "Typi
+litterarum…", in tabella Aspectus et in optionibus fenestre (et in fenestra
+editoris), typos litterarum eligit: unum latitudinis fixe pro inventis, quia
+columne eorum ordinate esse debent, et alium pro ceteris fenestre.  Luna (☾)
+in parte dextra inferiore fenestre fenestras statim obscuras facit
 (dictionarium, dialogos eius et editorem), et deinde sol (☀) eas iterum
 claras facit.  Iuxta eam, nota lingue interfaciei (EN, ES vel LA) indicem
 linguarum aperit.  Utraque electio in fasciculo configurationis memorie
@@ -1180,23 +1173,23 @@ littera maiuscula incipientes, quando nomina ignota omittuntur, et voces
 quas inquisitio in Latinum numquam querit ("the", "a" ...).
 
 Est parametrum `fuzzy_search`, et activum est nisi notam eius removeas:
-capsella "Inquisitio approximata" iuxta "Significationes", in fenestra et in pagina
-interretiali; F3 in `words_tui.py`; dialogus `#`; vel `--no-fuzzy` in
+capsella "Inquisitio approximata" iuxta "Significationes", in fenestra et in
+pagina interretiali; F3 in `words_tui.py`; dialogus `#`; vel `--no-fuzzy` in
 linea mandatorum, pro una vice.
 
 De optionibus et fasciculis
 ---------------------------
 
-Parametra (`#`) et modi elaboratoris (`!`) ex programmate originali
-veniunt; in dialogis eorum, `?` unumquodque explicat.  In fenestra,
-"Optiones…" omnia ostendit, cum eo quod unumquodque facit; mutatio ibi
-facta statim valet.  Parametra sunt duorum generum.  Quid inventa
-ostendant: show_dictionary_forms, show_only_meanings, use_glosses,
-show_long_vowels, show_stress, show_codes, explain_codes (etas et frequentia verbis),
+Parametra (`#`) et modi elaboratoris (`!`) ex programmate originali veniunt;
+in dialogis eorum, `?` unumquodque explicat.  In fenestra, "Optiones…" omnia
+ostendit, cum eo quod unumquodque facit; mutatio ibi facta statim valet.
+Parametra sunt duorum generum.  Quid inventa ostendant:
+show_dictionary_forms, show_only_meanings, use_glosses, show_long_vowels,
+show_stress, show_codes, explain_codes (etas et frequentia verbis),
 trim_output et trim_medieval.  Quomodo voces querantur: fuzzy_search,
 use_affixes, use_tricks, medieval_spellings, read_compounds,
-read_in_context, ignore_unknown_names et near_entries.  Modi elaboratoris sunt
-show_entry_source, pearse_codes et pause_in_screen_output.  In versione
+read_in_context, ignore_unknown_names et near_entries.  Modi elaboratoris
+sunt show_entry_source, pearse_codes et pause_in_screen_output.  In versione
 3.2 tria alia remota sunt: show_examples (exempla glossarum Anglica),
 unknowns_only et word_list_check.
 
@@ -1609,18 +1602,18 @@ evi Lathami articulos proprios acceperunt.  Nunc dictionarium habet
 (plerumque voces et sensus medii evi quos De Miguel non habet).
 
 Primo significationes ex De Miguel sumpte ad stilum nostrum breviabantur,
-sed Nicolaus Vaughan integras definitiones eius maluit.  Unde nunc
-significatio Hispanica ex De Miguel sumpta est definitio eius sicut ipse
-scripsit, cum orthographia sua anni 1867 (*ú*, *razon*): omnia post
-lemma, grammaticam et etymologiam, sine exemplis (post "—") et nominibus
-auctorum quos citat; sensus eius, quos puncto finit, ";" separantur sicut
-nostri.  Et inventa dicunt unde significatio Hispanica veniat, post eam:
-"(De Miguel)" vel "(Echave-Sustaeta)".  Inquisitio ex Hispanico accentus
-neglegit, unde *corazón* invenit *corazon* eius.  In
-`data/languages/es.xml` significatio ex dictionario sumpta notam fontis
-sui portat (`<meaning entry="12" source="m">`); significatio sine ea est
-translatio.  Quando significationem in editoribus mutas, nota abit,
-quoniam textus iam non est dictionarii.
+sed integras definitiones eius malui.  Unde nunc significatio Hispanica ex
+De Miguel sumpta est definitio eius sicut ipse scripsit, cum orthographia
+sua anni 1867 (*ú*, *razon*): omnia post lemma, grammaticam et etymologiam,
+sine exemplis (post "—") et nominibus auctorum quos citat; sensus eius, quos
+puncto finit, ";" separantur sicut nostri.  Et inventa dicunt unde
+significatio Hispanica veniat, post eam: "(De Miguel)" vel
+"(Echave-Sustaeta)".  Inquisitio ex Hispanico accentus neglegit, unde
+*corazón* invenit *corazon* eius.  In `data/languages/es.xml` significatio
+ex dictionario sumpta notam fontis sui portat
+(`<meaning entry="12" source="m">`); significatio sine ea est translatio.
+Quando significationem in editoribus mutas, nota abit, quoniam textus iam
+non est dictionarii.
 
 Idem factum est pro Anglico cum Lewis et Short.  Unusquisque articulus
 quem ipse habet (30 601 ex eis) definitionem eius ostendit: glossas
@@ -1887,7 +1880,7 @@ deliberate:
 De probationibus
 ----------------
 
-    $ python3 tools/test.py                    # all, at once (1–2 minutes)
+    $ python3 tools/test.py                    # all, at once (2–3 minutes)
     $ python3 tools/test.py test_cli test_editor.TranslationTests
     $ python3 -m unittest discover -s tests    # all, one after the other
     $ uv run python tools/test.py              # all, in the environment of uv
@@ -1901,14 +1894,14 @@ dictionarii propriam (numquam illam usuarii), semel factam, et
 probationes `words_tui.py` et editoris terminalis exspectant responsa
 programmatis potius quam tempora fixa.
 
-Hoc currit probationes unitatum et probationes regressionis in
+Series habet probationes unitatum et probationes regressionis in
 `tests/regression`, que comparant exitum quorundam datorum (inter que 735
 lineas Aeneidos) cum exitu exspectato.  Quedam probationes regressionis
-optiones activant per suum `config.toml`: exempla Anglica et formas
-dictionarii omnis generis (`50_forms`), modos elaboratoris
-(`60_developer_modes`), et omissionem formarum dictionarii vel verborum
-notorum.  Post mutationem deliberatam exitus, fasciculos exspectatos
-denuo fac cum `UPDATE_GOLDEN=1` et recognosce eos cum `git diff`.
+optiones activant per suum `config.toml`: formas dictionarii omnis generis
+(`50_forms`), modos elaboratoris (`60_developer_modes`), et inventa sine
+formis dictionarii (`70_no_dictionary_forms`).  Post mutationem deliberatam
+exitus, fasciculos exspectatos denuo fac cum `UPDATE_GOLDEN=1` et recognosce
+eos cum `git diff`.
 
 Probationes fenestrarum currunt extra conspectum, sicut facit
 `tools/screenshots.py`: Qt eas pingit in suo suggestu "offscreen", ita
@@ -2178,9 +2171,9 @@ Versiones
     et ubi inventa non erant in foco, album in griseo claro.  Nunc est
     album in colore selectionis, in utroque aspectu.
 - 3.15:
-  - Fenestra habet tabellam Emendatio, cum Excide, Transcribe et Insere (Ctrl et X, C,
-    V), pro capsa inquisitionis et capsa "Find in results", vel ad
-    textum in inventis selectum copiandum.
+  - Fenestra habet tabellam Emendatio, cum Excide, Transcribe et Insere
+    (Ctrl et X, C, V), pro capsa inquisitionis et capsa "Find in results",
+    vel ad textum in inventis selectum copiandum.
   - In terminali, F7 omnia inventa copiat, sicut sunt (non ad latitudinem
     aree visualis precisa), per programma tabule communis systematis
     (wl-copy, xclip, xsel, pbcopy, clip) vel aliter per ipsum terminale.
@@ -2367,13 +2360,13 @@ Versiones
   - Novus numerus primus notat, cum his mutationibus, illas versionis
     2.16: GNU General Public License et data Collatini.
   - Programma nunc dicit unde dictionarium eius veniat: WORDS, Guillelmi
-    Whitaker; *Revised Medieval Latin Word-List* R. E. Latham;
-    *Lengua latina. Vocabulario básico* J. Echave-Sustaeta; et
-    Collatinus, Yvonis Ouvrard et Philippi Verkerk.  Hi fontes, et GNU
-    General Public License (versio 3 vel posterior), sunt in "De programmate" (in
-    fenestra, terminali, pagina interretiali, `~A` et `--version`), in
-    nova ultima parte auxilii, "Fontes et licentia", in nova parte
-    "Fontes" huius README, et in initio descriptionum in `docs/`.
+    Whitaker; *Revised Medieval Latin Word-List* R. E. Latham; *Lengua
+    latina. Vocabulario básico* J. Echave-Sustaeta; et Collatinus, Yvonis
+    Ouvrard et Philippi Verkerk.  Hi fontes, et GNU General Public License
+    (versio 3 vel posterior), sunt in "De programmate" (in fenestra,
+    terminali, pagina interretiali, `~A` et `--version`), in nova ultima
+    parte auxilii, "Fontes et licentia", in nova parte "Fontes" huius
+    README, et in initio descriptionum in `docs/`.
   - Dictionaria et persone quibus Collatinus gratias agit pro lexico et
     translationibus suis hic quoque gratias accipiunt: dictionaria
     Gaffiot, Jeanneau, Du Cange et Lewis et Short, extensio lexici
@@ -2472,10 +2465,10 @@ Versiones
     ipsius rosa ostendit, sicut antea.  Vide "Quomodo operetur".
   - Auxilium iam non dicit verba sine notis longitudinis esse scribenda.
 - 2.10:
-  - "Inquisitio approximata" iam non est in Settings: nunc est in area principali
-    fenestre et pagine interretialis, ut capsa iuxta "Significationes".
-    Quando eam notas vel denotas, inquisitio denuo fit.  In
-    `words_tui.py` (F3) et in linea mandatorum interactiva (`#`) adhuc
+  - "Inquisitio approximata" iam non est in Settings: nunc est in area
+    principali fenestre et pagine interretialis, ut capsa iuxta
+    "Significationes".  Quando eam notas vel denotas, inquisitio denuo fit.
+    In `words_tui.py` (F3) et in linea mandatorum interactiva (`#`) adhuc
     inter optiones est.
 - 2.9:
   - Versio in interreti citius incipit.  Programma nunc trahitur eodem
@@ -2495,12 +2488,12 @@ Versiones
     notas apparere tantum cum show_dictionary_codes (quod utique agit).
 - 2.7:
   - Inquisitio approximata: quando verbum trium litterarum vel plurium
-    nichil invenit, ex Latino vel in Latinum, inventa trium
-    orthographiarum vicinarum ad summum post id veniunt ("amicuss"
-    invenit *amicus*, "freind" invenit "friend").  Est parametrum
-    `fuzzy_search`, agens nisi id denotes ("Inquisitio approximata" in Settings,
-    `--no-fuzzy` in linea mandatorum).  Vide "De inquisitione
-    approximata", et "Quomodo operetur" pro singulis.
+    nichil invenit, ex Latino vel in Latinum, inventa trium orthographiarum
+    vicinarum ad summum post id veniunt ("amicuss" invenit *amicus*,
+    "freind" invenit "friend").  Est parametrum `fuzzy_search`, agens nisi
+    id denotes ("Inquisitio approximata" in Settings, `--no-fuzzy` in linea
+    mandatorum).  Vide "De inquisitione approximata", et "Quomodo operetur"
+    pro singulis.
   - `bundle-zip.py` etiam omittit `local-only/` et `TAGS` editoris.
 - 2.6:
   - Versio in interreti novam versionem in proxima visitatione capit:
@@ -2722,18 +2715,17 @@ Dictionarium py-words venit ex his operibus:
 - Collatinus 11, ab Yves Ouvrard et Philippe Verkerk
   (<https://outils.biblissima.fr/collatinus/>), sub GNU GPL: vocales longe
   radicum et terminationum, sex abbreviationes et forma quaesumus (nota
-  fontis H), idee quorundam artificiorum (prodelisio verbi est, etiam
-  post encliticum ut in modoquest; -iis scriptum -is; duo verba simul
-  declinata), numeri textuum LASLA et modus lectiones per eos ordinandi,
-  notator qui eas in contextu eligit, vocabularium textus et accentus per
-  regulam penultime (vide "De vocalibus longis", "De accentu", "De
-  lectionibus usitatioribus primo loco", "De lectione in contextu" et "De
-  vocabulario textus"; codex Collatini tantum lectus est, et hec omnia
-  denuo Pythonice scripta), et index lemmatum frequentium quo Aeneas,
-  Caelius et sanguen deesse visa sunt.
-  Usque ad 3.1 py-words habebat etiam significationes Gallice, Theodisce,
-  Catalanice et Gallaecice ex Collatino; postea eas removi, ut tantum
-  Anglicam et Hispanicam retinerem.
+  fontis H), idee quorundam artificiorum (prodelisio verbi est, etiam post
+  encliticum ut in modoquest; -iis scriptum -is; duo verba simul declinata),
+  numeri textuum LASLA et modus lectiones per eos ordinandi, notator qui eas
+  in contextu eligit, vocabularium textus et accentus per regulam penultime
+  (vide "De vocalibus longis", "De accentu", "De lectionibus usitatioribus
+  primo loco", "De lectione in contextu" et "De vocabulario textus"; codex
+  Collatini tantum lectus est, et hec omnia denuo Pythonice scripta), et
+  index lemmatum frequentium quo Aeneas, Caelius et sanguen deesse visa
+  sunt.  Usque ad 3.1 py-words habebat etiam significationes Gallice,
+  Theodisce, Catalanice et Gallaecice ex Collatino; postea eas removi, ut
+  tantum Anglicam et Hispanicam retinerem.
 
 - LASLA (Laboratoire d'Analyse Statistique des Langues Anciennes,
   Université de Liège, <http://web.philo.ulg.ac.be/lasla/>), cuius textus
@@ -2761,14 +2753,14 @@ Hispanicis").
 De codice signando (Code signing policy)
 ----------------------------------------
 
-Usque ad Decembrem 2026, instrumentum quo programma in Windows
-instituitur quarundam editionum signo Authenticode signabatur, cum GitHub
-id ex hoc repositorio faciebat.  Ex tunc editiones institutorem pro
-Windows non habent, et ille quem quilibet ex fonte facit non signatur;
-fasciculi editionis solas subscriptiones OpenPGP habent (vide "Quomodo fasciculus acceptus probetur").  Quid
-signetur, quae munera sint, quomodo res privatae serventur (programma in
-interrete non it nisi cum Logeion fons vocabulorum eligitur), in
-[CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md) scriptum est.
+Usque ad Decembrem 2026, instrumentum quo programma in Windows instituitur
+quarundam editionum signo Authenticode signabatur, cum GitHub id ex hoc
+repositorio faciebat.  Ex tunc editiones institutorem pro Windows non
+habent, et ille quem quilibet ex fonte facit non signatur; fasciculi
+editionis solas subscriptiones OpenPGP habent (vide "Quomodo fasciculus
+acceptus probetur").  Quid signetur, quae munera sint, quomodo res privatae
+serventur (programma in interrete non it nisi cum Logeion fons vocabulorum
+eligitur), in [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md) scriptum est.
 
 De licentia
 -----------

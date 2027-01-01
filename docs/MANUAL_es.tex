@@ -49,7 +49,7 @@
 \SetTracking{ encoding = *, shape = sc }{ 30 }
 \SetTracking[context = notracking, ]{encoding = *}{0}
 
-\usepackage[autostyle=false, style=british]{csquotes}
+\usepackage[autostyle=false, style=american]{csquotes}
 \usepackage{latexcolors}
 
 \newcommand{\Rojo}{\color[HTML]{8B0000}}
@@ -126,7 +126,7 @@
   \end{minipage}}
 
 
-\date{2026-11-28}
+\date{2027-01-01}
 
 % The pictures, made by tools/screenshots.py
 \graphicspath{{img/}}
@@ -192,9 +192,10 @@ en español; con la interfaz en inglés, todos los menús, mensajes y textos
 de ayuda están en inglés (sección~\ref{sec:languages}).
 
 \index{licencia}%
-\texttt{py-words} es software libre, con la Licencia Pública General de
-GNU, versión 3 o posterior. Solo usa Python y su biblioteca estándar (con
-curses para la terminal), y PySide6, es decir, Qt, para las ventanas; la lista completa del software que usa, con sus licencias, está en
+\texttt{py-words} es software libre, con la Licencia Pública General de GNU,
+versión 3 o posterior. Solo usa Python y su biblioteca estándar (con curses
+para la terminal), y PySide6, es decir, Qt, para las ventanas; la lista
+completa del software que usa, con sus licencias, está en
 \texttt{docs/LICENCIAS\_es.md}. Whitaker cedió WORDS y sus datos
 \enquote{para cualquier uso}, y el texto de Lewis y Short viene de la
 Perseus Digital Library, con la licencia CC BY-SA 4.0.
@@ -208,16 +209,16 @@ página), con estos archivos:
 \index{appimage@AppImage}\index{fedora (copr, rpm)@Fedora (Copr, RPM)}\index{debian y ubuntu (deb)@Debian y Ubuntu (.deb)}\index{zip}%
 \begin{itemize}
 \item \texttt{py-words-v.VERSIÓN-linux-x86\_64.run}: el instalador para
-  Linux (los de Windows y macOS no se publican; cada cual se los hace,
-  como dice la sección~\ref{sec:installers});
+  Linux (los de Windows y macOS no se publican; cómo hacerlos lo dice la
+  sección~\ref{sec:installers});
 \item \texttt{py-words-v.VERSIÓN-x86\_64.AppImage}: la AppImage, para
   cualquier Linux;
 \item \texttt{py-words-VERSIÓN-1.fc45.noarch.rpm}: el paquete de Fedora,
   firmado, con la clave que lo firma, \texttt{RPM-GPG-KEY-py-words};
 \item \texttt{py-words\_VERSIÓN-1\_all.deb}: el paquete para Debian y
   Ubuntu, con su firma, \texttt{py-words\_VERSIÓN-1\_all.deb.asc};
-\item \texttt{py-words-v.VERSIÓN.zip}: el programa mismo, para Linux,
-  macOS y Windows.
+\item \texttt{py-words-v.VERSIÓN.zip}: el programa mismo, para Linux, macOS
+  y Windows;
 \item \texttt{SHA256SUMS}, con \texttt{SHA256SUMS.asc}: las sumas SHA-256 de
   los archivos, y su firma. Cada archivo tiene además su propia firma al
   lado (\texttt{ARCHIVO.asc}), hecha con la misma clave, como la etiqueta de
@@ -244,12 +245,11 @@ Sin PySide6, las ventanas se abren en su forma antigua, hecha con Tk, si
 Python lo tiene (\texttt{python3-tkinter} en Fedora, \texttt{python3-tk}
 en Debian); sin ninguno de los dos, dicen qué instalar.
 
-\noindent
-\texttt{python3 --version} dice qué Python hay; si es demasiado antiguo,
-el programa lo dice y se detiene. Las órdenes de este manual usan
-\texttt{python3}; en Windows se escribe \texttt{python}. Los
-instaladores, la AppImage y los paquetes traen o usan su propio Python,
-así que no necesitan nada de esto.
+\texttt{python3 --version} dice qué Python hay; si es demasiado antiguo, el
+programa lo dice y se detiene. Las órdenes de este manual usan
+\texttt{python3}; en Windows se escribe \texttt{python}. Los instaladores,
+la AppImage y los paquetes traen su propio Python o usan el del sistema, así
+que no hay que instalar nada de esto a mano.
 
 \subsection{Los instaladores (Windows, macOS, Linux)}
 \label{sec:installers}
@@ -264,13 +264,13 @@ los paquetes, el diccionario instalado no se puede editar (la
 sección~\ref{sec:editing} dice cómo hacerlo de todos modos).
 
 El instalador para Linux, \texttt{py-words-v.VERSIÓN-linux-x86\_64.run},
-viene con cada release. Los de Windows
+viene con cada versión. Los de Windows
 (\texttt{py-words-v.VERSIÓN-windows-x64-setup.exe}) y macOS
 (\texttt{py-words-v.VERSIÓN-macos-arm64.pkg} para Apple silicon,
-\texttt{-macos-x86\_64.pkg} para Intel) no se publican: el que necesite
-uno se lo hace, en ese sistema, a partir del código (una copia del
-repositorio, o el \texttt{.tar.gz} de una release; no el ZIP, que no
-trae \texttt{tools/} ni \texttt{packaging/}). En su carpeta, ejecute
+\texttt{-macos-x86\_64.pkg} para Intel) no se publican: quien necesite uno
+lo hace, en ese sistema, a partir del código (una copia del repositorio, o
+el \texttt{.tar.gz} de una versión publicada; no el ZIP, que no trae
+\texttt{tools/} ni \texttt{packaging/}). En su carpeta, ejecute
 
 \begin{verbatim}
 > python tools\bundle-installer.py           (Windows)
@@ -278,43 +278,43 @@ $ python3 tools/bundle-installer.py          (macOS)
 \end{verbatim}
 
 \noindent
-Necesita Python 3.13 o posterior, e internet la primera vez, para bajar
-el Python que va dentro del instalador. En Windows necesita además Inno
-Setup (\url{https://jrsoftware.org/isinfo.php}); en macOS,
-\texttt{pkgbuild} y \texttt{productbuild}, que vienen con el sistema.
-Hace el instalador para la arquitectura del computador y lo deja en
-\texttt{build/installers/}. Un instalador hecho así no lo firma nadie. Si prefiere
-no hacerlo, use el ZIP (sección~\ref{sec:zip}).
+Necesita Python 3.13 o posterior, e internet la primera vez, para bajar el
+Python que va dentro del instalador. En Windows necesita además Inno Setup
+(\url{https://jrsoftware.org/isinfo.php}); en macOS, \texttt{pkgbuild} y
+\texttt{productbuild}, que vienen con el sistema. Hace el instalador para la
+arquitectura del computador y lo deja en \texttt{build/installers/}. Un
+instalador hecho así no lo firma nadie. Si prefiere no hacerlo, use el ZIP
+(sección~\ref{sec:zip}).
 
 \begin{description}
-\item[Windows] (10 o posterior, 64 bits). Ejecute el \texttt{.exe}.
-  Instala solo para usted, sin permisos de administrador, a menos que en
-  su primera página elija instalar para todos los usuarios. Habla inglés
-  o español. Añade la ventana al menú Inicio y, si quiere, la línea de
-  comandos, la versión de pantalla completa en la terminal y la página
-  web, un acceso directo en el escritorio y la orden \texttt{py-words} en
-  el PATH. Se quita desde «Aplicaciones instaladas» en la Configuración,
-  y entonces pregunta si quitar también sus ajustes. No está firmado, así
-  que SmartScreen puede advertir de él: «Más información» y luego
-  «Ejecutar de todas formas».
-\item[macOS] (11 o posterior). Abra el \texttt{.pkg} de su Mac (arm64
-  para Apple silicon, x86\_64 para Intel). Pone \texttt{py-words.app} en
-  Aplicaciones y, a menos que las deje fuera en «Personalizar»,
-  \texttt{py-words (CLI)}, \texttt{(TUI)} y \texttt{(Web)}, que se abren
-  en Terminal, y la orden \texttt{py-words}. No está firmado por Apple,
-  así que macOS lo rechaza la primera vez: en Configuración del Sistema,
-  «Privacidad y seguridad», elija «Abrir de todas formas».
-  \texttt{sudo py-words uninstall} lo quita (\texttt{--purge}: también
-  sus ajustes, su historial y la caché).
-\item[Linux] (x86-64). Ejecute \texttt{sh py-words-v.VERSIÓN-linux-x86\_64.run}.
-  Como usuario normal instala solo para usted, en
-  \texttt{\textasciitilde/.local/share/py-words}, con la orden en
-  \texttt{\textasciitilde/.local/bin}; con \texttt{sudo}, para todos, en
-  \texttt{/opt/py-words} y \texttt{/usr/local/bin}. Añade las cuatro
-  entradas del menú y los iconos. Primero dice qué va a hacer y
-  pregunta: \texttt{--yes} no pregunta nada, \texttt{--only-gui} añade
-  solo la entrada de la ventana, \texttt{--help} muestra las demás
-  opciones. \texttt{py-words uninstall} lo quita.
+\item[Windows] (10 o posterior, 64 bits). Ejecute el \texttt{.exe}. Instala
+  solo para usted, sin permisos de administrador, a menos que en su primera
+  página elija instalar para todos los usuarios. Habla inglés o español.
+  Añade la ventana al menú Inicio y, si quiere, la línea de comandos, la
+  versión de pantalla completa en la terminal y la página web, un acceso
+  directo en el escritorio y la orden \texttt{py-words} en el PATH. Se quita
+  desde \enquote{Aplicaciones instaladas} en la Configuración, y entonces
+  pregunta si quitar también sus ajustes. No está firmado, así que
+  SmartScreen puede advertir de él: \enquote{Más información} y luego
+  \enquote{Ejecutar de todas formas}.
+\item[macOS] (11 o posterior). Abra el \texttt{.pkg} de su Mac (arm64 para
+  Apple silicon, x86\_64 para Intel). Pone \texttt{py-words.app} en
+  Aplicaciones y, a menos que las deje fuera en \enquote{Personalizar},
+  \texttt{py-words (CLI)}, \texttt{(TUI)} y \texttt{(Web)}, que se abren en
+  Terminal, y la orden \texttt{py-words}. No está firmado por Apple, así que
+  macOS lo rechaza la primera vez: en Configuración del Sistema,
+  \enquote{Privacidad y seguridad}, elija \enquote{Abrir de todas formas}.
+  \texttt{sudo py-words uninstall} lo quita (\texttt{--purge}: también sus
+  ajustes, su historial y la caché).
+\item[Linux] (x86-64). Ejecute \texttt{sh
+  py-words-v.VERSIÓN-linux-x86\_64.run}. Como usuario normal instala solo
+  para usted, en \texttt{\textasciitilde/.local/share/py-words}, con la
+  orden en \texttt{\textasciitilde/.local/bin}; con \texttt{sudo}, para
+  todos, en \texttt{/opt/py-words} y \texttt{/usr/local/bin}. Añade las
+  cuatro entradas del menú y los iconos. Primero dice qué va a hacer y
+  pregunta: \texttt{--yes} no pregunta nada, \texttt{--only-gui} añade solo
+  la entrada de la ventana, \texttt{--help} muestra las demás opciones.
+  \texttt{py-words uninstall} lo quita.
 \end{description}
 
 \subsection{El ZIP, o una copia del repositorio}
@@ -351,8 +351,8 @@ $ uv run words_gui.py
 \subsection{La AppImage (Linux)}
 
 \index{appimage@AppImage}%
-La AppImage es un solo archivo que trae su propio Python, con Qt (glibc 2.28 o posterior). Se hace
-ejecutable y se abre:
+La AppImage es un solo archivo que trae su propio Python, con Qt (glibc 2.28
+o posterior). Se hace ejecutable y se abre:
 
 \begin{verbatim}
 $ chmod +x py-words-v.3.50-x86_64.AppImage
@@ -438,8 +438,10 @@ $ sudo apt install ./py-words_3.50-1_all.deb
 Su firma viene aparte, en el archivo \texttt{.deb.asc}, hecha con la misma
 clave que el RPM; \texttt{gpg --verify} la comprueba una vez importada la
 clave. La orden \texttt{py-words} abre entonces los programas, como con el
-RPM, y \texttt{sudo apt remove py-words} lo quita. No hay repositorio:
-cada versión nueva se instala a mano de la misma manera.
+RPM, y \texttt{sudo apt remove py-words} lo quita. Para recibir cada versión
+nueva con \texttt{apt upgrade}, añada una vez el repositorio APT de mis
+programas, \url{https://github.com/nivaca/apt}, firmado con la misma clave;
+el README da las órdenes.
 
 \subsection{Una entrada en el menú}
 
@@ -554,14 +556,14 @@ empieza como se dejó.
 
 \index{resultados!enlaces}\index{resultados!explicaciones}\index{doble clic}\index{clic derecho}%
 Los resultados ocupan el resto de la ventana. Son el mismo texto que en la
-línea de comandos, dispuesto para la vista: la palabra buscada va más
-grande, la forma de diccionario en negrita con su lema en color, los
-códigos y las notas en gris, y los análisis de las formas en azul. La
-primera palabra de una entrada es un enlace que la busca, y un doble clic
-en cualquier palabra también la busca (una palabra de los significados se
-busca en latín, en la otra dirección). Con el puntero sobre los códigos
-entre corchetes o sobre un análisis (\texttt{GEN.PL}), un recuadro explica
-qué significan. El clic derecho copia o busca una palabra.
+línea de comandos, pero mejor dispuesto: la palabra buscada va más grande,
+la forma de diccionario en negrita con su lema en color, los códigos y las
+notas en gris, y los análisis de las formas en azul. La primera palabra de
+una entrada es un enlace que la busca, y un doble clic en cualquier palabra
+también la busca (una palabra de los significados se busca en latín, en la
+otra dirección). Con el puntero sobre los códigos entre corchetes o sobre un
+análisis (\texttt{GEN.PL}), un recuadro explica qué significan. El clic
+derecho copia o busca una palabra.
 
 \index{linea de estado@línea de estado}\index{modo oscuro}%
 La línea de abajo dice qué está haciendo el programa. A su derecha, la
@@ -587,8 +589,9 @@ interfaz (EN, ES o LA) abre la lista de los idiomas.
   (\key{F7}).
 \item[Ver] \menu{Atrás} y \menu{Adelante} (\key{Alt+Izquierda},
   \key{Alt+Derecha}, o los botones laterales del ratón: los resultados
-  mostrados antes, sin buscar de nuevo), \menu{Buscar en los resultados\ldots}, el tamaño del texto, las
-  fuentes y el \menu{Modo oscuro}.
+  mostrados antes, sin buscar de nuevo), \menu{Buscar en los
+  resultados\ldots}, el tamaño del texto, las fuentes y el \menu{Modo
+  oscuro}.
 \item[Ayuda] \menu{Ayuda}, la guía para buscar y para leer los
   resultados; \menu{Novedades\ldots}, lo que trajo cada versión, la más
   reciente primero; \menu{Sitio web}, la página del programa; \menu{Acerca de},
@@ -741,14 +744,14 @@ amicorum
 \index{resultados!lineas de@líneas de}\index{partes principales}\index{vocales largas}%
 \begin{itemize}
 \item La primera línea es la palabra buscada. Detrás, con sangría, cada
-  entrada que puede ser, la más usual primero: lo que aparece cada una
-  en los textos clásicos lematizados por el LASLA (Lieja), tal como los
-  contó Collatinus, pone \textit{suus} antes que \textit{sus} para
-  \textit{suis}, y el sustantivo antes que el verbo para
-  \textit{amor}.\index{LASLA} En una línea de varias palabras, va
-  primero la lectura que cuadra con la frase (\textit{cum} ante un
-  ablativo: la preposición), salvo que el ajuste
-  \texttt{read\_in\_context} esté desactivado.\label{sec:context}
+  entrada que puede ser, la más usual primero: el número de veces que
+  aparece cada una en los textos clásicos lematizados por el LASLA (Lieja),
+  tal como las contó Collatinus, pone \textit{suus} antes que \textit{sus}
+  para \textit{suis}, y el sustantivo antes que el verbo para
+  \textit{amor}.\index{LASLA} En una línea de varias palabras, va primero la
+  lectura que cuadra con la frase (\textit{cum} ante un ablativo: la
+  preposición), salvo que el ajuste \texttt{read\_in\_context} esté
+  desactivado.\label{sec:context}
 \item La primera línea de una entrada tiene su forma de diccionario (las
   partes principales: \textit{amicus, amici}), su categoría y su gramática
   en palabras (sustantivo, 2.ª declinación, masculino), y los códigos
@@ -780,7 +783,7 @@ laudatus
     Alabar, bonos; ponderar la excelencia de (en medic.), ...
     laudāt-us      PRF.PASS.PTCP.NOM.SG.M
     participio + est  3SG.PRF.PASS.IND
-      participio perfecto pasivo + verbo «ser»
+      participio perfecto pasivo + verbo “ser”
         => sistema de perfecto pasivo
 \end{verbatim}
 
@@ -990,17 +993,17 @@ idioma elegido.
 \label{sec:meanings-from}
 
 \index{entradas de un diccionario}\index{diccionarios de py-words}%
-El diccionario se hizo con varios: WORDS, Latham, Lewis y Short, De
-Miguel, Echave-Sustaeta y el Wiktionary. Los resultados pueden mostrar
-solo las entradas de uno de ellos: sus propias palabras y aquellas cuyo
-significado se tomó de él, cada una con ese significado y su nombre al
-final (con Lewis y Short, \textit{quia} pierde su entrada medieval); una
-palabra que no tiene en absoluto muestra sus entradas de siempre. Las
-formas irregulares y los numerales se quedan. Cada uno se ofrece en el idioma en que escribió: con
-los significados en inglés, WORDS, Latham, Lewis y Short y el Wiktionary;
-en español, De Miguel, Echave-Sustaeta y el Wiktionary. Con WORDS,
-\textit{amicus} muestra el breve \enquote{friend, ally, disciple; \ldots}
-de Whitaker en lugar de la definición de Lewis y Short.
+El diccionario se hizo con varios: WORDS, Latham, Lewis y Short, De Miguel,
+Echave-Sustaeta y el Wiktionary. Los resultados pueden mostrar solo las
+entradas de uno de ellos: sus propias palabras y aquellas cuyo significado
+se tomó de él, cada una con ese significado y su nombre al final (con Lewis
+y Short, \textit{quia} pierde su entrada medieval); una palabra que no tiene
+en absoluto muestra sus entradas de siempre. Las formas irregulares y los
+numerales se quedan. Cada uno se ofrece en el idioma en que escribió: con
+los significados en inglés, WORDS, Latham, Lewis y Short y el Wiktionary; en
+español, De Miguel, Echave-Sustaeta y el Wiktionary. Con WORDS,
+\textit{amicus} muestra el breve \enquote{friend, ally, disciple; \ldots} de
+Whitaker en lugar de la definición de Lewis y Short.
 
 Se elige con la lista junto a \menu{Buscar en} en la ventana y en la
 página web (con \menu{Local} elegido), bajo los idiomas de \key{F5} en la
@@ -1016,21 +1019,19 @@ siempre. La búsqueda hacia el latín también muestra solo sus entradas.
 \subsection{El idioma de la interfaz}
 
 \index{idioma de la interfaz}%
-Los programas hablan español, inglés o latín medieval: sus menús,
-botones, mensajes,
-ayuda y ajustes, los editores y el revisor. Se elige con el botón de su
-código (EN, ES o LA), abajo a la derecha de la ventana y arriba en la
-página web, con \menu{Idioma de la interfaz} en los ajustes de la ventana
-y de la página web, con \key{F6} en la terminal (su código está a la
-derecha de la línea de arriba), o al final del diálogo \texttt{\#} de la línea de
+Los programas hablan español, inglés o latín medieval: sus menús, botones,
+mensajes, ayuda y ajustes, los editores y el revisor. Se elige con el botón
+de su código (EN, ES o LA), abajo a la derecha de la ventana y arriba en la
+página web, con \menu{Idioma de la interfaz} en los ajustes de la ventana y
+de la página web, con \key{F6} en la terminal (su código está a la derecha
+de la línea de arriba), o al final del diálogo \texttt{\#} de la línea de
 comandos (\texttt{--interface en} o \texttt{--interface la} para una sola
 ejecución). La ventana y la página web cambian en el acto. Cambiar la
-interfaz cambia también los significados al mismo idioma, si el
-diccionario lo tiene; no hay significados en latín, así que con la
-interfaz latina siguen como estaban, y también las notas de los
-resultados, como \enquote{(unknown)}; después, cada uno puede elegirse por
-separado, de modo que la interfaz puede estar en español y los
-significados en inglés.
+interfaz cambia también los significados al mismo idioma, si el diccionario
+lo tiene; no hay significados en latín, así que con la interfaz latina
+siguen como estaban, y también las notas de los resultados, como
+\enquote{(unknown)}; después, cada uno puede elegirse por separado, de modo
+que la interfaz puede estar en español y los significados en inglés.
 
 \section{Logeion}
 \label{sec:logeion}
@@ -1124,6 +1125,7 @@ Opción & Qué hace\\
 \texttt{--dictionaries} & lista los diccionarios de Logeion\\
 \texttt{--language CÓDIGO} & el idioma de los significados (\texttt{es}, \texttt{en})\\
 \texttt{--languages} & lista los idiomas de los significados\\
+\texttt{--meanings-from DIC} & solo las entradas de un diccionario (sección~\ref{sec:meanings-from})\\
 \texttt{--interface CÓDIGO} & el idioma de la interfaz\\
 \texttt{--datadir CARPETA} & los archivos de datos de CARPETA\\
 \texttt{--guide} & imprime la ayuda: cómo leer los resultados\\
@@ -1156,7 +1158,7 @@ Línea & Qué hace\\
 \texttt{\tl V TEXTO} & el vocabulario de TEXTO (sección~\ref{sec:vocabulary})\\
 \texttt{@ARCHIVO} & busca cada línea de ARCHIVO\\
 \texttt{\#} & cambia los parámetros (sección~\ref{sec:settings})\\
-\texttt{!} & cambia los modos de desarrollador\\
+\texttt{!} & cambia los modos de desarrollo\\
 \texttt{\tl H} & la ayuda: cómo buscar y leer los resultados\\
 \texttt{\tl A} & acerca de: la versión y los créditos\\
 \texttt{?} & la lista de estas líneas\\
@@ -1223,14 +1225,14 @@ Tecla & Acción\\
 \texttt{words\_web.py} arranca un pequeño servidor web y abre el navegador
 en \url{http://127.0.0.1:8000/}, o en otro puerto si ese está ocupado
 (figura~\ref{fig:web_es}). La página tiene el cuadro de búsqueda, la
-dirección, \menu{Significados en}, \menu{Búsqueda aproximada},
-\menu{Buscar en}, el botón \menu{Vocabulario}
-(sección~\ref{sec:vocabulary}) y los resultados como en la ventana, con los mismos
-enlaces y explicaciones; debajo, las búsquedas anteriores, todos los
-ajustes, la ayuda y los créditos. La luna oscurece la página, y el sol la
-vuelve a aclarar; hasta que se usa por primera vez, la página sigue al
-sistema. Justo antes de la luna, un botón redondo con el código del idioma
-de la interfaz (EN, ES o LA) abre la lista de los idiomas.
+dirección, \menu{Significados en}, \menu{Búsqueda aproximada}, \menu{Buscar
+en}, el botón \menu{Vocabulario} (sección~\ref{sec:vocabulary}) y los
+resultados como en la ventana, con los mismos enlaces y explicaciones;
+debajo, las búsquedas anteriores, todos los ajustes, la ayuda y los
+créditos. La luna oscurece la página, y el sol la vuelve a aclarar; hasta
+que se usa por primera vez, la página sigue al sistema. Justo antes de la
+luna, un botón redondo con el código del idioma de la interfaz (EN, ES o LA)
+abre la lista de los idiomas.
 
 \index{pagina web@página web!direcciones}%
 Cada búsqueda tiene su propia dirección, como
@@ -1252,11 +1254,11 @@ el navegador, y \key{Ctrl+C} detiene el servidor.
 \index{ajustes}\index{parametros@parámetros}%
 \menu{Diccionario\then Ajustes\ldots} muestra todos los ajustes de la
 ventana, con lo que hace cada uno (al poner el puntero sobre un ajuste,
-aparece su explicación); un cambio se aplica en el acto. Son los mismos
-que los parámetros (\texttt{\#}) y los modos de desarrollador
-(\texttt{!}) de la línea de comandos, \key{F3} en la terminal y los ajustes
-de la página web. El diálogo tiene también \menu{Idioma de la interfaz},
-\menu{Fuente\ldots}, \menu{Borrar historial} y \menu{Ajustes por defecto}.
+aparece su explicación); un cambio se aplica en el acto. Son los mismos que
+los parámetros (\texttt{\#}) y los modos de desarrollo (\texttt{!}) de la
+línea de comandos, \key{F3} en la terminal y los ajustes de la página web.
+El diálogo tiene también \menu{Idioma de la interfaz}, \menu{Fuente\ldots},
+\menu{Borrar historial} y \menu{Ajustes por defecto}.
 \index{ventanas!Qt o Tk}%
 \menu{Ventanas hechas con} elige entre las ventanas habituales, hechas con
 Qt (PySide6), y las antiguas y más sencillas, hechas con Tk. La elección se
@@ -1270,20 +1272,18 @@ al instante. \menu{Seguir en segundo plano} deja py-words corriendo al
 cerrar la ventana, con su icono en la bandeja del sistema; un clic en el
 icono muestra la ventana, y lo mismo hace arrancar otra vez
 \texttt{words\_gui.py}, que le pasa sus palabras al programa que corre. El
-menú del icono tiene \menu{Abrir la ventana} y \menu{Salir de py-words}. Sin bandeja
-(si no hay una a los 30 segundos del arranque), cerrar la ventana termina
-py-words.
-Con \menu{Diccionario\then Salir también termina el programa en segundo
-plano}, \key{Ctrl+Q} lo termina también; si no, solo cierra la ventana.
-\menu{Empezar con la sesión, en la bandeja del sistema} arranca py-words sin
-ventana al iniciar la sesión, y necesita la primera casilla, que activa.
-Las dos primeras se guardan en \texttt{[window]} de \texttt{config.toml}
-(\texttt{background} y \texttt{quit\_ends\_all}).
+menú del icono tiene \menu{Abrir la ventana} y \menu{Salir de py-words}. Sin
+bandeja (si no hay una a los 30 segundos del arranque), cerrar la ventana
+termina py-words. Con \menu{Diccionario\then Salir también termina el
+programa en segundo plano}, \key{Ctrl+Q} lo termina también; si no, solo
+cierra la ventana. \menu{Empezar con la sesión, en la bandeja del sistema}
+arranca py-words sin ventana al iniciar la sesión, y necesita la primera
+casilla, que activa. Las dos primeras se guardan en \texttt{[window]} de
+\texttt{config.toml} (\texttt{background} y \texttt{quit\_ends\_all}).
 \texttt{words\_gui.py -{}-background} arranca en la bandeja, sin ventana;
 \texttt{-{}-no-tray} abre esta vez una ventana propia. Solo las ventanas
-hechas con Qt tienen esto.
-Los ajustes conservan su nombre inglés, el mismo del archivo de
-configuración.
+hechas con Qt tienen esto. Los ajustes conservan su nombre inglés, el mismo
+del archivo de configuración.
 
 \index{parametros@parámetros!lo que muestran los resultados}%
 \begin{longtable}{@{}>{\raggedright}p{0.36\textwidth}p{0.58\textwidth}@{}}
@@ -1312,7 +1312,7 @@ Parámetro & Qué hace, si está activado\\
 \texttt{ignore\_unknown\_names} & ningún truco con una palabra desconocida con mayúscula\\
 \texttt{near\_entries} & para una palabra desconocida, las entradas cercanas a donde estaría\\
 \addlinespace
-\multicolumn{2}{@{}l}{\itshape Modos de desarrollador}\\
+\multicolumn{2}{@{}l}{\itshape Modos de desarrollo}\\
 \texttt{show\_entry\_source} & de qué diccionario es cada entrada, y su número en él\\
 \texttt{pearse\_codes} & cada línea de los resultados empieza con un código (para otros programas)\\
 \texttt{pause\_in\_screen\_output} & los resultados largos en el paginador, en la línea de comandos\\
@@ -1350,13 +1350,13 @@ En los dos:
 \end{itemize}
 
 \index{editores del diccionario!guardar}\index{archivos .bak}%
-Un cambio entra en el diccionario con \menu{Aplicar cambios} (\key{F3}), y el archivo solo se escribe con \menu{Guardar} (\key{F2}).
-Al dejar una entrada con cambios sin aplicar, el editor pregunta qué hacer
-con ellos. La primera vez que se guarda en una sesión, los archivos
-originales se conservan como archivos \texttt{.bak}. En las ventanas,
-\key{F2} a \key{F6} hacen lo mismo que en la terminal, y también
-\key{Ctrl+S}, \key{Ctrl+N} y \key{Ctrl+F}; cada botón muestra su tecla
-al pasar el ratón por encima.
+Un cambio entra en el diccionario con \menu{Aplicar cambios} (\key{F3}), y
+el archivo solo se escribe con \menu{Guardar} (\key{F2}). Al dejar una
+entrada con cambios sin aplicar, el editor pregunta qué hacer con ellos. La
+primera vez que se guarda en una sesión, los archivos originales se
+conservan como archivos \texttt{.bak}. En las ventanas, \key{F2} a \key{F6}
+hacen lo mismo que en la terminal, y también \key{Ctrl+S}, \key{Ctrl+N} y
+\key{Ctrl+F}; cada botón muestra su tecla al pasar el ratón por encima.
 
 \index{editores del diccionario!teclas}%
 \begin{longtable}{@{}>{\raggedright}p{0.3\textwidth}p{0.64\textwidth}@{}}
@@ -1378,11 +1378,11 @@ Tecla (terminal) & Acción\\
 \end{longtable}
 
 \noindent\index{editores del diccionario!datos de solo lectura}\index{carpeta de datos}%
-En la AppImage y en el RPM los datos no se pueden escribir, así que los
-editores están desactivados. Para editar ahí el diccionario, se copia la
-carpeta \texttt{data} a otro lugar, y se da la copia como carpeta de
-datos: en el archivo de configuración (\texttt{folder} en
-\texttt{[data]}), con \texttt{--datadir} o con
+En la AppImage, el Flatpak, los paquetes y los instaladores los datos no se
+pueden escribir, así que los editores están desactivados. Para editar ahí el
+diccionario, se copia la carpeta \texttt{data} a otro lugar, y se da la
+copia como carpeta de datos: en el archivo de configuración (\texttt{folder}
+en \texttt{[data]}), con \texttt{--datadir} o con
 \texttt{\$PY\_WORDS\_DATADIR}.
 
 \index{words\_check.py}%

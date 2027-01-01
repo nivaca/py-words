@@ -174,7 +174,7 @@ INTRO = {
                   'dictionary) or "logeion" (the entries of Logeion for the '
                   'lemmas of the words, which needs the internet); and '
                   'dictionary = "all" or the code of the only dictionary of '
-                  'Logeion shown (dmlbs, as usual; ls, gaffiot …; words.py '
+                  'Logeion shown (dmlbs by default; ls, gaffiot …; words.py '
                   '--dictionaries lists them).  Kept when changed with "Search in" and the '
                   'list beside it in the window and on the web page, F8 and '
                   'F5 in the terminal, '

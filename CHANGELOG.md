@@ -1,14 +1,25 @@
 # Changelog
 
-All notable changes to py-words. The releases, with the zip, the
-AppImage, the installers (from 3.29), the signed .deb and the signed RPM,
-are on
-[GitHub](https://github.com/nivaca/py-words/releases); the RPM for
-Fedora is also on Copr, in `nivaca/py-words`. The repository starts at
-2.13 (2026-10-22); the versions before it are summed up at the end,
-without dates, from the list "Version" of the README.
+All notable changes to py-words. The releases, with the zip, the AppImage,
+the installers (from 3.29), the signed .deb and the signed RPM, are on
+[GitHub](https://github.com/nivaca/py-words/releases); the RPM for Fedora is
+also on Copr, in `nivaca/py-words`. The repository starts at 2.13
+(2026-10-22); the versions before it are summed up at the end, without
+dates, from the list "Version" of the README.
 
 ## Unreleased
+
+- The documentation and the help were revised, in English and in Spanish:
+  plainer sentences, one spelling (British, with *-ise*), no contractions,
+  and in Spanish curly quotes (“ ”) everywhere, *la AppImage*, and *versión
+  publicada*, *etiqueta* and *flujo de trabajo* instead of the English
+  words. Some Spanish messages that said "tú" now say "usted".
+- Facts that were out of date, corrected in the three READMEs and the
+  three manuals: the F-Droid repository is at
+  `https://nicolasvaughan.org/fdroid/repo`; the installer for Linux needs
+  glibc 2.28 (not 2.17); the manuals give the APT repository and the option
+  `--meanings-from`; `docs/DESCRIPTION.md` names Wiktionary among the
+  sources.
 
 ## 3.50 — 2026-12-31
 
@@ -19,17 +30,16 @@ without dates, from the list "Version" of the README.
 
 ## 3.49 — 2026-12-28
 
-- **The entries of one dictionary:** the results can show only the
-  entries of one of the dictionaries that py-words was made from, each
-  offered in its own language (with English meanings WORDS, Latham, Lewis
-  and Short and Wiktionary; with Spanish De Miguel, Echave-Sustaeta and
-  Wiktionary): its own words and those with a meaning taken from it, with
-  that meaning and its name after it (with Lewis and Short, `quia` loses
-  its medieval entry); a word it lacks altogether shows its usual entries,
-  and the irregular forms stay. Chosen
-  in the list beside "Search in" (which with Local shows these
-  dictionaries, and with Logeion Logeion's), under the languages of F5 in
-  `words_tui.py`, with the new `~M` in interactive mode and
+- **The entries of one dictionary:** the results can show only the entries
+  of one of the dictionaries that py-words was made from, each offered in
+  its own language (with English meanings WORDS, Latham, Lewis and Short and
+  Wiktionary; with Spanish De Miguel, Echave-Sustaeta and Wiktionary): its
+  own words and those with a meaning taken from it, with that meaning and
+  its name after it (with Lewis and Short, `quia` loses its medieval entry);
+  a word it lacks altogether shows its usual entries, and the irregular
+  forms stay. Chosen in the list beside "Search in" (which with Local shows
+  these dictionaries, and with Logeion Logeion's), under the languages of F5
+  in `words_tui.py`, with the new `~M` in interactive mode and
   `--meanings-from` on the command line; kept for the next start
   (`meanings_from` in `[search]`, or in a visitor's cookies). New module
   `dictionaries.py`, `tests/test_dictionaries.py`.
@@ -39,15 +49,15 @@ without dates, from the list "Version" of the README.
 
 ## 3.48 — 2026-12-28
 - **1,503 words from the English Wiktionary**, rare, medieval and modern
-  (New Latin) words that the dictionary did not have: 1,046 adjectives,
-  407 nouns, 43 verbs and 7 adverbs, with the new source code `w`. Their
-  grammar comes from the inflection tables of Wiktionary, as extracted by
-  wiktextract (kaikki.org); each was kept only if the analyzer reads at
+  (New Latin) words that the dictionary did not have: 1,046 adjectives, 407
+  nouns, 43 verbs and 7 adverbs, with the new source code `w`. Their grammar
+  comes from the inflection tables of Wiktionary, as extracted by
+  wiktextract (kaikki.org); each was kept only if the analyser reads at
   least nine in ten of the forms of its table with the right case and
-  number, and not if one of its forms is also a form of a frequent word
-  (so *umbra* is not read as *umber*, "Umbrian"). Their meanings are
-  Wiktionary's; when one is longer than 80 letters, `dictionary.xml` has
-  its first senses and `data/languages/en.xml` the whole of it, marked
+  number, and not if one of its forms is also a form of a frequent word (so
+  *umbra* is not read as *umber*, "Umbrian"). Their meanings are
+  Wiktionary's; when one is longer than 80 letters, `dictionary.xml` has its
+  first senses and `data/languages/en.xml` the whole of it, marked
   "(Wiktionary)". Their Spanish meanings were translated from the English.
   The dictionary now has 94,876 entries.
 - **Spanish meanings from the Spanish Wiktionary** for 265 entries whose
@@ -325,10 +335,10 @@ without dates, from the list "Version" of the README.
   the button "Vocabulary"; on the command line, `-V` (`--vocabulary`); in
   any box of the search, a line that starts with `~V`. New module
   `vocabulary.py`.
-- **The stress**: with the new parameter `show_stress` (off as usual), the
+- **The stress**: with the new parameter `show_stress` (off by default), the
   forms show their stressed vowel with an acute accent (*dómin-us*,
-  *am-ā́bat*), by the rule of the penult, as in Collatinus, where the
-  length of the penult is known; otherwise nothing is marked. New module
+  *am-ā́bat*), by the rule of the penult, as in Collatinus, where the length
+  of the penult is known; otherwise nothing is marked. New module
   `stress.py`.
 
 ## 3.34 — 2026-11-28
@@ -388,13 +398,14 @@ without dates, from the list "Version" of the README.
   certificate), from `.github/workflows/installers.yml` at each tag, once
   the project is accepted there; `CODE_SIGNING_POLICY.md` is its policy,
   and the installer now says its product name and version.
-- `tools/zenodo.py`: the description of the deposit is now the whole
-  README of the tag, in HTML. The draft also gets the contributor (the
-  project leader), the languages, the copyright, the repository on GitHub,
-  the programming language and the development status, these last through
-  Zenodo's records API (its deposit API doesn't take them). The token can
-  be kept in the desktop keyring (`secret-tool store --label="Zenodo
-  token" service zenodo`) instead of `$ZENODO_TOKEN`; `tools/zenodo.py
+- `tools/zenodo.py`: the description of the deposit is now the whole README
+  of the tag, in HTML. The draft also gets the contributor (the project
+  leader), the languages, the copyright, the repository on GitHub, the
+  programming language and the development status, these last through
+  Zenodo's records API (its deposit API does not take them). The token can
+  be kept in the desktop keyring
+  (`secret-tool store --label="Zenodo token" service
+  zenodo`) instead of `$ZENODO_TOKEN`; `tools/zenodo.py
   check-token` says whether there is one.
 
 - `tools/zenodo.py` prepares the deposit of a release for Zenodo. `collect`
@@ -525,10 +536,10 @@ without dates, from the list "Version" of the README.
 
 ## 3.24 — 2026-11-20
 
-- On a hi-res display scaled to 200%, the text of the windows follows
-  the scaling even when fontconfig fixes a DPI. A rule of 96 in the
-  user's own fontconfig settings left the text at half its size with
-  the Tk 9 of the RPM; the windows now start fontconfig with the usual
+- On a high-resolution display scaled to 200%, the text of the windows
+  follows the scaling even when fontconfig fixes a DPI. A rule of 96 in the
+  user's own fontconfig settings left the text at half its size with the Tk
+  9 of the RPM; the windows now start fontconfig with the usual
   configuration plus one rule that sets the DPI of the desktop.
 - `packaging/build-rpm.sh` copies the newest RPM into `dist/` too, in
   place of the older ones there.
@@ -685,11 +696,11 @@ without dates, from the list "Version" of the README.
 
 ## 3.11 — 2026-11-11
 
-- On a hi-res display with the desktop scaled (at 200% in Plasma, for
-  example), the windows of the AppImage came out very small: its Tk 8.6
-  ignored the scaling that the desktop gives to X11 programs
-  (`Xft.dpi`). Now the windows read it, and their text and size grow
-  with it. The RPM, with the system's Tk 9, was already right.
+- On a high-resolution display with the desktop scaled (at 200% in Plasma,
+  for example), the windows of the AppImage came out very small: its Tk 8.6
+  ignored the scaling that the desktop gives to X11 programs (`Xft.dpi`).
+  Now the windows read it, and their text and size grow with it. The RPM,
+  with the system's Tk 9, was already right.
 - `tools/release.py --rpm` also sends the signed source RPM to Copr
   (`--no-copr` does not), and the RPMs are always signed. The READMEs
   give the installation from Copr first.
@@ -810,7 +821,7 @@ This tag also carries 3.1, which had no tag of its own.
   definitions, in his spelling) and from Echave-Sustaeta (168) where
   they have the word; the other 42,515 are translations. The results
   name the source after the meaning: "(De Miguel)".
-- The English meanings come from Lewis and Short (31,755) where he has
+- The English meanings come from Lewis and Short (31,755) where they have
   the word and the sense; the others are those of WORDS. The results say
   "(Lewis and Short)" after them.
 - In 3.1, the online version starts with a loading bar, and its zip is
@@ -847,12 +858,11 @@ number marks the changes of 2.16.
   `show_long_vowels` hides them.
 - The meanings can also be in French, German, Catalan and Galician,
   taken from the lemmas of Collatinus.
-- Medieval spellings are recognized in a more general way (*michi*,
-  *ecclesie*, *hystorie*), the prodelision of est is understood
-  (*amatust*, *bonumst*), and two words declined together
-  (*rempublicam*) give only the forms that agree. Six abbreviations
-  (*Agr.*, *Kalen.* ...) and the form *quaesumus* were added: 44,386
-  entries.
+- Medieval spellings are recognised in a more general way (*michi*,
+  *ecclesie*, *hystorie*), the prodelision of est is understood (*amatust*,
+  *bonumst*), and two words declined together (*rempublicam*) give only the
+  forms that agree. Six abbreviations (*Agr.*, *Kalen.* ...) and the form
+  *quaesumus* were added: 44,386 entries.
 - The program says where its dictionary comes from (WORDS, Latham,
   Echave-Sustaeta and Collatinus) and under which licence, in "About", in
   a new last section of the help, "Sources and licence", in the README
