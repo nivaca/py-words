@@ -9,7 +9,7 @@ wrote, in the Ada version maintained at
 both the code and the data have been redesigned, and it now includes a new
 English dictionary (Lewis and Short) and two new Spanish ones
 (Echave-Sustaeta and De Miguel).  Here I explain how it was made, in
-twenty stages.
+twenty-one stages.
 
 The dictionary has seven sources: WORDS, by William Whitaker, the starting
 point of the program and of the entries; R. E. Latham's *Revised Medieval
@@ -1004,6 +1004,21 @@ the installer for Linux, the .deb and the RPM do the same work.  So
 make it from the source with `tools/bundle-flatpak.py`; 3.49 has the last
 one.  Two new tests check that a release chooses no Flatpak unless it is
 asked for one.
+
+21. The documents, read again
+-----------------------------
+
+After fifty versions the documents had been written in pieces, each one
+when something changed, and it showed.  For 3.51 I read them all from
+beginning to end, and the help texts too, in English and in Spanish: I
+shortened sentences, settled on one spelling, and took out the English
+words that had entered the Spanish text.
+
+What was worth more was to find what was no longer true.  The READMEs said
+that the installer for Linux needs glibc 2.17, when since the windows are
+of Qt it needs 2.28; they gave the old address of the F-Droid repository,
+and described regression tests of settings removed in 3.2; and the manuals
+said that there was no repository for Debian.
 
 Testing
 -------
