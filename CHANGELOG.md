@@ -9,6 +9,9 @@ dates, from the list "Version" of the README.
 
 ## Unreleased
 
+- Three Spanish meanings (*ordinatrum*, *ordinatralis*, *ordinatraliter*) say
+  “computador” in place of “ordenador”, like the rest of the program.
+
 ## 3.51 — 2027-01-01
 
 - The documentation and the help were revised, in English and in Spanish:

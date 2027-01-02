@@ -9,6 +9,9 @@ final, sin fechas, a partir de la lista “Versiones” del README.
 
 ## Sin publicar
 
+- Tres significados en español (*ordinatrum*, *ordinatralis*, *ordinatraliter*)
+  dicen “computador” en lugar de “ordenador”, como el resto del programa.
+
 ## 3.51 — 2027-01-01
 
 - La documentación y la ayuda, revisadas en español y en inglés: oraciones
