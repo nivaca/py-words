@@ -1,3 +1,6 @@
+- 3.52:
+  - Three Spanish meanings (*ordinatrum*, *ordinatralis*,
+    *ordinatraliter*) say “computador” in place of “ordenador”.
 - 3.51:
   - The documentation and the help were revised, in English and in
     Spanish, and facts that were out of date corrected: the address of the

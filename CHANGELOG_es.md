@@ -9,6 +9,8 @@ final, sin fechas, a partir de la lista “Versiones” del README.
 
 ## Sin publicar
 
+## 3.52 — 2027-01-01
+
 - Tres significados en español (*ordinatrum*, *ordinatralis*, *ordinatraliter*)
   dicen “computador” en lugar de “ordenador”, como el resto del programa.
 

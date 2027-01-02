@@ -11,7 +11,7 @@
 ; tools/bundle-installer.py arma la carpeta SourceDir (python\, program\,
 ; bin\, launcher.py, py-words.ico) y corre ISCC con /D para cada valor:
 ;
-;   ISCC /DAppVersion=3.51 /DFileVersion=3.51.0.0 /DSourceDir=... \
+;   ISCC /DAppVersion=3.52 /DFileVersion=3.52.0.0 /DSourceDir=... \
 ;        /DOutputDir=... /DOutputName=... py-words.iss
 ;
 ; Instala para el usuario (sin permisos de administrador) o para todos,

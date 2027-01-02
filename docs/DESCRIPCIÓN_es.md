@@ -1,4 +1,4 @@
-# py-words 3.51: descripción
+# py-words 3.52: descripción
 
 ## Análisis
 

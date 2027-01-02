@@ -1,3 +1,6 @@
+- 3.52:
+  - Tres significationes Hispanicae (*ordinatrum*, *ordinatralis*,
+    *ordinatraliter*) “computador” dicunt pro “ordenador”.
 - 3.51:
   - Documenta et auxilium Anglice et Hispanice recensita sunt, et vetera
     correcta: locus repositorii F-Droid, glibc quam institutor pro Linux

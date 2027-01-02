@@ -1,3 +1,6 @@
+- 3.52:
+  - Tres significados en español (*ordinatrum*, *ordinatralis*,
+    *ordinatraliter*) dicen “computador” en lugar de “ordenador”.
 - 3.51:
   - La documentación y la ayuda, revisadas en español y en inglés, y
     corregidos los datos que ya no valían: la dirección del repositorio de

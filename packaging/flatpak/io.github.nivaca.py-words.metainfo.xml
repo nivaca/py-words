@@ -102,6 +102,11 @@
   </supports>
 
   <releases>
+    <release version="3.52" date="2027-01-01">
+      <description>
+        <p>Three Spanish meanings say “computador” in place of “ordenador”.</p>
+      </description>
+    </release>
     <release version="3.51" date="2027-01-01">
       <description>
         <p>The documentation and the help were revised in English and in Spanish, and facts that were out of date corrected.</p>
