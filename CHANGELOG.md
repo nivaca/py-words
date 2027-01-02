@@ -9,6 +9,8 @@ dates, from the list "Version" of the README.
 
 ## Unreleased
 
+## 3.51 — 2027-01-01
+
 - The documentation and the help were revised, in English and in Spanish:
   plainer sentences, one spelling (British, with *-ise*), no contractions,
   and in Spanish curly quotes (“ ”) everywhere, *la AppImage*, and *versión

@@ -1,3 +1,8 @@
+- 3.51:
+  - Documenta et auxilium Anglice et Hispanice recensita sunt, et vetera
+    correcta: locus repositorii F-Droid, glibc quam institutor pro Linux
+    requirit (2.28), et in manualibus repositorium APT et
+    `--meanings-from`.
 - 3.50:
   - Editiones iam Flatpak non habent (ultimum in 3.49 est): qui eum
     vult ex fonte facit per `tools/bundle-flatpak.py`, et

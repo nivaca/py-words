@@ -169,7 +169,7 @@ too.  The installer is not signed, so SmartScreen may warn about it:
 choose "More info" and then "Run anyway".  It can also be run without
 questions:
 
-    > py-words-v.3.50-windows-x64-setup.exe /VERYSILENT /CURRENTUSER /TASKS="terminal,path"
+    > py-words-v.3.51-windows-x64-setup.exe /VERYSILENT /CURRENTUSER /TASKS="terminal,path"
 
 **macOS.**  Open the `.pkg`.  It puts `py-words.app` (the window) in
 Applications and, unless you leave them out under "Customize",
@@ -186,7 +186,7 @@ Control-click the package in Finder and choose "Open").  To remove it:
 
 **Linux.**  The `.run` file is a shell script with the program inside:
 
-    $ sh py-words-v.3.50-linux-x86_64.run
+    $ sh py-words-v.3.51-linux-x86_64.run
 
 Run as a normal user, it installs for you alone, in
 `~/.local/share/py-words`, with the command in `~/.local/bin`; run with
@@ -210,10 +210,10 @@ systems with glibc 2.28 or later (from 2018 on).  Download
 [Releases](https://github.com/nivaca/py-words/releases) on GitHub, make it
 executable and run it:
 
-    $ chmod +x py-words-v.3.50-x86_64.AppImage
-    $ ./py-words-v.3.50-x86_64.AppImage                # the window
-    $ ./py-words-v.3.50-x86_64.AppImage cli amicus     # the command line
-    $ ./py-words-v.3.50-x86_64.AppImage help           # the other programs
+    $ chmod +x py-words-v.3.51-x86_64.AppImage
+    $ ./py-words-v.3.51-x86_64.AppImage                # the window
+    $ ./py-words-v.3.51-x86_64.AppImage cli amicus     # the command line
+    $ ./py-words-v.3.51-x86_64.AppImage help           # the other programs
 
 The first argument chooses the program: `gui` (the default), `cli`, `tui`,
 `web`, `edit`, `edit-gui`, `check` or `convert`; the arguments after it go
@@ -235,7 +235,7 @@ tools/bundle-flatpak.py` (see "What is where").  It runs on the Qt
 (PySide6) of Flathub's KDE runtime, which `flatpak` downloads the first
 time; it is not on Flathub itself.  Install it for your user and run it:
 
-    $ flatpak install --user build/release/py-words-v.3.50.flatpak
+    $ flatpak install --user build/release/py-words-v.3.51.flatpak
     $ flatpak run io.github.nivaca.py-words                # the window
     $ flatpak run io.github.nivaca.py-words cli amicus     # the command line
     $ flatpak run io.github.nivaca.py-words help           # the other programs
@@ -265,7 +265,7 @@ Or download `py-words-VERSION-1.fc45.noarch.rpm` and
 package is signed; import its key once) and install it:
 
     $ sudo rpm --import RPM-GPG-KEY-py-words
-    $ sudo dnf install ./py-words-3.50-1.fc45.noarch.rpm
+    $ sudo dnf install ./py-words-3.51-1.fc45.noarch.rpm
 
 It runs on any Fedora with Python 3.13 or later, whatever the `fc`
 number in its name.  Or build it from the program's folder (a git
@@ -309,7 +309,7 @@ four menu entries and the icon.  Download `py-words_VERSION-1_all.deb`
 from the [Releases](https://github.com/nivaca/py-words/releases) on
 GitHub and install it:
 
-    $ sudo apt install ./py-words_3.50-1_all.deb
+    $ sudo apt install ./py-words_3.51-1_all.deb
 
 It needs Python 3.13 or later (Debian 13, Ubuntu 25.04 or later); `apt`
 installs `python3-pyside6.qtwidgets` with it.  The signature is apart:
@@ -317,7 +317,7 @@ installs `python3-pyside6.qtwidgets` with it.  The signature is apart:
 same key as the RPM, which is checked like this:
 
     $ gpg --import RPM-GPG-KEY-py-words
-    $ gpg --verify py-words_3.50-1_all.deb.asc py-words_3.50-1_all.deb
+    $ gpg --verify py-words_3.51-1_all.deb.asc py-words_3.51-1_all.deb
 
 Or add, once, the APT repository of my programs
 ([github.com/nivaca/apt](https://github.com/nivaca/apt)), signed with the
@@ -368,7 +368,7 @@ of the version is signed with the same key.  To check a download, import the
 key once, and then check the signature of the file, or its sum:
 
     $ gpg --import RPM-GPG-KEY-py-words
-    $ gpg --verify py-words-v.3.50.zip.asc py-words-v.3.50.zip
+    $ gpg --verify py-words-v.3.51.zip.asc py-words-v.3.51.zip
     $ gpg --verify SHA256SUMS.asc SHA256SUMS && sha256sum -c --ignore-missing SHA256SUMS
 
 The RPM carries its signature inside as well: after `sudo rpm --import
@@ -448,7 +448,7 @@ distribute it:
 
     $ python3 tools/bundle-zip.py [-o FOLDER] [--tests]
 
-This writes `build/release/py-words-v.3.50.zip` (with the version of the
+This writes `build/release/py-words-v.3.51.zip` (with the version of the
 program; `-o` gives another folder), with the program inside a folder of the
 same name.  It contains the programs, the data, the icons and the documents,
 and a file `COMMIT` with the commit it was made from, which "About" shows.
@@ -463,7 +463,7 @@ On Linux, the AppImage (see "An AppImage") is made with
     $ python3 tools/bundle-appimage.py [-o FOLDER] [--python APPIMAGE]
           [--python-version VERSION] [--appimagetool APPIMAGE]
 
-It writes `build/release/py-words-v.3.50-x86_64.AppImage` (`-o` gives
+It writes `build/release/py-words-v.3.51-x86_64.AppImage` (`-o` gives
 another folder), with the same files as the zip (but not
 `words_install.py`), a Python of its own with PySide6, and the menu entry
 and icons.  The Python (Python 3.13, from
@@ -480,7 +480,7 @@ made with
 
     $ python3 tools/bundle-flatpak.py [-o FOLDER] [--install]
 
-It writes `build/release/py-words-v.3.50.flatpak` from the manifest
+It writes `build/release/py-words-v.3.51.flatpak` from the manifest
 `packaging/flatpak/io.github.nivaca.py-words.yml`, with the files of the
 zip, on Qt's base for PySide6 (`io.qt.PySide.BaseApp`) and the KDE
 runtime of the same Qt.  It needs `flatpak-builder` and, once,
@@ -494,7 +494,7 @@ The installers (see "Installers") are made with
           [--stage-only]
 
 It writes, for this system unless `--system` and `--arch` say otherwise,
-`build/installers/py-words-v.3.50-linux-x86_64.run` or its Windows or macOS
+`build/installers/py-words-v.3.51-linux-x86_64.run` or its Windows or macOS
 counterpart (`-o` gives another folder; in `build/installers/`, the
 installers of older versions for the same system are removed).  Each one has
 the files of the zip (but not `words_install.py`), a Python of its own and
@@ -1894,6 +1894,11 @@ results.  Without PySide6 they are skipped;
 Version
 -------
 
+- 3.51:
+  - The documentation and the help were revised, in English and in
+    Spanish, and facts that were out of date corrected: the address of the
+    F-Droid repository, the glibc that the installer for Linux needs
+    (2.28), and, in the manuals, the APT repository and `--meanings-from`.
 - 3.50:
   - No Flatpak in the releases any more (3.49 has the last one):
     whoever wants it makes it from the source with

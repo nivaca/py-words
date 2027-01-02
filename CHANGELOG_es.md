@@ -9,6 +9,8 @@ final, sin fechas, a partir de la lista “Versiones” del README.
 
 ## Sin publicar
 
+## 3.51 — 2027-01-01
+
 - La documentación y la ayuda, revisadas en español y en inglés: oraciones
   más llanas, comillas “ ” en todas partes, *la AppImage*, y *versión
   publicada*, *etiqueta* y *flujo de trabajo* en lugar de las palabras

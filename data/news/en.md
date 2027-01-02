@@ -1,3 +1,8 @@
+- 3.51:
+  - The documentation and the help were revised, in English and in
+    Spanish, and facts that were out of date corrected: the address of the
+    F-Droid repository, the glibc that the installer for Linux needs
+    (2.28), and, in the manuals, the APT repository and `--meanings-from`.
 - 3.50:
   - No Flatpak in the releases any more (3.49 has the last one):
     whoever wants it makes it from the source with

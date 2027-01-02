@@ -1,3 +1,9 @@
+- 3.51:
+  - La documentación y la ayuda, revisadas en español y en inglés, y
+    corregidos los datos que ya no valían: la dirección del repositorio de
+    F-Droid, la glibc que necesita el instalador de Linux (2.28) y, en los
+    manuales, el repositorio APT y `--meanings-from`.
+  - Algunos mensajes en español que trataban de tú tratan ahora de usted.
 - 3.50:
   - Las versiones ya no traen Flatpak (el último está en la 3.49):
     quien lo quiera lo hace desde el código con
