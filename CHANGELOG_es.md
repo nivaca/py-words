@@ -15,7 +15,7 @@ final, sin fechas, a partir de la lista “Versiones” del README.
 ## 3.51 — 2027-01-01
 
 - La documentación y la ayuda, revisadas en español y en inglés: oraciones
-  más llanas, comillas “ ” en todas partes, *la AppImage*, y *versión
+  más sucintas, comillas “ ” en todas partes, *la AppImage*, y *versión
   publicada*, *etiqueta* y *flujo de trabajo* en lugar de las palabras
   inglesas. Algunos mensajes que trataban de tú tratan ahora de usted. En
   inglés, una sola ortografía (la británica, con *-ise*) y sin
